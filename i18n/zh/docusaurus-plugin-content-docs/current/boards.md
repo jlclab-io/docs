@@ -23,7 +23,7 @@ JLCLab 推出了三款 TaishanPi 开发板。LCKFB（立创开发板）是此前
 | 供电 | USB-C 5 V 3 A | USB-C 5 V 3 A | DC 12 V，至少 3 A |
 | Armbian 板卡 ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
 | Armbian 内核 | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
-| UEFI 固件 | 无 | [有](./taishanpi-3m/uefi.md) | 无 |
+| UEFI 固件 | 无 | [有](./taishanpi-3m/other-systems/uefi.md) | 无 |
 
 <ArmbianNote />
 

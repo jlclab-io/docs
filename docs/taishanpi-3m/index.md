@@ -63,7 +63,7 @@ LCSC part [C54110287](https://www.lcsc.com/product-detail/C54110287.html), <Lcsc
 | | Wi-Fi and Bluetooth (AMPAK AP6256), external antenna connector |
 | Expansion | Mini PCIe slot for a PCIe Wi-Fi card, a 4G module or mSATA |
 | | Combined microSD and SIM card holder |
-| | 40-pin header: GPIO, I2C, SPI, UART, PWM ([pinout](./hardware.md#40-pin-header)) |
+| | 40-pin header: GPIO, I2C, SPI, UART, PWM ([pinout](./hardware/index.md#40-pin-header)) |
 | Audio | ES8388 codec, onboard microphone, 3.5 mm jack (stereo out and microphone in) |
 | Other | Debug UART header, RTC battery connector, 5 V fan connector |
 | | RESET and REC buttons; PWRON and MaskROM pads; power and status LEDs |
@@ -84,7 +84,7 @@ The box holds the board and a 2.4 GHz antenna.
   drivers and a WinPE installer for RK3576 boards. Latest release:
   <LatestRelease repo="woa-rk3576" />.
 - [charsiu](https://github.com/gahingwoo/charsiu): LLM runtime for the
-  RK3576 NPU on the mainline kernel ([Using the NPU](./npu.md)). Latest
+  RK3576 NPU on the mainline kernel ([Using the NPU](./app-development/npu.md)). Latest
   release: <LatestRelease repo="charsiu" />.
 - [Charsiu Desktop](https://github.com/gahingwoo/charsiu-desktop): chat
   app for charsiu, Linux and Windows. Latest release:

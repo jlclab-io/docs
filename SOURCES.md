@@ -141,7 +141,7 @@ Abbreviations used below:
 | Photo `static/img/boards/taishanpi-3m.webp` | Armbian board image, see "Hardware pages" below |
 | LCSC part C54110287, model LCKFB-TSPI3M-RK3576-4G-64G | https://www.lcsc.com/product-detail/C54110287.html |
 
-## docs/taishanpi-3m/hardware.md
+## docs/taishanpi-3m/hardware/index.md and getting-started/maskrom.md
 
 | Fact | Source |
 |---|---|
@@ -158,7 +158,7 @@ Abbreviations used below:
 | MaskROM via MSK pads and OTG+DP, F4 in UEFI, USB ID 2207:350e, MaskROM cannot be overwritten | E-FLASH |
 | No power button | E-TSPI3M |
 
-## docs/taishanpi-3m/getting-started.md
+## docs/taishanpi-3m/getting-started/quick-start.md
 
 | Fact | Source |
 |---|---|
@@ -202,7 +202,7 @@ Abbreviations used below:
 | Armbian drives the fan on both kernels | A-11324 |
 | Photo `static/img/accessories/screen-10-1in-c41409463.webp` | https://assets.lcsc.com/images/lcsc/900x900/20240928_LCSC-boards-LCKFB-TSPI-10-1inch-MIPI-TP_C41409463_front.jpg (L-C41409463) |
 
-## docs/taishanpi-3m/armbian.md
+## docs/taishanpi-3m/armbian/index.md
 
 | Fact | Source |
 |---|---|
@@ -220,7 +220,7 @@ Abbreviations used below:
 | Known limits | A-11324 |
 | UEFI boots: Armbian (U-Boot) and GRUB | E-ARMBIAN, E-LINUX, A-11486 |
 
-## docs/taishanpi-3m/uefi.md
+## docs/taishanpi-3m/other-systems/uefi.md
 
 - eMMC from 28 GB, minimum releases: https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2, https://github.com/gahingwoo/woa-rk3576/releases/tag/0.6.3, https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.2.6 (release notes).
 
@@ -257,6 +257,418 @@ Abbreviations used below:
 |---|---|
 | Accessory part numbers | see accessories above |
 
+## TaishanPi 3M: pages migrated from the LCKFB wiki
+
+Retrieved 2026-12-03. W3 keys as above.
+
+## docs/taishanpi-3m/getting-started/install-system.md
+
+| Fact | Source |
+|---|---|
+| RKDevTool, DriverAssitant_v5.14.zip, the three tabs, loader mode steps, REC held too long gives MaskROM, Erase All recommended, full image with update.img | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/finished-image.html |
+| Partition images, example names, partition files TaishanPi-3M-RK3576_Linux.cfg and _Android.cfg, rockdev/config.cfg and rockdev/Image-tspi_3m/config.cfg, RK3566 display bug | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/distributed-image.html |
+| microSD upper, SIM lower | W3-TF |
+| The BootROM never boots from microSD | as for getting-started/quick-start.md |
+
+## docs/taishanpi-3m/getting-started/power-supply.md
+
+All facts (adapter table, connecting power, warnings, power budget, symptom table, adapter check): W3-PSU.
+
+## docs/taishanpi-3m/downloads.md
+
+| Fact | Source |
+|---|---|
+| Baidu cloud drive link | W3-DL |
+| Folder names `系统镜像/` (Android14, Ubuntu24, Debian12, Buildroot, 分区结构文件) and `开发工具/` with the tools named | the wiki pages that refer to them: https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/finished-image.html , https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/distributed-image.html , https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/tf-card-launch.html , https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/adb-usage.html |
+| Release versions | `releases.json` (generated) |
+
+## docs/taishanpi-3m/hardware/bom.md
+
+| Fact | Source |
+|---|---|
+| Per-batch BOM, batch 2026-02-09 notes (JLCPCB fabrication and assembly, part sources, cost exclusions), non-LCSC parts table, 81.22 % share, LCSC parts table, packaging contents | W3-BOM and the index https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/cost-explanation/ |
+
+Prices, batch quantities and the promotion link on the wiki page are not shown (prices are never shown on this site; quantities change).
+
+## docs/taishanpi-3m/hardware/index.md: debug UART header
+
+Header pins `G`, `R`, `T` and the wiring: https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/serial-debug.html (and the other three serial-debug pages).
+
+W = https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage ; each page below merges the four per-system wiki pages `W/{android14,ubuntu24,debian12,buildroot}-usage/<topic>.html`.
+
+## docs/taishanpi-3m/getting-started/interfaces/hdmi.md
+
+| Fact | Source |
+|---|---|
+| HDMI port on the side of the board; all images have HDMI on by default; image names per system; HDMI up to 4K + DP, AP6256, mSATA in the Android/Debian/Buildroot images; first boot reboots once; login lckfb/lckfb | W/android14-usage/hdmi-display.html, W/ubuntu24-usage/hdmi-display.html, W/debian12-usage/hdmi-display.html, W/buildroot-usage/hdmi-display.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/displayport.md
+
+| Fact | Source |
+|---|---|
+| DP shares the OTG Type-C port; ADB and DP are mutually exclusive; USB-C to DP cable needed, UGREEN cable used for testing (no recommendation); image names; first boot reboot; login | W/android14-usage/dp-display.html, W/ubuntu24-usage/dp-display.html, W/debian12-usage/dp-display.html, W/buildroot-usage/dp-display.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/mipi-dsi.md
+
+| Fact | Source |
+|---|---|
+| Two LCSC screens C41409463 and C42388916; Android image per screen (file names); three outputs; HDMI/DP limited to MIPI resolution with black borders; screen and TP connectors on the bottom side; Linux images support both screens via overlays, enabled with ovtree | W/android14-usage/mipi-display.html, W/ubuntu24-usage/mipi-display.html, W/debian12-usage/mipi-display.html, W/buildroot-usage/mipi-display.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/mipi-csi-camera.md
+
+| Fact | Source |
+|---|---|
+| IMX415 module used; three camera connectors all enabled in almost every image, any connector works; Android `Camera` app; gst-launch-1.0 command for /dev/video-camera0; replug-after-power-off note; connector positions (1 top, 2 bottom) from the wiki photo | W/android14-usage/mipi-camera.html, W/ubuntu24-usage/mipi-camera.html, W/debian12-usage/mipi-camera.html, W/buildroot-usage/mipi-camera.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/audio.md
+
+| Fact | Source |
+|---|---|
+| 3.5 mm headphone jack (headphones and mic) and onboard mic; audio on in almost every image; Android recorder app procedure; arecord/aplay commands | W/android14-usage/audio.html, W/ubuntu24-usage/audio.html, W/debian12-usage/audio.html, W/buildroot-usage/audio.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/debug-serial.md
+
+| Fact | Source |
+|---|---|
+| Three-pin debug header on the side of the board, pins marked G R T; wiring adapter GND-G, TXD-R, RXD-T (wiring diagram); LCKFB CH343P adapter link; MobaXterm Home Edition steps; baud 1500000 typed in (not in drop-down); 8 data bits, 1 stop, no parity, no flow control (settings screenshot); Android: serial is log output only, use ADB; Linux login lckfb/lckfb | W/android14-usage/serial-debug.html, W/ubuntu24-usage/serial-debug.html, W/debian12-usage/serial-debug.html, W/buildroot-usage/serial-debug.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/adb.md
+
+| Fact | Source |
+|---|---|
+| ADB description and functions; Android recommends ADB; Debian/Ubuntu/Buildroot integrate an ADB service; platform-tools from developer.android.com or cloud drive `开发工具/ADB工具/platform-tools-latest-windows.zip`; Path setup steps; `adb version`; OTG Type-C to PC, Device Manager, `adb shell`; scrcpy from GitHub or `开发工具/ADB投屏工具/scrcpy-win64-v3.3.3.zip` (Android page) | W/android14-usage/adb-usage.html, W/ubuntu24-usage/adb-usage.html, W/debian12-usage/adb-usage.html, W/buildroot-usage/adb-usage.html |
+
+### Images
+
+All under static/img/taishanpi-3m/interfaces/. The first five were cropped to remove the Chinese caption text of the original (the red highlight boxes remain); none was otherwise edited.
+
+| Image | Source URL |
+|---|---|
+| hdmi-location.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/hdmi-display/hdmi-display_20260104_154520.png |
+| dp-location.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display/dp-display_20260104_154625.png |
+| dsi-tp-location.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display/mipi-display_20251127_140442.png |
+| csi-camera-locations.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-camera/mipi-camera_20260104_161445.png |
+| debug-uart-wiring.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/serial-debug/serial-debug_20260104_160650.png (cropped to the board side; the adapter photo carried Chinese print) |
+| buildroot-serial-shell.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/serial-debug/serial-debug_20251202_141042.png |
+
+## docs/taishanpi-3m/getting-started/interfaces/ethernet.md
+
+| Fact | Source |
+|---|---|
+| Ethernet works on almost every image, auto IP, router LAN port, image names, ifconfig/ping | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/usb-host.md
+
+| Fact | Source |
+|---|---|
+| 3 x USB 2.0 + 1 x USB 3.0 (blue), auto detection, Buildroot mount on /mnt/udisk | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/usb-host.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/usb-host.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/usb-host.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/wifi-bluetooth.md
+
+| Fact | Source |
+|---|---|
+| AP6256 Wi-Fi + BT, antenna in the box, ap6256 images, nmcli / wpa_supplicant / bluetoothctl steps | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ap6256-wifibt.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ap6256-wifibt.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ap6256-wifibt.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ap6256-wifibt.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/4g-ec20.md
+
+| Fact | Source |
+|---|---|
+| EC20 by Quectel, mini PCIe, ec20 images, SIM in lower position (contacts down), 4G SIM with data, AT+QCFG="usbnet",1 on /dev/ttyUSB2, enx / usb0 interfaces, ADB ping on Android | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ec20-4g-internet.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ec20-4g-internet.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ec20-4g-internet.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ec20-4g-internet.html |
+| Armbian EC20 support | docs/taishanpi-3m/armbian/index.md#ec20-4g-module (link only) |
+
+## docs/taishanpi-3m/getting-started/interfaces/pcie-wifi.md
+
+| Fact | Source |
+|---|---|
+| RTL8852BE card, test/reference only, metal extension board, RTL8852BE images, readlink driver check, nmcli / wpa_supplicant | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/msata.md
+
+| Fact | Source |
+|---|---|
+| mini PCIe physically compatible with mSATA, msata images, Android shows it as USB drive, Ubuntu lckfb/lckfb and /dev/sda2 mount, Debian linaro/linaro and lckfb/lckfb, Buildroot /dev/sda1 on /mnt/msata | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html |
+
+## docs/taishanpi-3m/getting-started/interfaces/microsd-card.md
+
+| Fact | Source |
+|---|---|
+| TF/SIM combined holder (TF upper, SIM lower), Ubuntu desktop/terminal mount, text vs screenshot device mismatch, Buildroot /mnt/sdcard | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/tf-card.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/tf-card.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/tf-card.html, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/tf-card.html |
+
+## docs/taishanpi-3m/other-systems/vendor-images.md
+
+| Fact | Source |
+|---|---|
+| Android 14 preinstalled, four systems and their suggested uses, per-system guide list | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/, https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ |
+| Image names, logins | the interface pages above (same wiki URLs) |
+
+### Images
+
+| Image | Source URL |
+|---|---|
+| static/img/taishanpi-3m/interfaces/ifb-ethernet-port.webp (cropped to remove the Chinese label) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet/ethernet-internet_20260104_161011.png |
+| static/img/taishanpi-3m/interfaces/ifb-usb-ports.webp (cropped to remove the Chinese label) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host/usb-host_20260104_161128.png |
+| static/img/taishanpi-3m/interfaces/ifb-usb-buildroot-df.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/usb-host/usb-host_20251202_142140.png |
+| static/img/taishanpi-3m/interfaces/ifb-wifi-antenna.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ap6256-wifibt/ap6256-wifibt_20260403_165814.png |
+| static/img/taishanpi-3m/interfaces/ifb-ec20-debian12-ifconfig.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ec20-4g-internet/ec20-4g-internet_20251201_174520.png |
+| static/img/taishanpi-3m/interfaces/ifb-ec20-buildroot-ifconfig.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ec20-4g-internet/ec20-4g-internet_20251202_161553.png |
+| static/img/taishanpi-3m/interfaces/ifb-pcie-wifi-driver.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi/pcie-wifi_20251201_182536.png |
+| static/img/taishanpi-3m/interfaces/ifb-msata-buildroot-df.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata/msata_20251202_154928.png |
+| static/img/taishanpi-3m/interfaces/ifb-msata-ubuntu24-lsblk.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata/msata_20260401_171858.png |
+| static/img/taishanpi-3m/interfaces/ifb-microsd-buildroot-df.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/tf-card/tf-card_20251202_155258.png |
+
+W = https://wiki.lckfb.com/zh-hans/tspi-3-rk3576
+
+## docs/taishanpi-3m/low-level-dev/host-setup.md
+
+| Fact | Source |
+|---|---|
+| Why a VMware Ubuntu 22.04 VM, VMware and Ubuntu download options (`VMwareWorkstation/`, `开发工具/Ubuntu22-ISO/`, 25H2 recommendation), VM creation and hardware settings | W/system-development-compilation/host-setup/vmware-ubuntu22.html |
+| Samba uses, install, smb.conf share, smbpasswd, Windows drive mapping, test, firewall ports 137-139/445, bridged networking, lock-frontend error | W/system-development-compilation/host-setup/samba-setup.html |
+
+## docs/taishanpi-3m/low-level-dev/android14-sdk.md
+
+| Fact | Source |
+|---|---|
+| repo sync (`android14/tspi-3-260416`, `-m gitee`), archive download, md5 check, extraction, `TaishanPi-3-Android14/`, `tspi-sdk-init.sh` | W/system-development-compilation/android14/sdk-setup.html |
+| Host minimum (16 cores, 32 GB, 300 GB+), kernel 6.1.99, device tree, `lunch tspi_3m-userdebug`/`-user`, `build.sh -UKAup` options, `rockdev/` update.img | W/system-development-compilation/android14/image-compilation.html |
+| Kernel-only build (clang-r487747c, `msk` alias, boot.img in kernel-6.1/) | W/system-development-compilation/android14/kernel-compilation.html |
+
+## docs/taishanpi-3m/low-level-dev/debian12-sdk.md, ubuntu24-sdk.md, buildroot-sdk.md
+
+| Fact | Source |
+|---|---|
+| Shared Linux SDK, repo sync (`linux/tspi-3-260402`), archive md5 and extraction commands per system | W/system-development-compilation/{debian12,ubuntu24,buildroot}/sdk-setup.html |
+| Host minimums (Debian/Ubuntu 16 cores 32 GB 120 GB+; Buildroot 8 cores 16 GB 120 GB+), kernel 6.1.99, `rockchip_linux_defconfig`, lunch menu entries and defaults (3 Debian, 5 Xubuntu, GNOME/Xubuntu descriptions, 2 Buildroot), `./build.sh all` | W/system-development-compilation/{debian12,ubuntu24,buildroot}/image-compilation.html (and the lunch-menu screenshots on those pages) |
+| `./build.sh kernel`, Buildroot `./build.sh tspi_3m_rk3576_buildroot_defconfig`, boot.img in kernel-6.1/ | W/system-development-compilation/{debian12,ubuntu24,buildroot}/kernel-compilation.html |
+
+## docs/taishanpi-3m/low-level-dev/display-switch.md, enable-ec20-4g.md, enable-pcie-wifi.md
+
+| Fact | Source |
+|---|---|
+| VP0/1/2 default interfaces and maximum resolutions, hdmi/dp/dsi dtsi includes, screens C41409463 and C42388916 | W/system-development-compilation/{debian12,ubuntu24,buildroot}/display-switch.html |
+| ec20-4g dtsi, conflicts with pcie and sata dtsi, kernel-only rebuild | W/system-development-compilation/{debian12,ubuntu24,buildroot}/ec20-4g-enable.html |
+| pcie dtsi, conflicts with sata and ec20 dtsi, `RK_WIFIBT_MODULES`/`RK_WIFIBT_CHIP` RTL8852BE edit per defconfig, `external/rkwifibt/drivers`, `post-wifibt.sh` | W/system-development-compilation/{debian12,ubuntu24,buildroot}/pcie-wifi-enable.html |
+
+## docs/taishanpi-3m/low-level-dev/android14-preload-apps.md
+
+| Fact | Source |
+|---|---|
+| preinstall / preinstall_del / preinstall_del_forever behavior, auto_generator.py, build and runtime internals, source locations | W/system-development-compilation/android14/preload-apps.html |
+
+## docs/taishanpi-3m/low-level-dev/ubuntu24-three-mipi-cameras.md
+
+| Fact | Source |
+|---|---|
+| Three IMX415 at 0x37, 1944x1097 crop mode patch, CMA 768 MB, v4l2-ctl and GStreamer tests, troubleshooting | W/system-development-compilation/ubuntu24/tri-mipi-camera.html |
+
+## docs/taishanpi-3m/low-level-dev/buildroot-add-packages.md
+
+| Fact | Source |
+|---|---|
+| `./build.sh bconfig`, Target packages, Save updates `buildroot/configs/rockchip_rk3576_defconfig` | W/system-development-compilation/buildroot/package-addition.html |
+
+## docs/taishanpi-3m/low-level-dev/buildroot-wifi-ap.md
+
+| Fact | Source |
+|---|---|
+| AP6256 (BCM43456, SDIO, bcmdhd) AP mode, defconfig change, iptables option, post-overlay.sh fix, overlay scripts and configs, verification, troubleshooting, appendices | W/system-development-compilation/buildroot/wifi-ap-enable.html |
+
+## docs/taishanpi-3m/low-level-dev/ovtree.md
+
+| Fact | Source |
+|---|---|
+| ovtree purpose, Go + Bubble Tea static binary, works where U-Boot loads overlays, `/boot/overlays/`, overlays.ini format, TUI/CLI commands, adding overlays | W/sys-tool/ (index), W/sys-tool/ovtree.html |
+
+### Images
+
+| Image | Source URL |
+|---|---|
+| static/img/taishanpi-3m/low-level-dev/debian12-lunch-menu.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation/image-compilation_20260330_163938.png |
+| static/img/taishanpi-3m/low-level-dev/ubuntu24-lunch-menu.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/image-compilation/image-compilation_20260402_094944.png |
+| static/img/taishanpi-3m/low-level-dev/buildroot-lunch-menu.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation/image-compilation_20260330_235737.png |
+| static/img/taishanpi-3m/low-level-dev/android14-build-output.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-development-compilation/android14/image-compilation/image-compilation_20251124_160506.png |
+
+## docs/taishanpi-3m/app-development/qt/ (index.md, environment-setup.md, qt-environment.md, communication-channels.md, demo-project.md, qt-creator-integration.md, command-line-cross-compilation.md, deployment-and-debugging.md, app-integration.md, qt-modules-reference.md)
+
+One site page per wiki page, same order as the wiki's Buildroot route.
+
+| Fact | Source |
+|---|---|
+| Overview, host setup diagram, hardware requirements, serial 1500000 baud, quick reference values (SDK path, GCC 12.4.0, Qt 5.15.11, Linux 6.1.99, defconfig, Qt-Creator 19.0.0) | [LCKFB wiki: Qt 5.15 development guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/) |
+| Host packages, SDK directory layout, defconfig list, the two toolchains | [Environment setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/environment-setup.html) |
+| menuconfig options, build commands, build output paths, minimum host (8 cores, 16 GB, 150 GB) | [Qt build environment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-environment.html) |
+| root password, SSH, SCP, NFS server and client, subnet warning | [Communication channels](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/communication-channels.html) |
+| tspi-sysmonitor download location and file layout | [Demo project](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/demo-project.html) |
+| Qt-Creator install, compiler, debugger, Qt version, Kit, remote device, gdbserver, FAQ | [Qt-Creator integration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-creator-integration.html) |
+| PATH, g++ check, CMake and qmake cross builds, troubleshooting | [Command-line cross compilation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/command-line-cross-compilation.html) |
+| Weston off, qt-eglfs-kms.conf, environment variables, SCP/NFS/ADB deployment, GDB, core dumps | [Deployment and debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/deployment-and-debugging.html) |
+| app/ layout, Config.in, qmake and cmake .mk, registration, -rebuild, S99 init script, rootfs overlay | [Building the app into Buildroot](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/app-integration.html) |
+| All Qt5 Kconfig symbols, dependencies, selects, scenarios, dependency tree, 37-entry list | [Qt5 module reference](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-modules-reference.html) |
+| Qt-Creator installer download | https://download.qt.io/official_releases/qtcreator/19.0/19.0.0/ (linked by the wiki) |
+
+## docs/taishanpi-3m/app-development/gpio/ (index.md, libgpiod-c.md, libgpiod-python.md)
+
+| Fact | Source |
+|---|---|
+| sysfs vs libgpiod table, numbering formula, default GPIO pins with gpiochip/line, `tspi-3m-rk3576-40pin.dtsi` note, packages, Buildroot menu path, gpiodetect/gpioinfo/gpioget/gpioset/gpiomon examples | [LCKFB wiki: GPIO and libgpiod guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod.html) |
+| Pin names (pins 7, 11, 13, 15, 16, 18, 22, 29, 31, 36, 37, 38, 40) | Cross-checked against the site's hardware/index.md#40-pin-header table (LCKFB pin definition sheet); all 13 match |
+| 3.3 V logic level warning | Same as hardware/index.md#40-pin-header (already sourced there) |
+| C API flow, request functions, examples, cross compilation (apt and SDK toolchain), troubleshooting | [LCKFB wiki: libgpiod C programming](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-c.html) |
+| Python API, request parameters, pip v2 warning ("system libgpiod v1"), examples, troubleshooting | [LCKFB wiki: libgpiod Python programming](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-python.html) |
+
+Images
+
+| Image | Source URL |
+|---|---|
+| (none) | None of the 13 wiki pages contains an image. |
+
+## docs/taishanpi-3m/app-development/opencv/index.md, environment-setup.md, usb-camera-verification.md, base-video-capture.md, recording-playback.md, base-image-processing.md, application-facial-recognition.md, advance-and-faq.md, advance-hardware-acceleration.md
+
+| Fact | Source |
+|---|---|
+| Systems (Ubuntu 24 Xubuntu verified, GNOME applicable), versions (Python 3.12.3, OpenCV 4.13.0, NumPy 2.4.6), performance tables, chapter list, three common problems | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/ |
+| PEP 668, no python3.12-venv in apt, venv without pip, Aliyun PyPI mirror, offline install, libgl1, headless variant | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/environment-setup.html |
+| 3x USB 2.0 + 1x USB 3.0 (blue), 70+ video nodes, v4l2-ctl usage, MJPG vs YUYV, GStreamer preview, find_camera.py | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/usb-camera-verification.html |
+| VideoCapture code, full-screen preview, screenshot code, API table | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/base-video-capture.html |
+| VideoWriter code, codec table, about 14 fps record+display, playback | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/recording-playback.html |
+| Grayscale, blur, Canny, HSV, four-view code, 26.2 fps | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/base-image-processing.html |
+| Haar cascades, face detection code, tuning table, optimized 19.3 fps at 640x480, NPU 4.4 ms/frame | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/application-facial-recognition.html |
+| Several cameras, resolution switching, script template, troubleshooting | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-and-faq.html |
+| MPP plugin preinstalled, gstreamer1.0-rockchip, three pipelines, Python wrapper, measured comparison, VPU/NPU/RGA table, OpenCV 4.10.0 source build | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-hardware-acceleration.html |
+
+## docs/taishanpi-3m/app-development/docker.md
+
+| Fact | Source |
+|---|---|
+| Docker description, Debian 12 and Ubuntu 24 images as base | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/ |
+| Debian 12 install, iptables-legacy for images before 2026-03-06, Aliyun / AzureChinaCloud / Xuanyuan mainland China mirror scripts, version output, add a registry mirror afterwards | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/docker-install.html |
+
+## docs/taishanpi-3m/app-development/opencode.md
+
+| Fact | Source |
+|---|---|
+| OpenCode description, Debian 12, uses on the board | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/ |
+| Install script, restart SSH, use SSH not serial, exit, free model test, TUI doc link | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/opencode-install.html |
+
+## docs/taishanpi-3m/app-development/1panel.md
+
+| Fact | Source |
+|---|---|
+| 1Panel description, Debian 12 | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/ |
+| iptables-legacy for images before 2026-03-06, installer installs Docker, root default password root, SSH not serial, install script and prompts, `1panel user-info`, address format | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/one-panel-install.html |
+
+## docs/taishanpi-3m/app-development/openclaw/index.md, manual-installation.md, model-api.md, feishu-channel.md, update.md
+
+| Fact | Source |
+|---|---|
+| OpenClaw description, official links, stock image + manual install, model API and Feishu channel required | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/ |
+| Link to the official documentation | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-docs.html |
+| Image name, v2026.3.28, npmmirror Node.js 24.14.1 and npm registry (mainland China mirrors), onboarding answers, gateway LAN settings, dashboard URL | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation.html |
+| MiniMax key, `openclaw configure` model steps | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-model-api.html |
+| Feishu app, bot, permission JSON, channel configuration, long connection event `im.message.receive_v1`, publish, pairing command (read from the wiki screenshot) | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-feishu-channel.html |
+| Backup paths, installer upgrade, `--no-onboard`, npm/pnpm update, doctor/health, web UI fix | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-update.html |
+
+### Images
+
+| Image | Source URL |
+|---|---|
+| static/img/taishanpi-3m/app-development/openclaw-onboarding-security.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_222744.png |
+| static/img/taishanpi-3m/app-development/openclaw-onboarding-complete.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_223227.png |
+| static/img/taishanpi-3m/app-development/openclaw-gateway-lan-config.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_223524.png |
+| static/img/taishanpi-3m/app-development/openclaw-dashboard-url.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_223736.png |
+| static/img/taishanpi-3m/app-development/openclaw-configure-gateway.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/openclaw/openclaw-model-api/openclaw-model-api_20260224_141848.png |
+| static/img/taishanpi-3m/app-development/openclaw-feishu-pairing-approve.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/openclaw/openclaw-feishu-channel/openclaw-feishu-channel_20260224_152317.png |
+
+## docs/taishanpi-3m/app-development/ai/index.md
+
+| Fact | Source |
+|---|---|
+| Page list, host PC Ubuntu 22.04 x86, ADB transfer | the wiki pages listed under each page below |
+
+## docs/taishanpi-3m/app-development/ai/rkllm-quick-start.md
+
+| Fact | Source |
+|---|---|
+| Lenovo box download link and fetch code `rkllm`, files to download, adb commands, board paths, run command, special tokens | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html |
+| Board file layout, preset question menu, core mask error line, figures (prefill 211 tokens 82.86 tokens/s, generate 347 tokens 7.41 tokens/s, peak 2.61 GB) | terminal screenshots on the same page: /storage/images/zh-hans/tspi-3-rk3576/ai/rkllm-quick-start/rkllm-quick-start_20251231_153612.png and _153722.png |
+
+## docs/taishanpi-3m/app-development/ai/qwen3-vl.md
+
+| Fact | Source |
+|---|---|
+| Qwen3-VL release date, .rknn/.rkllm split, RKNN-Toolkit2/RKLLM-Toolkit/RKLLM-Runtime roles, all 2B commands, rkllm_toolkit 1.2.3 wheels, rknn-toolkit2 >= 2.3.2, transformers 4.57.0, onnx 1.18.0, W8A8 description | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-2b-deploy.html |
+| All 4B commands (paths, run parameters 2048 4096 2) | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-4b-deploy.html |
+| Workflow section | flow diagram on both pages (qwen3-vl-2b-deploy_20251231_154612.png), rendered as text |
+| Board directory tree | screenshots qwen3-vl-4b-deploy_20251231_160847.png and qwen3-vl-2b-deploy_20251231_155124.png |
+| 2B figures (prefill 15 tokens 32.21 tokens/s, generate 188 tokens 6.86 tokens/s, peak 2.93 GB) | screenshot /storage/images/zh-hans/tspi-3-rk3576/ai/qwen3-vl-2b-deploy/qwen3-vl-2b-deploy_20251231_155338.png |
+
+## docs/taishanpi-3m/app-development/ai/yolov8-detection.md, yolov8-segmentation.md, yolov8-pose.md, yolov8-obb.md
+
+| Fact | Source |
+|---|---|
+| YOLOv8 detection steps, environments, commands, tree, run command | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/detection-model.html |
+| YOLOv8 segmentation | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/segmentation-model.html |
+| YOLOv8 pose (torch 2.1.2 / onnx 1.14.1 pins, convert.py DEFAULT_QUANT change, ignorable pip error text from screenshot pose-model_20260109_142022.png) | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/pose-model.html |
+| YOLOv8 OBB | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/obb-model.html |
+| Example README links | https://github.com/airockchip/rknn_model_zoo/tree/main/examples |
+
+## docs/taishanpi-3m/app-development/ai/yolo11-detection.md, yolo11-segmentation.md, yolo11-pose.md
+
+| Fact | Source |
+|---|---|
+| YOLO11 detection | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/detection-model.html |
+| YOLO11 segmentation (uses the yolov8_seg example) | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/segmentation-model.html |
+| YOLO11 pose (exporter.py dynamo=False, convert.py standard quantization, postprocess.cc INT8 diff and full file, uses yolov8_pose example) | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/pose-model.html |
+
+### Images
+
+All are crops of the out.png pane of LCKFB's result screenshots (viewer UI with Chinese text cropped away).
+
+| Image | Source URL |
+|---|---|
+| static/img/taishanpi-3m/ai/yolov8-detection-result.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/yolov8/detection-model/detection-model_20260109_112243.png |
+| static/img/taishanpi-3m/ai/yolov8-segmentation-result.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/yolov8/segmentation-model/segmentation-model_20260109_140302.png |
+| static/img/taishanpi-3m/ai/yolov8-pose-result.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/yolov8/pose-model/pose-model_20260109_154531.png |
+| static/img/taishanpi-3m/ai/yolov8-obb-result.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/yolov8/obb-model/obb-model_20260109_163442.png |
+| static/img/taishanpi-3m/ai/yolo11-detection-result.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/yolo-11/detection-model/detection-model_20260107_091315.png |
+| static/img/taishanpi-3m/ai/yolo11-segmentation-result.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/yolo-11/segmentation-model/segmentation-model_20260107_095315.png |
+| static/img/taishanpi-3m/ai/yolo11-pose-result.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/yolo-11/pose-model/pose-model_20260107_114044.png |
+
+## docs/taishanpi-3m/app-development/qmini-robot/ (index.md, environment-setup.md, motor-id-change.md, robot-assembly.md, bt-controller.md, hardware-debug.md, auto-start.md, stance-adjustment.md, robot-operation.md)
+
+| Fact | Source |
+|---|---|
+| Qmini description, official repositories, 11 x Unitree 8010 motors (10 + 1 neck), 3 to 5 h assembly, Raspberry Pi 4 Model B reference controller, reference documents | [LCKFB wiki: 项目说明](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/) |
+| Debian 12 base image, apt dependencies, unitree_sdk2 (commit 7694ddf...), actuator SDK (GO-M8010-6), yaml-cpp, Eigen, vcpkg JsonCpp, pygame, RoboTamerSdk4Qmini build, run_interface | [LCKFB wiki: 泰山派环境搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup.html) |
+| Motor ID assignment per RS-485 channel, ID tool steps, broadcast ID 15, motor modes, COM17 / 0.08 Nm example, auto guidance / restore motor mode | [LCKFB wiki: 电机ID设定](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change.html) (ID diagram from docs.tonylabs.com/robotics/qmini as credited there); Unitree support pages linked from it |
+| Assembly notes, USB to 4-channel RS-485 module on a TaishanPi 3M USB port, 24 V to 5 V step-down to the 40-pin header, BOM errata (N100 IMU, 4 flat needle roller bearings AXK0619+2AS, plain bearing 6/22/7 mm) | [LCKFB wiki: 机器人装配](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-assembly.html) (errata credited there to the feishu reference document) |
+| pygame gamepad path, bluetoothctl pairing, button numbers, test script, modified joystick.py mapping (from the wiki's screenshot) | [LCKFB wiki: 蓝牙手柄](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/bt-controller.html) |
+| serialGroups code, N100 port in imu_receiver.py (value read from the wiki's screenshot), udev rule, eth0 to lo diff, Startq zeroing procedure, rpy output line (from the wiki's screenshot) | [LCKFB wiki: 硬件调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html) |
+| boot.sh, qmini.service, lo-multicast.service | [LCKFB wiki: 程序自启动](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/auto-start.html) |
+| ref_joint_act values in bin/config.yaml | [LCKFB wiki: 站立姿态调整](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/stance-adjustment.html) |
+| Power-on sequence, × stand / △ walk / × emergency stop / o exit, zero calibration pose | [LCKFB wiki: 机器人操作](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-operation.html) |
+
+Images
+
+| Image | Source URL |
+|---|---|
+| static/img/taishanpi-3m/projects/qmini-parts.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/index/index_20260325_113859.png |
+| static/img/taishanpi-3m/projects/qmini-motor-ids.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change/motor-id-change_20260325_120122.png (credited on the wiki to https://docs.tonylabs.com/robotics/qmini) |
+| static/img/taishanpi-3m/projects/qmini-motor-powered.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change/motor-id-change_20260325_120355.png |
+| static/img/taishanpi-3m/projects/qmini-motor-debug-wiring.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change/motor-id-change_20260325_120431.png |
+| static/img/taishanpi-3m/projects/qmini-build-output.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup/environment-setup_20260326_151907.png |
+| static/img/taishanpi-3m/projects/qmini-bluetoothctl-scan.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/bt-controller/bt-controller_20260325_141008.png |
+| static/img/taishanpi-3m/projects/qmini-zero-pose.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug/hardware-debug_20260325_121833.png (cropped to remove a Chinese copyright line; same image as robot-operation_20260325_143005.png) |
+| static/img/taishanpi-3m/projects/qmini-zeroed-q-output.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug/hardware-debug_20260325_122011.png |
+| static/img/taishanpi-3m/projects/qmini-standing.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-operation/robot-operation_20260325_145611.gif (frame 240 as a still) |
+
+## TaishanPi 3M: facts left out (sources disagree or unclear)
+
+- TF card boot ({W}/img-download/tf-card-launch.html): the wiki erases the eMMC and boots a card written with SDDiskTool. Left out: the BootROM never boots from microSD (see getting-started/quick-start.md); install-system.md states only that.
+- microSD mount device on Ubuntu 24: the wiki text mounts `/dev/sda1`, its screenshot `/dev/mmcblk1`. The page uses a placeholder and `lsblk`.
+- Camera connector names: the wiki photo labels appear to differ from the names on hardware/index.md; the camera page does not name the connectors.
+- Android SDK folder name for method 1, the Android kernel defconfig list, the DP wording on display-switch (Buildroot/Debian/Ubuntu SDK pages): see the per-page notes above.
+- Qt demo refresh rate and field list; OpenCode version output; the face detection "basic" row; the Feishu webhook step list; the YOLO `imgenc`/`llm` folder text; the YOLOv8 pose platform list; the Qmini torque formula and gamepad image mapping.
 ## docs/taishanpi-1m/index.md
 
 | Fact | Source |
@@ -1370,7 +1782,7 @@ C42388918/C42388919 (no board named).
 | MaskROM steps for the 3M | E-FLASH, MS-USE; wording from the maintainer |
 | `static/img/boards/taishanpi-3m-maskrom-pads.webp` | annotated by gahingwoo; base photo: LCKFB product photo of the TaishanPi 3M |
 
-## docs/taishanpi-3m/npu.md
+## docs/taishanpi-3m/app-development/npu.md
 
 | Fact | Source |
 |---|---|

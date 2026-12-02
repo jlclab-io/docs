@@ -1,0 +1,349 @@
+---
+title: YOLO11 object detection
+sidebar_label: YOLO11 detection
+description: Convert a yolo11n model to RKNN on an x86 PC and run Rockchip's rknn_yolo11_demo demo on the NPU of the TaishanPi 3M.
+---
+
+# YOLO11 object detection {#yolo11-detection}
+
+**Applies to:** LCKFB vendor images (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: YOLO11 detection model](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/detection-model.html)
+
+This page converts the Ultralytics `yolo11n.pt` weights into an RKNN model on an x86 PC, builds the matching C++ demo from Rockchip's [rknn_model_zoo](https://github.com/airockchip/rknn_model_zoo), and runs it on the NPU of the JLCLab TaishanPi 3M. The task is object detection (boxes and class labels). Background on the NPU and the other runtimes: [Using the NPU](../npu.md).
+
+:::tip
+In YOLO model names the letters `n`, `s`, `m`, `l`, `x` give the model size (network width and depth): `n` (nano) is the smallest and fastest with the lowest accuracy and suits edge devices, then `s` (small), `m` (medium), `l` (large), and `x` (extra large), the largest and slowest, usually the most accurate.
+:::
+
+## Requirements {#requirements}
+
+- Host PC: Ubuntu 22.04 (x86).
+- Board: TaishanPi 3M.
+- A USB data cable between the PC and the board for ADB ([ADB](../../getting-started/interfaces/adb.md)).
+
+### Install miniforge3 {#install-miniforge3}
+
+miniforge3 keeps the Python environments of the two toolchains apart on one host.
+
+```bash
+# Download the miniforge3 installer
+wget -c https://mirrors.bfsu.edu.cn/github-release/conda-forge/miniforge/LatestRelease/Miniforge3-Linux-x86_64.sh
+
+# Run the installer
+bash Miniforge3-Linux-x86_64.sh
+
+# 1. Press Enter to continue
+# 2. Scroll through the license with the down arrow
+# 3. Type yes
+# 4. At "Proceed with initialization?" type yes
+```
+
+The current `.sh` file name is listed in the [miniforge LatestRelease directory](https://mirrors.bfsu.edu.cn/github-release/conda-forge/miniforge/LatestRelease/).
+
+Load the `conda` environment:
+
+```bash
+source ~/miniforge3/bin/activate
+```
+
+The prompt now starts with `(base)`.
+
+### Create the RKNN-Toolkit2 environment {#create-the-rknn-toolkit2-environment}
+
+Create the `YOLO11-RKNN-Toolkit2` environment with Python 3.10. It is used later to convert the ONNX model to RKNN.
+
+```bash
+# Create the environment
+conda create -n YOLO11-RKNN-Toolkit2 python=3.10
+
+# At "Proceed ([y]/n)?" type y
+```
+
+Activate it:
+
+```bash
+conda activate YOLO11-RKNN-Toolkit2
+
+# The prompt now starts with (YOLO11-RKNN-Toolkit2)
+```
+
+Install the packages:
+
+```bash
+# Install rknn-toolkit2
+pip install rknn-toolkit2 -i https://mirrors.aliyun.com/pypi/simple
+
+# Install onnx 1.18.0
+pip install onnx==1.18.0 -i https://mirrors.aliyun.com/pypi/simple
+```
+
+Leave the environment:
+
+```bash
+conda deactivate
+```
+
+### Create the YOLO11 environment {#create-the-yolo11-environment}
+
+Create the `Tspi3-YOLO11` environment with Python 3.10:
+
+```bash
+# Create the environment
+conda create -n Tspi3-YOLO11 python=3.10
+
+# At "Proceed ([y]/n)?" type y
+```
+
+Activate it:
+
+```bash
+conda activate Tspi3-YOLO11
+
+# The prompt now starts with (Tspi3-YOLO11)
+```
+
+Install the packages for YOLO11:
+
+```bash
+pip install ultralytics onnx onnxscript -i https://mirrors.aliyun.com/pypi/simple
+```
+
+Check the installation:
+
+```text
+(Tspi3-YOLO11) lipeng@host:~/workspace$ yolo -v
+8.3.248
+```
+
+## Convert the model {#convert-the-model}
+
+Three steps:
+
+1. Download the `.pt` file.
+2. Export an ONNX model with Rockchip's optimized YOLO11 project.
+3. Convert the ONNX model to an RKNN model with rknn-toolkit2.
+
+### Download the .pt file {#download-the-pt-file}
+
+The `.pt` file holds the trained YOLO11 weights. Without it the YOLO11 code cannot detect anything. Ultralytics publishes the weights in [ultralytics/assets releases](https://github.com/ultralytics/assets/releases/); download the one you need:
+
+```bash
+wget https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt
+```
+
+### Export the ONNX model {#export-the-onnx-model}
+
+Rockchip's [ultralytics_yolo11](https://github.com/airockchip/ultralytics_yolo11) project adapts the model to the RKNPU:
+
+- The output structure is changed and the post-processing is removed from the model (post-processing does not quantize well).
+- The DFL structure performs poorly on the NPU, so it moves to the post-processing stage outside the model. In most cases this improves inference speed.
+- A sum of the confidences is added to the output branches, to speed up threshold filtering in post-processing.
+
+Details: [RKOPT_README.zh-CN.md](https://github.com/airockchip/ultralytics_yolo11/blob/main/RKOPT_README.zh-CN.md)
+
+Stay in the `Tspi3-YOLO11` environment:
+
+```bash
+conda activate Tspi3-YOLO11
+```
+
+Clone the project:
+
+```bash
+git clone https://github.com/airockchip/ultralytics_yolo11.git
+```
+
+Enter it:
+
+```bash
+cd ultralytics_yolo11
+```
+
+In `ultralytics_yolo11/ultralytics/cfg/default.yaml`, set `model` to the **absolute path** of the `.pt` file you downloaded (use your own path):
+
+```diff
+(Tspi3-YOLO11) lipeng@host:~/workspace/ultralytics_yolo11$ git diff
+diff --git a/ultralytics/cfg/default.yaml b/ultralytics/cfg/default.yaml
+index 97f7239e0..fa1f915bb 100644
+--- a/ultralytics/cfg/default.yaml
++++ b/ultralytics/cfg/default.yaml
+@@ -5,7 +5,7 @@ task: detect # (str) YOLO task, i.e. detect, segment, classify, pose, obb
+ mode: train # (str) YOLO mode, i.e. train, val, predict, export, track, benchmark
+
+ # Train settings -------------------------------------------------------------------------------------------------------
+-model: yolo11n.pt # (str, optional) path to model file, i.e. yolo11n.pt, yolo11n.yaml
++model: /home/lipeng/workspace/yolo11n.pt # (str, optional) path to model file, i.e. yolo11n.pt, yolo11n.yaml
+ data: # (str, optional) path to data file, i.e. coco8.yaml
+ epochs: 100 # (int) number of epochs to train for
+ time: # (float, optional) number of hours to train for, overrides epochs if supplied
+```
+
+Set the Python path to the current directory:
+
+```bash
+export PYTHONPATH=./
+```
+
+Export the ONNX model:
+
+```bash
+python ./ultralytics/engine/exporter.py
+```
+
+The terminal prints where the ONNX model was saved.
+
+### Convert ONNX to RKNN {#convert-onnx-to-rknn}
+
+Leave the `Tspi3-YOLO11` environment and enter `YOLO11-RKNN-Toolkit2`:
+
+```bash
+conda deactivate
+conda activate YOLO11-RKNN-Toolkit2
+```
+
+The conversion script is in [rknn_model_zoo](https://github.com/airockchip/rknn_model_zoo). Clone it:
+
+```bash
+git clone https://github.com/airockchip/rknn_model_zoo.git
+```
+
+Enter `rknn_model_zoo/examples/yolo11/python`:
+
+```bash
+cd rknn_model_zoo/examples/yolo11/python
+```
+
+Run `rknn_model_zoo/examples/yolo11/python/convert.py` to convert the model:
+
+```bash
+# Syntax: python3 convert.py onnx_model_path [platform] [dtype] [output_rknn_path]
+## platform: [rk3562, rk3566, rk3568, rk3576, rk3588, rv1126b, rv1109, rv1126, rk1808]
+## dtype: [i8, fp] for [rk3562, rk3566, rk3568, rk3576, rk3588, rv1126b]
+## dtype: [u8, fp] for [rv1109, rv1126, rk1808]
+
+python convert.py /home/lipeng/workspace/yolo11n.onnx rk3576 i8
+```
+
+- `platform`: one of `rk3562`, `rk3566`, `rk3568`, `rk3576`, `rk3588`, `rv1126b`, `rv1109`, `rv1126`, `rk1808`.
+- `dtype`: `i8` or `fp` for `rk3562`, `rk3566`, `rk3568`, `rk3576`, `rk3588`, `rv1126b`; `u8` or `fp` for `rv1109`, `rv1126`, `rk1808`.
+
+On success a `.rknn` model file is written to `rknn_model_zoo/examples/yolo11/model`.
+
+## Build the demo {#build-the-demo}
+
+The demo in rknn_model_zoo is written in C++. The scripts `rknn_model_zoo/build-linux.sh` and `rknn_model_zoo/build-android.sh` build the examples (set the cross compiler path to your own). This page uses the Linux one.
+
+Leave the conda environment; the prompt shows `(base)` again:
+
+```bash
+conda deactivate
+```
+
+### Install the cross compiler {#install-the-cross-compiler}
+
+The demo is built on the PC and runs on the TaishanPi 3M, so install the `aarch64-linux-gnu` toolchain with `apt`:
+
+```bash
+sudo apt update && \
+sudo apt install -y cmake make gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+```
+
+### Build {#build}
+
+Enter the project directory:
+
+```bash
+cd rknn_model_zoo/
+```
+
+Make `build-linux.sh` executable:
+
+```bash
+sudo chmod +x ./build-linux.sh
+```
+
+Run the build script. Its options:
+
+```text
+./build-linux.sh -t <target> -a <arch> -d <build_demo_name> [-b <build_type>] [-m] [-r] [-j]
+    -t : target (rk356x/rk3576/rk3588/rv1106/rv1126b/rv1126/rk1808)
+    -a : arch (aarch64/armhf)
+    -d : demo name
+    -b : build_type(Debug/Release)
+    -m : enable address sanitizer, build_type need set to Debug
+    -r : disable rga, use cpu resize image
+    -j : disable libjpeg to avoid conflicts between libjpeg and opencv
+```
+
+For the RK3576:
+
+```bash
+./build-linux.sh -t rk3576 -a aarch64 -d yolo11
+```
+
+:::note
+The `-d` demo name must match the folder name under `rknn_model_zoo/examples`; it selects the demo to build.
+:::
+
+The result in `install/`:
+
+```text
+install/
+`-- rk3576_linux_aarch64
+    `-- rknn_yolo11_demo
+        |-- lib
+        |   |-- librga.so
+        |   `-- librknnrt.so
+        |-- model
+        |   |-- bus.jpg
+        |   |-- coco_80_labels_list.txt
+        |   `-- yolo11.rknn
+        |-- rknn_yolo11_demo
+        `-- rknn_yolo11_demo_zero_copy
+
+4 directories, 7 files
+```
+
+## Run on the board {#run-on-the-board}
+
+### Copy the files {#copy-the-files}
+
+Copy the `rknn_model_zoo/install/rk3576_linux_aarch64/rknn_yolo11_demo` directory to the board. ADB is the suggested way; the TaishanPi 3M has ADB on by default ([ADB](../../getting-started/interfaces/adb.md)). A microSD card, SSH or a USB drive also work.
+
+```bash
+adb push rknn_model_zoo/install/rk3576_linux_aarch64/rknn_yolo11_demo /home/lckfb/
+```
+
+### Run the demo {#run-the-demo}
+
+Details: [the example README](https://github.com/airockchip/rknn_model_zoo/blob/main/examples/yolo11/README.md)
+
+On the TaishanPi 3M terminal, enter `rknn_yolo11_demo/`:
+
+```bash
+# Enter the directory
+cd rknn_yolo11_demo/
+```
+
+Set the library path to `./lib`:
+
+```bash
+# Set the library path (required, otherwise the demo fails)
+export LD_LIBRARY_PATH=./lib
+```
+
+Make the demo executable:
+
+```bash
+sudo chmod +x rknn_yolo11_demo
+```
+
+Run it:
+
+```bash
+# Usage: ./rknn_yolo11_demo <rknn_model_path> <image_path>
+sudo ./rknn_yolo11_demo model/yolo11.rknn model/bus.jpg
+```
+
+The demo writes the result to `out.png` in the `rknn_yolo11_demo` directory. LCKFB's result:
+
+![Detection boxes drawn on bus.jpg by the demo](/img/taishanpi-3m/ai/yolo11-detection-result.webp)

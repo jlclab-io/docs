@@ -24,7 +24,7 @@ names such as `LCKFB-TSPI-...` and in the Armbian board IDs.
 | Power input | USB-C 5 V 3 A | USB-C 5 V 3 A | DC jack 12 V, at least 3 A |
 | Armbian board ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
 | Armbian kernels | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
-| UEFI firmware | no | [yes](./taishanpi-3m/uefi.md) | no |
+| UEFI firmware | no | [yes](./taishanpi-3m/other-systems/uefi.md) | no |
 
 <ArmbianNote />
 

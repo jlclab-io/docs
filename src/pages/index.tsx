@@ -35,9 +35,9 @@ const boards: Board[] = [
       </Translate>
     ),
     links: [
-      {label: T.start, to: '/taishanpi-3m/getting-started'},
+      {label: T.start, to: '/taishanpi-3m/getting-started/quick-start'},
       {label: T.armbian, to: '/taishanpi-3m/armbian'},
-      {label: T.uefi, to: '/taishanpi-3m/uefi'},
+      {label: T.uefi, to: '/taishanpi-3m/other-systems/uefi'},
       {label: T.buy, to: '/taishanpi-3m/where-to-buy'},
     ],
   },

@@ -114,5 +114,61 @@
   "sidebar.docs.category.1m-android": {
     "message": "Android",
     "description": "The label for category '1m-android' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-getting-started": {
+    "message": "快速上手",
+    "description": "The label for category '3m-getting-started' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-interfaces": {
+    "message": "接口",
+    "description": "The label for category '3m-interfaces' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-app-development": {
+    "message": "应用开发",
+    "description": "The label for category '3m-app-development' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-ai": {
+    "message": "AI 模型",
+    "description": "The label for category '3m-ai' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-gpio": {
+    "message": "GPIO",
+    "description": "The label for category '3m-gpio' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-opencv": {
+    "message": "OpenCV",
+    "description": "The label for category '3m-opencv' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-qt": {
+    "message": "Qt 5.15",
+    "description": "The label for category '3m-qt' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-openclaw": {
+    "message": "OpenClaw",
+    "description": "The label for category '3m-openclaw' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-qmini-robot": {
+    "message": "Qmini 机器人项目",
+    "description": "The label for category '3m-qmini-robot' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-hardware": {
+    "message": "硬件信息",
+    "description": "The label for category '3m-hardware' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-low-level-dev": {
+    "message": "底层开发",
+    "description": "The label for category '3m-low-level-dev' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-low-level-sdk": {
+    "message": "厂商 SDK 编译",
+    "description": "The label for category '3m-low-level-sdk' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-low-level-custom": {
+    "message": "定制厂商镜像",
+    "description": "The label for category '3m-low-level-custom' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.3m-other-systems": {
+    "message": "其他系统",
+    "description": "The label for category '3m-other-systems' in sidebar 'docs'"
   }
 }

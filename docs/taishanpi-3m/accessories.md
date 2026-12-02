@@ -10,7 +10,7 @@ import Accessory from '@site/src/components/Accessory';
 
 Official accessories for the JLCLab TaishanPi 3M. LCSC part numbers link to
 the LCSC product page. "Armbian"
-says what the [Armbian support page](./armbian.md) reports.
+says what the [Armbian support page](./armbian/index.md) reports.
 
 ## Screens
 
@@ -33,7 +33,7 @@ says what the [Armbian support page](./armbian.md) reports.
 <Accessory name="10.1 inch MIPI DSI screen, 1200 x 1920" part="TODO(source needed): LCSC part number">
 
 Armbian has an overlay for it, `dsi-1200x1920-10-1inch`, with Goodix touch
-([test status](./armbian.md#what-works)).
+([test status](./armbian/index.md#what-works)).
 
 </Accessory>
 
@@ -46,7 +46,7 @@ Armbian has an overlay for it, `dsi-1200x1920-10-1inch`, with Goodix touch
 
 - 3.1 inch, 480 x 800, 2-lane MIPI DSI; Hynitron CST128 touch; board 75.3 x 43.4 mm
 - LCKFB's product brief describes it for the TaishanPi 1M and the LCKFB Lushan Pi K230 board
-- Armbian: overlay `dsi-c42388916` ([test status](./armbian.md#what-works))
+- Armbian: overlay `dsi-c42388916` ([test status](./armbian/index.md#what-works))
 
 </Accessory>
 
@@ -56,7 +56,7 @@ Armbian has an overlay for it, `dsi-1200x1920-10-1inch`, with Goodix touch
 
 Armbian supports a MIPI camera with the IMX415 sensor on the vendor
 kernel, and enables the GC05A2 sensor driver for an official accessory
-([test status](./armbian.md#what-works)).
+([test status](./armbian/index.md#what-works)).
 
 </Accessory>
 
@@ -70,7 +70,7 @@ kernel, and enables the GC05A2 sensor driver for an official accessory
 
 The EC20 module LCKFB's 3M guide uses. Goes in the mini PCIe slot; the SIM card goes in the lower position of the
 combined microSD and SIM holder. Armbian supports data, voice calls and SMS
-on both kernels ([details](./armbian.md#ec20-4g-module)).
+on both kernels ([details](./armbian/index.md#ec20-4g-module)).
 
 </Accessory>
 

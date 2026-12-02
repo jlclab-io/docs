@@ -62,7 +62,7 @@ LCSC 编号 [C54110287](https://www.lcsc.com/product-detail/C54110287.html)，�
 | | Wi-Fi 和蓝牙（AMPAK AP6256），外接天线座 |
 | 扩展 | Mini PCIe 插槽，可插 PCIe 无线网卡、4G 模块或 mSATA |
 | | microSD 与 SIM 二合一卡座 |
-| | 40-pin 排针：GPIO、I2C、SPI、UART、PWM（[引脚定义](./hardware.md#40-pin-header)） |
+| | 40-pin 排针：GPIO、I2C、SPI、UART、PWM（[引脚定义](./hardware/index.md#40-pin-header)） |
 | 音频 | ES8388 编解码芯片，板载麦克风，3.5 mm 耳机口（立体声输出和麦克风输入） |
 | 其他 | 调试串口排针、RTC 电池接口、5 V 风扇接口 |
 | | RESET 和 REC 按键；PWRON 和 MaskROM 焊盘；电源指示灯和状态灯 |
@@ -80,7 +80,7 @@ LCSC 编号 [C54110287](https://www.lcsc.com/product-detail/C54110287.html)，�
 - [woa-rk3576](https://github.com/gahingwoo/woa-rk3576)：RK3576 板子的 Windows on Arm
   驱动和 WinPE 安装器。最新版本：<LatestRelease repo="woa-rk3576" />。
 - [charsiu](https://github.com/gahingwoo/charsiu)：主线内核上 RK3576 NPU 的大模型推理运行时
-  （[使用 NPU](./npu.md)）。最新版本：<LatestRelease repo="charsiu" />。
+  （[使用 NPU](./app-development/npu.md)）。最新版本：<LatestRelease repo="charsiu" />。
 - [Charsiu Desktop](https://github.com/gahingwoo/charsiu-desktop)：charsiu 的聊天应用，支持 Linux 和 Windows。
   最新版本：<LatestRelease repo="charsiu-desktop" />。
 - [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52)：Mali-G52 的 Windows

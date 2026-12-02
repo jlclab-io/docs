@@ -9,7 +9,7 @@ import Accessory from '@site/src/components/Accessory';
 # TaishanPi 3M 配件 {#taishanpi-3m-accessories}
 
 JLCLab TaishanPi 3M 的官方配件。编号链接到 LCSC 商品页。
-"Armbian" 一项写的是 [Armbian 支持页](./armbian.md)给出的情况。
+"Armbian" 一项写的是 [Armbian 支持页](./armbian/index.md)给出的情况。
 
 ## 屏幕 {#screens}
 
@@ -31,7 +31,7 @@ JLCLab TaishanPi 3M 的官方配件。编号链接到 LCSC 商品页。
 
 <Accessory name="10.1 寸 MIPI DSI 屏，1200 x 1920" part="TODO(source needed)：LCSC 编号">
 
-Armbian 为它提供了 overlay `dsi-1200x1920-10-1inch`（Goodix 触摸，[测试情况](./armbian.md#what-works)）。
+Armbian 为它提供了 overlay `dsi-1200x1920-10-1inch`（Goodix 触摸，[测试情况](./armbian/index.md#what-works)）。
 
 </Accessory>
 
@@ -44,7 +44,7 @@ Armbian 为它提供了 overlay `dsi-1200x1920-10-1inch`（Goodix 触摸，[测�
 
 - 3.1 寸，480 x 800，2 lane MIPI DSI；Hynitron CST128 触摸；扩展板 75.3 x 43.4 mm
 - LCKFB 的产品资料说明它配合 TaishanPi 1M 和立创·庐山派 K230 使用
-- Armbian：overlay `dsi-c42388916`（[测试情况](./armbian.md#what-works)）
+- Armbian：overlay `dsi-c42388916`（[测试情况](./armbian/index.md#what-works)）
 
 </Accessory>
 
@@ -52,7 +52,7 @@ Armbian 为它提供了 overlay `dsi-1200x1920-10-1inch`（Goodix 触摸，[测�
 
 <Accessory name="MIPI 摄像头，IMX415" part="TODO(source needed)：LCSC 编号">
 
-Armbian 在 vendor 内核下支持 IMX415 传感器的 MIPI 摄像头，并为一款官方配件启用了 GC05A2 传感器驱动（[测试情况](./armbian.md#what-works)）。
+Armbian 在 vendor 内核下支持 IMX415 传感器的 MIPI 摄像头，并为一款官方配件启用了 GC05A2 传感器驱动（[测试情况](./armbian/index.md#what-works)）。
 
 </Accessory>
 
@@ -65,7 +65,7 @@ Armbian 在 vendor 内核下支持 IMX415 传感器的 MIPI 摄像头，并为�
   code="C2916192">
 
 LCKFB 3M 使用指南里用的 EC20 模块。插在 Mini PCIe 插槽里；SIM 卡插在 microSD 与 SIM 二合一卡座的下层。两个内核下 Armbian
-都支持上网、通话和短信（[详情](./armbian.md#ec20-4g-module)）。
+都支持上网、通话和短信（[详情](./armbian/index.md#ec20-4g-module)）。
 
 </Accessory>
 

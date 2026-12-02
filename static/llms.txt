@@ -19,12 +19,20 @@
 ## TaishanPi 3M (RK3576)
 
 - [Overview](taishanpi-3m/): specifications, interfaces, community projects.
-- [Hardware](taishanpi-3m/hardware): 40-pin pinout, dimensions, schematic, serial console, MaskROM and loader modes.
-- [Getting started](taishanpi-3m/getting-started): the BootROM never boots microSD; Armbian on microSD through the UEFI firmware, or Armbian on the eMMC with Maskrom Studio.
+- [Quick start](taishanpi-3m/getting-started/quick-start): the BootROM never boots microSD; Armbian on microSD through the UEFI firmware, or Armbian on the eMMC with Maskrom Studio.
+- [Power supply](taishanpi-3m/getting-started/power-supply): 5 V on the PWR port, official 5 V / 3 A adapter, signs of a power problem.
+- [Install a vendor image](taishanpi-3m/getting-started/install-system): LCKFB Android 14, Ubuntu 24, Debian 12 and Buildroot images to eMMC with RKDevTool, full or partition images.
+- [MaskROM and loader mode](taishanpi-3m/getting-started/maskrom): MSK pads, REC/RESET sequence.
+- Interfaces, one page each, on the LCKFB vendor images: [HDMI](taishanpi-3m/getting-started/interfaces/hdmi), [DisplayPort](taishanpi-3m/getting-started/interfaces/displayport), [MIPI DSI](taishanpi-3m/getting-started/interfaces/mipi-dsi), [MIPI camera](taishanpi-3m/getting-started/interfaces/mipi-csi-camera), [audio](taishanpi-3m/getting-started/interfaces/audio), [debug serial](taishanpi-3m/getting-started/interfaces/debug-serial), [ADB](taishanpi-3m/getting-started/interfaces/adb), [Ethernet](taishanpi-3m/getting-started/interfaces/ethernet), [Wi-Fi and Bluetooth](taishanpi-3m/getting-started/interfaces/wifi-bluetooth), [EC20 4G](taishanpi-3m/getting-started/interfaces/4g-ec20), [PCIe Wi-Fi](taishanpi-3m/getting-started/interfaces/pcie-wifi), [USB host](taishanpi-3m/getting-started/interfaces/usb-host), [mSATA](taishanpi-3m/getting-started/interfaces/msata), [microSD](taishanpi-3m/getting-started/interfaces/microsd-card).
+- [Armbian](taishanpi-3m/armbian/): vendor and edge kernel status table, screen auto-detection, EC20 calls and SMS, known limits.
+- [Using the NPU](taishanpi-3m/app-development/npu): charsiu on the edge kernel, Rockchip RKNN and RKLLM on the vendor kernel.
+- Application development on the vendor images, from the LCKFB wiki: [AI models](taishanpi-3m/app-development/ai/) (RKLLM, Qwen3-VL, YOLOv8, YOLO11), [GPIO with libgpiod](taishanpi-3m/app-development/gpio/), [OpenCV](taishanpi-3m/app-development/opencv/), [Qt 5.15 on Buildroot](taishanpi-3m/app-development/qt/), [Docker](taishanpi-3m/app-development/docker), [1Panel](taishanpi-3m/app-development/1panel), [OpenCode](taishanpi-3m/app-development/opencode), [OpenClaw](taishanpi-3m/app-development/openclaw/), [Qmini robot project](taishanpi-3m/app-development/qmini-robot/).
+- [Hardware](taishanpi-3m/hardware/): 40-pin pinout, dimensions, schematic, serial console header; [bill of materials](taishanpi-3m/hardware/bom).
+- Low-level development (LCKFB SDK): [build host](taishanpi-3m/low-level-dev/host-setup), SDK builds for [Debian 12](taishanpi-3m/low-level-dev/debian12-sdk), [Ubuntu 24](taishanpi-3m/low-level-dev/ubuntu24-sdk), [Buildroot](taishanpi-3m/low-level-dev/buildroot-sdk), [Android 14](taishanpi-3m/low-level-dev/android14-sdk); display switch, PCIe Wi-Fi, EC20, three cameras, packages, Wi-Fi AP, preinstalled apps; [ovtree](taishanpi-3m/low-level-dev/ovtree).
+- [UEFI firmware](taishanpi-3m/other-systems/uefi): edk2-rk3576 install, booting Armbian from it, dual boot, a short Windows on Arm note.
+- [LCKFB vendor images](taishanpi-3m/other-systems/vendor-images): Android 14, Ubuntu 24, Debian 12, Buildroot.
 - [Accessories](taishanpi-3m/accessories): DSI screens, cameras, EC20 4G, Wi-Fi card, power adapter, fan kit, LCSC part numbers.
-- [Armbian](taishanpi-3m/armbian): vendor and edge kernel status table, screen auto-detection, EC20 calls and SMS, known limits.
-- [Using the NPU](taishanpi-3m/npu): charsiu on the edge kernel, Rockchip RKNN and RKLLM on the vendor kernel.
-- [UEFI firmware](taishanpi-3m/uefi): edk2-rk3576 install, booting Armbian from it, dual boot, a short Windows on Arm note.
+- [Downloads](taishanpi-3m/downloads): the LCKFB cloud drive and its folders, Armbian, community releases.
 - [FAQ](taishanpi-3m/faq)
 - [Where to buy](taishanpi-3m/where-to-buy)
 
