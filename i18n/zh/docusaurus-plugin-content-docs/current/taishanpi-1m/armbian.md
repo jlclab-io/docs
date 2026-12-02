@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: JLCLab TaishanPi 1M 的 Armbian 内核、引导程序和公开测试情况。
 ---
 
-import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
+import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # TaishanPi 1M 上的 Armbian {#armbian-on-the-taishanpi-1m}
 
@@ -18,6 +18,8 @@ import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
 是否有内核自带的驱动。这不是实机测试结果。
 
 <DeviceTreeStatus slug="lckfb-taishanpi" />
+
+<CompareWithOthers slug="lckfb-taishanpi" />
 
 NPU：在 vendor 内核上通过 Rockchip 的 RKNPU 驱动可用；vendor 设备树用的是另一个节点描述它，
 所以上表显示不出来。主线（current、edge）不支持 RK3566 的 NPU。

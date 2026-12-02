@@ -10,6 +10,19 @@
     "disabled": "the SoC node exists but this board does not enable it",
     "absent": "no such node in this release"
   },
+  "compareUrl": "https://sbc-mainline.gahingwoo.com/compare/",
+  "compare": [
+    {
+      "id": "rk3566-lckfb-tspi",
+      "soc": "rk3566",
+      "model": "LCKFB Taishan Pi RK3566"
+    },
+    {
+      "id": "rk3576-lckfb-tspi-3m",
+      "soc": "rk3576",
+      "model": "LCKFB TaishanPi 3M"
+    }
+  ],
   "boards": {
     "lckfb-taishanpi": {
       "id": "rk3566-lckfb-tspi",
@@ -509,5 +522,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-02T07:08:00.475Z"
+  "generatedAt": "2026-12-02T07:20:00.539Z"
 }

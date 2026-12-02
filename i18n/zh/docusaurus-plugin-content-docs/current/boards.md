@@ -4,10 +4,14 @@ title: 开发板一览
 description: JLCLab TaishanPi 系列开发板对比，以及各板文档的入口。
 ---
 
+import {CompareBoards} from '@site/src/components/Generated';
+
 # 开发板一览 {#boards}
 
 JLCLab 推出了三款 TaishanPi 开发板。LCKFB（立创开发板）是此前使用的品牌名，
 板子丝印、立创商城的型号（如 `LCKFB-TSPI-...`）和 Armbian 的板卡 ID 里仍能看到它。
+
+<CompareBoards />
 
 | | [TaishanPi 1M](./taishanpi-1m/index.md) | [TaishanPi 3M](./taishanpi-3m/index.md) | [TaishanPi 4M](./taishanpi-4m/index.md) |
 |---|---|---|---|

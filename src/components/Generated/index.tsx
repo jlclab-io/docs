@@ -8,6 +8,7 @@ import releases from '@site/src/data/generated/releases.json';
 import edk2 from '@site/src/data/generated/edk2-features.json';
 import armbian from '@site/src/data/generated/armbian-boards.json';
 import sbc from '@site/src/data/generated/sbc-mainline.json';
+import Admonition from '@theme/Admonition';
 import styles from './styles.module.css';
 
 type Lang = 'en' | 'zh';
@@ -533,3 +534,60 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
     </>
   );
 }
+
+// SBC Mainline's compare page, built from the board IDs in sbc-mainline.json
+// so a rename follows automatically. English at /compare/, Chinese at
+// /zh/compare/.
+const SOC_BOARD: Record<string, string> = {rk3566: 'TaishanPi 1M', rk3576: 'TaishanPi 3M', rk3588: 'TaishanPi 4M'};
+
+function compareUrl(lang: Lang, ids: string[]): string {
+  const base = (sbc as {compareUrl?: string}).compareUrl ?? 'https://sbc-mainline.gahingwoo.com/compare/';
+  const url = lang === 'zh' ? base.replace(/\/compare\/$/, '/zh/compare/') : base;
+  return `${url}?b=${ids.join(',')}`;
+}
+
+/** Link to SBC Mainline comparing every TaishanPi it lists (boards page). */
+export function CompareBoards(): ReactNode {
+  const lang = useLang();
+  const list = ((sbc as {compare?: {id: string; soc: string}[]}).compare ?? []).filter((b) => SOC_BOARD[b.soc]);
+  list.sort((a, b) => SOC_BOARD[a.soc].localeCompare(SOC_BOARD[b.soc]));
+  if (list.length < 2) return null;
+  const names = list.map((b) => SOC_BOARD[b.soc]);
+  const joined = lang === 'zh' ? names.join('、') : names.length === 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+  const missing = Object.entries(SOC_BOARD)
+    .filter(([soc]) => !list.some((b) => b.soc === soc))
+    .map(([, n]) => n);
+  return (
+    <Admonition type="tip" title={lang === 'zh' ? '逐项对比' : 'Feature comparison'}>
+      <p>
+        <a href={compareUrl(lang, list.map((b) => b.id))}>
+          {lang === 'zh'
+            ? `在 SBC Mainline 上逐项对比 ${joined}（主线和 Armbian 支持情况）`
+            : `Compare the ${joined} feature by feature (mainline and Armbian support) on SBC Mainline`}
+        </a>
+      </p>
+      {missing.length > 0 && (
+        <p>
+          {lang === 'zh'
+            ? `SBC Mainline 上还没有 ${missing.join('、')}。`
+            : `The ${missing.join(' and ')} ${missing.length > 1 ? 'are' : 'is'} not listed there yet.`}
+        </p>
+      )}
+    </Admonition>
+  );
+}
+
+/** Link to SBC Mainline's compare page with this board preselected. */
+export function CompareWithOthers({slug}: {slug: Slug}): ReactNode {
+  const lang = useLang();
+  const b = (sbc.boards as Record<string, {id: string}>)[slug];
+  if (!b) return null;
+  return (
+    <p>
+      <a href={compareUrl(lang, [b.id])}>
+        {lang === 'zh' ? '在 SBC Mainline 上与其他开发板对比' : 'Compare with other boards on SBC Mainline'}
+      </a>
+    </p>
+  );
+}
+

@@ -4,11 +4,15 @@ title: Boards
 description: The JLCLab TaishanPi boards side by side, and where each one's documentation starts.
 ---
 
+import {CompareBoards} from '@site/src/components/Generated';
+
 # Boards
 
 JLCLab makes three TaishanPi development boards. LCKFB (立创开发板) is the
 former brand name, and you will still see it on the boards, in LCSC part
 names such as `LCKFB-TSPI-...` and in the Armbian board IDs.
+
+<CompareBoards />
 
 | | [TaishanPi 1M](./taishanpi-1m/index.md) | [TaishanPi 3M](./taishanpi-3m/index.md) | [TaishanPi 4M](./taishanpi-4m/index.md) |
 |---|---|---|---|

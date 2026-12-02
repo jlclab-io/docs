@@ -212,8 +212,13 @@ async function sbcMainline() {
   if (Object.keys(boards).length !== Object.keys(SBC_BOARDS).length) {
     throw new Error('boards.json is missing a TaishanPi board');
   }
+  // Every JLCLab/LCKFB board SBC Mainline lists, for its compare page; a
+  // new board (the 4M) shows up here without a code change.
+  const compare = (d.boards ?? [])
+    .filter((b) => b.vendor === 'lckfb' || /lckfb|tspi|taishanpi/i.test(b.id))
+    .map((b) => ({id: b.id, soc: b.soc, model: b.model}));
   const mainlineTag = Array.isArray(d.releases) ? d.releases[0]?.tag ?? null : null;
-  return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, mainlineTag, levels: d.levels, boards};
+  return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, mainlineTag, levels: d.levels, compareUrl: 'https://sbc-mainline.gahingwoo.com/compare/', compare, boards};
 }
 
 await mkdir(outDir, {recursive: true});

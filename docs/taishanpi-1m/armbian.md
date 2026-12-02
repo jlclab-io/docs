@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: Armbian kernels, boot loader and public test status for the JLCLab TaishanPi 1M.
 ---
 
-import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
+import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # Armbian on the TaishanPi 1M
 
@@ -20,6 +20,8 @@ ships for this board: whether a feature's nodes are enabled and have an
 in-tree driver. It is not a hardware test.
 
 <DeviceTreeStatus slug="lckfb-taishanpi" />
+
+<CompareWithOthers slug="lckfb-taishanpi" />
 
 NPU: works with the vendor kernel through Rockchip's RKNPU driver; the
 vendor device tree describes it under a different node, which is why the

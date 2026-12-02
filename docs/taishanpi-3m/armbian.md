@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: What works on the JLCLab TaishanPi 3M under Armbian's vendor and edge kernels, screen detection, the EC20 4G module and known limits.
 ---
 
-import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
+import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # Armbian on the TaishanPi 3M
 
@@ -46,6 +46,8 @@ ships for this board: whether a feature's nodes are enabled and have an
 in-tree driver. It is not a hardware test.
 
 <DeviceTreeStatus slug="lckfb-taishanpi-3m" />
+
+<CompareWithOthers slug="lckfb-taishanpi-3m" />
 
 ## NPU {#npu}
 
