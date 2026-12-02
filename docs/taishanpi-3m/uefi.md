@@ -220,6 +220,10 @@ The main operating system on this site is Armbian. In short, for Windows:
   need ARMv8.1 atomics, which the RK3576's ARMv8.0 cores do not have.
 - **The drivers are test-signed**, so Windows runs in Test Mode and shows
   "Test Mode" on the desktop.
+- **Any eMMC size from 28 GB** installs with edk2-rk3576 0.6.2,
+  woa-rk3576 0.6.3 and Maskrom Studio 0.2.6 or later; older releases refuse
+  some sizes. What has been tested on a board is in the
+  [woa-rk3576 status table](https://github.com/gahingwoo/woa-rk3576#status).
 - Drivers and the installer: [woa-rk3576](https://github.com/gahingwoo/woa-rk3576),
   latest release <LatestRelease repo="woa-rk3576" />.
   Which hardware works on the TaishanPi 3M is in the status table of its

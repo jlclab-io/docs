@@ -203,6 +203,8 @@ Abbreviations used below:
 
 ## docs/taishanpi-3m/uefi.md
 
+- eMMC from 28 GB, minimum releases: https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2, https://github.com/gahingwoo/woa-rk3576/releases/tag/0.6.3, https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.2.6 (release notes).
+
 | Fact | Source |
 |---|---|
 | What it is, boot chain, Linux through GRUB or EFI stub | E-README, E-REL |

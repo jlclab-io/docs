@@ -180,6 +180,9 @@ Maskrom Studio 把 "Armbian next to Windows" 标为尚未在真板上测试，�
 - **最高只能运行 Windows 11 23H2。** 24H2 及之后的版本需要 ARMv8.1 原子指令，RK3576 的
   ARMv8.0 核心不支持。
 - **驱动是测试签名的**，所以 Windows 运行在测试模式下，桌面上会显示 "Test Mode"。
+- **28 GB 以上任何容量的 eMMC 都能安装**，需要 edk2-rk3576 0.6.2、woa-rk3576 0.6.3 和
+  Maskrom Studio 0.2.6 或更新版本；更早的版本会拒绝部分容量。哪些容量在板子上测过，见
+  [woa-rk3576 状态表](https://github.com/gahingwoo/woa-rk3576#status)。
 - 驱动和安装器：[woa-rk3576](https://github.com/gahingwoo/woa-rk3576)，最新版本
   <LatestRelease repo="woa-rk3576" />。TaishanPi 3M 上哪些硬件可用，见其
   [README](https://github.com/gahingwoo/woa-rk3576#status) 中的状态表。
