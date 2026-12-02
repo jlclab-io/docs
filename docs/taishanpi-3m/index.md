@@ -4,7 +4,7 @@ sidebar_label: Overview
 description: JLCLab TaishanPi 3M (Rockchip RK3576) specifications, interfaces and where to start.
 ---
 
-import {BoardHero, QuickLinks} from '@site/src/components/BoardHome';
+import {BoardHero} from '@site/src/components/BoardHome';
 import {LatestRelease, ArmbianKernels} from '@site/src/components/Generated';
 
 # TaishanPi 3M overview
@@ -25,19 +25,6 @@ material as the LCKFB Taishan Pi 3M.
     {label: 'Network', value: 'Gigabit Ethernet, Wi-Fi and Bluetooth'},
     {label: 'Armbian', value: <>board ID <code>lckfb-taishanpi-3m</code>, kernels <ArmbianKernels slug="lckfb-taishanpi-3m" /></>},
     {label: 'UEFI', value: <>edk2-rk3576 <LatestRelease repo="edk2-rk3576" /></>},
-  ]}
-/>
-
-<QuickLinks
-  tiles={[
-    {title: 'Getting started', to: './getting-started', text: 'How the board boots, and two ways to run Armbian.'},
-    {title: 'Hardware', to: './hardware', text: '40-pin pinout, dimensions, schematic, boot modes.'},
-    {title: 'Armbian', to: './armbian', text: 'What works on the vendor and edge kernels.'},
-    {title: 'UEFI firmware', to: './uefi', text: 'Install it, start Armbian from it, Windows on Arm.'},
-    {title: 'Accessories', to: './accessories', text: 'Screens, cameras, 4G, Wi-Fi, power and cooling.'},
-    {title: 'Where to buy', to: './where-to-buy', text: 'LCSC part numbers and shop links.'},
-    {title: 'FAQ', to: './faq', text: 'Common questions and quick answers.'},
-    {title: 'Help and contact', to: '../contact', text: 'Where to ask about hardware, Armbian or UEFI.'},
   ]}
 />
 

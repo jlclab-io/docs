@@ -1,7 +1,5 @@
-// Board home page building blocks: a hero (photo and key facts) and a grid
-// of quick-link tiles to the board's sections.
+// Board home page hero: photo and key facts.
 import type {ReactNode} from 'react';
-import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
 type Fact = {label: string; value: ReactNode};
@@ -28,21 +26,6 @@ export function BoardHero({
           </div>
         ))}
       </dl>
-    </div>
-  );
-}
-
-type Tile = {title: string; to: string; text: string};
-
-export function QuickLinks({tiles}: {tiles: Tile[]}): ReactNode {
-  return (
-    <div className={styles.tiles}>
-      {tiles.map((t) => (
-        <Link key={t.to} to={t.to} className={styles.tile}>
-          <span className={styles.tileTitle}>{t.title}</span>
-          <span className={styles.tileText}>{t.text}</span>
-        </Link>
-      ))}
     </div>
   );
 }

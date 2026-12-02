@@ -4,7 +4,7 @@ sidebar_label: Overview
 description: JLCLab TaishanPi 1M (Rockchip RK3566) specifications, interfaces and where to start.
 ---
 
-import {BoardHero, QuickLinks} from '@site/src/components/BoardHome';
+import {BoardHero} from '@site/src/components/BoardHome';
 import {ArmbianKernels} from '@site/src/components/Generated';
 
 # TaishanPi 1M overview
@@ -25,18 +25,6 @@ Board".
     {label: 'Display', value: 'micro HDMI, eDP, MIPI DSI'},
     {label: 'Size', value: '70 x 45 mm'},
     {label: 'Armbian', value: <>board ID <code>lckfb-taishanpi</code>, kernels <ArmbianKernels slug="lckfb-taishanpi" /></>},
-  ]}
-/>
-
-<QuickLinks
-  tiles={[
-    {title: 'Getting started', to: './getting-started', text: 'Write Armbian to a microSD card and boot it.'},
-    {title: 'Hardware', to: './hardware', text: '40-pin pinout, dimensions, schematic, boot modes.'},
-    {title: 'Armbian', to: './armbian', text: 'Kernels and public test status.'},
-    {title: 'Accessories', to: './accessories', text: 'Screens, cameras and expansion boards.'},
-    {title: 'Where to buy', to: './where-to-buy', text: 'LCSC part numbers per variant.'},
-    {title: 'FAQ', to: './faq', text: 'Common questions and quick answers.'},
-    {title: 'Help and contact', to: '../contact', text: 'Where to ask about hardware or Armbian.'},
   ]}
 />
 

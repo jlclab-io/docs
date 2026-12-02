@@ -4,7 +4,7 @@ sidebar_label: 概览
 description: JLCLab TaishanPi 1M（Rockchip RK3566）的规格、接口和入门入口。
 ---
 
-import {BoardHero, QuickLinks} from '@site/src/components/BoardHome';
+import {BoardHero} from '@site/src/components/BoardHome';
 import {ArmbianKernels} from '@site/src/components/Generated';
 
 # TaishanPi 1M 概览 {#taishanpi-1m-overview}
@@ -24,18 +24,6 @@ JLCLab TaishanPi 1M（立创·泰山派）是一块基于 Rockchip RK3566 的 70
     {label: '显示', value: 'micro HDMI、eDP、MIPI DSI'},
     {label: '尺寸', value: '70 x 45 mm'},
     {label: 'Armbian', value: <>板卡 ID <code>lckfb-taishanpi</code>，内核 <ArmbianKernels slug="lckfb-taishanpi" /></>},
-  ]}
-/>
-
-<QuickLinks
-  tiles={[
-    {title: '快速上手', to: './getting-started', text: '把 Armbian 写进 microSD 卡并启动。'},
-    {title: '硬件资料', to: './hardware', text: '40-pin 引脚、尺寸、原理图、启动模式。'},
-    {title: 'Armbian', to: './armbian', text: '内核分支和公开的测试情况。'},
-    {title: '配件', to: './accessories', text: '屏幕、摄像头和扩展板。'},
-    {title: '购买', to: './where-to-buy', text: '各版本的立创商城编号。'},
-    {title: '常见问题', to: './faq', text: '常见问题与简短解答。'},
-    {title: '帮助与联系', to: '../contact', text: '硬件或 Armbian 的问题去哪里问。'},
   ]}
 />
 

@@ -4,7 +4,7 @@ sidebar_label: Overview
 description: JLCLab TaishanPi 4M (Rockchip RK3588) specifications and interfaces.
 ---
 
-import {BoardHero, QuickLinks} from '@site/src/components/BoardHome';
+import {BoardHero} from '@site/src/components/BoardHome';
 
 # TaishanPi 4M overview
 
@@ -23,16 +23,6 @@ Debian 12 and Buildroot images for it.
     {label: 'Network', value: '2x Gigabit Ethernet'},
     {label: 'Expansion', value: 'M.2 M-key, M.2 E-key, mini PCIe'},
     {label: 'Power', value: '12 V DC jack'},
-  ]}
-/>
-
-<QuickLinks
-  tiles={[
-    {title: 'Hardware', to: './hardware', text: 'Connectors, CAN and ADC, downloads.'},
-    {title: 'Accessories', to: './accessories', text: 'Wi-Fi cards for the M.2 and mini PCIe slots.'},
-    {title: 'Armbian', to: './armbian', text: 'Not supported yet.'},
-    {title: 'Where to buy', to: './where-to-buy', text: 'LCSC part numbers.'},
-    {title: 'Help and contact', to: '../contact', text: 'Where to ask about the board.'},
   ]}
 />
 

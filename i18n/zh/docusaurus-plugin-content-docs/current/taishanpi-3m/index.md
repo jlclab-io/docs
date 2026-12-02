@@ -4,7 +4,7 @@ sidebar_label: 概览
 description: JLCLab TaishanPi 3M（Rockchip RK3576）的规格、接口和入门入口。
 ---
 
-import {BoardHero, QuickLinks} from '@site/src/components/BoardHome';
+import {BoardHero} from '@site/src/components/BoardHome';
 import {LatestRelease, ArmbianKernels} from '@site/src/components/Generated';
 
 # TaishanPi 3M 概览 {#taishanpi-3m-overview}
@@ -24,19 +24,6 @@ JLCLab TaishanPi 3M 是一块基于 Rockchip RK3576 的单板计算机。销售�
     {label: '网络', value: '千兆以太网、Wi-Fi 和蓝牙'},
     {label: 'Armbian', value: <>板卡 ID <code>lckfb-taishanpi-3m</code>，内核 <ArmbianKernels slug="lckfb-taishanpi-3m" /></>},
     {label: 'UEFI', value: <>edk2-rk3576 <LatestRelease repo="edk2-rk3576" /></>},
-  ]}
-/>
-
-<QuickLinks
-  tiles={[
-    {title: '快速上手', to: './getting-started', text: '板子从哪里启动，以及运行 Armbian 的两种方式。'},
-    {title: '硬件资料', to: './hardware', text: '40-pin 引脚、尺寸、原理图、启动模式。'},
-    {title: 'Armbian', to: './armbian', text: 'vendor 和 edge 内核下各功能的情况。'},
-    {title: 'UEFI 固件', to: './uefi', text: '安装固件、从固件启动 Armbian、Windows on Arm。'},
-    {title: '配件', to: './accessories', text: '屏幕、摄像头、4G、Wi-Fi、电源和散热。'},
-    {title: '购买', to: './where-to-buy', text: '立创商城编号和购买链接。'},
-    {title: '常见问题', to: './faq', text: '常见问题与简短解答。'},
-    {title: '帮助与联系', to: '../contact', text: '硬件、Armbian 或 UEFI 的问题去哪里问。'},
   ]}
 />
 

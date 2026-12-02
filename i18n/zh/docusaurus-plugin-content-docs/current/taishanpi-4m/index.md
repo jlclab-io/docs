@@ -4,7 +4,7 @@ sidebar_label: 概览
 description: JLCLab TaishanPi 4M（Rockchip RK3588）的规格和接口。
 ---
 
-import {BoardHero, QuickLinks} from '@site/src/components/BoardHome';
+import {BoardHero} from '@site/src/components/BoardHome';
 
 # TaishanPi 4M 概览 {#taishanpi-4m-overview}
 
@@ -22,16 +22,6 @@ Armbian 目前还不支持它；LCKFB 提供 Android 14、Debian 12 和 Buildroo
     {label: '网络', value: '2 个千兆网口'},
     {label: '扩展', value: 'M.2 M-key、M.2 E-key、Mini PCIe'},
     {label: '供电', value: '12 V DC 电源口'},
-  ]}
-/>
-
-<QuickLinks
-  tiles={[
-    {title: '硬件资料', to: './hardware', text: '接口、CAN 和 ADC、资料下载。'},
-    {title: '配件', to: './accessories', text: 'M.2 和 Mini PCIe 插槽用的无线网卡。'},
-    {title: 'Armbian', to: './armbian', text: '暂未支持。'},
-    {title: '购买', to: './where-to-buy', text: '立创商城编号。'},
-    {title: '帮助与联系', to: '../contact', text: '板子的问题去哪里问。'},
   ]}
 />
 
