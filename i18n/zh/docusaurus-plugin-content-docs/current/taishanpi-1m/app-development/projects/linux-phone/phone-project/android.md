@@ -81,7 +81,7 @@ index 4f702c3..bbad87a 100755
 
 ### 触摸方向 {#touch-orientation}
 
-修改 `/kernel/drivers/input/touchscreen/my_touch/mytouch.c`：
+修改 `/kernel/drivers/input/touchscreen/my_touch/` 中的 `my_touch` 驱动：
 
 ```
 diff --git a/my_touch.c b/my_touch.c

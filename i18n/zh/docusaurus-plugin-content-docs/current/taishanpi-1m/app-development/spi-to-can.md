@@ -36,7 +36,7 @@ MCP2515 接 JLCLab TaishanPi 1M 的 SPI3，另加一个中断引脚 GPIO3_A6：
 
 ## 2. 替换驱动 {#replace-the-driver}
 
-MCP2515 的驱动是 `SDK/kernel/drivers/net/can/spi` 下的 `mcp251x.c`。用 LCKFB 网盘里的 `mcp251x.c` 替换其内容：[下载中心](../downloads.md) -> 百度网盘 -> `百度网盘（立创·泰山派开发板资料）` -> `第03章.【立创·泰山派】文档手册` -> `【共建】文档附件` -> `【共建】SPI转CAN`。
+MCP2515 的驱动是 `SDK/kernel/drivers/net/can/spi` 下的 `mcp251x.c`。用 LCKFB 网盘里的驱动文件替换其内容：[下载中心](../downloads.md) -> 百度网盘 -> `百度网盘（立创·泰山派开发板资料）` -> `第03章.【立创·泰山派】文档手册` -> `【共建】文档附件` -> `【共建】SPI转CAN`。
 
 ## 3. 配置设备树 {#configure-the-device-tree}
 
@@ -161,7 +161,7 @@ wiki 注明该命令目前只确认适用于 RK3566（TaishanPi 1M）目标。
 
 `candump can0 &`
 
-收到的数据显示在串口控制台（未在 `adb shell` 下测试）。每行依次是设备名（`can0`）、发送方帧 ID（wiki 测试中为 `000`）、`[]` 中的长度和数据（wiki 测试中为 `00 01 02 03 04 05 06 07`）。
+收到的数据显示在串口控制台（未在 `adb shell` 下测试）。每行依次是设备名（`can0`）、发送方帧 ID（wiki 测试中为 `000`）、`[]` 中的长度和数据。
 
 ### 发送 {#send}
 

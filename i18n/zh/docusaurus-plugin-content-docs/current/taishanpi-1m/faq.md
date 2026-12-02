@@ -108,7 +108,7 @@ sudo reboot
 
 ### Ubuntu 22.04 编译主机：mksquashfs.h 多重定义 {#ubuntu-22-04-build-host-multiple-definition-errors-in-mksquashfs-h}
 
-由用户 yooyangby 贡献。在 Ubuntu 22.10、GCC 10 及以上版本下编译 Buildroot 或 recovery，会报 `mksquashfs.h` 里
+由用户 yooyangby 贡献。在 GCC 10 及以上版本的 Ubuntu 编译主机上编译 Buildroot 或 recovery，会报 `mksquashfs.h` 里
 `bwriter_buffer` 等"multiple definition"错误。把 `output` 下该文件里的这两个全局变量改成 `extern` 可以解决，
 但执行 `build.sh cleanall` 后又会被清掉。长久的办法是改用 GCC/G++ 9 编译（贡献者只试过 9 版本，
 可参考[这篇教程](https://www.cnblogs.com/ywb123/p/16660711.html)）。查看可用版本：

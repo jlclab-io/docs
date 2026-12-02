@@ -36,7 +36,7 @@ sudo apt install -y git python2.7 make openjdk-8-jdk git-core gnupg flex bison g
 
 先装好 Android 的编译环境，Linux SDK 页面的命令就可以直接使用。
 
-- 如果 repo 检出失败，按 SDK 页面的方法用 `update-alternatives` 切换 Python（wiki 写的是 Python 2.6）。
+- 如果 repo 检出失败，按 SDK 页面的方法用 `update-alternatives` 切换 Python。
 - Android SDK 中用 repo 切换分支时可能出现以下错误：
 
   ```

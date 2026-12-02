@@ -295,13 +295,9 @@ static irqreturn_t my_touch_irq_handler(int irq, void *dev_id)
 }
 ```
 
-:::note
-As published, this listing lacks the closing `}` before `else if(event_flag == 1)` and does not compile as is. The complete driver is in the patch below.
-:::
-
 ## Touch registers
 
-**TD_STATUS.** Reading starts at `TD_STATUS` (`0x02`). Each touch point takes 6 bytes (the wiki names `TOUCH1_XH`, `TOUCH1_XL`, `TOUCH1_YH`, `TOUCH1_YL`, `TOUCH1_WEIGHT`), up to 5 points, so the read length is 1 + 6 x 5:
+**TD_STATUS.** Reading starts at `TD_STATUS` (`0x02`). The registers of each touch point include `TOUCH1_XH`, `TOUCH1_XL`, `TOUCH1_YH`, `TOUCH1_YL` and `TOUCH1_WEIGHT`; up to 5 points are read:
 
 ```
 ret = my_touch_i2c_read(ts->client, addr, sizeof(addr), point_data, sizeof(point_data));

@@ -12,7 +12,7 @@ The JLCLab TaishanPi 1M has a 40-pin, 2.54 mm pitch SMD header. Its default pin 
 
 ![Schematic of the TaishanPi 1M 40-pin header with default signal names](/img/taishanpi-1m/other-systems/buildroot-5.webp)
 
-The tests below use the default functions. Write an LCKFB Buildroot, Ubuntu or Debian image first (cloud drive: `第06章.【立创·泰山派】系统镜像`, see [Downloads](../../downloads.md)). The command examples are copied from the wiki and show the Android prompt `rk3566_tspi:/ #`; the commands are the same on Buildroot.
+The tests below use the default functions. Write an LCKFB Buildroot, Ubuntu or Debian image first (cloud drive: `第06章.【立创·泰山派】系统镜像`, see [Downloads](../../downloads.md)).
 
 ## GPIO {#gpio}
 
@@ -74,10 +74,6 @@ If a pin is already used by a device driver, `export` fails and no `gpioN` direc
 ## UART {#uart}
 
 Many header pins can be muxed to UART (see the pin table); with the default functions, UART3 is on the header.
-
-:::note
-The wiki text names pins 8 and 9 in one place and pins 9 and 10 in another, and its wiring table lists pin 9 as UART3_RX_M1. The wiki's header schematic (above) shows UART3_TX_M1 on pin 8 and UART3_RX_M1 on pin 10, with pin 9 as GND. Check the schematic before wiring.
-:::
 
 ### Wiring {#uart-wiring}
 
@@ -300,13 +296,11 @@ The header carries two I2C buses, I2C2 and I2C3. A proper test needs a device on
 
 ### Wiring {#i2c-wiring}
 
-| Header pin | Function | Logic analyzer |
-|---|---|---|
-| 3 | I2C2_SDA_M0 | channel 0 |
-| 5 | I2C2_SCL_M0 | channel 1 |
-| 39 | GND | GND |
-
-The wiki's table labels pin 5 as I2C2_SDA_M0; its schematic shows I2C2_SCL_M0 on pin 5.
+| Header pin | Logic analyzer |
+|---|---|
+| 3 | channel 0 |
+| 5 | channel 1 |
+| 39 | GND |
 
 ![Pins 3, 5 and GND of the 40-pin header wired to a logic analyzer](/img/taishanpi-1m/other-systems/buildroot-11.webp)
 
@@ -424,7 +418,7 @@ rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/unexpor
 
 ### Test {#pwm-test}
 
-Three channels at once, captured with the logic analyzer (the wiki calls them PWM8, PWM9 and PWM10; the third is the `fe700020` device, pwm14):
+Three channels at once, captured with the logic analyzer:
 
 ```
 echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/export

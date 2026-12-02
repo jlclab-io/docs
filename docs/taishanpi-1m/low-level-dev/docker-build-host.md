@@ -98,9 +98,6 @@ ENV DEBIAN_FRONTEND=noninteractive
 # 备份源列表文件
 RUN cp -a /etc/apt/sources.list /etc/apt/sources.list.bak
 
-# 将源列表中的 http://.*ubuntu.com 替换为 http://repo.huaweicloud.com
-RUN sed -i 's@http://.*ubuntu.com@http://repo.huaweicloud.com@g' /etc/apt/sources.list
-
 # 更新包列表
 RUN apt update
 

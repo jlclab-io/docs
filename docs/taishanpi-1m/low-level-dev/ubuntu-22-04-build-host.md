@@ -36,7 +36,7 @@ sudo apt install -y git python2.7 make openjdk-8-jdk git-core gnupg flex bison g
 
 Install the Android environment first; the Linux SDK commands then work as given on the Linux SDK page.
 
-- If the repo checkout fails, switch Python with `update-alternatives` as shown in the SDK pages (the wiki names Python 2.6).
+- If the repo checkout fails, switch Python with `update-alternatives` as shown in the SDK pages.
 - Switching branches with repo in the Android SDK can fail like this:
 
   ```

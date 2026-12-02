@@ -20,8 +20,8 @@ LCKFB shares the image on Baidu Netdisk: folder 【机器鸭】系统镜像, [ht
 |---|---|---|
 | PC | Windows 10 | Runs the flashing tools |
 | USB Type-C cable | Must carry data | Connects the PC and the TaishanPi 1M; a charge-only cable does not work |
-| Driver installer | DriverAssitant_v5.11 | Installs the Rockchip USB driver |
-| Rockchip flashing tool | RKDevTool_Release_v2.93 | Flashes the image to the eMMC |
+| Driver installer | DriverAssitant | Installs the Rockchip USB driver |
+| Rockchip flashing tool | RKDevTool | Flashes the image to the eMMC |
 | TF card tool | SDDiskTool_v1.69 | Writes the image to a TF card |
 | MicroDuck image | See [Download](#download) | The image to flash |
 
@@ -31,15 +31,11 @@ Other operating systems may work but are not fully tested; the steps below assum
 
 The TaishanPi 1M must have its on-board eMMC. Flashing works in Loader mode or in MaskROM mode; the general procedure, with both modes, is on [Install a system](../../../getting-started/install-system.md).
 
-1. Install the driver. It is in the [download center](../../../downloads.md) under `下载中心`->`百度网盘`->`第07章.【立创·泰山派】开发工具`->`DriverAssitant_v5.1.1.zip压缩包`; the version may be newer, use the latest. Unzip it, run `DriverInstall.exe` (allow administrator rights if asked). If a driver was installed before, uninstall the old one first, then install. A message confirms a successful install.
-2. Install the flashing tool. It is in the same download center folder as `RKDevTool_Release_v2.92.zip压缩包`. Unzip it and run `RKDevTool_Release_v2.92.exe`. The Rockchip tools behave differently on different PCs; use Windows 10, and avoid Chinese characters and special characters in the install path.
+1. Install the driver. It is in the [download center](../../../downloads.md) under `下载中心`->`百度网盘`->`第07章.【立创·泰山派】开发工具`, as the DriverAssitant zip archive; use the latest version there. Unzip it, run `DriverInstall.exe` (allow administrator rights if asked). If a driver was installed before, uninstall the old one first, then install. A message confirms a successful install.
+2. Install the flashing tool. It is in the same download center folder as the RKDevTool zip archive. Unzip it and run the RKDevTool executable. The Rockchip tools behave differently on different PCs; use Windows 10, and avoid Chinese characters and special characters in the install path.
 3. Connect the TaishanPi 1M to the PC with the Type-C data cable.
 4. Enter Loader mode with the buttons on the board: hold **REC**, press and release **RST**, and release **REC** once the tool shows "发现一个 LOADER 设备" (found a LOADER device).
 5. In the tool, check that the device is in LOADER or MASKROM mode, load the firmware, select the image, and click upgrade. Flashing takes a while; watch the log until it finishes.
-
-:::note
-The wiki names different tool versions in its table (DriverAssitant_v5.11, RKDevTool_Release_v2.93) and in its steps (DriverAssitant_v5.1.1, RKDevTool_Release_v2.92). Use the newest version in the download center.
-:::
 
 ### Check the result
 

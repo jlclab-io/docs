@@ -391,7 +391,7 @@ disp_timings1: display-timings {
 
 ### Step 3: convert the init sequence
 
-The seller's sequence above uses a different format, but the content is the same. It has two kinds of line.
+The seller's sequence above uses a different format. It has two kinds of line.
 
 Format 1, `[address] [length] [data]`:
 
@@ -662,10 +662,6 @@ The complete converted sequence:
             05 05 01 29
         ];
 ```
-
-:::note
-In the PAGE4 block, the seller's code writes `{0x21,1,{0x30}}` but the wiki's converted sequence has `15 00 02 21 09`. The wiki does not explain the difference. Both are shown as published.
-:::
 
 Put the timings and the init sequence into the Linux (and Android) device tree, build and flash; this panel lights up.
 

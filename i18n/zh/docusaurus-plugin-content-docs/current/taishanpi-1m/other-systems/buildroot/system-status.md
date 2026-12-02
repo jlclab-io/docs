@@ -273,7 +273,7 @@ root@RK356X:/ # cat /sys/class/thermal/thermal_zone1/temp
 
 ## NPU {#npu}
 
-wiki 原文命令如下：
+NPU 的 devfreq 节点：
 
 ```
 root@RK356X:/# ls /sys/class/devfreq/s /sys/class/devfreq/fde40000.npu
@@ -297,12 +297,10 @@ root@RK356X:/# cat /sys/class/devfreq/fde40000.npu/available_governors
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 
-定频（wiki 中确认用的命令读的是 GPU 的 governor，不是 NPU 的）：
+定频：
 
 ```
 root@RK356X:/#  echo userspace > /sys/class/devfreq/fde40000.npu/governor
-root@RK356X:/# cat /sys/class/devfreq/fde60000.gpu/governor
-userspace
 ```
 
 ```

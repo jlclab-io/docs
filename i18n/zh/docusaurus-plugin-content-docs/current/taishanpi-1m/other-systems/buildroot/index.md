@@ -15,15 +15,10 @@ description: 在 TaishanPi 1M 上使用 LCKFB Buildroot 镜像：供电、启动
 - [板载外设](./peripherals.md)：LED、按键、USB HOST、Wi-Fi 和蓝牙、显示屏、音频、摄像头、TF 卡、4G、RTC。
 - [40 针排针](./gpio-header.md)：GPIO、串口、红外、I2C、SPI、PWM 测试。
 
-:::note
-这几页里有些命令示例照搬自 LCKFB wiki，提示符是 Android 的（`rk3566_tspi:/ #`）。sysfs 路径相同；在 Buildroot 上提示符是 `root@RK356X:/#`。
-:::
-
 ## 准备工作 {#what-you-need}
 
 - 一台 Windows 10 电脑（wiki 基于它编写，LCKFB 未测试其他系统）。
 - 电脑上装好 [ADB](../../app-development/adb.md) 和串口终端（见[调试串口](../../getting-started/interfaces/debug-uart.md)）。
-- 板子已烧录 Buildroot 镜像。
 - 可选，40 针排针测试用：逻辑分析仪、万用表。
 
 ## 注意事项 {#handling-precautions}

@@ -1,16 +1,16 @@
 ---
-title: "OpenCV 人脸识别：Haar 级联 + LBPH"
-sidebar_label: 人脸识别（Haar + LBPH）
-description: 在 TaishanPi 1M 上用 OpenCV Haar 级联和 LBPH 实现的 Qt 人脸识别应用，以及交叉编译 Qt 和 OpenCV 的步骤。
+title: OpenCV 人脸识别（Haar 级联）
+sidebar_label: 人脸识别（Haar）
+description: 在 TaishanPi 1M 上用 OpenCV Haar 级联实现的 Qt 人脸识别应用，以及交叉编译 Qt 和 OpenCV 的步骤。
 ---
 
-# OpenCV 人脸识别：Haar 级联 + LBPH {#opencv-face-recognition-haar-cascade-and-lbph}
+# OpenCV 人脸识别（Haar 级联） {#opencv-face-recognition-with-haar-cascades}
 
-适用于：LCKFB 官方 Buildroot 镜像（快速使用也支持 Ubuntu；作者未能在 Debian 上运行），编译主机为 Ubuntu 22.04。未在 Armbian 上公开测试。来源：LCKFB wiki [OpenCV人脸识别:Haar级联+LPBH](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html)。
+适用于：LCKFB 官方 Buildroot 镜像（快速使用也支持 Ubuntu；作者未能在 Debian 上运行），编译主机为 Ubuntu 22.04。未在 Armbian 上公开测试。来源：LCKFB wiki [OpenCV人脸识别（Haar级联）](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html)。
 
 由 光阴似健 贡献到 LCKFB wiki。
 
-应用用 OpenCV 的 Haar 级联分类器检测人脸，用 contrib 模块中的 LBPH 算法提取人脸特征（wiki 写作"LPBH"），数据保存在 SQLite3 数据库中，还可以把打卡记录导出为 CSV 表格。只用 CPU 运行，没有活体检测。
+应用用 OpenCV 的 Haar 级联分类器检测人脸，用 OpenCV contrib 模块中的算法提取人脸特征，数据保存在 SQLite3 数据库中，还可以把打卡记录导出为 CSV 表格。只用 CPU 运行，没有活体检测。
 
 步骤：
 
@@ -37,7 +37,7 @@ OpenCV 和 contrib 模块参考 [https://blog.csdn.net/qq_19449259/article/detai
 - `sudo apt install build-essential libgtk2.0-dev libavcodec-dev libavformat-dev libjpeg.dev libtiff4.dev libswscale-dev libjasper-dev`
 - `sudo apt install git`
 
-然后创建 build 目录（wiki 中为 **mkdir bulid**），在其中打开终端运行 **cmake-gui**，默认选择 Makefile 生成器。搜索 `opencv_extra_modules_path`，设为 contrib 的 `modules` 目录。默认安装到 `/usr` 下；需要时可以修改（搜索 `install`），但 Qt `.pro` 文件中的 OpenCV 头文件和库路径也要相应修改。点 Configure、Generate，然后用 `sudo make -j12` 编译、`sudo make install` 安装。这一套是给 PC 用的。
+然后创建 build 目录，在其中打开终端运行 **cmake-gui**，默认选择 Makefile 生成器。搜索 `opencv_extra_modules_path`，设为 contrib 的 `modules` 目录。默认安装到 `/usr` 下；需要时可以修改（搜索 `install`），但 Qt `.pro` 文件中的 OpenCV 头文件和库路径也要相应修改。点 Configure、Generate，然后用 `sudo make -j12` 编译、`sudo make install` 安装。这一套是给 PC 用的。
 
 ## 编译并烧录系统 {#build-and-flash-the-system}
 
@@ -75,8 +75,6 @@ ln -s /dev/video9 /dev/video0
 ln -s /dev/video10 /dev/video1
 ```
 
-按 wiki 原文，`\*` 被转义，shell 只会匹配名为 `video*` 的文件；要删除所有 video 节点，`*` 不能转义。
-
 **字体和库。** 执行 `vi /etc/profile`，在末尾添加以下内容，然后 `source` 或重启：
 
 ```
@@ -93,5 +91,5 @@ export QT_QPA_FONTDIR=/usr/share/fonts/truetype/arphic/
 ## 快速使用 {#quick-start}
 
 1. 烧录 Buildroot 或 Ubuntu。Ubuntu 上要杀掉系统桌面程序，否则会闪屏。作者未能在 Debian 上运行。
-2. 从 [https://gitee.com/LJ96324/rk3566](https://gitee.com/LJ96324/rk3566) 下载四个文件。把 **arm-qt5.tar.gz** 和 **arm-opencv.tar.gz** 解压到 `/opt/`，**fonts.tar.gz** 解压到 **usr/share/**。解压命令：`gzip -d xxx.tar.gz tar -xavf xxx.tar`。
+2. 从 [https://gitee.com/LJ96324/rk3566](https://gitee.com/LJ96324/rk3566) 下载文件。把 **arm-qt5.tar.gz** 和 **arm-opencv.tar.gz** 解压到 `/opt/`，**fonts.tar.gz** 解压到 **usr/share/**。解压命令：`gzip -d xxx.tar.gz tar -xavf xxx.tar`。
 3. 按[启动应用](#start-the-application)配置环境后运行。

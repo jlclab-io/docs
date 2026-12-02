@@ -14,7 +14,7 @@ This page covers the environment of a face recognition project on the JLCLab Tai
 
 ## Build OpenCV {#build-opencv}
 
-Download the OpenCV release and the matching `opencv_contrib` modules. The wiki used [OpenCV 4.5.2](https://opencv.org/releases/) and [opencv_contrib](https://github.com/opencv/opencv_contrib).
+Download an [OpenCV release](https://opencv.org/releases/) and the matching [opencv_contrib](https://github.com/opencv/opencv_contrib) modules.
 
 Build in the virtual machine with the CMake GUI. Install and check it:
 
@@ -39,7 +39,7 @@ The wiki's project is a Qt application (see [Qt5 on the TaishanPi 1M](./qt5.md);
 
 `/home/book/Release/buildroot/output/rockchip_rk3566/host/bin/qmake`
 
-Generate the Makefile with `sudo {qmake_path} ./*.pro`. Add the OpenCV paths to the `.pro` file, adjusted to your paths. As given in the wiki:
+Generate the Makefile with `sudo {qmake_path} ./*.pro`. Add the OpenCV paths to the `.pro` file, adjusted to your paths:
 
 ```
 LIBS += -L/home/book/for_arm/opencv4-arm/lib -lopencv_world \
@@ -52,11 +52,11 @@ Without the world library, each needed OpenCV library must be linked separately.
 
 ## Test {#test}
 
-The project needs `libopencv_world.so`, `libopencv_world.so.405` and `libopencv_world.so.4.5.5` (as listed in the wiki). Copy them to `/lib` on the board.
+The project needs the `libopencv_world` shared libraries. Copy them to `/lib` on the board.
 
 ## Wi-Fi on Buildroot {#wi-fi-on-buildroot}
 
-Buildroot starts Wi-Fi with the script `wifi_start.sh`. The SSID and password can be set in `/buildroot/output/rockchip_rk3566/target/etc/wpa_supplicant.con` before building. `/usr/bin/wifi_start.sh` on the board:
+Buildroot starts Wi-Fi with the script `wifi_start.sh`. `/usr/bin/wifi_start.sh` on the board:
 
 ```
 #!/bin/sh

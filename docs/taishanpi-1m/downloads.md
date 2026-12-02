@@ -39,8 +39,7 @@ In `第05章.【立创·泰山派】系统SDK`
 
 | Folder | File | Purpose |
 |---|---|---|
-| `【SDK】Linux` | `tspi_linux_sdk_repo_20240131.tar.gz` | Linux SDK, repo version |
-| | `tspi_linux_sdk_repo_20240131_md5sum.txt` | its md5sum |
+| `【SDK】Linux` | `tspi_linux_sdk_repo_20261116.tar.gz` | Linux SDK, repo version ([Linux SDK](./low-level-dev/linux-sdk.md)) |
 | | `tspi_linux_sdk_20230916.tar.gz` | Linux SDK, non-repo version |
 | | `Tspi_Linux_config.cfg` | configuration for the flashing tool; sets the write addresses when imported |
 | | `buildroot_dl_4c7c9df616fb.tar.gz` | replacement `dl` directory for Buildroot builds |
@@ -48,8 +47,6 @@ In `第05章.【立创·泰山派】系统SDK`
 | `【SDK】Android` | `tspi_android_sdk_repo_20240202.tar.gz` | Android SDK, repo version |
 | | `tspi_android_sdk_repo_20240202_md5sum.txt` | its md5sum |
 | | `tspi_android_sdk_20230909.tar.gz` | Android SDK, non-repo version |
-
-The wiki's download center lists the files above; its [Linux SDK page](./low-level-dev/linux-sdk.md) names a newer repo package, `tspi_linux_sdk_repo_20261116.tar.gz`. Check the drive for the current file.
 
 ## Tools
 
@@ -63,7 +60,7 @@ folder holds more):
 | `SDDiskTool_v1.7.zip` | makes microSD boot and update cards |
 | `scrcpy-win64-v2.3.1.zip` | screen mirroring for Android ([scrcpy](./app-development/scrcpy.md)) |
 | `RKDevTool_Release_v2.92.zip` | image flashing tool |
-| `platform-tools_r33.0.3-linux.zip` | ADB ([ADB](./app-development/adb.md)) |
+| ADB platform tools | [ADB](./app-development/adb.md) |
 | `MobaXterm_Portable_v20.3.zip` | terminal ([debug UART](./getting-started/interfaces/debug-uart.md)) |
 
 ## Other files

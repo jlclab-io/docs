@@ -16,7 +16,7 @@ description: 为官方 Ubuntu 镜像交叉编译 Qt 5.12.10，或在官方 Build
 
 ### 1. 安装交叉编译器 {#install-the-cross-compiler}
 
-从 [https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/](https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/) 下载 Linaro 工具链。把 **gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz** 复制到 `/opt`，在 `/opt` 下解压：
+从 [https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/](https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/) 下载 Linaro 工具链。把下载的压缩包复制到 `/opt`，在 `/opt` 下解压：
 
 ```
 sudo tar -xvf gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar -C /opt/
@@ -332,7 +332,7 @@ make savedefconfig
 
 ### 6. 检查结果 {#check-the-result}
 
-**/buildroot/output/build** 下会出现 **qt5base-5.15.2** 文件夹。**/buildroot/output/rockchip_rk3566/target** 下也必须能找到 Qt 相关文件，用下面的命令检查：
+**/buildroot/output/rockchip_rk3566/target** 下必须能找到 Qt 相关文件，用下面的命令检查：
 
 ```
 sudo find * -name "*qt*"

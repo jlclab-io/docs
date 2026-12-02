@@ -467,10 +467,6 @@ static struct platform_driver rockchip_headset_driver = {
 .........
 ```
 
-:::note
-上面的 `compatible` 一行照 wiki 原样保留，两个字符串之间是全角逗号（`，`）。实际的设备树源码必须用半角逗号。
-:::
-
 ### reg 属性（地址，长度对） {#reg-address-and-length-pairs}
 
 描述设备的物理地址范围（基址和大小），与 `#address-cells` 和 `#size-cells` 结合使用。
@@ -504,7 +500,7 @@ reg = <0x03F02000 0x1000>;
 reg = <0x00000001 0x03F02000 0x1000>;
 ```
 
-案例（照 wiki 原样，`cpu@0` 中的注释缺少开头的 `/*`）：
+案例：
 
 ```
 / {

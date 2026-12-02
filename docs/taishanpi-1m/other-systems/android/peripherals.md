@@ -210,7 +210,7 @@ The MIPI DSI connector is on the back of the board (31-pin, 0.3 mm pitch, bottom
 
 Panel: [LCKFB 10.1 inch 31-pin MIPI display and touch assembly](https://item.szlcsc.com/43215251.html).
 
-1. Write the panel image: `第06章.【立创·泰山派】系统镜像\【镜像】Android\立创10.1寸31PIN MIPI屏幕总成镜像\LCKFB-TSPI-10.1inch-MIPI-TP_20241024.img`. (The wiki calls it the "8 inch" image in the same sentence; the file name says 10.1 inch.)
+1. Write the panel image: `第06章.【立创·泰山派】系统镜像\【镜像】Android\立创10.1寸31PIN MIPI屏幕总成镜像\LCKFB-TSPI-10.1inch-MIPI-TP_20241024.img`.
 2. Connect the panel and power the board. If the supply is too weak the board may not boot and the screen keeps lighting up in a loop.
 3. Check the DSI state:
 

@@ -53,7 +53,3 @@ XgoDuck 官方外壳开源地址：[github.com/LuwuDynamics/xgoduck_hardware](ht
 | 3 | M3 x 16 圆头机牙螺丝 | 4 颗 |
 | 4 | 轴承，10 x 15 x 3 mm | 10 个 |
 | 5 | 轴承，16 x 22 x 4 mm | 11 个 |
-
-:::note
-[装配步骤](./assembly.md) 中还用到 M2.3 x 4 自攻螺丝（第 13 步）和 M3 x 8 机丝螺丝（第 22 步），这两种不在本清单中。LCKFB wiki 没有说明原因，开始前请核对套件内容。
-:::

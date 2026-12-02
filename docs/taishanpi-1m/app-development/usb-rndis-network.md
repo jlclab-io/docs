@@ -36,16 +36,12 @@ index c5bb7a887f9f..a7bcc2b744e6 100755
  CONFIG_MMC_TEST=y
 ```
 
-LCKFB provides ready-made files for the two board versions. They are in the LCKFB cloud drive ([Downloads](../downloads.md)) under `第06章.【立创·泰山派】系统镜像\【镜像】Ubuntu\USB共享网络的相关文件【RNDIS】`:
+LCKFB provides ready-made files for the two board versions. They are in the system image section of the LCKFB cloud drive ([Downloads](../downloads.md)), folder `【镜像】Ubuntu\USB共享网络的相关文件【RNDIS】`:
 
 - `boot.img`: the kernel with RNDIS support.
 - `Tspi_Linux_config.cfg`: the flashing tool configuration file.
 - `README.txt`
 - `ubuntu20.04_hdmi_20240220_RNDIS_update.img`: the full Ubuntu image with RNDIS support.
-
-:::note
-The wiki text gives this folder under `第07章.【立创·泰山派】系统镜像`. Its own screenshot of the cloud drive, and the Downloads page, place the system images in chapter 06 (`第06章`).
-:::
 
 ### 2 GB RAM + 16 GB eMMC version {#2-gb-ram-16-gb-emmc-version}
 

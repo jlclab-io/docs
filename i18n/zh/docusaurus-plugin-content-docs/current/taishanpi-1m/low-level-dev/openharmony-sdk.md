@@ -219,12 +219,12 @@ wiki 列出的本构建支持的接口：
 | I2C3_SDA_M1 | GPIO3_B6 | 27 | 28 | GPIO3_B5 | I2C3_SCL_M1 |
 | GPIO | GPIO3_B0 | 29 | 30 | GND | GND |
 | GPIO | GPIO3_C2 | 31 | 32 | GPIO3_C5 | PWM15_IR_M0 |
-| PWM8_M0 | GPIO3_B1 | 33 | 34 | GND | GND |
-| PWM8_M0 | GPIO3_B2 | 35 | 36 | GPIO3_C3 | GPIO |
+|  | GPIO3_B1 | 33 | 34 | GND | GND |
+|  | GPIO3_B2 | 35 | 36 | GPIO3_C3 | GPIO |
 | GPIO | GPIO0_B7 | 37 | 38 | GPIO3_B3 | GPIO |
 | GND | GND | 39 | 40 | GPIO3_B4 | GPIO |
 
-此表按 wiki 原样转载；其中 33 脚和 35 脚都写作 `PWM8_M0`。板子的引脚定义见 [40 针排针](../hardware/index.md#40-pin-header)。
+板子的引脚定义见 [40 针排针](../hardware/index.md#40-pin-header)。
 
 ## 常见问题 {#faq}
 

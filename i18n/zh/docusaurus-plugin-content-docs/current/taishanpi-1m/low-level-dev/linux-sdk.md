@@ -14,7 +14,6 @@ description: 为 TaishanPi 1M 下载、同步并编译 4.19 内核的 LCKFB Linu
 
 | 日期 | 包 | 修改说明 |
 |---|---|---|
-| 2023-08-18 | `tspi_linux_sdk_20230916.tar.gz` | 初始版本 |
 | 2026-11-16 | `tspi_linux_sdk_repo_20261116.tar.gz` | SDK 改为 repo 版：解压后从 `.repo` 目录同步源码。已内置 Debian 10（buster）镜像源修复，编译 Debian 无需手动修改。新增编译依赖 `time`（编译 recovery 需要）。 |
 
 ## 编译主机 {#build-host}
@@ -463,7 +462,7 @@ wifi
 apt-get install wpasupplicant
 ```
 
-wiki 建议虚线以下的软件包都安装；`language-pack-en-base` 是生成 `/etc/network/interfaces` 所必需的。单独一行的 `wifi` 不是命令。
+wiki 建议虚线以下的软件包都安装；`language-pack-en-base` 是生成 `/etc/network/interfaces` 所必需的。
 
 可选桌面：
 
@@ -501,16 +500,8 @@ root@filex-virtual-machine:/# useradd -s '/bin/bash' -m -G adm,sudo lckfb
 ```
 
 ```
-root@filex-virtual-machine:/# passwd tspi
-```
-
-```
 root@filex-virtual-machine:/# passwd root
 ```
-
-:::note
-wiki 创建的是用户 `lckfb`，设置密码时却写的是 `tspi`。两条命令请使用同一个用户名。
-:::
 
 退出 chroot 并卸载：
 

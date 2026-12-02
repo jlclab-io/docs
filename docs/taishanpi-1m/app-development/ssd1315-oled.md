@@ -19,7 +19,6 @@ The wiki used this [0.96 inch SSD1315 OLED module](https://item.taobao.com/item.
 | Supply voltage | 3.3 V |
 | Supply current | 9 mA |
 | Module size | 27.3 x 27.8 mm |
-| Resolution | 128 x 64 |
 | Driver chip | SSD1315 |
 | Interface | I2C |
 | Pins | 4 (2.54 mm header) |
@@ -66,7 +65,7 @@ disp.fill(1)
 disp.show()
 ```
 
-The pins `I2C2_SCL` and `I2C2_SDA` are the I2C pin names of the Blinka board definition. The wiki's code sets the display to 128 x 32 although the module has 128 x 64 pixels.
+The pins `I2C2_SCL` and `I2C2_SDA` are the I2C pin names of the Blinka board definition.
 
 ## Show system information
 

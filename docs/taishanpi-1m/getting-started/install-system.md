@@ -22,8 +22,7 @@ variants without eMMC (1 GB RAM + 0 GB) boot from a microSD card.
 - A USB-C cable that carries data, not a charge-only cable.
 - From the [download center](../downloads.md), folder
   `第07章.【立创·泰山派】开发工具`: the driver `DriverAssitant_v5.11.zip`,
-  the flashing tool `RKDevTool_Release_v2.92.zip` (the wiki also names
-  v2.93) and, for microSD cards, `SDDiskTool_v1.7.zip`.
+  the flashing tool `RKDevTool_Release_v2.92.zip` and, for microSD cards, `SDDiskTool_v1.7.zip`.
 - An image, from folder `第06章.【立创·泰山派】系统镜像` of the download
   center.
 
@@ -108,11 +107,10 @@ Tool: `upgrade_tool_v2.3_mac.zip`, in the same download center folder.
    ```bash
    cd upgrade_tool_v2.3_mac
    chmod +x upgrade_tool
-   ./upgradetool uf hdmi_20230915_update.img
    ```
 
-   Replace the image name with the path of your image; dragging the file
-   into the Terminal window fills in the path.
+4. Run the tool with the `uf` command and the path of your image; dragging
+   the image file into the Terminal window fills in the path.
 
 The board must be in Loader or MaskROM mode.
 

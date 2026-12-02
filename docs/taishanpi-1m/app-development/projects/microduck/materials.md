@@ -53,7 +53,3 @@ The file names carry assembly information:
 | 3 | M3 x 16 pan-head machine screw | 4 |
 | 4 | Bearing, 10 x 15 x 3 mm | 10 |
 | 5 | Bearing, 16 x 22 x 4 mm | 11 |
-
-:::note
-The [assembly steps](./assembly.md) also call for M2.3 x 4 self-tapping screws (step 13) and M3 x 8 machine screws (step 22), which are not in this list. The LCKFB wiki does not explain the difference; check the kit contents before you start.
-:::

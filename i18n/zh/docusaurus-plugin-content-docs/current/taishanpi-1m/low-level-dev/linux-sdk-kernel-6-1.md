@@ -116,8 +116,6 @@ sudo apt-get install python3
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 2
 ```
 
-`$设置 ...` 这几行只是说明，不是命令。
-
 ```
 sudo update-alternatives --config python
 ```

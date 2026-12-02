@@ -1,16 +1,16 @@
 ---
-title: "OpenCV face recognition: Haar cascade and LBPH"
-sidebar_label: Face recognition (Haar + LBPH)
-description: A Qt face recognition application for the TaishanPi 1M using OpenCV Haar cascades and LBPH, with cross-compiled Qt and OpenCV.
+title: OpenCV face recognition with Haar cascades
+sidebar_label: Face recognition (Haar)
+description: A Qt face recognition application for the TaishanPi 1M using OpenCV Haar cascades, with cross-compiled Qt and OpenCV.
 ---
 
-# OpenCV face recognition: Haar cascade and LBPH {#opencv-face-recognition-haar-cascade-and-lbph}
+# OpenCV face recognition with Haar cascades
 
-Applies to: the LCKFB vendor Buildroot image (Ubuntu also works for the quick start; Debian did not work for the author), with an Ubuntu 22.04 build host. Not tested on Armbian. From the LCKFB wiki: [OpenCV face recognition: Haar cascade + LPBH](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html).
+Applies to: the LCKFB vendor Buildroot image (Ubuntu also works for the quick start; Debian did not work for the author), with an Ubuntu 22.04 build host. Not tested on Armbian. From the LCKFB wiki: [OpenCV face recognition with Haar cascades](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html).
 
 Contributed to the LCKFB wiki by 光阴似健.
 
-The application detects faces with OpenCV's Haar cascade classifier and extracts face features with the LBPH algorithm (from the contrib modules; the wiki writes "LPBH"). It stores data in an SQLite3 database and can export attendance records as CSV. It runs on the CPU only; there is no liveness detection.
+The application detects faces with OpenCV's Haar cascade classifier and extracts face features with an algorithm from the OpenCV contrib modules. It stores data in an SQLite3 database and can export attendance records as CSV. It runs on the CPU only; there is no liveness detection.
 
 Steps:
 
@@ -37,7 +37,7 @@ For OpenCV and the contrib modules see [https://blog.csdn.net/qq_19449259/articl
 - `sudo apt install build-essential libgtk2.0-dev libavcodec-dev libavformat-dev libjpeg.dev libtiff4.dev libswscale-dev libjasper-dev`
 - `sudo apt install git`
 
-Then create a build directory (**mkdir bulid** in the wiki), open a terminal in it and run **cmake-gui**. Keep the default Makefile generator. Set `opencv_extra_modules_path` (search for it) to the `modules` directory of contrib. The default install prefix is under `/usr`; change it (search `install`) if needed, but then change the OpenCV header and library paths in the Qt `.pro` file to match. Click Configure and Generate, then build and install with `sudo make -j12` and `sudo make install`. This build is for the PC.
+Then create a build directory, open a terminal in it and run **cmake-gui**. Keep the default Makefile generator. Set `opencv_extra_modules_path` (search for it) to the `modules` directory of contrib. The default install prefix is under `/usr`; change it (search `install`) if needed, but then change the OpenCV header and library paths in the Qt `.pro` file to match. Click Configure and Generate, then build and install with `sudo make -j12` and `sudo make install`. This build is for the PC.
 
 ## Build and flash the system {#build-and-flash-the-system}
 
@@ -75,8 +75,6 @@ ln -s /dev/video9 /dev/video0
 ln -s /dev/video10 /dev/video1
 ```
 
-As written in the wiki, `\*` is escaped, so the shell matches only a file literally named `video*`; to delete all video nodes the `*` must be unescaped.
-
 **Fonts and libraries.** Run `vi /etc/profile`, append the following, then `source` it or reboot:
 
 ```
@@ -93,5 +91,5 @@ Run the application with `./face-test`.
 ## Quick start {#quick-start}
 
 1. Flash Buildroot or Ubuntu. On Ubuntu, kill the desktop program, otherwise the screen flickers. Debian did not work for the author.
-2. From [https://gitee.com/LJ96324/rk3566](https://gitee.com/LJ96324/rk3566), download the four files. Unpack **arm-qt5.tar.gz** and **arm-opencv.tar.gz** in `/opt/`, and **fonts.tar.gz** in **usr/share/**. To unpack: `gzip -d xxx.tar.gz tar -xavf xxx.tar`.
+2. From [https://gitee.com/LJ96324/rk3566](https://gitee.com/LJ96324/rk3566), download the files. Unpack **arm-qt5.tar.gz** and **arm-opencv.tar.gz** in `/opt/`, and **fonts.tar.gz** in **usr/share/**. To unpack: `gzip -d xxx.tar.gz tar -xavf xxx.tar`.
 3. Set up the environment as in [Start the application](#start-the-application) and run it.

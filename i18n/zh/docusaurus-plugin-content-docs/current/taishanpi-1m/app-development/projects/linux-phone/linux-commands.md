@@ -228,7 +228,7 @@ vim filename.txt
 sudo filenam.txt
 ```
 
-root 权限的文件需要在前面加 `sudo`（wiki 第二行漏写了 `vim`，命令应为 `sudo vim <文件>`）。
+root 权限的文件需要在前面加 `sudo`。
 
 模式：
 

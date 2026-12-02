@@ -141,11 +141,3 @@ rk3566_tspi:/ # cat /sys/class/thermal/thermal_zone0/temp
 41875
 ```
 
-## NPU {#npu}
-
-The wiki reads the NPU temperature from `thermal_zone1`, which the listing above names `gpu-thermal`. 40000 is 40 °C:
-
-```
-rk3566_tspi:/ # cat /sys/class/thermal/thermal_zone1/temp
-40000
-```

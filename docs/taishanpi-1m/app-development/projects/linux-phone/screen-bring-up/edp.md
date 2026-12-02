@@ -281,12 +281,12 @@ The timing values come from one of three places:
 Page 30 of the example panel's datasheet has an EDID table. Cheap panels sometimes come with a datasheet that has only a mechanical drawing; get the timings before buying such a panel. The EDID gives:
 
 - Hor Active = 1366, Hor Blanking = 160
-- Ver Active = 768, Ver Blanking = 22
+- Ver Active = 768
 - Hor Sync Offset = 48, H Sync Pulse Width = 32
 - V sync Offset = 3 lines, V Sync Pulse Width = 6 lines
 - Pixel clock 72.3 MHz
 
-The wiki maps these to the device tree as: `clock-frequency` = 72.3 MHz, `hactive` = Hor Active, `vactive` = Ver Active, `hfront-porch` / `hsync-len` / `hback-porch` = Hor Sync Offset / H Sync Pulse Width / Hor Blanking, and `vfront-porch` / `vsync-len` / `vback-porch` = V sync Offset / V Sync Pulse Width / Ver Blanking. Override the timing node by reference:
+The wiki maps these to the device tree as: `clock-frequency` = 72.3 MHz, `hactive` = Hor Active, `vactive` = Ver Active, `hfront-porch` / `hsync-len` / `hback-porch` = Hor Sync Offset / H Sync Pulse Width / Hor Blanking, and `vfront-porch` / `vsync-len` = V sync Offset / V Sync Pulse Width. Override the timing node by reference:
 
 ```
 /*************************************************
@@ -308,10 +308,6 @@ The wiki maps these to the device tree as: `clock-frequency` = 72.3 MHz, `hactiv
     pixelclk-active = <0>;
 };
 ```
-
-:::note
-The wiki's mapping is not consistent with itself: it maps Ver Blanking (22) to `vback-porch` but sets `vback-porch = <32>`, and in EDID terms the blanking interval also includes the sync offset and pulse width. The values above are the ones the wiki published for this panel.
-:::
 
 ### Patch
 

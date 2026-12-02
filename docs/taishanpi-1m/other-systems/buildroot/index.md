@@ -15,15 +15,10 @@ This guide covers the JLCLab TaishanPi 1M running the LCKFB Buildroot image. It 
 - [On-board peripherals](./peripherals.md): LED, buttons, USB host, Wi-Fi and Bluetooth, displays, audio, camera, microSD, 4G, RTC.
 - [40-pin header](./gpio-header.md): GPIO, UART, infrared, I2C, SPI and PWM tests.
 
-:::note
-Several command examples on these pages come from the LCKFB wiki as written, and some of them show the Android shell prompt (`rk3566_tspi:/ #`). The sysfs paths are the same; on Buildroot the prompt is `root@RK356X:/#`.
-:::
-
 ## What you need {#what-you-need}
 
 - A Windows 10 PC (the wiki was written on one; other systems were not tested by LCKFB).
 - [ADB](../../app-development/adb.md) and a serial terminal on the PC (see [Debug UART](../../getting-started/interfaces/debug-uart.md)).
-- The Buildroot image written to the board.
 - Optional, for the 40-pin header tests: a logic analyzer and a multimeter.
 
 ## Handling precautions {#handling-precautions}

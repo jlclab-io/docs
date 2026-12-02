@@ -126,7 +126,7 @@ sudo reboot
 
 ### Ubuntu 22.04 build host: multiple definition errors in mksquashfs.h {#ubuntu-22-04-build-host-multiple-definition-errors-in-mksquashfs-h}
 
-Contributed by yooyangby. On Ubuntu 22.10 with GCC 10 or later, building
+Contributed by yooyangby. On an Ubuntu build host with GCC 10 or later, building
 Buildroot or recovery fails with "multiple definition" errors for
 `bwriter_buffer` in `mksquashfs.h`. Declaring the two global variables
 `extern` in that file under `output` works, but `build.sh cleanall`

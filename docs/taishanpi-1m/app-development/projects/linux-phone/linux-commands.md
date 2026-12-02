@@ -228,7 +228,7 @@ vim filename.txt
 sudo filenam.txt
 ```
 
-For files owned by root, put `sudo` in front (the wiki's second line omits `vim`; the command is `sudo vim <file>`).
+For files owned by root, put `sudo` in front.
 
 Modes:
 

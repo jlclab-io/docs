@@ -79,7 +79,6 @@ Button layout, from the wiki's labeled gamepad drawing:
 
 | Control | Function |
 |---|---|
-| PS button | Turn on the gamepad |
 | Options | Start or stop motion |
 | Create, hold 3 s | Shut down |
 | Left stick up / down | Forward / backward |
@@ -102,4 +101,4 @@ Press Triangle for head mode: the robot stops moving and the two sticks control 
 
 - **The gamepad and web joysticks work differently: on the gamepad, left stick left and right shifts sideways, and turning is on the right stick.** Releasing the sticks only stops moving; press Options again to end walking.
 - Only one of web and gamepad has control at a time. To switch to the web, release the gamepad, then click "用网页控制". Release the sticks before switching to head mode as well.
-- The PS button turns the torque off and holding Create shuts down; neither is a pause key. Before putting the robot away, stop it, support it and turn the torque off, then shut down; cut the power only after the system has shut down. If the wireless connection drops, support the robot first, then deal with the connection.
+- Holding Create shuts down; it is not a pause key. Before putting the robot away, stop it, support it and turn the torque off, then shut down; cut the power only after the system has shut down. If the wireless connection drops, support the robot first, then deal with the connection.

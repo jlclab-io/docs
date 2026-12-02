@@ -36,7 +36,7 @@ Save, then run `make ARCH=arm64 savedefconfig`. This writes a `defconfig` file i
 
 ## 2. Replace the driver {#replace-the-driver}
 
-The MCP2515 driver is `mcp251x.c` in `SDK/kernel/drivers/net/can/spi`. Replace its content with the `mcp251x.c` from the LCKFB cloud drive: from the [download center](../downloads.md), Baidu cloud drive, folder `百度网盘（立创·泰山派开发板资料）` -> `第03章.【立创·泰山派】文档手册` -> `【共建】文档附件` -> `【共建】SPI转CAN`.
+The MCP2515 driver is `mcp251x.c` in `SDK/kernel/drivers/net/can/spi`. Replace its content with the driver file from the LCKFB cloud drive: from the [download center](../downloads.md), Baidu cloud drive, folder `百度网盘（立创·泰山派开发板资料）` -> `第03章.【立创·泰山派】文档手册` -> `【共建】文档附件` -> `【共建】SPI转CAN`.
 
 ## 3. Configure the device tree {#configure-the-device-tree}
 
@@ -161,7 +161,7 @@ Connect a CAN test tool, then on the board run:
 
 `candump can0 &`
 
-The received data shows on the serial console (not tested over `adb shell`). Each line gives the device (`can0`), the sender's frame ID (`000` in the wiki's test), the length in `[]` and the data (`00 01 02 03 04 05 06 07` in the wiki's test).
+The received data shows on the serial console (not tested over `adb shell`). Each line gives the device (`can0`), the sender's frame ID (`000` in the wiki's test), the length in `[]` and the data.
 
 ### Send {#send}
 

@@ -387,10 +387,6 @@ Also comment out the reference in `dsi1`, or the build fails on the missing node
 }；
 ```
 
-:::note
-The wiki snippet ends with full-width semicolons (`；`), kept here as published. In a real `.dtsi` file they must be ASCII `;`.
-:::
-
 ### Patches
 
 From [Downloads](../../../../downloads.md), `第09章.【立创·泰山派】项目案例` > `【智能小手机】项目资料` > `7.手机综合项目` > `代码补丁`:

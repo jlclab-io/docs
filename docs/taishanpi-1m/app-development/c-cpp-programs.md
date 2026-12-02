@@ -90,13 +90,7 @@ touch hello.cpp
    sudo vi hello.cpp
 ```
 
-Write a program that prints `hello world!!` (the wiki does not show its C++ source), then compile it:
-
-```
-sudo aarch64-linux-gnu-g++ hello.cpp
-```
-
-The wiki's text gives `hello.c` here; its screenshot compiles `hello.cpp`. This writes `a.out` to the current directory. Copy it to the board.
+Write a program that prints `hello world!!` (the wiki does not show its C++ source), then compile it with `aarch64-linux-gnu-g++`. This writes `a.out` to the current directory. Copy it to the board.
 
 ## Run the program on the board {#run-on-the-board}
 

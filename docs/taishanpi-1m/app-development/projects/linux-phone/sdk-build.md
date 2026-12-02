@@ -29,146 +29,11 @@ Schematic walkthrough (JLCEDA Pro project): [https://pro.lceda.cn/editor#id=7360
 
 ## Linux SDK
 
-General reference: [Linux SDK](../../../low-level-dev/linux-sdk.md), which uses the non-repo SDK. This page uses the repo version. repo manages the git repositories, so your changes are tracked; it takes about half as much space again as the non-repo version.
+General reference: [Linux SDK](../../../low-level-dev/linux-sdk.md). The SDK is a repo package: repo manages the git repositories, so your changes are tracked.
 
-### Download the SDK
+### Get the SDK
 
-From the [Downloads](../../../downloads.md) page: Baidu cloud drive (立创·泰山派开发板资料), folder `第05章.【立创·泰山派】系统SDK` -> `【SDK】Linux`.
-
-Files to download:
-
-- SDK, repo version:
-  ```
-  tspi_linux_sdk_repo_20240131.tar.gz
-  ```
-- Its checksum file:
-  ```
-  tspi_linux_sdk_repo_20240131_md5sum.txt
-  ```
-- Prefetched buildroot packages. On a slow network the build may fail while downloading them; this archive replaces the download:
-  ```
-  buildroot_dl_4c7c9df616fb.tar.gz
-  ```
-- Its checksum file:
-  ```
-  buildroot_dl_4c7c9df616fb_md5sum.txt
-  ```
-
-The wiki downloads them from the Baidu client straight into the Samba share set up in [Environment setup](./environment-setup.md#samba) (a `linux` directory on the mapped drive).
-
-### Verify
-
-The md5 of the SDK must be `a30f1d0fdb97ca994a82689fa26ba429`:
-
-```
-$ md5sum tspi_linux_sdk_repo_20240131.tar.gz
-a30f1d0fdb97ca994a82689fa26ba429  tspi_linux_sdk_repo_20240131.tar.gz
-```
-
-Compare with the supplied value:
-
-```
-$ cat tspi_linux_sdk_repo_20240131_md5sum.txt
-a30f1d0fdb97ca994a82689fa26ba429  tspi_linux_sdk_repo_20240131.tar.gz
-```
-
-Check `buildroot_dl_4c7c9df616fb.tar.gz` the same way.
-
-### Extract
-
-Run in the download directory. It takes from a few minutes to about an hour.
-
-```
-$ tar -xvzf tspi_linux_sdk_repo_20240131.tar.gz
-```
-
-The archive contains only a hidden `.repo` directory; `ls --all` shows it:
-
-```
-$ ls --all
-.   buildroot_dl_4c7c9df616fb_md5sum.txt  .repo                                    tspi_linux_sdk_repo_20240131.tar.gz
-..  buildroot_dl_4c7c9df616fb.tar.gz      tspi_linux_sdk_repo_20240131_md5sum.txt  下载前必读.txt
-```
-
-### Sync the code
-
-repo needs git and Python on the host.
-
-```
-sudo apt-get update
-```
-
-```
-sudo apt-get install git -y
-```
-
-```
-sudo apt install repo -y
-```
-
-```
-sudo apt-get install python2.7
-```
-
-```
-sudo apt-get install python3
-```
-
-Register both Python versions, since some steps need Python 2 and others Python 3:
-
-```
- $设置 python2.7
- sudo update-alternatives --install /usr/bin/python python /usr/bin/python2.7 1
- $设置 python3.6
- sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 2
-```
-
-Switch:
-
-```
-sudo update-alternatives --config python
-```
-
-Select Python 2.7:
-
-```
-$ sudo update-alternatives --config python
-There are 2 choices for the alternative python (providing /usr/bin/python).
-
-  Selection    Path                Priority   Status
-------------------------------------------------------------
-* 0            /usr/bin/python3.6   2         auto mode
-  1            /usr/bin/python2.7   1         manual mode
-  2            /usr/bin/python3.6   2         manual mode
-
-Press <enter> to keep the current choice[*], or type selection number: 1
-```
-
-Sync:
-
-```
-.repo/repo/repo sync -l -j88
-```
-
-### Replace the buildroot dl directory
-
-Extract the prefetched packages in the SDK directory:
-
-```
-$ tar -xzf buildroot_dl_4c7c9df616fb.tar.gz
-```
-
-Check that they landed in the right place:
-
-```
-ls buildroot/dl/
-```
-
-### Install build dependencies
-
-```
-sudo apt-get install git ssh make gcc libssl-dev liblz4-tool expect g++ patchelf chrpath gawk texinfo chrpath diffstat binfmt-support qemu-user-static live-build bison flex fakeroot cmake gcc-multilib g++-multilib unzip device-tree-compiler ncurses-dev
-```
+Download, unpack and sync the SDK, and install its build dependencies, as described in [Linux SDK](../../../low-level-dev/linux-sdk.md): [Download the SDK](../../../low-level-dev/linux-sdk.md#download-the-sdk), [Unpack the SDK](../../../low-level-dev/linux-sdk.md#unpack-the-sdk), [Sync the sources](../../../low-level-dev/linux-sdk.md#sync-the-sources) and [Install build dependencies](../../../low-level-dev/linux-sdk.md#install-build-dependencies). The wiki author keeps the SDK on the Samba share set up in [Environment setup](./environment-setup.md#samba).
 
 ### Select the board configuration
 
@@ -210,7 +75,7 @@ Check that the packaged files carry the current time.
 
 #### Flash the separate partition images
 
-1. Get `Tspi_linux_config.cfg` from the [Downloads](../../../downloads.md) page: Baidu cloud drive, `第06章.【立创·泰山派】系统镜像` -> `【镜像】Ubuntu` -> `Tspi_Linux_config.cfg`.
+1. Get the Linux config file (`.cfg`) from the [Downloads](../../../downloads.md) page: Baidu cloud drive, `第06章.【立创·泰山派】系统镜像` -> `【镜像】Ubuntu`.
 2. Open `RKDevTool.exe` on Windows and import the config file. Change the file paths to the packaged files on the Samba drive.
 3. Hold the REC button on the TaishanPi 1M, tap RST, release REC when the board is in Loader mode.
 4. When the tool shows a LOADER device, click "执行" (Run).
@@ -269,25 +134,7 @@ Build Debian only:
 
 Enter your sudo password when asked.
 
-The first attempt fails in `lb_config`: its configuration points at mirrors outside China that are hard to reach from there. The wiki switches them to a mirror in China. For the 64-bit build, edit the config in the `buster-desktop-arm64` directory and replace the mirror options with:
-
-```
- --mirror-bootstrap "http://mirrors.163.com/debian" \
- --mirror-chroot "http://mirrors.163.com/debian" \
- --mirror-chroot-security "http://mirrors.163.com/debian-security" \
- --mirror-binary "http://mirrors.163.com/debian" \
- --mirror-binary-security "http://mirrors.163.com/debian-security" \
-```
-
-:::note
-The wiki shows the file to edit only in a screenshot; the exact file name inside `buster-desktop-arm64` is not given in text.
-:::
-
-Build again:
-
-```
-./build.sh debian
-```
+Older SDK packages need a Debian mirror fix; the current package has it built in. See [Fix for older SDK packages](../../../low-level-dev/linux-sdk.md#fix-for-older-sdk-packages).
 
 Package the firmware:
 
@@ -295,7 +142,7 @@ Package the firmware:
 ./mkfirmware.sh
 ```
 
-Flash the partition images (boards with eMMC) as in [Flash the separate partition images](#flash-the-separate-partition-images), with the same `Tspi_Linux_config.cfg`. Or make one image:
+Flash the partition images (boards with eMMC) as in [Flash the separate partition images](#flash-the-separate-partition-images), with the same config file. Or make one image:
 
 ```
 ./build.sh updateimg
@@ -319,7 +166,7 @@ A full build is slow and large. When you change only configuration, drivers or t
 ./build.sh kernel
 ```
 
-Flash only `boot.img`: import `Tspi_Linux_config.cfg` in `RKDevTool.exe`, untick everything except `boot`, point `boot` at `boot.img` in the `kernel` directory, put the board in Loader mode and click "执行" (Run).
+Flash only `boot.img`: import the Linux config file in `RKDevTool.exe`, untick everything except `boot`, point `boot` at `boot.img` in the `kernel` directory, put the board in Loader mode and click "执行" (Run).
 
 ## Android 11 SDK
 
@@ -327,7 +174,7 @@ General reference: [Android SDK](../../../low-level-dev/android-sdk.md), which u
 
 ### Download the SDK
 
-From the [Downloads](../../../downloads.md) page: Baidu cloud drive, folder `第05章.【立创·泰山派】系统SDK` -> `【【SDK】Android`.
+From the [Downloads](../../../downloads.md) page: Baidu cloud drive, folder `第05章.【立创·泰山派】系统SDK` -> the Android SDK folder.
 
 Files to download:
 

@@ -75,10 +75,6 @@ rk3566_tspi:/ # echo 15> /sys/class/gpio/unexport
 
 排针上很多引脚可以复用为串口（见复用表）；按默认功能，排针上引出的是 UART3。
 
-:::note
-wiki 正文写的是 8、9 脚，接线表把 9 脚列为 UART3_RX_M1。而 wiki 的排针原理图（上图）显示 UART3_TX_M1 在 8 脚、UART3_RX_M1 在 10 脚，9 脚是 GND。接线前请以原理图为准核对。
-:::
-
 ### 接线 {#uart-wiring}
 
 使用 USB 转 TTL 工具，例如 CH340：UART3_TX_M1 接 CH340 的 RXD，UART3_RX_M1 接 TXD，GND（39 脚）共地。
@@ -190,13 +186,11 @@ add device 3: /dev/input/event1
 
 ### 接线 {#i2c-wiring}
 
-| 排针引脚 | 功能 | 逻辑分析仪 |
-|---|---|---|
-| 3 | I2C2_SDA_M0 | 通道 0 |
-| 5 | I2C2_SCL_M0 | 通道 1 |
-| 39 | GND | GND |
-
-wiki 的接线表把 5 脚标为 I2C2_SDA_M0；其原理图中 5 脚是 I2C2_SCL_M0。
+| 排针引脚 | 逻辑分析仪 |
+|---|---|
+| 3 | 通道 0 |
+| 5 | 通道 1 |
+| 39 | GND |
 
 ![40 针排针的 3、5 脚和 GND 接逻辑分析仪](/img/taishanpi-1m/other-systems/buildroot-11.webp)
 
@@ -314,7 +308,7 @@ rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/unexpor
 
 ### 测试 {#pwm-test}
 
-三个通道同时输出，用逻辑分析仪抓波形（wiki 称为 PWM8、PWM9、PWM10；第三个是 `fe700020`，即 pwm14）：
+三个通道同时输出，用逻辑分析仪抓波形：
 
 ```
 echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/export

@@ -19,7 +19,7 @@ JLCLab TaishanPi 1M 可以从 eMMC 或 microSD 卡启动。带 eMMC 的版本（
   macOS 和 Linux 的工具见文末。
 - 一根支持数据传输的 USB-C 线，不能是只能充电的线。
 - [资料下载中心](../downloads.md)的 `第07章.【立创·泰山派】开发工具` 文件夹里的：驱动
-  `DriverAssitant_v5.11.zip`、烧录工具 `RKDevTool_Release_v2.92.zip`（wiki 里也写了 v2.93），
+  `DriverAssitant_v5.11.zip`、烧录工具 `RKDevTool_Release_v2.92.zip`，
   以及做 microSD 卡用的 `SDDiskTool_v1.7.zip`。
 - 系统镜像，在下载中心的 `第06章.【立创·泰山派】系统镜像` 文件夹里。
 
@@ -86,10 +86,9 @@ LCKFB 的常见问题里也推荐用这张卡救回烧了自己编译的镜像�
    ```bash
    cd upgrade_tool_v2.3_mac
    chmod +x upgrade_tool
-   ./upgradetool uf hdmi_20230915_update.img
    ```
 
-   镜像名换成自己镜像的路径，把文件拖进终端窗口即可自动填入路径。
+4. 用工具的 `uf` 命令加上镜像路径执行烧录，把镜像文件拖进终端窗口即可自动填入路径。
 
 板子需处于 Loader 或 MaskROM 模式。
 

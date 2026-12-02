@@ -983,7 +983,7 @@ sudo apt-get install python2.7
 sudo apt-get install python3
 ```
 
-Register both Python versions (the `$设置 ...` lines are labels, not commands):
+Register both Python versions:
 
 ```
  $设置 python2.7

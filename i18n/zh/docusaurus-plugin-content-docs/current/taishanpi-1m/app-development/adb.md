@@ -28,7 +28,7 @@ ADB 是为 Android 开发的，但 JLCLab TaishanPi 1M 的 LCKFB Buildroot、Deb
 
 ## 在 Windows 上安装 {#install-on-windows}
 
-1. 从 LCKFB 网盘（[资料下载](../downloads.md)）下载：`第07章.【立创·泰山派】开发工具` -> `platform-tools_r33.0.3-windows.zip`。（资料下载页列出的该目录内容是 `platform-tools_r33.0.3-linux.zip`；Windows 上请用 Windows 版。）
+1. 从 LCKFB 网盘（[资料下载](../downloads.md)）下载：`第07章.【立创·泰山派】开发工具` -> Windows 版 `platform-tools` 压缩包。
 2. 解压，例如解压到 `D:\`。记住路径，后面添加环境变量要用。
 3. 在文件资源管理器中打开解压后的目录，在地址栏输入 `cmd` 回车，即在该目录打开命令行窗口。
 4. 运行 `adb.exe help`，能输出版本和帮助信息即表示 ADB 正常。
@@ -352,11 +352,7 @@ Android 日志：
 adb logcat
 ```
 
-内核（Linux）日志。wiki 写的是 `adb dmesg`；上面的 `adb help` 中没有这个命令，请按[打开 shell](#open-a-shell) 中的方法在 `adb shell` 里运行 `dmesg`：
-
-```
-adb dmesg
-```
+内核（Linux）日志：在 `adb shell` 中运行 `dmesg`，见[打开 shell](#open-a-shell)。
 
 ### 进入升级模式 {#enter-update-mode}
 

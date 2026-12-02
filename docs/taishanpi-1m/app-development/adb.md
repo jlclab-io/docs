@@ -28,7 +28,7 @@ ADB was made for Android, but the LCKFB Buildroot, Debian and Ubuntu images for 
 
 ## Install on Windows {#install-on-windows}
 
-1. Download the package from the LCKFB cloud drive ([Downloads](../downloads.md)): `第07章.【立创·泰山派】开发工具` -> `platform-tools_r33.0.3-windows.zip`. (The Downloads page lists the folder content as `platform-tools_r33.0.3-linux.zip`; use the Windows package on Windows.)
+1. Download the package from the LCKFB cloud drive ([Downloads](../downloads.md)): `第07章.【立创·泰山派】开发工具` -> the Windows `platform-tools` package.
 2. Unpack it, for example to `D:\`. Remember the path; it goes into the environment variable later.
 3. In File Explorer, open the unpacked folder, type `cmd` in the address bar and press Enter. A command prompt opens in that folder.
 4. Run `adb.exe help`. If it prints the version and help text, ADB works.
@@ -352,11 +352,7 @@ Android log:
 adb logcat
 ```
 
-Kernel (Linux) log. The wiki gives `adb dmesg`; `adb help` above has no such command, so run `dmesg` inside `adb shell` as shown in [Open a shell](#open-a-shell):
-
-```
-adb dmesg
-```
+Kernel (Linux) log: run `dmesg` inside `adb shell`, as in [Open a shell](#open-a-shell).
 
 ### Enter update mode {#enter-update-mode}
 

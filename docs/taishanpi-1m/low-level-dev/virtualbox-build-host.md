@@ -33,11 +33,6 @@ Then:
 
 1. Open the machine's Settings, go to Storage, select the empty optical drive and choose `ubuntu-18.04.6-desktop-amd64.iso`.
 2. Network: set the adapter to Bridged Adapter. The virtual machine then gets its own address on the physical network, reaches the internet and can ping the Windows host and be pinged from it.
-
-   :::note
-   The wiki first described a two-adapter setup (one for internet, one for host-only traffic) and later withdrew it because one adapter kept dropping. Use a single bridged adapter.
-   :::
-
 3. Start the machine. Choose English, click Install Ubuntu, Continue, select Minimal installation, then "Erase disk and install Ubuntu", pick any region, and enter a user name and password.
 4. When the installer asks to restart, remove the ISO (Devices, Optical Drives, remove disk from virtual drive; force unmount if asked) and restart.
 

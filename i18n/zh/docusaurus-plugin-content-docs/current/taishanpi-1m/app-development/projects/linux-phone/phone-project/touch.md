@@ -295,13 +295,9 @@ static irqreturn_t my_touch_irq_handler(int irq, void *dev_id)
 }
 ```
 
-:::note
-wiki 原文这段代码在 `else if(event_flag == 1)` 前少了一个 `}`，不能直接编译。完整驱动见下面的补丁。
-:::
-
 ## 触摸寄存器 {#touch-registers}
 
-**TD_STATUS。** 从 `TD_STATUS`（`0x02`）开始读。每个触摸点占 6 字节（wiki 列出 `TOUCH1_XH`、`TOUCH1_XL`、`TOUCH1_YH`、`TOUCH1_YL`、`TOUCH1_WEIGHT`），最多 5 点，所以读取长度为 1 + 6 x 5：
+**TD_STATUS。** 从 `TD_STATUS`（`0x02`）开始读。每个触摸点的寄存器包括 `TOUCH1_XH`、`TOUCH1_XL`、`TOUCH1_YH`、`TOUCH1_YL`、`TOUCH1_WEIGHT`，最多读取 5 点：
 
 ```
 ret = my_touch_i2c_read(ts->client, addr, sizeof(addr), point_data, sizeof(point_data));

@@ -273,7 +273,7 @@ root@RK356X:/ # cat /sys/class/thermal/thermal_zone1/temp
 
 ## NPU {#npu}
 
-The wiki command, as written:
+The NPU devfreq node:
 
 ```
 root@RK356X:/# ls /sys/class/devfreq/s /sys/class/devfreq/fde40000.npu
@@ -297,12 +297,10 @@ root@RK356X:/# cat /sys/class/devfreq/fde40000.npu/available_governors
 dmc_ondemand userspace powersave performance simple_ondemand
 ```
 
-Fix the frequency (the wiki's check command reads the GPU governor, not the NPU one):
+Fix the frequency:
 
 ```
 root@RK356X:/#  echo userspace > /sys/class/devfreq/fde40000.npu/governor
-root@RK356X:/# cat /sys/class/devfreq/fde60000.gpu/governor
-userspace
 ```
 
 ```

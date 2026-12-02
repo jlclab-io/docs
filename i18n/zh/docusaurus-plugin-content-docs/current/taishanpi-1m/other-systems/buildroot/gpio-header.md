@@ -12,7 +12,7 @@ JLCLab TaishanPi 1M 板载一个 40 针、2.54 mm 间距的贴片排针。默认
 
 ![TaishanPi 1M 40 针排针原理图及默认信号名](/img/taishanpi-1m/other-systems/buildroot-5.webp)
 
-以下测试基于默认功能。先烧录 LCKFB 的 Buildroot、Ubuntu 或 Debian 固件（网盘：`第06章.【立创·泰山派】系统镜像`，见[资料下载](../../downloads.md)）。命令示例照搬自 wiki，提示符是 Android 的 `rk3566_tspi:/ #`；命令在 Buildroot 上相同。
+以下测试基于默认功能。先烧录 LCKFB 的 Buildroot、Ubuntu 或 Debian 固件（网盘：`第06章.【立创·泰山派】系统镜像`，见[资料下载](../../downloads.md)）。
 
 ## GPIO {#gpio}
 
@@ -74,10 +74,6 @@ rk3566_tspi:/ # echo 15> /sys/class/gpio/unexport
 ## 串口 {#uart}
 
 排针上很多引脚可以复用为串口（见复用表）；按默认功能，排针上引出的是 UART3。
-
-:::note
-wiki 正文一处写 8、9 脚，另一处写 9、10 脚，接线表把 9 脚列为 UART3_RX_M1。而 wiki 的排针原理图（上图）显示 UART3_TX_M1 在 8 脚、UART3_RX_M1 在 10 脚，9 脚是 GND。接线前请以原理图为准核对。
-:::
 
 ### 接线 {#uart-wiring}
 
@@ -300,13 +296,11 @@ Event: time 1501837323.905869, -------------- SYN_REPORT ------------
 
 ### 接线 {#i2c-wiring}
 
-| 排针引脚 | 功能 | 逻辑分析仪 |
-|---|---|---|
-| 3 | I2C2_SDA_M0 | 通道 0 |
-| 5 | I2C2_SCL_M0 | 通道 1 |
-| 39 | GND | GND |
-
-wiki 的接线表把 5 脚标为 I2C2_SDA_M0；其原理图中 5 脚是 I2C2_SCL_M0。
+| 排针引脚 | 逻辑分析仪 |
+|---|---|
+| 3 | 通道 0 |
+| 5 | 通道 1 |
+| 39 | GND |
 
 ![40 针排针的 3、5 脚和 GND 接逻辑分析仪](/img/taishanpi-1m/other-systems/buildroot-11.webp)
 
@@ -424,7 +418,7 @@ rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/unexpor
 
 ### 测试 {#pwm-test}
 
-三个通道同时输出，用逻辑分析仪抓波形（wiki 称为 PWM8、PWM9、PWM10；第三个是 `fe700020`，即 pwm14）：
+三个通道同时输出，用逻辑分析仪抓波形：
 
 ```
 echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/export

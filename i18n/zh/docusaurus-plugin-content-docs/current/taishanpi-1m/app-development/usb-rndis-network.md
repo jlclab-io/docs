@@ -36,16 +36,12 @@ index c5bb7a887f9f..a7bcc2b744e6 100755
  CONFIG_MMC_TEST=y
 ```
 
-LCKFB 为两种板子版本准备了现成文件，在 LCKFB 网盘（[资料下载](../downloads.md)）的 `第06章.【立创·泰山派】系统镜像\【镜像】Ubuntu\USB共享网络的相关文件【RNDIS】` 下：
+LCKFB 为两种板子版本准备了现成文件，在 LCKFB 网盘（[资料下载](../downloads.md)）系统镜像部分的 `【镜像】Ubuntu\USB共享网络的相关文件【RNDIS】` 下：
 
 - `boot.img`：支持 RNDIS 的内核。
 - `Tspi_Linux_config.cfg`：烧录工具的配置文件。
 - `README.txt`
 - `ubuntu20.04_hdmi_20240220_RNDIS_update.img`：支持 RNDIS 的完整 Ubuntu 镜像。
-
-:::note
-wiki 正文给出的目录是 `第07章.【立创·泰山派】系统镜像`。而 wiki 自己的网盘截图和资料下载页都把系统镜像放在第 06 章（`第06章`）。
-:::
 
 ### 2 GB 内存 + 16 GB eMMC 版 {#2-gb-ram-16-gb-emmc-version}
 

@@ -183,8 +183,6 @@ MODULE_DESCRIPTION("My touch driver");
 MODULE_AUTHOR("wucaicheng@qq.com");
 ```
 
-定时器每 200 ms 重新触发一次（`msecs_to_jiffies(200)`），尽管上方注释写的是 2 秒。
-
 在 `my_touch/` 下新建 Makefile：
 
 ```
@@ -396,29 +394,7 @@ MODULE_DESCRIPTION("My touch driver");  // 模块描述
 MODULE_AUTHOR("wucaicheng@qq.com");    // 模块作者
 ```
 
-加载流程（按 wiki 原样）：
-
-```
-module_init(my_ts_init);
-    my_ts_init
-        i2c_del_driver(&my_touch_ts_driver); // 注销I2C驱动
-            static const struct of_device_id my_touch_of_match[] = {
-                { .compatible = "my,touch", },  // 兼容的设备树节点名称
-                { /* sentinel */ }              // 列表结束标志
-            };
-            static struct i2c_driver my_touch_ts_driver = {
-                .probe      = my_touch_ts_probe,
-                .remove     = my_touch_ts_remove,
-                .driver = {
-                    // 驱动名称，加载后在/sys/bus/i2c/drivers/下可见为my-touch
-                    .name     = "my-touch",
-                 .of_match_table = of_match_ptr(my_touch_of_match),
-                },
-            };
-                my_touch_ts_probe //当"my,touch"和设备树中匹配成功以后就执行此函数
-```
-
-注意：`my_ts_init` 实际调用的是 `i2c_add_driver()`（见上面的代码），流程图中的 `i2c_del_driver` 为 wiki 原文。`"my,touch"` 与设备树节点匹配成功后执行 `my_touch_ts_probe`。加载驱动后，内核日志中可以看到这些函数被调用。
+`"my,touch"` 与设备树节点匹配成功后执行 `my_touch_ts_probe`。加载驱动后，内核日志中可以看到这些函数被调用。
 
 卸载流程：
 

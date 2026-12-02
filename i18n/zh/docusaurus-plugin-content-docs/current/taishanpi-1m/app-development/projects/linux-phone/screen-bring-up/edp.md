@@ -281,12 +281,12 @@ GPIO0_A6_d 是普通 GPIO，通过高低电平控制 eDP 屏的打开与关闭�
 示例屏数据手册第 30 页有 EDID 表。有些廉价屏的数据手册只有一张尺寸图，遇到这种要先拿到屏参再购买。EDID 中的信息：
 
 - Hor Active = 1366，Hor Blanking = 160
-- Ver Active = 768，Ver Blanking = 22
+- Ver Active = 768
 - Hor Sync Offset = 48，H Sync Pulse Width = 32
 - V sync Offset = 3 行，V Sync Pulse Width = 6 行
 - 像素时钟 72.3 MHz
 
-wiki 给出的对应关系：`clock-frequency` = 72.3 MHz，`hactive` = Hor Active，`vactive` = Ver Active，`hfront-porch` / `hsync-len` / `hback-porch` = Hor Sync Offset / H Sync Pulse Width / Hor Blanking，`vfront-porch` / `vsync-len` / `vback-porch` = V sync Offset / V Sync Pulse Width / Ver Blanking。用设备树引用的方式修改屏参：
+wiki 给出的对应关系：`clock-frequency` = 72.3 MHz，`hactive` = Hor Active，`vactive` = Ver Active，`hfront-porch` / `hsync-len` / `hback-porch` = Hor Sync Offset / H Sync Pulse Width / Hor Blanking，`vfront-porch` / `vsync-len` = V sync Offset / V Sync Pulse Width。用设备树引用的方式修改屏参：
 
 ```
 /*************************************************
@@ -308,10 +308,6 @@ wiki 给出的对应关系：`clock-frequency` = 72.3 MHz，`hactive` = Hor Acti
     pixelclk-active = <0>;
 };
 ```
-
-:::note
-wiki 的对应关系前后不一致：它把 Ver Blanking（22）对应到 `vback-porch`，但实际填的是 `vback-porch = <32>`；并且按 EDID 的定义，消隐区间本身包含同步偏移和同步脉冲宽度。上面是 wiki 为这款屏公布的数值。
-:::
 
 ### 补丁 {#patch}
 

@@ -16,7 +16,7 @@ Qt and the project are cross-compiled on the PC; the result runs on the JLCLab T
 
 ### 1. Install the cross compiler {#install-the-cross-compiler}
 
-Download the Linaro toolchain from [https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/](https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/). Copy **gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz** to `/opt` and unpack it there:
+Download the Linaro toolchain from [https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/](https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/). Copy the downloaded archive to `/opt` and unpack it there:
 
 ```
 sudo tar -xvf gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar -C /opt/
@@ -332,7 +332,7 @@ The build downloads the added packages, Qt5 among them. If a download fails or i
 
 ### 6. Check the result {#check-the-result}
 
-The folder **qt5base-5.15.2** appears under **/buildroot/output/build**. Qt files must also be present under **/buildroot/output/rockchip_rk3566/target**; check with:
+Qt files must be present under **/buildroot/output/rockchip_rk3566/target**; check with:
 
 ```
 sudo find * -name "*qt*"

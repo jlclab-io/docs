@@ -33,11 +33,6 @@ description: 在 Windows 上用 VirtualBox 搭建 Ubuntu 18.04 虚拟机，用�
 
 1. 打开虚拟机的设置，进入存储，选中空的光驱，选择 `ubuntu-18.04.6-desktop-amd64.iso`。
 2. 网络：网卡设为桥接网卡。虚拟机会在物理网络中获得独立的 IP 地址，可以上外网，也能和 Windows 主机互相 ping 通。
-
-   :::note
-   wiki 最初介绍的是双网卡方案（一张上外网、一张与主机通信），后来因为其中一张网卡容易掉线而作废。请只用一张桥接网卡。
-   :::
-
 3. 启动虚拟机。选择 English，点击 Install Ubuntu、Continue，选择 Minimal installation，然后选“Erase disk and install Ubuntu”，地区随意，输入用户名和密码。
 4. 安装程序提示重启时，先移除 ISO（设备、分配光驱、移除虚拟盘；如有提示则强制释放），再重启。
 

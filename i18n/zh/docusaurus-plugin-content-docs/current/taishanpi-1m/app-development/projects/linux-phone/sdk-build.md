@@ -29,146 +29,11 @@ Codename:       bionic
 
 ## Linux SDK {#linux-sdk}
 
-通用参考：[Linux SDK](../../../low-level-dev/linux-sdk.md)，那里用的是非 repo 版本。本页使用 repo 版本。repo 用来管理 git 仓库，修改代码会有记录，但占用空间比非 repo 版本大一半左右。
+通用参考：[Linux SDK](../../../low-level-dev/linux-sdk.md)。SDK 是 repo 包：repo 用来管理 git 仓库，修改代码会有记录。
 
-### 下载 SDK {#download-the-sdk}
+### 获取 SDK {#get-the-sdk}
 
-见[下载](../../../downloads.md)页面：百度网盘（立创·泰山派开发板资料），目录 `第05章.【立创·泰山派】系统SDK` -> `【SDK】Linux`。
-
-需要下载的文件：
-
-- repo 版本 SDK：
-  ```
-  tspi_linux_sdk_repo_20240131.tar.gz
-  ```
-- 其校验文件：
-  ```
-  tspi_linux_sdk_repo_20240131_md5sum.txt
-  ```
-- 预先下载好的 buildroot 软件包。网络差时编译中自动下载可能失败，用这个压缩包代替可以避免报错：
-  ```
-  buildroot_dl_4c7c9df616fb.tar.gz
-  ```
-- 其校验文件：
-  ```
-  buildroot_dl_4c7c9df616fb_md5sum.txt
-  ```
-
-wiki 中直接用百度网盘客户端下载到[环境搭建](./environment-setup.md#samba)中配置的 Samba 共享里（映射盘下的 `linux` 目录）。
-
-### 校验 {#verify}
-
-SDK 的 md5 应为 `a30f1d0fdb97ca994a82689fa26ba429`：
-
-```
-$ md5sum tspi_linux_sdk_repo_20240131.tar.gz
-a30f1d0fdb97ca994a82689fa26ba429  tspi_linux_sdk_repo_20240131.tar.gz
-```
-
-与提供的值对比：
-
-```
-$ cat tspi_linux_sdk_repo_20240131_md5sum.txt
-a30f1d0fdb97ca994a82689fa26ba429  tspi_linux_sdk_repo_20240131.tar.gz
-```
-
-`buildroot_dl_4c7c9df616fb.tar.gz` 同样校验。
-
-### 解压 {#extract}
-
-在下载目录中运行，耗时几分钟到一个小时左右。
-
-```
-$ tar -xvzf tspi_linux_sdk_repo_20240131.tar.gz
-```
-
-解压出来只有一个隐藏的 `.repo` 目录，用 `ls --all` 查看：
-
-```
-$ ls --all
-.   buildroot_dl_4c7c9df616fb_md5sum.txt  .repo                                    tspi_linux_sdk_repo_20240131.tar.gz
-..  buildroot_dl_4c7c9df616fb.tar.gz      tspi_linux_sdk_repo_20240131_md5sum.txt  下载前必读.txt
-```
-
-### 同步代码 {#sync-the-code}
-
-repo 需要主机装有 git 和 Python。
-
-```
-sudo apt-get update
-```
-
-```
-sudo apt-get install git -y
-```
-
-```
-sudo apt install repo -y
-```
-
-```
-sudo apt-get install python2.7
-```
-
-```
-sudo apt-get install python3
-```
-
-注册两个 Python 版本，因为有的步骤用 Python 2，有的用 Python 3：
-
-```
- $设置 python2.7
- sudo update-alternatives --install /usr/bin/python python /usr/bin/python2.7 1
- $设置 python3.6
- sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 2
-```
-
-切换：
-
-```
-sudo update-alternatives --config python
-```
-
-选择 Python 2.7：
-
-```
-$ sudo update-alternatives --config python
-There are 2 choices for the alternative python (providing /usr/bin/python).
-
-  Selection    Path                Priority   Status
-------------------------------------------------------------
-* 0            /usr/bin/python3.6   2         auto mode
-  1            /usr/bin/python2.7   1         manual mode
-  2            /usr/bin/python3.6   2         manual mode
-
-Press <enter> to keep the current choice[*], or type selection number: 1
-```
-
-同步：
-
-```
-.repo/repo/repo sync -l -j88
-```
-
-### 替换 buildroot dl 库 {#replace-the-buildroot-dl-directory}
-
-在 SDK 目录中解压预先下载的软件包：
-
-```
-$ tar -xzf buildroot_dl_4c7c9df616fb.tar.gz
-```
-
-检查是否放到了正确位置：
-
-```
-ls buildroot/dl/
-```
-
-### 安装编译环境 {#install-build-dependencies}
-
-```
-sudo apt-get install git ssh make gcc libssl-dev liblz4-tool expect g++ patchelf chrpath gawk texinfo chrpath diffstat binfmt-support qemu-user-static live-build bison flex fakeroot cmake gcc-multilib g++-multilib unzip device-tree-compiler ncurses-dev
-```
+按 [Linux SDK](../../../low-level-dev/linux-sdk.md) 页面下载、解压、同步 SDK 并安装编译环境：[下载 SDK](../../../low-level-dev/linux-sdk.md#download-the-sdk)、[解压 SDK](../../../low-level-dev/linux-sdk.md#unpack-the-sdk)、[同步源码](../../../low-level-dev/linux-sdk.md#sync-the-sources)、[安装编译环境](../../../low-level-dev/linux-sdk.md#install-build-dependencies)。wiki 作者把 SDK 放在[环境搭建](./environment-setup.md#samba)中配置的 Samba 共享里。
 
 ### 选择板级配置 {#select-the-board-configuration}
 
@@ -210,7 +75,7 @@ export RK_ROOTFS_SYSTEM=buildroot
 
 #### 烧录分区固件 {#flash-the-separate-partition-images}
 
-1. 从[下载](../../../downloads.md)页面获取 `Tspi_linux_config.cfg`：百度网盘 `第06章.【立创·泰山派】系统镜像` -> `【镜像】Ubuntu` -> `Tspi_Linux_config.cfg`。
+1. 从[下载](../../../downloads.md)页面获取 Linux 配置文件（`.cfg`）：百度网盘 `第06章.【立创·泰山派】系统镜像` -> `【镜像】Ubuntu`。
 2. 在 Windows 上打开 `RKDevTool.exe`，导入配置文件，把文件路径改为 Samba 盘中打包出的文件。
 3. 按住 TaishanPi 1M 的 REC 键不放，轻按一下 RST 键，进入 Loader 模式后松开 REC。
 4. 工具发现一个 LOADER 设备后，点击“执行”。
@@ -269,25 +134,7 @@ cd ..
 
 提示时输入 sudo 密码。
 
-第一次会在 `lb_config` 处报错：其配置中的镜像源在国外，国内难以访问。wiki 把它们换成国内镜像源。编译 64 位时，修改 `buster-desktop-arm64` 目录中的配置，把镜像源选项替换为：
-
-```
- --mirror-bootstrap "http://mirrors.163.com/debian" \
- --mirror-chroot "http://mirrors.163.com/debian" \
- --mirror-chroot-security "http://mirrors.163.com/debian-security" \
- --mirror-binary "http://mirrors.163.com/debian" \
- --mirror-binary-security "http://mirrors.163.com/debian-security" \
-```
-
-:::note
-要修改的文件在 wiki 中只出现在截图里，`buster-desktop-arm64` 下的具体文件名没有以文字给出。
-:::
-
-重新编译：
-
-```
-./build.sh debian
-```
+较早的 SDK 包需要修复 Debian 镜像源，当前的包已内置该修复。见[旧版 SDK 包的修复](../../../low-level-dev/linux-sdk.md#fix-for-older-sdk-packages)。
 
 打包固件：
 
@@ -295,7 +142,7 @@ cd ..
 ./mkfirmware.sh
 ```
 
-带 eMMC 的板子可以按[烧录分区固件](#flash-the-separate-partition-images)烧录，使用同一个 `Tspi_Linux_config.cfg`。也可以生成一个镜像：
+带 eMMC 的板子可以按[烧录分区固件](#flash-the-separate-partition-images)烧录，使用同一个配置文件。也可以生成一个镜像：
 
 ```
 ./build.sh updateimg
@@ -319,15 +166,15 @@ wiki 中暂无说明，称后续会提供脚本。
 ./build.sh kernel
 ```
 
-单独烧录 `boot.img`：在 `RKDevTool.exe` 中导入 `Tspi_Linux_config.cfg`，只勾选 `boot`，把 `boot` 的路径改为 `kernel` 目录下的 `boot.img`，进入 Loader 模式后点击“执行”。
+单独烧录 `boot.img`：在 `RKDevTool.exe` 中导入 Linux 配置文件，只勾选 `boot`，把 `boot` 的路径改为 `kernel` 目录下的 `boot.img`，进入 Loader 模式后点击“执行”。
 
 ## Android 11 SDK {#android-11-sdk}
 
 通用参考：[Android SDK](../../../low-level-dev/android-sdk.md)，那里用的是非 repo 版本。本节使用 repo 版本。
 
-### 下载 SDK {#download-the-sdk-1}
+### 下载 SDK {#download-the-sdk}
 
-见[下载](../../../downloads.md)页面：百度网盘，目录 `第05章.【立创·泰山派】系统SDK` -> `【【SDK】Android`。
+见[下载](../../../downloads.md)页面：百度网盘，目录 `第05章.【立创·泰山派】系统SDK` -> Android SDK 目录。
 
 需要下载的文件：
 
@@ -342,7 +189,7 @@ wiki 中暂无说明，称后续会提供脚本。
 
 wiki 中保存到 Samba 盘下的 `android` 目录。
 
-### 校验 {#verify-1}
+### 校验 {#verify}
 
 md5 应为 `16936e9c6074ad753d50655ae53382ed`：
 
@@ -356,7 +203,7 @@ cat tspi_android_sdk_repo_20240202_md5sum.txt
 16936e9c6074ad753d50655ae53382ed  tspi_android_sdk_repo_20240202.tar.gz
 ```
 
-### 解压 {#extract-1}
+### 解压 {#extract}
 
 耗时几分钟到一个小时左右。完成后可以删除 `tspi_android_sdk_repo_20240202.tar.gz` 以节省空间。
 
@@ -366,7 +213,7 @@ $ tar -xzf tspi_android_sdk_repo_20240202.tar.gz
 
 解压结果是一个隐藏的 `.repo` 目录（用 `ls --all` 查看）。
 
-### 同步代码 {#sync-the-code-1}
+### 同步代码 {#sync-the-code}
 
 编译 Linux SDK 时已经安装过的可以跳过。
 
@@ -430,7 +277,7 @@ cd kernel/ && git clean -xdf && cd .. && repo forall -c "git checkout lckfb-tspi
 
 先在 `kernel` 中执行 `git clean -xdf` 清除差异，否则切换会失败（wiki 称下一版 SDK 会解决）。然后 `repo forall -c "git checkout lckfb-tspi-v1.0.0"` 在每个仓库中切换到泰山派分支。
 
-### 安装编译环境 {#install-build-dependencies-1}
+### 安装编译环境 {#install-build-dependencies}
 
 ```
 sudo apt-get update && sudo apt-get install -y git python make openjdk-8-jdk git-core gnupg flex bison gperf build-essential zip curl zlib1g-dev libgl1-mesa-dev gcc-multilib g++-multilib libc6-dev-i386 lib32ncurses5-dev x11proto-core-dev libx11-dev lib32z1-dev libxml2-utils xsltproc unzip python bc imagemagick ccache schedtool libssl-dev libncursesw5-dbg libncursesw5-dev libncurses5 libncursesw5 libncursesada5-dev libncurses5-dbg libncurses5-dev libncursesada-doc libncursesada5 libncurses-dev libncurses-gst libncurses5-dev clang

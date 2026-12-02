@@ -56,17 +56,7 @@ $设置 python2.7
 .repo/repo/repo sync -l -j88
 ```
 
-The `$设置 ...` lines are labels, not commands. Choose the Python version with option 0, 1 or 2, then sync.
-
-## Switch to the board branch
-
-The wiki gives this command, cut off after `repo forall -c`:
-
-```
-cd kernel/ && git clean -xdf && cd .. && repo forall -c
-```
-
-The wiki does not give the rest of the command. The [Ubuntu 22.04 notes](./ubuntu-22-04-build-host.md) show `repo forall -c "git checkout lckfb-tspi-v1.0.0"` used for the same purpose.
+Choose the Python version with option 0, 1 or 2, then sync.
 
 ## Install build dependencies
 
@@ -200,19 +190,7 @@ sudo rm /swapfile
 
 With the larger swap the build still failed with `java.lang.OutOfMemoryError: Java heap space`.
 
-1. Edit `build/soong/java/droiddoc.go` in the SDK. In the `cmd.BuiltTool(ctx, "metalava")` chain, add the line `Flag("-J-Xmx3112m").` after `Flag(config.JavacVmFlags).`:
-
-   ```go
-   cmd.BuiltTool(ctx, "metalava").
-       Flag(config.JavacVmFlags).
-       Flag("-J-Xmx3112m").
-       FlagWithArg("-encoding ", "UTF-8").
-       FlagWithArg("-source ", javaVersion.String()).
-       FlagWithRspFileInputList("@", srcs).
-       FlagWithInput("@", srcJarList)
-   ```
-
-2. Make the kernel start using swap while about 1.5 GB of memory is still free. By default swap starts only when free memory is very low, and by then the system may already hang:
+1. Make the kernel start using swap while about 1.5 GB of memory is still free. By default swap starts only when free memory is very low, and by then the system may already hang:
 
    ```
    #系统只有当虚拟内存不足才会启动Swap，比如系统默认内存只有6000KB时才会启用交换空间，但是此时系统可能已经卡死，无法启动swap，所以需要更改设置。
@@ -227,7 +205,7 @@ With the larger swap the build still failed with `java.lang.OutOfMemoryError: Ja
 
    Add `vm.min_free_kbytes=1500000` at the end of `/etc/sysctl.conf` and reboot.
 
-3. Build again. With these changes the build succeeded.
+2. Build again. With these changes the build succeeded.
 
 ### Alternative way to replace the swap file
 

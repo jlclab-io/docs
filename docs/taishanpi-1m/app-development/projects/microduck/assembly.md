@@ -28,7 +28,7 @@ Unless stated otherwise, "M2 x 6" below means an M2 x 6 countersunk self-tapping
 | 10. Feet | Tell the left and right foot apart; watch the bearing sizes and screw types. | Left drawing: M2 x 6: 4. Right drawing: M2.3 x 8 self-tapping screws (count not given) |
 | 11. Upper leg brackets | | M2 x 6: 4 |
 | 12. Legs to base | Connect the cables first, then mount the legs on the base. | M2 x 6: 4 |
-| 13. Leg side plates | | M2.3 x 4 flat-head self-tapping: 2, plus the screws supplied with the servo secondary horns |
+| 13. Leg side plates | | The screws supplied with the servo secondary horns, plus self-tapping screws shown in the drawing |
 | 14. TPU foot pads | Watch the direction of the TPU pads. Drive the self-tapping screws through the pad from below. | Left leg M2 x 6: 4; right leg M2 x 6: 4 |
 | 15. ID32 servo bracket | Connect the cables first, then mount the bracket. | M2 x 6: 4 |
 | 16. ID33 servo bracket | Connect the bottom cables first, then assemble the bracket and bearings. | M2 x 6: 4 |
@@ -37,7 +37,7 @@ Unless stated otherwise, "M2 x 6" below means an M2 x 6 countersunk self-tapping
 | 19. Shell to brackets | | M2 x 6: 4 (left drawing) and 3 (right drawing) |
 | 20. Soft pad | Fix the soft pad at the position of the arrow with double-sided tape. | Double-sided tape |
 | 21. ID30 and ID31 | Mount on both sides. | M2 x 6: 16 |
-| 22. Battery holder and circuit boards | See the photos below. | M2 x 6: 4. On the left and right of the PCB: M3 x 16 pan-head machine screws: 2. Below, at the yellow arrows: M3 x 8 pan-head machine screws: 2 |
+| 22. Battery holder and circuit boards | See the photos below. | M2 x 6: 4. On the left and right of the PCB: M3 x 16 pan-head machine screws: 2. Below, at the yellow arrows: further screws as shown in the photo |
 | 23. Upper bracket | | M2 x 6: 4 |
 | 24. Join upper and lower assemblies | Fix both sides; the count is per side. | M2 x 6: 4 per side |
 
@@ -49,10 +49,6 @@ These photos of the TaishanPi replica come from the LCKFB wiki.
 
 ![TaishanPi 1M and expansion board mounted on the body with brass standoffs, seen from above](/img/taishanpi-1m/projects/microduck/assembly-2.webp)
 
-![Circuit board stack seen from below, with arrows marking the screw positions; the yellow arrows are the M3 x 8 screws](/img/taishanpi-1m/projects/microduck/assembly-3.webp)
+![Circuit board stack seen from below, with arrows marking the screw positions](/img/taishanpi-1m/projects/microduck/assembly-3.webp)
 
 The LCKFB wiki has further photos of the board mounting from the left, right and top.
-
-:::note
-The parts list on [Bill of materials](./materials.md) has M2.3 x 8 pan-head screws and M3 x 16 machine screws only; steps 13 and 22 also call for M2.3 x 4 and M3 x 8 screws. The wiki does not explain this; check the kit contents.
-:::

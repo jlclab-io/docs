@@ -19,7 +19,6 @@ wiki 使用的是这款 [0.96 寸 SSD1315 OLED 模块](https://item.taobao.com/i
 | 工作电压 | 3.3 V |
 | 工作电流 | 9 mA |
 | 模块尺寸 | 27.3 x 27.8 mm |
-| 分辨率 | 128 x 64 |
 | 驱动芯片 | SSD1315 |
 | 通信协议 | I2C |
 | 管脚 | 4 Pin（2.54 mm 排针） |
@@ -66,7 +65,7 @@ disp.fill(1)
 disp.show()
 ```
 
-`I2C2_SCL`、`I2C2_SDA` 是 Blinka 板级定义中的 I2C 引脚名。wiki 代码里把屏幕设为 128 x 32，而模块实际是 128 x 64 像素。
+`I2C2_SCL`、`I2C2_SDA` 是 Blinka 板级定义中的 I2C 引脚名。
 
 ## 显示系统信息 {#show-system-information}
 

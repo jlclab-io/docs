@@ -141,11 +141,3 @@ rk3566_tspi:/ # cat /sys/class/thermal/thermal_zone0/temp
 41875
 ```
 
-## NPU {#npu}
-
-wiki 从 `thermal_zone1` 读取 NPU 温度，而上面的列表把该节点标为 `gpu-thermal`。40000 即 40 °C：
-
-```
-rk3566_tspi:/ # cat /sys/class/thermal/thermal_zone1/temp
-40000
-```

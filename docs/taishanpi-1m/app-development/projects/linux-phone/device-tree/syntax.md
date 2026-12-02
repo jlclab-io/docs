@@ -467,10 +467,6 @@ static struct platform_driver rockchip_headset_driver = {
 .........
 ```
 
-:::note
-The `compatible` line above is copied as the wiki shows it; it separates the two strings with a full-width comma (`，`). Real device tree source needs an ASCII comma.
-:::
-
 ### reg (address and length pairs)
 
 The physical address range of the device (base and size), interpreted together with `#address-cells` and `#size-cells`.
@@ -504,7 +500,7 @@ With a 64-bit address, `#address-cells = <2>` and `#size-cells = <1>`, address `
 reg = <0x00000001 0x03F02000 0x1000>;
 ```
 
-Example (as on the wiki; the comment in `cpu@0` is missing its opening `/*`):
+Example:
 
 ```
 / {

@@ -183,8 +183,6 @@ MODULE_DESCRIPTION("My touch driver");
 MODULE_AUTHOR("wucaicheng@qq.com");
 ```
 
-The timer is re-armed every 200 ms (`msecs_to_jiffies(200)`), although the comment above it says 2 seconds.
-
 Add a Makefile in `my_touch/`:
 
 ```
@@ -396,29 +394,7 @@ MODULE_DESCRIPTION("My touch driver");  // 模块描述
 MODULE_AUTHOR("wucaicheng@qq.com");    // 模块作者
 ```
 
-Load sequence, as the wiki gives it:
-
-```
-module_init(my_ts_init);
-    my_ts_init
-        i2c_del_driver(&my_touch_ts_driver); // 注销I2C驱动
-            static const struct of_device_id my_touch_of_match[] = {
-                { .compatible = "my,touch", },  // 兼容的设备树节点名称
-                { /* sentinel */ }              // 列表结束标志
-            };
-            static struct i2c_driver my_touch_ts_driver = {
-                .probe      = my_touch_ts_probe,
-                .remove     = my_touch_ts_remove,
-                .driver = {
-                    // 驱动名称，加载后在/sys/bus/i2c/drivers/下可见为my-touch
-                    .name     = "my-touch",
-                 .of_match_table = of_match_ptr(my_touch_of_match),
-                },
-            };
-                my_touch_ts_probe //当"my,touch"和设备树中匹配成功以后就执行此函数
-```
-
-Note: `my_ts_init` actually calls `i2c_add_driver()` (see the code above); the sequence block shows `i2c_del_driver` as the wiki has it. `my_touch_ts_probe` runs once `"my,touch"` matches a device tree node. After the driver is loaded, the kernel log shows these functions being called.
+`my_touch_ts_probe` runs once `"my,touch"` matches a device tree node. After the driver is loaded, the kernel log shows these functions being called.
 
 Unload sequence:
 

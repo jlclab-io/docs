@@ -14,7 +14,6 @@ This page builds the LCKFB Linux SDK for the JLCLab TaishanPi 1M. Rockchip's own
 
 | Date | Package | Changes |
 |---|---|---|
-| 2023-08-18 | `tspi_linux_sdk_20230916.tar.gz` | First version |
 | 2026-11-16 | `tspi_linux_sdk_repo_20261116.tar.gz` | The SDK is now a repo package: unpack, then sync the sources from the `.repo` directory. The Debian 10 (buster) mirror fix is built in, so the Debian build needs no manual changes. The `time` package is a new build dependency (needed for recovery). |
 
 ## Build host
@@ -463,7 +462,7 @@ wifi
 apt-get install wpasupplicant
 ```
 
-The wiki recommends installing everything below the dashed line; `language-pack-en-base` is needed to generate `/etc/network/interfaces`. The bare `wifi` line is not a command.
+The wiki recommends installing everything below the dashed line; `language-pack-en-base` is needed to generate `/etc/network/interfaces`.
 
 Optional desktop:
 
@@ -501,16 +500,8 @@ root@filex-virtual-machine:/# useradd -s '/bin/bash' -m -G adm,sudo lckfb
 ```
 
 ```
-root@filex-virtual-machine:/# passwd tspi
-```
-
-```
 root@filex-virtual-machine:/# passwd root
 ```
-
-:::note
-The wiki creates the user `lckfb` and then sets the password of `tspi`. Use the same name in both commands.
-:::
 
 Leave the chroot and unmount:
 

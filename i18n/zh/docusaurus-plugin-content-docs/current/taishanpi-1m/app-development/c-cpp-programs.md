@@ -90,13 +90,7 @@ touch hello.cpp
    sudo vi hello.cpp
 ```
 
-写一个输出 `hello world!!` 的程序（wiki 没有给出 C++ 源码），然后编译：
-
-```
-sudo aarch64-linux-gnu-g++ hello.cpp
-```
-
-wiki 正文这里写的是 `hello.c`，截图中编译的是 `hello.cpp`。当前目录下会生成 `a.out`，拷到板子上。
+写一个输出 `hello world!!` 的程序（wiki 没有给出 C++ 源码），然后用 `aarch64-linux-gnu-g++` 编译。当前目录下会生成 `a.out`，拷到板子上。
 
 ## 在板上运行程序 {#run-on-the-board}
 

@@ -36,8 +36,7 @@ JLCLab TaishanPi 1M 的 Armbian 镜像在
 
 | 文件夹 | 文件 | 用途 |
 |---|---|---|
-| `【SDK】Linux` | `tspi_linux_sdk_repo_20240131.tar.gz` | Linux SDK，repo 版本 |
-| | `tspi_linux_sdk_repo_20240131_md5sum.txt` | 它的 md5sum |
+| `【SDK】Linux` | `tspi_linux_sdk_repo_20261116.tar.gz` | Linux SDK，repo 版本（见 [Linux SDK](./low-level-dev/linux-sdk.md)） |
 | | `tspi_linux_sdk_20230916.tar.gz` | Linux SDK，非 repo 版本 |
 | | `Tspi_Linux_config.cfg` | 烧录工具的配置文件，导入后自动设定烧录地址 |
 | | `buildroot_dl_4c7c9df616fb.tar.gz` | 编译 Buildroot 时用来替换的 `dl` 库 |
@@ -45,8 +44,6 @@ JLCLab TaishanPi 1M 的 Armbian 镜像在
 | `【SDK】Android` | `tspi_android_sdk_repo_20240202.tar.gz` | Android SDK，repo 版本 |
 | | `tspi_android_sdk_repo_20240202_md5sum.txt` | 它的 md5sum |
 | | `tspi_android_sdk_20230909.tar.gz` | Android SDK，非 repo 版本 |
-
-以上是 wiki 资料下载中心列出的文件；wiki 的 [Linux SDK 编译](./low-level-dev/linux-sdk.md)页面给出了更新的 repo 包 `tspi_linux_sdk_repo_20261116.tar.gz`。以网盘里的实际文件为准。
 
 ## 工具 {#tools}
 
@@ -59,7 +56,7 @@ JLCLab TaishanPi 1M 的 Armbian 镜像在
 | `SDDiskTool_v1.7.zip` | 制作 microSD 启动卡和升级卡 |
 | `scrcpy-win64-v2.3.1.zip` | Android 投屏（见 [scrcpy](./app-development/scrcpy.md)） |
 | `RKDevTool_Release_v2.92.zip` | 镜像烧录工具 |
-| `platform-tools_r33.0.3-linux.zip` | ADB（见 [ADB](./app-development/adb.md)） |
+| ADB platform tools | 见 [ADB](./app-development/adb.md) |
 | `MobaXterm_Portable_v20.3.zip` | 终端软件（见[调试串口](./getting-started/interfaces/debug-uart.md)） |
 
 ## 其他文件 {#other-files}

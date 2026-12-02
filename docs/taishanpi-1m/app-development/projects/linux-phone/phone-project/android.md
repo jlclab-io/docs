@@ -81,7 +81,7 @@ Optional. If a portrait logo on a landscape system bothers you, rotate the logo 
 
 ### Touch orientation
 
-Edit `/kernel/drivers/input/touchscreen/my_touch/mytouch.c`:
+Edit the `my_touch` driver in `/kernel/drivers/input/touchscreen/my_touch/`:
 
 ```
 diff --git a/my_touch.c b/my_touch.c

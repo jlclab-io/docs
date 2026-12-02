@@ -20,8 +20,8 @@ LCKFB 通过百度网盘分享镜像：文件夹【机器鸭】系统镜像，[h
 |---|---|---|
 | 电脑 | Windows 10 | 运行烧录工具 |
 | Type-C 数据线 | 需支持数据传输 | 电脑与 TaishanPi 1M 之间传输数据，纯充电线不可用 |
-| 驱动安装程序 | DriverAssitant_v5.11 | 安装 Rockchip 驱动 |
-| RK 烧录软件 | RKDevTool_Release_v2.93 | 烧录固件到 eMMC |
+| 驱动安装程序 | DriverAssitant | 安装 Rockchip 驱动 |
+| RK 烧录软件 | RKDevTool | 烧录固件到 eMMC |
 | TF 烧录软件 | SDDiskTool_v1.69 | 烧录固件到 TF 卡 |
 | MicroDuck 镜像 | 见 [下载](#download) | 待烧录的系统镜像 |
 
@@ -31,15 +31,11 @@ LCKFB 通过百度网盘分享镜像：文件夹【机器鸭】系统镜像，[h
 
 TaishanPi 1M 必须带有板载 eMMC。烧录可以用 Loader 升级模式或 MaskROM 升级模式，两种模式的通用步骤见 [安装系统](../../../getting-started/install-system.md)。
 
-1. 安装驱动。驱动在 [下载中心](../../../downloads.md) 的 `下载中心`->`百度网盘`->`第07章.【立创·泰山派】开发工具`->`DriverAssitant_v5.1.1.zip压缩包` 中，版本不一定是 5.1.1，按实际情况选择最新版本。解压后运行 `DriverInstall.exe`（如有安全提示，给予管理员权限）。之前装过驱动的，先卸载旧驱动再安装。弹出安装成功提示即表示安装完成。
-2. 安装烧录工具。在同一下载中心目录下找到 `RKDevTool_Release_v2.92.zip压缩包`，解压后运行 `RKDevTool_Release_v2.92.exe`。瑞芯微工具对不同电脑的兼容性有差异：请使用 Windows 10，安装路径尽量避免中文和特殊字符。
+1. 安装驱动。驱动在 [下载中心](../../../downloads.md) 的 `下载中心`->`百度网盘`->`第07章.【立创·泰山派】开发工具` 中的 DriverAssitant 压缩包，选择其中最新的版本。解压后运行 `DriverInstall.exe`（如有安全提示，给予管理员权限）。之前装过驱动的，先卸载旧驱动再安装。弹出安装成功提示即表示安装完成。
+2. 安装烧录工具。在同一下载中心目录下找到 RKDevTool 压缩包，解压后运行其中的 RKDevTool 程序。瑞芯微工具对不同电脑的兼容性有差异：请使用 Windows 10，安装路径尽量避免中文和特殊字符。
 3. 用 Type-C 数据线连接 TaishanPi 1M 与电脑。
 4. 用板上的按键进入 Loader 模式：按住 **REC** 不放，按下并松开 **RST**，等烧录软件出现“发现一个 LOADER 设备”后再松开 **REC**。
 5. 在烧录软件中确认设备处于 LOADER 或 MASKROM 模式，加载固件，选择镜像，点击升级。烧录时间较长，请看着日志耐心等待完成。
-
-:::note
-wiki 的表格（DriverAssitant_v5.11、RKDevTool_Release_v2.93）和步骤（DriverAssitant_v5.1.1、RKDevTool_Release_v2.92）写的工具版本不同。请使用下载中心里的最新版本。
-:::
 
 ### 检查烧录结果 {#check-the-result}
 

@@ -983,7 +983,7 @@ sudo apt-get install python2.7
 sudo apt-get install python3
 ```
 
-注册两个 Python 版本（`$设置 ...` 这几行只是说明，不是命令）：
+注册两个 Python 版本：
 
 ```
  $设置 python2.7

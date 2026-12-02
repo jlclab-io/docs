@@ -56,17 +56,7 @@ $设置 python2.7
 .repo/repo/repo sync -l -j88
 ```
 
-`$设置 ...` 这几行只是说明，不是命令。通过选项 0、1、2 切换 Python 版本，然后同步。
-
-## 切换到开发板分支 {#switch-to-the-board-branch}
-
-wiki 给出的命令在 `repo forall -c` 之后就断了：
-
-```
-cd kernel/ && git clean -xdf && cd .. && repo forall -c
-```
-
-wiki 没有给出命令的其余部分。[Ubuntu 22.04 编译主机](./ubuntu-22-04-build-host.md)一页中出现过用于同样目的的 `repo forall -c "git checkout lckfb-tspi-v1.0.0"`。
+通过选项 0、1、2 切换 Python 版本，然后同步。
 
 ## 安装编译环境 {#install-build-dependencies}
 
@@ -200,19 +190,7 @@ sudo rm /swapfile
 
 加大交换空间后，编译仍报 `java.lang.OutOfMemoryError: Java heap space`。
 
-1. 修改 SDK 中的 `build/soong/java/droiddoc.go`。在 `cmd.BuiltTool(ctx, "metalava")` 的调用链中，在 `Flag(config.JavacVmFlags).` 之后插入一行 `Flag("-J-Xmx3112m").`：
-
-   ```go
-   cmd.BuiltTool(ctx, "metalava").
-       Flag(config.JavacVmFlags).
-       Flag("-J-Xmx3112m").
-       FlagWithArg("-encoding ", "UTF-8").
-       FlagWithArg("-source ", javaVersion.String()).
-       FlagWithRspFileInputList("@", srcs).
-       FlagWithInput("@", srcJarList)
-   ```
-
-2. 让系统在剩余内存约 1.5 GB 时就开始使用交换空间。默认要等内存极低时才启用 swap，那时系统可能已经卡死：
+1. 让系统在剩余内存约 1.5 GB 时就开始使用交换空间。默认要等内存极低时才启用 swap，那时系统可能已经卡死：
 
    ```
    #系统只有当虚拟内存不足才会启动Swap，比如系统默认内存只有6000KB时才会启用交换空间，但是此时系统可能已经卡死，无法启动swap，所以需要更改设置。
@@ -227,7 +205,7 @@ sudo rm /swapfile
 
    在 `/etc/sysctl.conf` 末尾加上 `vm.min_free_kbytes=1500000`，然后重启。
 
-3. 重新编译。做了以上修改后编译成功。
+2. 重新编译。做了以上修改后编译成功。
 
 ### 另一种替换 swap 文件的方法 {#alternative-way-to-replace-the-swap-file}
 

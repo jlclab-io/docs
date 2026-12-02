@@ -116,8 +116,6 @@ Register both Python versions, since some steps use Python 2 and others Python 3
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 2
 ```
 
-The `$设置 ...` lines are labels, not commands.
-
 ```
 sudo update-alternatives --config python
 ```

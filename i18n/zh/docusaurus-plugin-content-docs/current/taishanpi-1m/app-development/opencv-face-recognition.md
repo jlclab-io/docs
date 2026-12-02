@@ -14,7 +14,7 @@ description: 为 TaishanPi 1M 的 Buildroot 镜像交叉编译带 opencv_contrib
 
 ## 编译 OpenCV {#build-opencv}
 
-下载需要的 OpenCV 版本和对应的 `opencv_contrib` 模块。wiki 使用的是 [OpenCV 4.5.2](https://opencv.org/releases/) 和 [opencv_contrib](https://github.com/opencv/opencv_contrib)。
+下载需要的 [OpenCV 版本](https://opencv.org/releases/)和对应的 [opencv_contrib](https://github.com/opencv/opencv_contrib) 模块。
 
 在虚拟机中用 CMake GUI 编译。安装并检查：
 
@@ -39,7 +39,7 @@ wiki 的项目是 Qt 程序（见 [TaishanPi 1M 上的 Qt5](./qt5.md)，用 Buil
 
 `/home/book/Release/buildroot/output/rockchip_rk3566/host/bin/qmake`
 
-用 `sudo {qmake_path} ./*.pro` 生成 Makefile。在 `.pro` 文件中添加 OpenCV 路径，按自己的路径修改。wiki 原文如下：
+用 `sudo {qmake_path} ./*.pro` 生成 Makefile。在 `.pro` 文件中添加 OpenCV 路径，按自己的路径修改：
 
 ```
 LIBS += -L/home/book/for_arm/opencv4-arm/lib -lopencv_world \
@@ -52,11 +52,11 @@ INCLUDEPATH += /home/book/for_arm/opencv4-arm/include/opencv4/opencv2
 
 ## 测试 {#test}
 
-项目依赖 `libopencv_world.so`、`libopencv_world.so.405` 和 `libopencv_world.so.4.5.5` 三个库（按 wiki 原文），要拷到板子的 `/lib` 下才能运行。
+项目依赖 `libopencv_world` 动态库，要拷到板子的 `/lib` 下才能运行。
 
 ## Buildroot 上的 Wi-Fi {#wi-fi-on-buildroot}
 
-Buildroot 通过脚本 `wifi_start.sh` 启动 Wi-Fi。可以在编译前修改 `/buildroot/output/rockchip_rk3566/target/etc/wpa_supplicant.con` 中的 Wi-Fi 名称和密码。板上的 `/usr/bin/wifi_start.sh`：
+Buildroot 通过脚本 `wifi_start.sh` 启动 Wi-Fi。板上的 `/usr/bin/wifi_start.sh`：
 
 ```
 #!/bin/sh
