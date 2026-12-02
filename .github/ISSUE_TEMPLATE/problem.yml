@@ -1,0 +1,51 @@
+name: Problem with a board or a page
+description: Something on the board does not work as the docs say, or a page is wrong.
+labels: ["triage"]
+body:
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board
+      options:
+        - TaishanPi 3M (RK3576)
+        - TaishanPi 1M (RK3566)
+        - TaishanPi 4M (RK3588)
+        - Not board specific
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: OS and image version
+      description: For example the Armbian image file name, the kernel version (`uname -r`), or the UEFI firmware version.
+      placeholder: the downloaded image file name, and uname -r
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The docs page this is about, if any.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Serial console output, `dmesg`, or other logs. Remove anything private first.
+      render: text

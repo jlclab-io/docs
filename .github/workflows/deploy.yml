@@ -1,0 +1,45 @@
+# Build the site and publish it to GitHub Pages.
+#
+# DISABLED ON PURPOSE: this workflow runs only when started by hand
+# (Actions tab, "Run workflow"). Do not add `push` or other triggers until
+# the maintainers have agreed to publish, the domain is decided (url and
+# baseUrl in docusaurus.config.ts) and Pages is set to "GitHub Actions" in
+# the repository settings.
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

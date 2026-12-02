@@ -1,0 +1,46 @@
+{
+  "link.title.Boards": {
+    "message": "Boards",
+    "description": "The title of the footer links column with title=Boards in the footer"
+  },
+  "link.title.Elsewhere": {
+    "message": "Elsewhere",
+    "description": "The title of the footer links column with title=Elsewhere in the footer"
+  },
+  "link.title.This site": {
+    "message": "This site",
+    "description": "The title of the footer links column with title=This site in the footer"
+  },
+  "link.item.label.TaishanPi 3M": {
+    "message": "TaishanPi 3M",
+    "description": "The label of footer link with label=TaishanPi 3M linking to /docs/taishanpi-3m/"
+  },
+  "link.item.label.TaishanPi 1M": {
+    "message": "TaishanPi 1M",
+    "description": "The label of footer link with label=TaishanPi 1M linking to /docs/taishanpi-1m/"
+  },
+  "link.item.label.TaishanPi 4M": {
+    "message": "TaishanPi 4M",
+    "description": "The label of footer link with label=TaishanPi 4M linking to /docs/taishanpi-4m/"
+  },
+  "link.item.label.LCKFB wiki (Chinese and English)": {
+    "message": "LCKFB wiki (Chinese and English)",
+    "description": "The label of footer link with label=LCKFB wiki (Chinese and English) linking to https://wiki.lckfb.com/"
+  },
+  "link.item.label.Armbian": {
+    "message": "Armbian",
+    "description": "The label of footer link with label=Armbian linking to https://www.armbian.com/"
+  },
+  "link.item.label.LCSC": {
+    "message": "LCSC",
+    "description": "The label of footer link with label=LCSC linking to https://www.lcsc.com/"
+  },
+  "link.item.label.Source on GitHub": {
+    "message": "Source on GitHub",
+    "description": "The label of footer link with label=Source on GitHub linking to https://github.com/jlclab-io/docs"
+  },
+  "link.item.label.Report a problem": {
+    "message": "Report a problem",
+    "description": "The label of footer link with label=Report a problem linking to https://github.com/jlclab-io/docs/issues/new/choose"
+  }
+}

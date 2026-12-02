@@ -1,0 +1,30 @@
+{
+  "title": {
+    "message": "JLCLab Docs",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "JLCLab Docs",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Boards": {
+    "message": "Boards",
+    "description": "Navbar item with label Boards"
+  },
+  "item.label.TaishanPi 3M": {
+    "message": "TaishanPi 3M",
+    "description": "Navbar item with label TaishanPi 3M"
+  },
+  "item.label.TaishanPi 1M": {
+    "message": "TaishanPi 1M",
+    "description": "Navbar item with label TaishanPi 1M"
+  },
+  "item.label.TaishanPi 4M": {
+    "message": "TaishanPi 4M",
+    "description": "Navbar item with label TaishanPi 4M"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.docs.category.TaishanPi 3M (RK3576)": {
+    "message": "TaishanPi 3M (RK3576)",
+    "description": "The label for category 'TaishanPi 3M (RK3576)' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.TaishanPi 1M (RK3566)": {
+    "message": "TaishanPi 1M (RK3566)",
+    "description": "The label for category 'TaishanPi 1M (RK3566)' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.TaishanPi 4M (RK3588)": {
+    "message": "TaishanPi 4M (RK3588)",
+    "description": "The label for category 'TaishanPi 4M (RK3588)' in sidebar 'docs'"
+  }
+}

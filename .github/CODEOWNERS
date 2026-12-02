@@ -1,0 +1,10 @@
+# Reviewers for changes, by path. Later rules win.
+
+# TODO: the JLCLab docs team, for everything not listed below.
+# * @jlclab-io/docs-team
+
+# Armbian and UEFI pages
+/docs/taishanpi-3m/armbian.md @gahingwoo
+/docs/taishanpi-3m/uefi.md    @gahingwoo
+/docs/taishanpi-1m/armbian.md @gahingwoo
+/docs/taishanpi-4m/armbian.md @gahingwoo
