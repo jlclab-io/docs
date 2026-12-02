@@ -70,10 +70,11 @@ edge.
 <Accessory
   photo={require('@site/static/img/accessories/ec20-module.webp').default}
   alt="EC20 4G module, mini PCIe"
-  name="EC20 4G module, mini PCIe"
-  part="TODO(source needed): LCSC part number">
+  name="Quectel EC20CEHDLG-MINIPCIE-C"
+  part="LCSC C2916192"
+  href="https://www.lcsc.com/product-detail/C2916192.html">
 
-Goes in the mini PCIe slot; the SIM card goes in the lower position of the
+The EC20 module LCKFB's 3M guide uses. Goes in the mini PCIe slot; the SIM card goes in the lower position of the
 combined microSD and SIM holder. Armbian supports data, voice calls and SMS
 on both kernels ([details](./armbian.md#ec20-4g-module)).
 

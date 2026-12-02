@@ -21,7 +21,7 @@ description: JLCLab TaishanPi 3M 及其配件的 LCSC 编号。
 | RTL8852BE 无线网卡，Mini PCIe | [C56508644](https://www.lcsc.com/product-detail/C56508644.html) |
 | 散热风扇套件 | [C55160086](https://www.lcsc.com/product-detail/C55160086.html) |
 | 5 V / 3 A USB-C 电源适配器 | 仅立创商城：[C55155696](https://item.szlcsc.com/mro/58910852.html) |
-| EC20 4G 模块 | TODO(source needed) |
+| EC20 4G 模块，Quectel EC20CEHDLG-MINIPCIE-C | [C2916192](https://www.lcsc.com/product-detail/C2916192.html) |
 | MIPI 摄像头（IMX415） | TODO(source needed) |
 
 下单前请在商品页确认当前价格和库存。各配件详情见[配件](./accessories.md)。

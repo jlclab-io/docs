@@ -96,14 +96,25 @@ TODO(source needed)：调试串口排针的位置和线序。
 TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 microSD 卡启动：
 卡上的系统只能由 eMMC 上的引导程序去加载（见[快速上手](./getting-started.md)）。
 
-有两种 USB 下载模式，都走标有 OTG+DP 的 USB-C 口：
+### 如何进入 MaskROM 模式 {#how-to-enter-maskrom-mode}
 
-- **Loader 模式：** 板子上电并接好电脑后，按住 REC，按一下 RESET 再松开，等两秒后松开 REC。
-- **MaskROM 模式：** 断电，短接两个 `MSK` 焊盘，把 OTG+DP 口接到电脑，然后上电。
-  按 Loader 模式的步骤操作时 REC 按得太久，也会进入 MaskROM 模式。板子上如果跑的是
-  [UEFI 固件](./uefi.md)，在开机倒计时里按 F4 也能进入 MaskROM。
+<img className="board-photo" style={{maxWidth: '100%'}} src={require('@site/static/img/boards/taishanpi-3m-maskrom-pads.webp').default} alt="TaishanPi 3M 上 RK3576 丝印下方的两个 MSK 焊盘：左为整板，右为局部放大" />
 
-MaskROM 模式下电脑会识别到 USB 设备 `2207:350e`。MaskROM 固化在 SoC 的 ROM 里，
-无法被覆盖，所以板子总能通过它重新烧录。
+1. 断电。
+2. 用 USB-C 线把标有 OTG+DP 的口接到电脑。PWR 口只用来供电。
+3. 短接 `RK3576` 丝印正下方的两个 `MSK` 焊盘，比如用镊子。
+4. 上电，保持短接一两秒后松开。
+5. 电脑上应能看到 USB 设备 `2207:350e`。
+
+MaskROM 固化在 SoC 的 ROM 里，无法被覆盖，所以板子总能通过它重新烧录。
+
+其他进入方式：
+
+- 按下面 Loader 模式的步骤操作时 REC 按得太久，也会进入 MaskROM 模式。
+- 板子上如果跑的是 [UEFI 固件](./uefi.md)，在开机倒计时里按 F4 也能进入 MaskROM。
+
+### Loader 模式 {#loader-mode}
+
+同样走 OTG+DP 口：板子上电并接好电脑后，按住 REC，按一下 RESET 再松开，等两秒后松开 REC。
 
 板子没有电源键，接上电就开机。

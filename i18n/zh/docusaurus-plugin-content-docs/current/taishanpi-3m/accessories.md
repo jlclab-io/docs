@@ -66,10 +66,11 @@ Armbian 在 vendor 内核下支持 IMX415 传感器的 MIPI 摄像头，并为�
 <Accessory
   photo={require('@site/static/img/accessories/ec20-module.webp').default}
   alt="EC20 4G 模块，Mini PCIe"
-  name="EC20 4G 模块，Mini PCIe"
-  part="TODO(source needed)：LCSC 编号">
+  name="Quectel EC20CEHDLG-MINIPCIE-C"
+  part="LCSC C2916192"
+  href="https://www.lcsc.com/product-detail/C2916192.html">
 
-插在 Mini PCIe 插槽里；SIM 卡插在 microSD 与 SIM 二合一卡座的下层。两个内核下 Armbian
+LCKFB 3M 使用指南里用的 EC20 模块。插在 Mini PCIe 插槽里；SIM 卡插在 microSD 与 SIM 二合一卡座的下层。两个内核下 Armbian
 都支持上网、通话和短信（[详情](./armbian.md#ec20-4g-module)）。
 
 </Accessory>

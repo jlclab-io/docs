@@ -99,19 +99,32 @@ The TaishanPi 3M's BootROM boots from the eMMC, then USB. It never boots
 from the microSD card: a card starts only through a boot loader on the
 eMMC that loads it ([Getting started](./getting-started.md)).
 
-Two USB download modes are available, both over the USB-C port marked
-OTG+DP:
+### How to enter MaskROM mode {#how-to-enter-maskrom-mode}
 
-- **Loader mode:** with the board powered and connected to a computer,
-  hold REC, press and release RESET, wait two seconds, then release REC.
-- **MaskROM mode:** power off, short the two `MSK` pads, connect the
-  OTG+DP port to the computer and power on. Holding REC for too long in
-  the loader mode sequence also ends in MaskROM mode. A board that runs the
-  [UEFI firmware](./uefi.md) also enters MaskROM when F4 is pressed during
-  its boot countdown.
+<img className="board-photo" style={{maxWidth: '100%'}} src={require('@site/static/img/boards/taishanpi-3m-maskrom-pads.webp').default} alt="TaishanPi 3M: the two MSK pads under the RK3576 silkscreen, whole board on the left and a close-up on the right" />
 
-In MaskROM mode the computer sees USB device `2207:350e`. MaskROM is in the
-SoC's ROM and cannot be overwritten, so a board can always be written
-again from it.
+1. Power off.
+2. Connect the USB-C port marked OTG+DP to the computer. The PWR port is
+   power only.
+3. Short the two `MSK` pads directly under the `RK3576` silkscreen, for
+   example with tweezers.
+4. Apply power, hold the short for a second or two, then release.
+5. The computer should now see USB device `2207:350e`.
+
+MaskROM is in the SoC's ROM and cannot be overwritten, so a board can
+always be written again from it.
+
+Other ways in:
+
+- Holding REC for too long in the loader mode sequence below also ends in
+  MaskROM mode.
+- A board that runs the [UEFI firmware](./uefi.md) enters MaskROM when F4
+  is pressed during its boot countdown.
+
+### Loader mode {#loader-mode}
+
+Over the same OTG+DP port: with the board powered and connected to a
+computer, hold REC, press and release RESET, wait two seconds, then release
+REC.
 
 There is no power button: the board turns on when power is applied.

@@ -376,7 +376,7 @@ slot is labelled without a key type.
 | Cooling fan kit C55160086 | https://assets.lcsc.com/images/lcsc/900x900/20260709_LCSC-boards-LCKFB-TSPI3M-COOLING-FAN-KIT_C55160086_front.jpg |
 | Audio board C20598942 | https://assets.lcsc.com/images/lcsc/900x900/20240118_LCSC-boards-LCKFB-TSPI-AUDIO-BOARD-A_C20598942_front.jpg |
 | 4G HUB expansion board C22440611 | https://assets.lcsc.com/images/lcsc/900x900/20240531_LCSC-boards-LCKFB-TSPI-EXP4GHUB2ETH100HS_C22440611_front.jpg |
-| EC20 4G module | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ec20-4g-internet/ec20-4g-internet_20251128_113012.png (LCKFB wiki, 3M EC20 page) |
+| EC20 4G module C2916192 | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ec20-4g-internet/ec20-4g-internet_20251128_113012.png (LCKFB wiki, 3M EC20 page; the LCSC listing photos carry the LCSC watermark) |
 
 No photo: the three Wi-Fi cards C56508642/3/4 (listings have none), the
 5 V / 3 A adapter (the only photo carries a Chinese watermark), the 39-pin
@@ -410,3 +410,12 @@ LCKFB-mipi-3.1inch-screen (names no board; kept from its product brief),
 C52988835, C52988836, C53184921 and C55085267 (TaishanPi 1F, a different
 board), C55085268 LCKFB-TYPEC-TO-TYPEA and the GC2093 cameras
 C42388918/C42388919 (no board named).
+
+## EC20 module, camera and MaskROM photo
+
+| Fact | Source |
+|---|---|
+| EC20 module Quectel EC20CEHDLG-MINIPCIE-C, LCSC C2916192, used by LCKFB's 3M guide | https://wiki.lckfb.com/en/tspi-3-rk3576/system-usage/debian12-usage/ec20-4g-internet.html ("Model: EC20CEHDLG-MINIPCIE-C", "LCSC Mall Number: C2916192"); listing https://www.lcsc.com/product-detail/C2916192.html (brand Quectel; the listing does not name a board) |
+| IMX415 camera: no LCSC listing found | LCKFB's 3M camera page links a Taobao listing, not LCSC (https://wiki.lckfb.com/en/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html); LCSC-boards listings in category 848 and the part numbers next to C54110287, C55160086 and C56508640 have no camera |
+| MaskROM steps for the 3M | E-FLASH, MS-USE; wording from the maintainer |
+| `static/img/boards/taishanpi-3m-maskrom-pads.webp` | annotated by gahingwoo; base photo: LCKFB product photo of the TaishanPi 3M |
