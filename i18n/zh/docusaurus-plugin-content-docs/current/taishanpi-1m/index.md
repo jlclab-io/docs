@@ -57,7 +57,7 @@ LCSC 编号 [C54110288](https://www.lcsc.com/product-detail/C54110288.html)，�
 | 摄像头 | MIPI CSI，4 lane，30-pin 接口 |
 | USB | USB 2.0 Type-A |
 | 无线 | 2.4 GHz Wi-Fi 和蓝牙模块，天线座 |
-| 扩展 | 40-pin 排针：GPIO、I2C、SPI、UART、PWM（[引脚定义](./hardware.md#40-pin-header)） |
+| 扩展 | 40-pin 排针：GPIO、I2C、SPI、UART、PWM（[引脚定义](./hardware/index.md#40-pin-header)） |
 | | 背面 39-pin 接口：USB 2.0/3.0、100/1000 以太网、SATA、音频、SIM、Mini PCIe |
 | 音频 | 喇叭接口（1.3 W，由 RK809-5 驱动）和麦克风接口 |
 | 其他 | 调试串口、microSD 卡槽、RGB 指示灯 |

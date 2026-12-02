@@ -58,7 +58,7 @@ LCSC part [C54110288](https://www.lcsc.com/product-detail/C54110288.html), <Lcsc
 | Camera | MIPI CSI, 4 lanes, 30-pin connector |
 | USB | USB 2.0 Type-A |
 | Wireless | Wi-Fi 2.4 GHz and Bluetooth module, antenna connector |
-| Expansion | 40-pin header: GPIO, I2C, SPI, UART, PWM ([pinout](./hardware.md#40-pin-header)) |
+| Expansion | 40-pin header: GPIO, I2C, SPI, UART, PWM ([pinout](./hardware/index.md#40-pin-header)) |
 | | 39-pin connector on the bottom: USB 2.0/3.0, 100/1000 Ethernet, SATA, audio, SIM, mini PCIe |
 | Audio | speaker connector (1.3 W, from the RK809-5) and microphone connector |
 | Other | debug UART, microSD slot, RGB LED |

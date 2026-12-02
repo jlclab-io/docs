@@ -54,5 +54,65 @@
   "sidebar.docs.category.4m-other-systems": {
     "message": "其他系统",
     "description": "The label for category '4m-other-systems' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-getting-started": {
+    "message": "快速上手",
+    "description": "The label for category '1m-getting-started' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-interfaces": {
+    "message": "接口",
+    "description": "The label for category '1m-interfaces' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-app-development": {
+    "message": "应用开发",
+    "description": "The label for category '1m-app-development' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-projects": {
+    "message": "项目案例",
+    "description": "The label for category '1m-projects' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-linux-phone": {
+    "message": "Linux 小手机项目",
+    "description": "The label for category '1m-linux-phone' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-lp-device-tree": {
+    "message": "设备树",
+    "description": "The label for category '1m-lp-device-tree' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-lp-screen": {
+    "message": "屏幕调试",
+    "description": "The label for category '1m-lp-screen' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-lp-touch": {
+    "message": "触摸驱动",
+    "description": "The label for category '1m-lp-touch' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-lp-phone": {
+    "message": "手机整机",
+    "description": "The label for category '1m-lp-phone' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-microduck": {
+    "message": "MicroDuck 机器人",
+    "description": "The label for category '1m-microduck' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-hardware": {
+    "message": "硬件信息",
+    "description": "The label for category '1m-hardware' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-low-level-dev": {
+    "message": "底层开发",
+    "description": "The label for category '1m-low-level-dev' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-other-systems": {
+    "message": "其他系统",
+    "description": "The label for category '1m-other-systems' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-buildroot": {
+    "message": "Buildroot",
+    "description": "The label for category '1m-buildroot' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.1m-android": {
+    "message": "Android",
+    "description": "The label for category '1m-android' in sidebar 'docs'"
   }
 }

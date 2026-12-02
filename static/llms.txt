@@ -31,10 +31,17 @@
 ## TaishanPi 1M (RK3566)
 
 - [Overview](taishanpi-1m/): specifications and interfaces.
-- [Hardware](taishanpi-1m/hardware): 40-pin pinout with alternate functions, dimensions, schematic, boot modes.
-- [Getting started](taishanpi-1m/getting-started): write Armbian to microSD.
-- [Accessories](taishanpi-1m/accessories): screens and expansion boards.
-- [Armbian](taishanpi-1m/armbian): kernels, public test status, NPU on the vendor kernel only.
+- [Quick start](taishanpi-1m/getting-started/quick-start): write Armbian to microSD.
+- [Install a system](taishanpi-1m/getting-started/install-system): LCKFB vendor images to eMMC over USB (RKDevTool) or to microSD (SDDiskTool), macOS and Linux tools.
+- [MaskROM and Loader mode](taishanpi-1m/getting-started/maskrom): button sequence, GND/MSK contacts, failed downloads.
+- [Debug UART](taishanpi-1m/getting-started/interfaces/debug-uart): GH1.25 4-pin, 1500000 baud, terminals, SSH on the vendor image.
+- [Armbian](taishanpi-1m/armbian/): kernels, public test status.
+- [Application development](taishanpi-1m/app-development/npu): NPU (vendor kernel only), ADB, scrcpy, USB RNDIS, C/C++, SQLite, SPI to CAN, OLED, Qt, FFmpeg, OpenCV; [projects](taishanpi-1m/app-development/projects/): Linux phone project, MicroDuck robot. Vendor image pages, from the LCKFB wiki.
+- [Hardware](taishanpi-1m/hardware/): 40-pin pinout with alternate functions, dimensions, schematic; [open-source hardware](taishanpi-1m/hardware/open-source-hardware).
+- [Low-level development](taishanpi-1m/low-level-dev/): LCKFB Linux, Android, OpenHarmony and openKylin SDK builds, build hosts, MiniLoaderAll.bin, image backup.
+- [Other systems](taishanpi-1m/other-systems/): the LCKFB Buildroot and Android images.
+- [Accessories](taishanpi-1m/accessories): screens and expansion boards, 4G HUB 2.0, 4-inch MIPI adapter.
+- [Downloads](taishanpi-1m/downloads): the LCKFB cloud drive and its folders.
 - [FAQ](taishanpi-1m/faq)
 - [Where to buy](taishanpi-1m/where-to-buy): LCSC part numbers per variant.
 
