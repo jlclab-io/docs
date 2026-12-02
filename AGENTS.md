@@ -54,7 +54,7 @@ organization on GitHub.
    content of the LCKFB wiki for each board, including the vendor SDK,
    Buildroot, Debian, Ubuntu and Android guides. Wiki-derived pages go in
    a per-board `vendor/` subdirectory with their own sidebar category
-   ("Vendor system (LCKFB)") and say at the top which LCKFB wiki page they
+   ("Vendor system") and say at the top which LCKFB wiki page they
    come from. Windows gets one short section on the 3M UEFI page only.
 5. **Status words:** "yes" only with a public test result. Anything else is
    "not tested". Keep a project's own caveats ("CI only", "not tested on a
