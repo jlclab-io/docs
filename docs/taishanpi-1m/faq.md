@@ -35,5 +35,5 @@ project folder, then edit the copy.
 
 The [device tree status](./armbian.md#device-tree-status) shows which
 features Armbian's kernels enable and have drivers for; that is a static
-analysis, not a test. Hardware tests from public Armbian pull requests are
+analysis, not a test. Hardware tests reported to Armbian are
 listed under [tested on hardware](./armbian.md#test-status).

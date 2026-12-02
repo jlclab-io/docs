@@ -191,7 +191,7 @@ Maskrom Studio's status table lists Armbian installs as CI only: not yet
 run on a board.
 :::
 
-Source: [Maskrom Studio, Armbian alone, the UEFI firmware kept](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#armbian-alone-the-uefi-firmware-kept)
+Details: [Maskrom Studio, Armbian alone, the UEFI firmware kept](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#armbian-alone-the-uefi-firmware-kept)
 and its [changelog](https://github.com/gahingwoo/maskrom-studio/blob/main/CHANGELOG.md).
 
 ## Windows and Armbian on one eMMC
@@ -209,7 +209,7 @@ yet, and lists "Windows and Armbian on one eMMC" as off by default.
 :::
 
 Do not also keep a microSD card with the same Armbian image in the board:
-both have the same file system UUID. Source:
+both have the same file system UUID. Details:
 [Windows and Armbian on one eMMC](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#windows-and-armbian-on-one-emmc).
 
 ## Windows on Arm

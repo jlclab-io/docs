@@ -155,7 +155,7 @@ Armbian 的镜像不会自动这样安装。这种方式使用固件的设备树
 Maskrom Studio 的状态表把 Armbian 安装标为 CI only：还没在真板上跑过。
 :::
 
-出处：[Maskrom Studio 使用说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#armbian-alone-the-uefi-firmware-kept)
+详见 [Maskrom Studio 使用说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#armbian-alone-the-uefi-firmware-kept)
 及其[更新日志](https://github.com/gahingwoo/maskrom-studio/blob/main/CHANGELOG.md)。
 
 ## 同一块 eMMC 上装 Windows 和 Armbian {#windows-and-armbian-on-one-emmc}
@@ -170,7 +170,7 @@ Maskrom Studio 把 "Armbian next to Windows" 标为尚未在真板上测试，�
 "Windows and Armbian on one eMMC" 列为默认关闭。
 :::
 
-不要再在板子上插一张写了同一个 Armbian 镜像的 microSD 卡：两者的文件系统 UUID 相同。出处：
+不要再在板子上插一张写了同一个 Armbian 镜像的 microSD 卡：两者的文件系统 UUID 相同。详见：
 [Windows and Armbian on one eMMC](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#windows-and-armbian-on-one-emmc)。
 
 ## Windows on Arm {#windows-on-arm}

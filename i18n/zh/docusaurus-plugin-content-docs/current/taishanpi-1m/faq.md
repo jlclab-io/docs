@@ -31,4 +31,4 @@ LCKFB 发布的工程是锁定的。"另存为"到自己的工程文件夹，再
 ## Armbian 支持某某功能吗？ {#does-armbian-support-feature-x}
 
 [设备树状态](./armbian.md#device-tree-status)列出了 Armbian 各内核启用了哪些功能、是否有驱动，
-这是静态分析，不是测试。公开 Armbian pull request 里的实机测试见[实机测试](./armbian.md#test-status)。
+这是静态分析，不是测试。报告给 Armbian 的硬件实测见[硬件实测](./armbian.md#test-status)。

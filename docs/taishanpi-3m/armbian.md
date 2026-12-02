@@ -13,11 +13,10 @@ November 2026.
 
 <ArmbianBoard slug="lckfb-taishanpi-3m" />
 
-## Tested on hardware (armbian/build#11324) {#what-works}
+## Tested on hardware {#what-works}
 
-From the support status in
-[armbian/build#11324](https://github.com/armbian/build/pull/11324),
-tested on one board with Debian trixie and GNOME:
+Tested on one board with Debian trixie and GNOME, when Armbian added the
+board:
 
 | | vendor 6.1 | edge 7.3 |
 |---|---|---|
@@ -37,9 +36,8 @@ Not tested: Ubuntu noble and resolute images, the two other screens, PCIe
 and SATA cards in the mini PCIe slot, the headset microphone, the NPU on
 vendor, and GNSS on the EC20.
 
-The edge results in the PR come from an image with the board files copied
-in by hand; a freshly built edge desktop image had not been flashed at the
-time.
+The edge results come from an image with the board files copied in by
+hand; a freshly built edge desktop image had not been flashed at the time.
 
 ## Device tree status in Armbian's kernels {#device-tree-status}
 
@@ -72,8 +70,7 @@ To choose the overlay yourself, set `SCREEN_AUTODETECT=no` in
 Plug the DSI ribbon cable only with the power off.
 
 The service does nothing when the board was booted through
-[UEFI firmware](./uefi.md), where the firmware supplies the device tree
-([armbian/build#11486](https://github.com/armbian/build/pull/11486)).
+[UEFI firmware](./uefi.md), where the firmware supplies the device tree.
 
 ## EC20 4G module
 
@@ -128,6 +125,5 @@ apps can use the ISP. GNOME images on vendor include GNOME Snapshot.
 
 Armbian also runs on the TaishanPi 3M through the
 [UEFI firmware](./uefi.md), either with its own U-Boot started from the
-firmware's boot menu, or through GRUB. Since
-[armbian/build#11486](https://github.com/armbian/build/pull/11486) the
-screen service and the edge audio profile work on both kinds of boot.
+firmware's boot menu, or through GRUB. The screen service and the edge
+audio profile work on both kinds of boot.

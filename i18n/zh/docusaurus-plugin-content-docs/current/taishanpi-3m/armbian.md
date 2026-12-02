@@ -12,10 +12,9 @@ import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
 
 <ArmbianBoard slug="lckfb-taishanpi-3m" />
 
-## 实机测试（armbian/build#11324） {#what-works}
+## 硬件实测 {#what-works}
 
-以下取自 [armbian/build#11324](https://github.com/armbian/build/pull/11324) 中的支持状态，
-在一块板上用 Debian trixie 和 GNOME 测试：
+Armbian 加入这块板时，在一块板上用 Debian trixie 和 GNOME 测试的结果：
 
 | | vendor 6.1 | edge 7.3 |
 |---|---|---|
@@ -34,7 +33,7 @@ import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
 未测试：Ubuntu noble 和 resolute 镜像、另外两款屏幕、Mini PCIe 插槽里的 PCIe 和 SATA 卡、
 耳机麦克风、vendor 下的 NPU，以及 EC20 的 GNSS。
 
-PR 里 edge 的结果来自手动拷入板级文件的镜像；当时还没烧录过全新构建的 edge 桌面镜像。
+edge 的结果来自手动拷入板级文件的镜像；当时还没烧录过全新构建的 edge 桌面镜像。
 
 ## Armbian 内核设备树状态 {#device-tree-status}
 
@@ -62,7 +61,7 @@ PR 里 edge 的结果来自手动拷入板级文件的镜像；当时还没烧�
 DSI 排线请在断电状态下插拔。
 
 通过 [UEFI 固件](./uefi.md)启动时（设备树由固件提供），这个服务什么都不做
-（[armbian/build#11486](https://github.com/armbian/build/pull/11486)）。
+。
 
 ## EC20 4G 模块 {#ec20-4g-module}
 
@@ -103,6 +102,4 @@ vendor 内核的镜像会安装 `camera-engine-rkaiq-rk3576`（Rockchip 的 3A �
 ## 配合 UEFI 固件 {#with-the-uefi-firmware}
 
 TaishanPi 3M 上的 Armbian 也可以通过 [UEFI 固件](./uefi.md)启动：既可以从固件的启动菜单启动
-Armbian 自己的 U-Boot，也可以通过 GRUB 启动。自
-[armbian/build#11486](https://github.com/armbian/build/pull/11486) 起，屏幕服务和 edge 的音频配置
-在这两种启动方式下都能正常工作。
+Armbian 自己的 U-Boot，也可以通过 GRUB 启动。屏幕服务和 edge 的音频配置在这两种启动方式下都能正常工作。

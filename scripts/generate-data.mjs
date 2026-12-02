@@ -205,12 +205,14 @@ async function sbcMainline() {
       features: order,
       names,
       branches,
+      coverage: b.coverage ?? null,
     };
   }
   if (Object.keys(boards).length !== Object.keys(SBC_BOARDS).length) {
     throw new Error('boards.json is missing a TaishanPi board');
   }
-  return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, levels: d.levels, boards};
+  const mainlineTag = Array.isArray(d.releases) ? d.releases[0]?.tag ?? null : null;
+  return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, mainlineTag, levels: d.levels, boards};
 }
 
 await mkdir(outDir, {recursive: true});

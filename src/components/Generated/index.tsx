@@ -318,8 +318,8 @@ export function ArmbianKernels({slug}: {slug: Slug}): ReactNode {
 }
 
 const LEVEL = {
-  en: {described: 'described', partial: 'partial', disabled: 'disabled', absent: 'absent'} as Record<string, string>,
-  zh: {described: '已描述', partial: '部分', disabled: '未启用', absent: '不存在'} as Record<string, string>,
+  en: {described: 'described', partial: 'partial', disabled: 'disabled', absent: 'absent', nc: 'not comparable'} as Record<string, string>,
+  zh: {described: '已描述', partial: '部分', disabled: '未启用', absent: '不存在', nc: '无法比较'} as Record<string, string>,
 };
 
 const LEVEL_MEANING_ZH: Record<string, string> = {
@@ -329,29 +329,90 @@ const LEVEL_MEANING_ZH: Record<string, string> = {
   absent: '这个内核版本里没有这个节点',
 };
 
-const PROBLEM = {
-  en: {nodriver: 'no driver', missing: 'missing node', nomatch: 'no matching driver'} as Record<string, string>,
-  zh: {nodriver: '无驱动', missing: '缺少节点', nomatch: '没有匹配的驱动'} as Record<string, string>,
+const NC_MEANING = {
+  en: "vendor kernel only: mainline has the feature's node and the vendor tree has nothing at that place",
+  zh: '仅 vendor 内核：主线有这项功能的节点，而 vendor 设备树在相应位置什么都没有',
 };
+
+type Problem = {kind: string; node?: string; compatible?: string; path?: string};
+
+// One sentence per problem, in the reader's language. Vendor trees are
+// written differently from mainline, so their wording is softer.
+function problemText(p: Problem, vendor: boolean, lang: Lang): string {
+  const node = p.node ?? '';
+  const where = p.path ?? (node.startsWith('/') ? node : '');
+  if (lang === 'zh') {
+    switch (p.kind) {
+      case 'missing':
+        return vendor
+          ? `${node}：vendor 设备树里没有这个节点；vendor 内核可能以别的方式描述这部分硬件${where ? `（主线位于 ${where}）` : ''}`
+          : `${node}：这个分支的设备树里没有这个节点${where ? `（主线位于 ${where}）` : ''}`;
+      case 'nomatch':
+        return vendor ? `vendor 设备树里没有与主线 ${node} 相当的节点` : `设备树里没有与 ${node} 匹配的节点`;
+      case 'nodriver':
+        return vendor
+          ? `${node}：vendor 内核里没有驱动认领 ${p.compatible ?? ''}；vendor 内核可能通过别的节点驱动这部分硬件`
+          : `${node}：这个内核里没有驱动认领 ${p.compatible ?? ''}`;
+      case 'disabled':
+        return `${node}：这个分支的设备树里未启用${where ? `（${where}）` : ''}`;
+      default:
+        return `${node}：${p.kind}`;
+    }
+  }
+  switch (p.kind) {
+    case 'missing':
+      return vendor
+        ? `${node}: the vendor tree has no such node; the vendor kernel may describe this hardware another way${where ? ` (mainline has it at ${where})` : ''}`
+        : `${node}: this branch's device tree has no such node${where ? ` (mainline has it at ${where})` : ''}`;
+    case 'nomatch':
+      return vendor ? `the vendor tree has nothing like mainline's ${node}` : `no node in this device tree matches ${node}`;
+    case 'nodriver':
+      return vendor
+        ? `${node}: no driver in the vendor kernel claims ${p.compatible ?? ''}; the vendor kernel may drive this hardware through another node`
+        : `${node}: no driver in this kernel claims ${p.compatible ?? ''}`;
+    case 'disabled':
+      return `${node}: disabled in this branch's device tree${where ? ` (${where})` : ''}`;
+    default:
+      return `${node}: ${p.kind}`;
+  }
+}
 
 const DT = {
   en: {
     feature: 'Feature',
     kernel: 'Kernel',
-    legend: 'Levels',
-    notes: 'Notes',
     page: 'SBC Mainline',
     from: 'Generated from',
     on: ' on ',
+    why: 'Why partial or not comparable',
+    whyText: [
+      'Partial on current or edge, the mainline-based kernels, is a real gap: a node the feature needs is left out or disabled in the device tree, or no driver claims it.',
+      'On the vendor kernel it only means the mainline description does not fit. Vendor device trees are written differently, so the hardware may well work there.',
+      "Not comparable: mainline has the feature's node and the vendor tree has nothing at that place. The note below names the node and where mainline has it, so it can be looked for.",
+      "The analysis checks device tree nodes and drivers only; Armbian's patches to driver code are not seen.",
+    ],
+    coverage: 'Compared with mainline',
+    notYet: (tag: string, list: string) => `Mainline ${tag} does not yet cover everything Armbian describes. Missing in mainline: ${list}.`,
+    covered: (tag: string) => `Mainline ${tag} describes everything Armbian describes for this board.`,
+    onlyIn: (br: string) => `only in ${br}`,
   },
   zh: {
     feature: '功能',
     kernel: '内核',
-    legend: '状态说明',
-    notes: '注',
     page: 'SBC Mainline',
     from: '自动生成自',
     on: '，生成于 ',
+    why: '为什么是 partial 或无法比较',
+    whyText: [
+      '在 current 或 edge 这类基于主线的内核上，"部分"是真实的缺口：设备树缺少或禁用了这项功能需要的某个节点，或者没有驱动认领它。',
+      '在 vendor 内核上，它只说明主线的描述方式套不上。vendor 设备树的写法不同，硬件在那里很可能是能用的。',
+      '"无法比较"：主线有这项功能的节点，而 vendor 设备树在相应位置什么都没有。下面的说明列出节点名和它在主线中的路径，方便查找。',
+      '这项分析只检查设备树节点和驱动，看不到 Armbian 对驱动代码的补丁。',
+    ],
+    coverage: '与主线对比',
+    notYet: (tag: string, list: string) => `主线 ${tag} 还没有覆盖 Armbian 描述的全部功能。主线缺少：${list}。`,
+    covered: (tag: string) => `主线 ${tag} 描述了 Armbian 为这块板描述的全部功能。`,
+    onlyIn: (br: string) => `仅 ${br} 有`,
   },
 };
 
@@ -365,29 +426,43 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
     page: string;
     features: string[];
     names: Record<string, {en: string; zh: string}>;
-    branches: Record<string, {kernel: string; features: Record<string, string>; problems: Record<string, {kind: string; node?: string; compatible?: string; path?: string}[]>}>;
+    branches: Record<string, {kernel: string; features: Record<string, string>; problems: Record<string, Problem[]>}>;
+    coverage: {state: string; missing?: {feature: string; branches: string[]}[]} | null;
   };
   const order = ['vendor', 'current', 'edge'].filter((x) => b.branches[x]);
-  const notes: string[] = [];
-  const noteFor = (branch: string, f: string): number | null => {
-    const list = b.branches[branch].problems?.[f];
-    if (!list || list.length === 0) return null;
-    const text =
-      `${branch}, ${b.names[f]?.[lang] ?? f}: ` +
-      list
-        .map((p) => `${PROBLEM[lang][p.kind] ?? p.kind} ${p.node ?? ''}${p.compatible ? ` (${p.compatible})` : ''}`.trim())
-        .join('; ');
-    notes.push(text);
-    return notes.length;
+  const name = (f: string) => b.names[f]?.[lang] ?? f;
+  const notes: {id: string; title: string; items: string[]}[] = [];
+  const cell = (br: string, f: string) => {
+    const level = b.branches[br].features[f];
+    const probs = b.branches[br].problems?.[f] ?? [];
+    const vendor = br === 'vendor';
+    if (!level) return {label: '', cls: undefined as string | undefined, id: null as string | null};
+    let label = LEVEL[lang][level] ?? level;
+    let cls = styles[`lv_${level}`];
+    let id: string | null = null;
+    if (probs.length) {
+      id = `dt-${slug}-${br}-${f}`;
+      notes.push({id, title: `${br} · ${name(f)}`, items: probs.map((p) => problemText(p, vendor, lang))});
+      if (vendor && probs.every((p) => p.kind === 'missing' || p.kind === 'nomatch')) {
+        label = LEVEL[lang].nc;
+        cls = styles.lv_nc;
+      }
+    }
+    return {label, cls, id};
   };
-  const rows = b.features.map((f) => ({
-    f,
-    cells: order.map((br) => {
-      const level = b.branches[br].features[f];
-      const n = level ? noteFor(br, f) : null;
-      return {level, n};
-    }),
-  }));
+  const rows = b.features.map((f) => ({f, cells: order.map((br) => cell(br, f))}));
+  const tag = (sbc as {mainlineTag?: string}).mainlineTag ?? 'mainline';
+  let summary: string | null = null;
+  if (b.coverage) {
+    if (b.coverage.state === 'missing' && b.coverage.missing?.length) {
+      summary = t.notYet(
+        tag,
+        b.coverage.missing.map((m) => `${name(m.feature)} (${t.onlyIn(m.branches.join(', '))})`).join(lang === 'zh' ? '，' : ', '),
+      );
+    } else if (b.coverage.state !== 'missing') {
+      summary = t.covered(tag);
+    }
+  }
   return (
     <>
       <table>
@@ -402,11 +477,10 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
         <tbody>
           {rows.map((r) => (
             <tr key={r.f}>
-              <td>{b.names[r.f]?.[lang] ?? r.f}</td>
+              <td>{name(r.f)}</td>
               {r.cells.map((c, i) => (
-                <td key={order[i]} className={c.level ? styles[`lv_${c.level}`] : undefined}>
-                  {c.level ? LEVEL[lang][c.level] ?? c.level : ''}
-                  {c.n ? <sup>{c.n}</sup> : null}
+                <td key={order[i]} className={c.cls}>
+                  {c.id ? <a href={`#${c.id}`}>{c.label}</a> : c.label}
                 </td>
               ))}
             </tr>
@@ -421,13 +495,6 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
           </tr>
         </tbody>
       </table>
-      {notes.length > 0 && (
-        <ol className={styles.notes}>
-          {notes.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
-        </ol>
-      )}
       <dl className={styles.legend}>
         {Object.entries(sbc.levels as Record<string, string>).map(([k, v]) => (
           <div key={k}>
@@ -435,7 +502,29 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
             <dd>{lang === 'zh' ? LEVEL_MEANING_ZH[k] ?? v : v}</dd>
           </div>
         ))}
+        <div>
+          <dt>{LEVEL[lang].nc}</dt>
+          <dd>{NC_MEANING[lang]}</dd>
+        </div>
       </dl>
+      {summary && (
+        <p>
+          <strong>{t.coverage}:</strong> {summary}
+        </p>
+      )}
+      <h3>{t.why}</h3>
+      {t.whyText.map((x) => (
+        <p key={x}>{x}</p>
+      ))}
+      {notes.length > 0 && (
+        <ul className={styles.reasons}>
+          {notes.map((n) => (
+            <li key={n.id} id={n.id}>
+              <strong>{n.title}:</strong> {n.items.join(lang === 'zh' ? '；' : '; ')}
+            </li>
+          ))}
+        </ul>
+      )}
       <p className={styles.note}>
         {t.from} <a href={b.page}>{t.page}</a>
         {t.on}

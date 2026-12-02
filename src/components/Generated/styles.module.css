@@ -63,3 +63,16 @@
 [data-theme='dark'] .lv_partial {
   color: var(--ifm-color-warning-lightest);
 }
+
+.lv_nc {
+  color: var(--ifm-color-emphasis-700);
+  font-style: italic;
+}
+
+.reasons {
+  font-size: 0.9rem;
+}
+
+.reasons li {
+  scroll-margin-top: 5rem;
+}

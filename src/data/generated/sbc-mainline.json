@@ -3,6 +3,7 @@
     "https://sbc-mainline.gahingwoo.com/data/boards.json"
   ],
   "upstreamGenerated": "2026-12-02T06:12:41+00:00",
+  "mainlineTag": "v7.3",
   "levels": {
     "described": "every node the feature needs is enabled and claimed by an in-tree driver",
     "partial": "the feature's own node is enabled, but a node it needs is disabled or has no driver",
@@ -234,6 +235,34 @@
           },
           "problems": {}
         }
+      },
+      "coverage": {
+        "state": "missing",
+        "branches": [
+          "current",
+          "edge",
+          "vendor"
+        ],
+        "missing": [
+          {
+            "feature": "ethernet",
+            "branches": [
+              "vendor"
+            ]
+          },
+          {
+            "feature": "rng",
+            "branches": [
+              "vendor"
+            ]
+          },
+          {
+            "feature": "sata",
+            "branches": [
+              "vendor"
+            ]
+          }
+        ]
       }
     },
     "lckfb-taishanpi-3m": {
@@ -448,8 +477,37 @@
           },
           "problems": {}
         }
+      },
+      "coverage": {
+        "state": "missing",
+        "branches": [
+          "edge",
+          "vendor"
+        ],
+        "missing": [
+          {
+            "feature": "dp",
+            "branches": [
+              "edge",
+              "vendor"
+            ]
+          },
+          {
+            "feature": "gpu",
+            "branches": [
+              "edge",
+              "vendor"
+            ]
+          },
+          {
+            "feature": "npu",
+            "branches": [
+              "edge"
+            ]
+          }
+        ]
       }
     }
   },
-  "generatedAt": "2026-12-02T06:40:45.194Z"
+  "generatedAt": "2026-12-02T06:54:49.175Z"
 }

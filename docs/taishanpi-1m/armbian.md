@@ -23,15 +23,14 @@ in-tree driver. It is not a hardware test.
 
 ## Tested on hardware {#test-status}
 
-Hardware tests reported in public Armbian pull requests:
+Hardware tests reported publicly to Armbian:
 
 | Test | vendor | current | edge |
 |---|---|---|---|
-| Image builds and the system starts | yes ([#6767](https://github.com/armbian/build/pull/6767), [#11066](https://github.com/armbian/build/pull/11066)) | yes ([#8428](https://github.com/armbian/build/pull/8428)) | yes ([#8428](https://github.com/armbian/build/pull/8428)) |
+| Image builds and the system starts | yes | yes | yes |
 
-#11066 set the NPU supply (RK809 BUCK4) to 900 mV in U-Boot, because the
-vendor kernel panicked when it powered the NPU with the supply left at
-0.5 V; the board booted after that change.
+Armbian's U-Boot raises the NPU supply (RK809 BUCK4) to 900 mV. Left at
+0.5 V, the vendor kernel panicked when it powered the NPU.
 
 Tested a feature? Report the result on the
 [Armbian forum](https://forum.armbian.com/) or in an

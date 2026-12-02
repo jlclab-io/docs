@@ -19,16 +19,15 @@ import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
 
 <DeviceTreeStatus slug="lckfb-taishanpi" />
 
-## 实机测试 {#test-status}
+## 硬件实测 {#test-status}
 
-公开的 Armbian pull request 中报告过的实机测试：
+公开报告给 Armbian 的硬件实测：
 
 | 测试 | vendor | current | edge |
 |---|---|---|---|
-| 镜像能构建并启动 | 是（[#6767](https://github.com/armbian/build/pull/6767)、[#11066](https://github.com/armbian/build/pull/11066)） | 是（[#8428](https://github.com/armbian/build/pull/8428)） | 是（[#8428](https://github.com/armbian/build/pull/8428)） |
+| 镜像能构建并启动 | 是 | 是 | 是 |
 
-#11066 在 U-Boot 里把 NPU 供电（RK809 BUCK4）设为 900 mV：之前这路电压停在 0.5 V，
-vendor 内核给 NPU 上电时会崩溃；改完后板子能正常启动。
+Armbian 的 U-Boot 把 NPU 供电（RK809 BUCK4）提高到 900 mV。停在 0.5 V 时，vendor 内核给 NPU 上电会崩溃。
 
 测过某项功能？欢迎把结果发到 [Armbian 论坛](https://forum.armbian.com/)，或在
 [本站提 issue](https://github.com/jlclab-io/docs/issues/new/choose)。

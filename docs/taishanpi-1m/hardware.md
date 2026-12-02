@@ -123,8 +123,7 @@ a power module and an audio module.
 
 ## Serial console
 
-The debug UART runs at 1500000 baud, 8N1 (Armbian's device tree sets
-`serial2:1500000n8`).
+The debug UART runs at 1500000 baud, 8N1.
 
 TODO(source needed): pin order of the debug UART connector.
 
