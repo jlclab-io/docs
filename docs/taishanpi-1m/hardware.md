@@ -10,21 +10,10 @@ Hardware details of the JLCLab TaishanPi 1M.
 
 ## Interface locations
 
-TODO(source needed): an interface location diagram without Chinese
-silkscreen in the picture, or permission to use LCKFB's English annotated
-diagram.
+TODO(source needed): an interface location diagram with English labels.
 
-From LCKFB's English board diagram:
-
-- **Top side:** USB-C 5 V power, the 5 to 18 V input connector,
-  speaker and microphone connectors, micro HDMI, debug UART, USB 2.0,
-  MaskROM pads, eDP connector, 2.4 GHz antenna connector, Wi-Fi and
-  Bluetooth module, 3.3 V power LED, LPDDR4/4X, RK3566, RGB LED, and three
-  buttons (power, reset, recovery).
-- **Bottom side:** MIPI DSI connector, touch panel connector, microSD
-  slot, RK809-5 PMIC, eMMC, MIPI CSI connector, external debug pads and
-  the 39-pin expansion connector.
-- The 40-pin header runs along one long edge.
+What the sources state in text: the MaskROM contact points are near the
+micro HDMI port.
 
 ## Dimensions
 

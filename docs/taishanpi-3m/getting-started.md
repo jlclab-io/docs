@@ -1,104 +1,134 @@
 ---
 title: Getting started with the TaishanPi 3M
 sidebar_label: Getting started
-description: Write Armbian to a microSD card, boot the JLCLab TaishanPi 3M and log in.
+description: Boot Armbian on the JLCLab TaishanPi 3M, from a microSD card through the UEFI firmware or from the eMMC.
 ---
 
 # Getting started with the TaishanPi 3M
 
 This page takes a new JLCLab TaishanPi 3M to a running Armbian system.
 
+## How the board boots
+
+The TaishanPi 3M's BootROM boots from the eMMC, then USB. It never boots
+from the microSD card. A card starts only through a boot loader on the
+eMMC that loads it from the card
+([Maskrom Studio design notes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/design.md#armbian-or-the-firmware-onto-an-sd-card-or-usb-drive)).
+
+:::danger Do not erase the eMMC boot loader
+Erasing the eMMC does not make the board fall through to the microSD card.
+With no boot loader on the eMMC the board does not boot at all, and only
+[MaskROM mode](./hardware.md#boot-modes-and-recovery) brings it back.
+:::
+
+There are two ways to run Armbian:
+
+- [Armbian on a microSD card](#armbian-on-a-microsd-card), started by the
+  community UEFI firmware on the eMMC. The eMMC keeps the firmware.
+- [Armbian on the eMMC](#armbian-on-the-emmc), written over USB with
+  Maskrom Studio.
+
+Both replace LCKFB's preinstalled system on the eMMC. LCKFB's images can be
+downloaded again from their
+[download center](https://wiki.lckfb.com/en/tspi-3-rk3576/download-center.html).
+
 ## What you need
 
 - The board and its antenna.
-- A USB-C power supply, 5 V. LCKFB sells a 5 V / 3 A adapter for this
-  board ([accessories](./accessories.md#power-and-cooling)). Use the USB-C
-  port marked PWR, not the one marked OTG+DP.
-- A microSD card and a card reader.
-- A screen: HDMI, or one of the official MIPI DSI screens.
-- A USB keyboard, or an Ethernet cable to log in over SSH.
+- A 5 V USB-C power supply. LCKFB sells a 5 V / 3 A adapter for this board
+  ([accessories](./accessories.md#power-and-cooling)). Use the USB-C port
+  marked PWR.
+- A USB-C cable from the port marked OTG+DP to a computer, for writing the
+  eMMC.
+- A screen (HDMI, or an official MIPI DSI screen) and a USB keyboard.
+- For the first way: a microSD card and a card reader.
 - Optional: a 3.3 V USB-serial adapter for the
   [serial console](./hardware.md#serial-console) (1500000 baud, 8N1).
-
-## Before you start
-
-:::warning The eMMC boots first
-The board comes with a system on its eMMC, and the RK3576 tries the eMMC
-before the microSD card. LCKFB's wiki says the board boots from the card
-only when the eMMC holds no valid boot image, and erases the eMMC first
-(RKDevTool, loader mode, Advanced, Erase All).
-
-The [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md)
-board notes report that their TaishanPi 3M never booted from a microSD card
-alone. If your card does not boot after erasing the eMMC, write Armbian to
-the eMMC instead ([below](#option-write-armbian-to-the-emmc-over-usb)).
-:::
-
-Erasing the eMMC deletes the preinstalled system. LCKFB's images can be
-downloaded again from their
-[download center](https://wiki.lckfb.com/en/tspi-3-rk3576/download-center.html).
 
 ## Get the image
 
 Download Armbian for the board from
 [armbian.com/lckfb-taishanpi-3m](https://www.armbian.com/lckfb-taishanpi-3m/).
-Armbian still uses the board ID `lckfb-taishanpi-3m`.
-
-There are two kernel branches ([details](./armbian.md)):
+Armbian still uses the board ID `lckfb-taishanpi-3m`. There are two kernel
+branches ([details](./armbian.md)):
 
 - **vendor**: Rockchip's 6.1 kernel. The MIPI camera works only here.
-- **edge**: a mainline kernel (7.3 when Armbian added the board).
-  DisplayPort reaches 2560 x 1440 at 60 Hz with the DSI screen in use.
+- **edge**: a mainline kernel. DisplayPort reaches 2560 x 1440 at 60 Hz
+  with the DSI screen in use.
 
-## Write the image to a microSD card
+## Armbian on a microSD card
 
-1. Install [balenaEtcher](https://etcher.balena.io/), or use any other
-   image writer.
-2. Choose the downloaded image file.
-3. Choose the microSD card and write.
+The [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI firmware
+on the eMMC starts Armbian from the card through its boot menu entry
+**Armbian (U-Boot)**. Armbian then runs with its own U-Boot, kernel and
+device tree. The project reports this path tested on one board.
 
-## First boot
+1. **Write the firmware to the eMMC.** Put the board in
+   [MaskROM mode](./hardware.md#boot-modes-and-recovery), open
+   [flash.gahingwoo.com](https://flash.gahingwoo.com/) in Chrome or Edge,
+   and write "UEFI firmware, whole image" for the TaishanPi 3M. On Windows,
+   first install the WinUSB driver for USB ID `2207:350e` with
+   [Zadig](https://zadig.akeo.ie/). Details and other tools:
+   [UEFI firmware](./uefi.md#install-the-firmware).
+2. **Write Armbian to the card** with
+   [balenaEtcher](https://etcher.balena.io/) or any other image writer.
+3. **Put the card in before powering on.** The firmware looks for
+   Armbian's U-Boot once per boot.
+4. **Start Armbian.** During the boot countdown press Esc or F2 (two
+   fingers on the touch screen), open **Boot Manager** and choose
+   **Armbian (U-Boot)**. The board restarts into Armbian.
 
-1. Put the card in the microSD slot on the bottom of the board. The slot
-   holds a SIM card as well; the microSD card goes in the top position.
-2. Connect the screen, keyboard and Ethernet, then the power supply. The
-   board starts as soon as it has power.
-3. On the first start Armbian asks for a root password, a user account and
-   the time zone.
+This starts Armbian once; the next boot is the firmware again. To start
+Armbian at every boot, open **Boot Settings** in the firmware setup and set
+**Default System** to Armbian (U-Boot)
+([choosing the system at boot](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/choose-system.md)).
 
-If an official MIPI DSI screen is connected, Armbian detects it on the
-first boot, enables its overlay and reboots once. This is expected. See
-[screen detection](./armbian.md#screen-detection).
+:::warning Keep the firmware safe
+In this Armbian, do not run `armbian-install` or the boot loader update in
+`armbian-config`. They can write Armbian's U-Boot over the firmware on the
+eMMC.
+:::
 
-## Option: write Armbian to the eMMC over USB
+With an official DSI screen attached, Armbian enables the screen's overlay
+on the first boot and restarts. That restart lands in the firmware: choose
+Armbian (U-Boot) again. The DSI screen on this path has not been tested by
+the firmware project.
+
+## Armbian on the eMMC
 
 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) is a
 desktop app (Windows, macOS, Linux) that writes an Armbian image to the
-TaishanPi 3M's eMMC over USB in MaskROM mode, without a microSD card. It
-checks the image against Armbian's SHA-256 sum and signature.
+eMMC over USB in MaskROM mode. It checks the image against Armbian's
+SHA-256 sum and signature.
 
 :::caution
-Maskrom Studio's own status table lists "Armbian onto the eMMC, an SD
-card or a USB drive" as **CI only**: it has run in CI against a simulated
-board, not on a real one.
+Maskrom Studio's status table lists "Armbian onto the eMMC, an SD card or
+a USB drive" as **CI only**: it has run in CI against a simulated board,
+not on a real one.
 :::
 
 1. Install Maskrom Studio from its
    [releases page](https://github.com/gahingwoo/maskrom-studio/releases)
    ([install notes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md)).
    On Windows, install the WinUSB driver for USB ID `2207:350e` once with
-   [Zadig](https://zadig.akeo.ie/). On Linux, the `.deb` and `.rpm`
-   packages add the udev rule for you.
+   Zadig. On Linux, the `.deb` and `.rpm` packages add the udev rule.
 2. Put the board in [MaskROM mode](./hardware.md#boot-modes-and-recovery)
    with the OTG+DP port connected to the computer.
-3. In the app, choose the TaishanPi 3M and the Armbian task, then pick
-   how Armbian starts:
+3. In the app, choose the TaishanPi 3M and the Armbian task, then pick how
+   Armbian starts:
    - **Armbian's own U-Boot replaces the firmware**: a plain Armbian
      install. Everything on the eMMC is replaced.
-   - **Keep the UEFI firmware**: Armbian next to the
+   - **Keep the UEFI firmware**: Armbian on the eMMC behind the
      [UEFI firmware](./uefi.md#armbian-with-the-uefi-firmware-kept).
 
 Full steps: [Maskrom Studio, using the app](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#back-to-linux-or-the-factory-system).
+
+## First boot
+
+On the first start Armbian asks for a root password, a user account and
+the time zone. With an official DSI screen attached, it also enables the
+screen's overlay and reboots once
+([screen detection](./armbian.md#screen-detection)).
 
 ## Next
 

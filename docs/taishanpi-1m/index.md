@@ -14,8 +14,7 @@ LCSC part numbers for each RAM and storage variant are on
 The JLCLab TaishanPi 1M is a 70 x 45 mm board built around the Rockchip
 RK3566, with micro HDMI, eDP and MIPI DSI outputs, a MIPI CSI camera
 connector, a 40-pin header and a 39-pin expansion connector on the bottom.
-LCKFB's English pages call it the "LCSC Taishan-RK3566-Linux Dev Board";
-it was first sold as the Taishan Pi.
+LCKFB's English pages call it the "LCSC Taishan-RK3566-Linux Dev Board".
 
 <img className="board-photo" src={require('@site/static/img/boards/taishanpi-1m.webp').default} alt="TaishanPi 1M board" />
 
@@ -31,14 +30,9 @@ it was first sold as the Taishan Pi.
 | Camera ISP | 8 MP with HDR |
 | RAM | LPDDR4/4X, 1, 2, 4 or 8 GB |
 | Storage | eMMC 8, 16, 32, 64 or 128 GB, or none; microSD up to 512 GB |
-| Power | USB-C, 5 V 3 A; or a GH1.25 connector, see the note below |
+| Power | USB-C, 5 V 3 A |
 | PMIC | Rockchip RK809-5 |
 | Board size | 70.0 x 45.0 mm |
-
-:::note Power input on the GH1.25 connector
-LCKFB's sources disagree: the English product page says 12 V 2 A, the
-Chinese product brief and the board diagram say 5 to 18 V, 2 A.
-:::
 
 ## Interfaces
 

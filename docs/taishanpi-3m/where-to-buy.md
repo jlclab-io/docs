@@ -11,9 +11,6 @@ description: Shops and LCSC part numbers for the JLCLab TaishanPi 3M and its acc
 TODO(source needed): the LCSC (lcsc.com) part number and product page of
 the JLCLab TaishanPi 3M. No listing was found on lcsc.com.
 
-LCKFB's page for the 2026-02-09 production batch links this product page:
-[lckfb.com: lckfb-tspi3m-rk3576-4g-64g](https://lckfb.com/project/detail/lckfb-tspi3m-rk3576-4g-64g?param=baseInfo).
-
 ## Accessories
 
 | Item | LCSC part |

@@ -11,32 +11,14 @@ Hardware details of the JLCLab TaishanPi 3M.
 ## Interface locations
 
 TODO(source needed): an interface location diagram with English labels.
-The published diagram has Chinese labels only.
 
-From LCKFB's annotated board photos:
+What the sources state in text:
 
-**Top side**
-
-- One short edge: RJ45 Ethernet, a stack of two USB 2.0 ports, and a stack
-  of one USB 2.0 and one USB 3.0 port.
-- One long edge: the 40-pin header.
-- The other long edge, from the corner: USB-C power (PWR), USB-C OTG+DP,
-  HDMI, the debug UART header, the MIPI CSI1 connector and the RTC battery
-  connector.
-- Near the audio jack: the 3.5 mm jack, the onboard microphone, the REC
-  button, the RK806S-5 PMIC and two LEDs.
-- Also on top: the Wi-Fi antenna connector, the fan connector (marked
-  FAN) and the USB hub chip.
-
-**Bottom side**
-
-- MIPI DSI screen connector, MIPI CSI2 and CSI3 connectors.
-- Mini PCIe slot.
-- Combined microSD and SIM card holder.
-- Touch panel (TP) connector.
-- PWRON pads.
-
-The two MaskROM pads (`MSK`) are directly under the `RK3576` silkscreen.
+- Power goes into the USB-C port marked PWR. The other USB-C port, marked
+  OTG+DP, is for flashing and DisplayPort.
+- The combined microSD and SIM holder is on the bottom of the board: the
+  microSD card goes in the upper position, the SIM card in the lower one.
+- The two MaskROM pads (`MSK`) are directly under the `RK3576` silkscreen.
 
 ## Dimensions
 
@@ -76,10 +58,6 @@ the default use listed by LCKFB, with the pin mux option in brackets.
 The header signals are 3.3 V. Do not connect 5 V signals to the GPIO pins.
 :::
 
-LCKFB's product page lists CAN among the header functions, but the
-pinout sheet above shows no CAN pins. TODO(source needed): which pins carry
-CAN.
-
 ## Schematic and PCB
 
 LCKFB publishes the schematic and PCB as an open-source project on OSHWHub:
@@ -87,18 +65,15 @@ LCKFB publishes the schematic and PCB as an open-source project on OSHWHub:
 
 ## Serial console
 
-The debug UART runs at 1500000 baud, 8N1. It is the three-pin header next
-to the HDMI port, marked `G R T` on the silkscreen. Use a 3.3 V USB-serial
-adapter.
+The debug UART runs at 1500000 baud, 8N1. Use a 3.3 V USB-serial adapter.
 
-TODO(source needed): confirm from the schematic whether `R` and `T` are the
-board's RX and TX (connect them crossed to the adapter's TX and RX).
+TODO(source needed): location and pin order of the debug UART header.
 
 ## Boot modes and recovery
 
-The RK3576 BootROM tries the eMMC before the microSD card. See
-[Getting started](./getting-started.md#before-you-start) for what this
-means for booting Armbian from a card.
+The TaishanPi 3M's BootROM boots from the eMMC, then USB. It never boots
+from the microSD card: a card starts only through a boot loader on the
+eMMC that loads it ([Getting started](./getting-started.md)).
 
 Two USB download modes are available, both over the USB-C port marked
 OTG+DP:

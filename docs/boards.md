@@ -15,9 +15,9 @@ names such as `LCKFB-TSPI-...` and in the Armbian board IDs.
 | SoC | Rockchip RK3566 | Rockchip RK3576 | Rockchip RK3588 |
 | CPU | 4x Cortex-A55, up to 1.8 GHz | 4x Cortex-A72 + 4x Cortex-A53, up to 2.2 GHz | 4x Cortex-A76 + 4x Cortex-A55, up to 2.4 GHz |
 | NPU | 1 TOPS | 6 TOPS | 6 TOPS |
-| RAM options | 1, 2, 4, 8 GB LPDDR4/4X | 2, 4, 8, 16 GB LPDDR5 | 8, 16, 32 GB LPDDR5 |
+| RAM options | 1, 2, 4, 8 GB LPDDR4/4X | 2, 4, 8, 16 GB LPDDR5 | 8 GB LPDDR5 |
 | Board size | 70 x 45 mm | 85 x 57 mm | 120 x 85 mm |
-| Power input | USB-C 5 V | USB-C 5 V | DC jack 12 V |
+| Power input | USB-C 5 V 3 A | USB-C 5 V 3 A | DC jack 12 V, at least 3 A |
 | Armbian board ID | `lckfb-taishanpi` | `lckfb-taishanpi-3m` | none yet |
 | Armbian kernels | vendor, current, edge | vendor, edge | coming soon |
 | UEFI firmware | no | [yes](./taishanpi-3m/uefi.md) | no |

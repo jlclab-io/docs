@@ -55,6 +55,7 @@ Abbreviations used below:
 | MS-README | https://github.com/gahingwoo/maskrom-studio README (status table) |
 | MS-USE | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md |
 | MS-INSTALL | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md |
+| MS-DESIGN | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/design.md , section "Armbian or the firmware onto an SD card or USB drive" |
 | MS-CHANGELOG | https://github.com/gahingwoo/maskrom-studio/blob/main/CHANGELOG.md (0.2.4, 0.2.5) |
 | WOA | https://github.com/gahingwoo/woa-rk3576 README and docs/pin40.md |
 | WDDM | https://github.com/gahingwoo/wddm-mali-g52 README |
@@ -81,7 +82,8 @@ Abbreviations used below:
 | Fact | Source |
 |---|---|
 | Sold as "LCSC-TaishanPi-3M" | W3-BOM |
-| SoC 8 nm, CPU 4x A72 + 4x A53 up to 2.2 GHz, GPU Mali-G52 MC3 and APIs, NPU 6 TOPS, video decode, 16 MP ISP, LPDDR5 2/4/8/16 GB, eMMC 32/64/128 GB, USB-C power 5 V up to 4 A power only, HDMI 4K120, DSI 2560x1600@60, DP 4K120 on OTG+DP, 3x CSI 4-lane, USB 3.0 x1, USB 2.0 x3, USB-C OTG for flashing and DP, Gigabit, Wi-Fi 2.4/5 GHz + BT 5.2, mini PCIe uses, TF+SIM holder, 40-pin functions incl. CAN, onboard mic + 3.5 mm jack, debug UART, RESET/REC buttons, PWRON/MaskROM pads, LEDs, RTC connector, 5 V fan connector, 10-layer PCB, 85.0 x 57.0 mm, box contents (board, 2.4G antenna) | W3-POSTER |
+| SoC 8 nm, CPU 4x A72 + 4x A53 up to 2.2 GHz, GPU Mali-G52 MC3 and APIs, NPU 6 TOPS, video decode, 16 MP ISP, LPDDR5 2/4/8/16 GB, HDMI 4K120, DSI 2560x1600@60, DP 4K120 on OTG+DP, 3x CSI 4-lane, USB 3.0 x1, USB 2.0 x3, USB-C OTG for flashing and DP, Gigabit, Wi-Fi and Bluetooth, mini PCIe uses, TF+SIM holder, 40-pin functions, onboard mic + 3.5 mm jack, debug UART, RESET/REC buttons, PWRON/MaskROM pads, LEDs, RTC connector, 5 V fan connector, 10-layer PCB, 85.0 x 57.0 mm, box contents (board, 2.4G antenna) | W3-POSTER |
+| Power: USB-C port marked PWR, 5 V 3 A official adapter | W3-PSU |
 | AP6256 module, RK806S-5 PMIC | W3-BOM, W3-POSTER (annotation) |
 | ES8388 codec | W3-POSTER (annotation), A-11324 |
 | Community project list | E-README ("Related projects"), WF |
@@ -91,16 +93,15 @@ Abbreviations used below:
 
 | Fact | Source |
 |---|---|
-| Connector positions, top and bottom | W3-POSTER (annotated photos) |
+| PWR and OTG+DP ports, OTG+DP for flashing and DP | W3-PSU, W3-POSTER (spec table text), E-FLASH |
+| microSD/SIM holder on the bottom, microSD upper, SIM lower | W3-TF |
 | MSK pads under the RK3576 silkscreen | E-TSPI3M, E-FLASH |
 | 85.0 x 57.0 mm | W3-POSTER |
 | 40-pin table | W3-PIN; cross-checked against WOA docs/pin40.md (UART4, I2C7, I2C8, SPI1, pins 37/40 GPIO2_A6/A7) |
 | Header signals 3.3 V | WOA docs/pin40.md |
-| CAN listed as a header function | W3-POSTER |
 | Schematic link | W3-OSHW |
 | Debug UART 1500000 8N1 | E-TSPI3M, E-README |
-| Debug header marked `G R T` next to HDMI | W3-POSTER annotation ("串口调试"); silkscreen visible in the W-SERIES photo |
-| eMMC tried before the microSD card | W3-TF |
+| BootROM boots eMMC, then USB, never microSD | MS-DESIGN |
 | Loader mode sequence, REC held too long gives MaskROM, OTG Type-C port | W3-FLASH |
 | MaskROM via MSK pads and OTG+DP, F4 in UEFI, USB ID 2207:350e, MaskROM cannot be overwritten | E-FLASH |
 | No power button | E-TSPI3M |
@@ -109,22 +110,22 @@ Abbreviations used below:
 
 | Fact | Source |
 |---|---|
-| Official 5 V / 3 A adapter, use the PWR port, not OTG | W3-PSU |
-| Serial console | E-TSPI3M |
-| eMMC first; erase eMMC with RKDevTool Erase All to boot from the card | W3-TF, W3-FLASH |
-| Board ships with a stock system on eMMC | E-TSPI3M ("This replaces LCKFB's stock system") |
-| edk2 board notes: never boots from SD alone | E-TSPI3M, E-FLASH |
+| BootROM never boots microSD; a card needs a boot loader on the eMMC | MS-DESIGN |
+| No boot loader on the eMMC means no boot; MaskROM recovers | MS-DESIGN, E-FLASH ("Recovery") |
+| Firmware whole image replaces the stock system | E-TSPI3M, E-FLASH |
 | Download center | W3-DL |
+| Official 5 V / 3 A adapter, PWR port | W3-PSU |
+| Serial console | E-TSPI3M |
 | Armbian download page and board ID | A-DL, A-CSC3, A-11627 |
-| vendor 6.1 / edge 7.3, camera vendor only, DP 2560x1440 on edge | A-11324 |
-| Any image writer works | E-ARMBIAN ("with any image writer") |
-| microSD on top, SIM below, slot on the bottom side | W3-TF |
-| Board starts when power is applied | E-TSPI3M |
-| First start asks for root password, user, time zone | MS-USE ("Windows and Armbian on one eMMC") |
-| Screen detection reboots once | A-SCREEN, A-11324 |
-| Maskrom Studio writes Armbian to eMMC, checks SHA-256 and signature, "Armbian's own U-Boot replaces the firmware" and "Keep the UEFI firmware" choices | MS-USE |
+| vendor 6.1, camera vendor only, DP 2560x1440 on edge | A-11324 |
+| Armbian on SD through "Armbian (U-Boot)", own U-Boot/kernel/DT, tested on one board, card in before power-on, Esc/F2, Boot Manager, any image writer, once only, keep-the-firmware-safe warning, DSI restart lands in the firmware and is untested | E-ARMBIAN |
+| flash.gahingwoo.com steps, Zadig | WF, E-FLASH |
+| Default System in Boot Settings, Armbian (U-Boot) as default | E-CHOOSE, E-MENUS |
+| Maskrom Studio writes Armbian to eMMC, checks SHA-256 and signature, the two "How Armbian starts" choices | MS-USE |
 | Armbian onto the eMMC listed as CI only | MS-README |
 | Zadig/WinUSB, udev rule in .deb/.rpm | MS-INSTALL |
+| First start asks for root password, user, time zone | MS-USE |
+| Screen detection reboots once | A-SCREEN, A-11324 |
 
 ## docs/taishanpi-3m/accessories.md
 
@@ -200,7 +201,6 @@ Abbreviations used below:
 
 | Fact | Source |
 |---|---|
-| Product page link for the 2026-02-09 batch | W3-BOM |
 | Accessory part numbers | see accessories above |
 
 ## docs/taishanpi-1m/index.md
@@ -208,17 +208,15 @@ Abbreviations used below:
 | Fact | Source |
 |---|---|
 | "LCSC Taishan-RK3566-Linux Dev Board", 70 x 45 mm, 22 nm, 4x A55 at 1.8 GHz, Mali-G52 2EE and APIs, 1 TOPS, video, 8M ISP, LPDDR4/4X 1/2/4/8 GB, eMMC 8 to 128 GB, TF up to 512 GB, USB-C 5 V 3 A, micro HDMI / eDP / DSI modes, CSI 4-lane 30-pin, USB 2.0 Type-A, 2.4 GHz Wi-Fi/BT, debug UART, 40-pin functions, speaker 1.3 W and mic via RK809-5, buttons, RGB LED | W1-POSTER |
-| GH1.25 input 12 V 2 A (English) vs 5 to 18 V 2 A (Chinese brief and diagram) | W1-POSTER, L-1M brief |
 | 39-pin connector signals | L-1M brief ("39Pin 高速信号扩展接口"), W1-POSTER ("Bottom layer, high-speed 39Pin expansion interface") |
 | Variants without eMMC exist ("1+0") | W1-FLASH |
-| First sold as "Taishan Pi" | A-11488 (https://github.com/armbian/build/pull/11488) |
 | Photo `static/img/boards/taishanpi-1m.webp` | https://assets.lcsc.com/images/lcsc/900x900/20260227_LCSC-boards-LCKFB-TSPI-RK3566-2G-16G-International-Edition_C54110288_front.jpg (L-1M) |
 
 ## docs/taishanpi-1m/hardware.md
 
 | Fact | Source |
 |---|---|
-| Connector list, top and bottom | W1-POSTER (English annotation diagram) |
+| MaskROM contact points near the micro HDMI port | W1-FLASH |
 | 70.0 x 45.0 mm, hole spacing 60.8 x 35.9 mm | W1-POSTER (dimension drawing) |
 | 40-pin default table and alternatives | W1-PIN |
 | 3 V maximum on GPIO | W1-PIN |
@@ -264,23 +262,19 @@ Abbreviations used below:
 | Fact | Source |
 |---|---|
 | LCSC parts and models | L-1M |
-| "International Edition" | file name of the C54110288 product photos |
-| "2+16" naming (RAM + eMMC) | W1-FLASH |
-| C19273298 page not found | https://www.lcsc.com/product-detail/C19273298.html, checked 2026-12-02 |
 
 ## docs/taishanpi-4m/index.md
 
 | Fact | Source |
 |---|---|
-| All specifications, interfaces, box contents, 12-layer PCB, 120 x 85 mm, 8 GB + 64 GB headline, 48 MP ISP, Android 14 / Debian 12 / Buildroot | W4-POSTER |
-| Silkscreen "LCSC-Taishan PI 4M" | photo below |
+| All specifications, interfaces, box contents, 12-layer PCB, 120 x 85 mm, 48 MP ISP, Android 14 / Debian 12 / Buildroot | W4-POSTER |
+| 8 GB LPDDR5, 64 GB eMMC (the values the poster headline and its table share) | W4-POSTER |
 | Photo `static/img/boards/taishanpi-4m.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20261129_173522.png (W-SERIES), resized |
 
 ## docs/taishanpi-4m/hardware.md
 
 | Fact | Source |
 |---|---|
-| Connector positions, M.2 silkscreen vs annotation | W4-POSTER |
 | CAN and ADC connectors | W4-POSTER |
 | I2C-IO page "to be updated" | W4-IO |
 | Schematic link empty | W4-OSHW |
@@ -300,8 +294,8 @@ Abbreviations used below:
 
 | File | Source URL | Notes |
 |---|---|---|
-| `static/img/boards/taishanpi-3m.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20251230_133407.jpg | resized to 1200 px wide; the board silkscreen carries the Chinese product name |
+| `static/img/boards/taishanpi-3m.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20251230_133407.jpg | resized to 1200 px wide |
 | `static/img/boards/taishanpi-4m.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20261129_173522.png | resized to 1200 px wide |
-| `static/img/boards/taishanpi-1m.webp` | https://assets.lcsc.com/images/lcsc/900x900/20260227_LCSC-boards-LCKFB-TSPI-RK3566-2G-16G-International-Edition_C54110288_front.jpg | cropped to the board, LCSC watermark partly visible |
+| `static/img/boards/taishanpi-1m.webp` | https://assets.lcsc.com/images/lcsc/900x900/20260227_LCSC-boards-LCKFB-TSPI-RK3566-2G-16G-International-Edition_C54110288_front.jpg | cropped to the board |
 | `static/img/accessories/screen-10-1in-c41409463.webp` | https://assets.lcsc.com/images/lcsc/900x900/20240928_LCSC-boards-LCKFB-TSPI-10-1inch-MIPI-TP_C41409463_front.jpg | LCSC watermark |
 | `static/img/logo.svg`, `static/img/favicon.svg` | drawn for this site | |

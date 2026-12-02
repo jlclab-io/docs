@@ -12,8 +12,7 @@ See [Where to buy](./where-to-buy.md) for part numbers and shop links.
 
 The JLCLab TaishanPi 4M is a 120 x 85 mm board built around the Rockchip
 RK3588, with two Gigabit Ethernet ports, two HDMI outputs, an HDMI input,
-four MIPI CSI camera connectors, M.2 and mini PCIe slots. The board's
-silkscreen reads "LCSC-Taishan PI 4M".
+four MIPI CSI camera connectors, M.2 and mini PCIe slots.
 
 <img className="board-photo" src={require('@site/static/img/boards/taishanpi-4m.webp').default} alt="TaishanPi 4M board, top side" />
 
@@ -33,12 +32,10 @@ publishes Android 14, Debian 12 and Buildroot images for it.
 | Video encode | H.264 and H.265 up to 8K at 30 fps; JPEG |
 | Video decode | H.265 and VP9 up to 8K at 60 fps; H.264 up to 8K at 30 fps; AV1 up to 4K at 60 fps |
 | Camera ISP | 48 MP at 15 fps |
-| RAM | LPDDR5, 8, 16 or 32 GB |
-| Storage | eMMC 32, 64 or 128 GB; microSD up to 512 GB; M.2 M-key SSD |
+| RAM | LPDDR5, 8 GB |
+| Storage | eMMC 64 GB; microSD up to 512 GB; M.2 M-key SSD |
 | Power | DC jack, 5.5 x 2.5 mm, 12 V, at least 3 A |
 | PCB | 12 layers, 120.0 x 85.0 mm |
-
-LCKFB's product page leads with an 8 GB LPDDR5 + 64 GB eMMC configuration.
 
 ## Interfaces
 

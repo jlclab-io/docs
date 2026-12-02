@@ -10,8 +10,10 @@ Common questions about running Armbian on the JLCLab TaishanPi 3M.
 
 ## The board ignores the microSD card
 
-The board tries the eMMC before the microSD card. See
-[Getting started, before you start](./getting-started.md#before-you-start).
+The BootROM never boots from the microSD card. A card starts only through
+a boot loader on the eMMC, such as the UEFI firmware. Do not erase the
+eMMC to make the card boot: the board then does not boot at all. See
+[how the board boots](./getting-started.md#how-the-board-boots).
 
 ## Vendor or edge kernel?
 
@@ -33,8 +35,7 @@ load, such as the official one
 
 ## Serial console settings
 
-1500000 baud, 8N1, on the debug header next to the HDMI port
-([hardware](./hardware.md#serial-console)).
+1500000 baud, 8N1 ([hardware](./hardware.md#serial-console)).
 
 ## Entering MaskROM mode
 

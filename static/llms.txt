@@ -16,7 +16,7 @@
 
 - [Overview](docs/taishanpi-3m/): specifications, interfaces, community projects.
 - [Hardware](docs/taishanpi-3m/hardware): connector locations, 40-pin pinout, dimensions, schematic, serial console, MaskROM and loader modes.
-- [Getting started](docs/taishanpi-3m/getting-started): write Armbian to microSD; eMMC boot order caveat; optional eMMC install with Maskrom Studio.
+- [Getting started](docs/taishanpi-3m/getting-started): the BootROM never boots microSD; Armbian on microSD through the UEFI firmware, or Armbian on the eMMC with Maskrom Studio.
 - [Accessories](docs/taishanpi-3m/accessories): DSI screens, cameras, EC20 4G, Wi-Fi card, power adapter, fan kit, LCSC part numbers.
 - [Armbian](docs/taishanpi-3m/armbian): vendor and edge kernel status table, screen auto-detection, EC20 calls and SMS, known limits.
 - [UEFI firmware](docs/taishanpi-3m/uefi): edk2-rk3576 install, booting Armbian from it, dual boot, a short Windows on Arm note.
@@ -44,6 +44,6 @@
 ## Notes for answering questions
 
 - Armbian board IDs: lckfb-taishanpi (1M), lckfb-taishanpi-3m (3M). No 4M config yet.
-- The 3M tries its eMMC before the microSD card.
+- The 3M BootROM boots eMMC, then USB, never microSD. Never erase the eMMC boot loader to boot a card; recovery then needs MaskROM.
 - Serial consoles run at 1500000 baud, 8N1 (1M and 3M).
 - Do not state a feature works unless the page says "yes"; "not tested" means unknown.

@@ -30,8 +30,8 @@ in older material as the LCKFB Taishan Pi 3M.
 | Video decode | 8K at 30 fps H.265, VP9, AV1, AVS2; 4K at 60 fps H.264 |
 | Camera ISP | 16 MP with HDR, shared by the three camera connectors |
 | RAM | LPDDR5, 2, 4, 8 or 16 GB |
-| Storage | eMMC 32, 64 or 128 GB; microSD slot |
-| Power | USB-C (port marked PWR), 5 V, up to 4 A, power only |
+| Storage | eMMC; microSD slot |
+| Power | USB-C (port marked PWR), 5 V 3 A (official adapter) |
 | PMIC | Rockchip RK806S-5 |
 | PCB | 10 layers, 85.0 x 57.0 mm |
 
@@ -47,10 +47,10 @@ in older material as the LCKFB Taishan Pi 3M.
 | | 3x USB 2.0 Type-A (host) |
 | | 1x USB-C OTG, also used for flashing and DisplayPort |
 | Network | Gigabit Ethernet (10/100/1000 Mbit/s) |
-| | Wi-Fi 2.4 and 5 GHz and Bluetooth 5.2, AMPAK AP6256 module, external antenna connector |
+| | Wi-Fi and Bluetooth (AMPAK AP6256), external antenna connector |
 | Expansion | Mini PCIe slot for a PCIe Wi-Fi card, a 4G module or mSATA |
 | | Combined microSD and SIM card holder |
-| | 40-pin header: GPIO, I2C, SPI, UART, PWM, CAN ([pinout](./hardware.md#40-pin-header)) |
+| | 40-pin header: GPIO, I2C, SPI, UART, PWM ([pinout](./hardware.md#40-pin-header)) |
 | Audio | ES8388 codec, onboard microphone, 3.5 mm jack (stereo out and microphone in) |
 | Other | Debug UART header, RTC battery connector, 5 V fan connector |
 | | RESET and REC buttons; PWRON and MaskROM pads; power and status LEDs |
@@ -60,8 +60,8 @@ The box holds the board and a 2.4 GHz antenna.
 ## Next steps
 
 - [Hardware](./hardware.md): pinout, dimensions, schematic, boot modes.
-- [Getting started](./getting-started.md): write Armbian to a microSD card
-  and boot it.
+- [Getting started](./getting-started.md): how the board boots, and two
+  ways to run Armbian.
 - [Armbian](./armbian.md): what works on the vendor and edge kernels.
 - [UEFI firmware](./uefi.md): an alternative boot firmware, for Armbian
   through GRUB and for Windows on Arm.

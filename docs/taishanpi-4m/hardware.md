@@ -11,28 +11,6 @@ Hardware details of the JLCLab TaishanPi 4M.
 ## Interface locations
 
 TODO(source needed): an interface location diagram with English labels.
-The published diagram has Chinese labels only.
-
-From LCKFB's annotated board photos:
-
-**Top side**
-
-- Rear edge: two RJ45 Ethernet ports, HDMI TX1, HDMI TX0, HDMI RX, two
-  USB 3.0 ports and two USB 2.0 ports.
-- Left and right edges: the two MIPI DSI screen and touch connectors and
-  the four MIPI CSI camera connectors.
-- Front edge: four buttons, the onboard microphone, the 3.5 mm jack, the
-  IR receiver, two speaker connectors, the debug UART, two LEDs, the
-  USB-C OTG+DP port and the 12 V DC jack.
-- Also on top: the M.2 E-key slot, eMMC, the two LPDDR5 packages, the fan
-  connector and heatsink mounting holes, and the RTC battery connector.
-
-**Bottom side**
-
-- microSD slot, eDP connector, mini PCIe slot, SIM card holder, two CAN
-  connectors, two ADC connectors, 2.54 mm speaker pads, and an M.2 slot.
-  Its silkscreen reads M-key, PCIe 3.0 x4; LCKFB's annotation on the same
-  photo labels it E-key.
 
 ## Dimensions
 
