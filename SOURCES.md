@@ -2,7 +2,29 @@
 
 Every fact on the site traces to a public source listed here, by page.
 Facts without a source are marked `TODO(source needed)` in the page itself.
-Retrieved 2026-12-02 unless noted.
+Hand-written facts were retrieved 2026-12-02 unless noted. The Chinese
+pages under `i18n/zh/` carry the same facts as the English ones.
+
+## Generated sections
+
+`scripts/generate-data.mjs` fetches these sources and writes
+`src/data/generated/*.json`; the components in `src/components/Generated/`
+render them on the English and Chinese pages, each with a "Generated from
+... on <date>" line. The deploy workflow runs the script before every build
+and once a day; a source that cannot be fetched keeps the committed
+snapshot.
+
+| Data file | Source | Rendered on |
+|---|---|---|
+| `releases.json` | https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest , https://api.github.com/repos/gahingwoo/woa-rk3576/releases/latest | 3M overview (hero, community projects), 3M UEFI page (release files, latest versions) |
+| `edk2-features.json` | `FEATURES.json` asset of the latest edk2-rk3576 release (board `TaishanPi3M`) | 3M UEFI page: "What the firmware supports", "Setup options" |
+| `armbian-boards.json` | https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi.csc , https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi-3m.csc | Armbian board tables (name, vendor, support level from the file extension, kernel branches, U-Boot tag, device tree, maintainer, year added) on both Armbian pages and both board heroes |
+
+Not generated: Armbian's image list (https://github.armbian.com/all-images.json)
+changed its field names and contents between two fetches minutes apart, so
+the pages link to each board's Armbian download page instead. The
+woa-rk3576 hardware status has no machine-readable source; the UEFI page
+links its README table.
 
 Abbreviations used below:
 
@@ -298,4 +320,23 @@ Abbreviations used below:
 | `static/img/boards/taishanpi-4m.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20261129_173522.png | resized to 1200 px wide |
 | `static/img/boards/taishanpi-1m.webp` | https://assets.lcsc.com/images/lcsc/900x900/20260227_LCSC-boards-LCKFB-TSPI-RK3566-2G-16G-International-Edition_C54110288_front.jpg | cropped to the board |
 | `static/img/accessories/screen-10-1in-c41409463.webp` | https://assets.lcsc.com/images/lcsc/900x900/20240928_LCSC-boards-LCKFB-TSPI-10-1inch-MIPI-TP_C41409463_front.jpg | LCSC watermark |
-| `static/img/logo.svg`, `static/img/favicon.svg` | drawn for this site | |
+| `static/img/jlclab-logo.webp`, `static/img/favicon.png` | https://github.com/armbian/armbian.github.io/blob/main/board-vendor-logos/jlclab-logo.png (official JLCLab logo, armbian/armbian.github.io#589) | cropped; favicon is the top mark of the same logo |
+
+## docs/contact.md
+
+| Fact | Source |
+|---|---|
+| Technical support email jlc_lckfb@163.com, reply within 24 business hours | https://wiki.lckfb.com/en/tspi-rk3566/contact-support.html |
+| Wiki | https://wiki.lckfb.com/en/ |
+| English website openkits.easyeda.com | "Official Website" link on https://wiki.lckfb.com/en/ |
+| Chinese website lckfb.com | W3-BOM (links lckfb.com), LCKFB product briefs (www.lckfb.com) |
+| Armbian forum, armbian/build issues | https://forum.armbian.com/ , https://github.com/armbian/build |
+| 3M maintainer gahingwoo, 1M no maintainer | A-CSC3, A-CSC1 (also generated, see above) |
+| edk2-rk3576 Debug Report | E-MENUS |
+| Maintainer name, site and email | MS-README ("by Ga Hing Woo"), https://gahingwoo.com , commit identity of the projects above |
+
+## Brand colour
+
+| Fact | Source |
+|---|---|
+| Primary colour #0271fb | the dominant colour of the official logo above |

@@ -4,22 +4,14 @@ sidebar_label: Armbian
 description: Armbian kernels, boot loader and public test status for the JLCLab TaishanPi 1M.
 ---
 
+import {ArmbianBoard} from '@site/src/components/Generated';
+
 # Armbian on the TaishanPi 1M
 
 Armbian supports the JLCLab TaishanPi 1M as a community board since June
 2024.
 
-| | |
-|---|---|
-| Board ID | `lckfb-taishanpi` |
-| Downloads | [armbian.com/lckfb-taishanpi](https://www.armbian.com/lckfb-taishanpi/) |
-| Kernels | vendor, current, edge |
-| Boot loader | mainline U-Boot v2025.04, `lckfb-tspi-rk3566_defconfig` |
-| Device tree | `rockchip/rk3566-lckfb-tspi.dtb` |
-| Board config | [`config/boards/lckfb-taishanpi.csc`](https://github.com/armbian/build/blob/main/config/boards/lckfb-taishanpi.csc), no maintainer listed |
-
-The board config has no maintainer, so nobody has signed up to test new
-Armbian releases on this board.
+<ArmbianBoard slug="lckfb-taishanpi" />
 
 ## Test status
 
@@ -46,9 +38,9 @@ the NPU supply (RK809 BUCK4) to 900 mV in U-Boot, because the vendor kernel
 panicked when it powered the NPU with the supply left at 0.5 V; the board
 booted after that change.
 
-If you test a feature, report it to Armbian, and to
-[this site](https://github.com/jlclab-io/docs/issues/new/choose) so the
-table can be updated.
+Tested a feature? Report the result on the
+[Armbian forum](https://forum.armbian.com/) or in an
+[issue on this site](https://github.com/jlclab-io/docs/issues/new/choose).
 
 ## Known limits
 

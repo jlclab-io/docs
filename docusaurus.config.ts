@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'JLCLab Docs',
   tagline: 'Documentation for the JLCLab TaishanPi development boards',
-  favicon: 'img/favicon.svg',
+  favicon: 'img/favicon.png',
 
   url: 'https://jlclab-io.github.io',
   baseUrl: '/docs/',
@@ -72,19 +72,26 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'JLCLab Docs',
+      title: 'Docs',
       logo: {
-        alt: 'JLCLab Docs',
-        src: 'img/logo.svg',
+        alt: 'JLCLab',
+        src: 'img/jlclab-logo.webp',
+        height: 32,
       },
       items: [
-        {type: 'doc', docId: 'boards', position: 'left', label: 'Boards'},
-        {type: 'doc', docId: 'taishanpi-3m/index', position: 'left', label: 'TaishanPi 3M'},
-        {type: 'doc', docId: 'taishanpi-1m/index', position: 'left', label: 'TaishanPi 1M'},
-        {type: 'doc', docId: 'taishanpi-4m/index', position: 'left', label: 'TaishanPi 4M'},
-        // The Chinese locale has no translated pages yet and is not deployed
-        // (see the deploy workflow). Re-add the language switcher with it:
-        // {type: 'localeDropdown', position: 'right'},
+        {
+          type: 'dropdown',
+          label: 'Boards',
+          position: 'left',
+          items: [
+            {type: 'doc', docId: 'boards', label: 'All boards'},
+            {type: 'doc', docId: 'taishanpi-3m/index', label: 'TaishanPi 3M (RK3576)'},
+            {type: 'doc', docId: 'taishanpi-1m/index', label: 'TaishanPi 1M (RK3566)'},
+            {type: 'doc', docId: 'taishanpi-4m/index', label: 'TaishanPi 4M (RK3588)'},
+          ],
+        },
+        {to: '/contact', position: 'left', label: 'Help'},
+        {type: 'localeDropdown', position: 'right'},
         {href: 'https://github.com/jlclab-io/docs', label: 'GitHub', position: 'right'},
       ],
     },
@@ -110,6 +117,7 @@ const config: Config = {
         {
           title: 'This site',
           items: [
+            {label: 'Help and contact', to: '/contact'},
             {label: 'Source on GitHub', href: 'https://github.com/jlclab-io/docs'},
             {label: 'Report a problem', href: 'https://github.com/jlclab-io/docs/issues/new/choose'},
           ],

@@ -12,6 +12,10 @@
 
 - [Boards](boards): the three boards side by side, Armbian board IDs.
 
+- [Help and contact](contact): which channel handles hardware and orders, Armbian, UEFI, and this site.
+- Chinese versions of every page are under zh/ (for example zh/taishanpi-3m/).
+- Release versions, firmware settings and Armbian board facts are generated daily from public sources; see SOURCES.md.
+
 ## TaishanPi 3M (RK3576)
 
 - [Overview](taishanpi-3m/): specifications, interfaces, community projects.

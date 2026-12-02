@@ -10,6 +10,7 @@ Needs Node.js 20 or later.
 
 ```bash
 npm ci
+npm run generate   # refresh src/data/generated/ (optional; a snapshot is committed)
 npm start          # dev server, English only
 npm run build      # all locales; fails on broken links or anchors
 npm run serve      # serve the build
@@ -21,17 +22,23 @@ editing rules, which apply to people as well.
 
 ## Translations
 
-English is the default locale. A Chinese (`zh`) skeleton is in `i18n/zh/`.
-To translate a page, copy it from `docs/` to
-`i18n/zh/docusaurus-plugin-content-docs/current/` at the same path and
-translate the copy. Untranslated pages fall back to English.
-`npm run write-translations -- --locale zh` refreshes the UI string files.
+English is the default locale; Chinese (`zh`) is served under `/zh/`. Each
+page in `docs/` has its translation at the same path under
+`i18n/zh/docusaurus-plugin-content-docs/current/`. `npm run
+write-translations -- --locale zh` adds new UI strings to `i18n/zh/*.json`.
 `npm start -- --locale zh` previews the Chinese site.
+
+## Generated content
+
+Release versions and downloads, the TaishanPi 3M firmware settings and the
+Armbian board facts are generated, not written by hand: see
+[SOURCES.md](SOURCES.md#generated-sections). The deploy workflow refreshes
+them on every push and daily.
 
 ## Open items
 
-- The site is published to GitHub Pages on every push to `main`, at
-  https://jlclab-io.github.io/docs/ for now.
+- The site is published to GitHub Pages on every push to `main` and daily,
+  at https://jlclab-io.github.io/docs/ for now.
 - TODO: the final domain is not decided (possibly a docs.jlcpcb.com
   subdomain). Change `url` and `baseUrl` in `docusaurus.config.ts` and add
   `static/CNAME` once it is.

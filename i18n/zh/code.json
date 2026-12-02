@@ -44,7 +44,7 @@
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
-    "message": "system mode",
+    "message": "跟随系统",
     "description": "The name for the system color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
@@ -175,7 +175,7 @@
     "description": "The ARIA label to collapse the sidebar category"
   },
   "theme.IconExternalLink.ariaLabel": {
-    "message": "(opens in new tab)",
+    "message": "（在新标签页打开）",
     "description": "The ARIA label for the external link icon"
   },
   "theme.NavBar.navAriaLabel": {
@@ -255,11 +255,11 @@
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
-    "message": "Expand the dropdown",
+    "message": "展开下拉菜单",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "Collapse the dropdown",
+    "message": "收起下拉菜单",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
@@ -360,5 +360,50 @@
   "theme.tags.tagsPageTitle": {
     "message": "标签",
     "description": "The title of the tag list page"
+  },
+  "home.link.start": {
+    "message": "快速上手"
+  },
+  "home.link.hardware": {
+    "message": "硬件资料"
+  },
+  "home.link.armbian": {
+    "message": "Armbian"
+  },
+  "home.link.uefi": {
+    "message": "UEFI 固件"
+  },
+  "home.link.buy": {
+    "message": "购买"
+  },
+  "home.3m.summary": {
+    "message": "八核 RK3576，千兆网口、HDMI、USB-C DisplayPort、MIPI DSI 和 Mini PCIe。有 Armbian vendor 和 edge 镜像，也能用 UEFI 固件。"
+  },
+  "home.1m.summary": {
+    "message": "70 x 45 mm 的小板，带 micro HDMI、eDP、MIPI DSI 和 40-pin 排针。有 Armbian vendor、current 和 edge 镜像。"
+  },
+  "home.4m.summary": {
+    "message": "双千兆网口、两路 HDMI 输出、HDMI 输入、M.2 和 Mini PCIe。目前只有硬件资料，Armbian 暂未支持。"
+  },
+  "home.title": {
+    "message": "TaishanPi 开发板文档"
+  },
+  "home.description": {
+    "message": "JLCLab TaishanPi 1M、3M、4M 开发板的硬件资料和 Armbian 使用指南"
+  },
+  "home.heading": {
+    "message": "JLCLab TaishanPi 开发板文档"
+  },
+  "home.lead": {
+    "message": "TaishanPi 系列开发板的硬件资料、引脚定义和 Armbian 使用指南。"
+  },
+  "home.strip.compare": {
+    "message": "对比各款开发板"
+  },
+  "home.strip.help": {
+    "message": "获取帮助与联系方式"
+  },
+  "home.strip.issue": {
+    "message": "反馈本站内容问题"
   }
 }

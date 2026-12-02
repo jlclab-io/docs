@@ -43,6 +43,7 @@ const sidebars: SidebarsConfig = {
         'taishanpi-4m/where-to-buy',
       ],
     },
+    'contact',
   ],
 };
 

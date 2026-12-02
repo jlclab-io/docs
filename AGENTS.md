@@ -12,11 +12,22 @@ This repository is the source of the JLCLab TaishanPi documentation site
   `getting-started.md`, `accessories.md`, `armbian.md`, `uefi.md` (3M
   only), `faq.md`, `where-to-buy.md`. The 4M has no getting-started or FAQ
   page yet.
+- `docs/contact.md`: which channel handles what (hardware and orders,
+  Armbian, UEFI, this site).
 - `sidebars.ts`: the sidebar; add new pages there.
+- `scripts/generate-data.mjs` and `src/data/generated/`: release versions
+  and downloads, the 3M firmware features and setup options, and Armbian
+  board facts, fetched from public sources by CI on every deploy and daily.
+  Render them with the components in `src/components/Generated/`; never
+  copy those values into a page by hand.
+- `src/components/BoardHome/`: the hero and quick-link tiles of each board
+  overview.
 - `src/pages/index.tsx`: the landing page.
 - `static/img/`: images, WebP only. `static/llms.txt`: a site map for
   language models.
-- `i18n/zh/`: Chinese translation skeleton.
+- `i18n/zh/`: the Chinese site. Every page in `docs/` has a translation at
+  the same path under `i18n/zh/docusaurus-plugin-content-docs/current/`;
+  change both together. UI strings are in `i18n/zh/*.json`.
 - `SOURCES.md`: the public source behind every fact and image, by page.
 
 ## Rules
@@ -41,7 +52,9 @@ This repository is the source of the JLCLab TaishanPi documentation site
 6. **Style:** plain engineer English, sentence-case headings, no marketing
    words, no em or en dashes, no first person. Write "JLCLab TaishanPi 3M"
    in full at the first mention on a page, "TaishanPi 3M" after that.
-   LCKFB is the former brand name.
+   LCKFB is the former brand name. Chinese pages: natural Simplified
+   Chinese, board and product names in English, `TODO(source needed)` kept
+   as is.
 7. **Images:** real photos, interface diagrams or pinouts without Chinese
    captions. No posters, no Chinese screenshots. Convert to WebP. Record
    the source URL in `SOURCES.md`. Keep `static/img` under 200 MB.

@@ -1,14 +1,14 @@
 {
   "title": {
-    "message": "JLCLab Docs",
+    "message": "文档",
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "JLCLab Docs",
+    "message": "JLCLab 文档",
     "description": "The alt text of navbar logo"
   },
   "item.label.Boards": {
-    "message": "Boards",
+    "message": "开发板",
     "description": "Navbar item with label Boards"
   },
   "item.label.TaishanPi 3M": {
@@ -26,5 +26,25 @@
   "item.label.GitHub": {
     "message": "GitHub",
     "description": "Navbar item with label GitHub"
+  },
+  "item.label.Help": {
+    "message": "帮助",
+    "description": "Navbar item with label Help"
+  },
+  "item.label.All boards": {
+    "message": "全部开发板",
+    "description": "Navbar item with label All boards"
+  },
+  "item.label.TaishanPi 3M (RK3576)": {
+    "message": "TaishanPi 3M (RK3576)",
+    "description": "Navbar item with label TaishanPi 3M (RK3576)"
+  },
+  "item.label.TaishanPi 1M (RK3566)": {
+    "message": "TaishanPi 1M (RK3566)",
+    "description": "Navbar item with label TaishanPi 1M (RK3566)"
+  },
+  "item.label.TaishanPi 4M (RK3588)": {
+    "message": "TaishanPi 4M (RK3588)",
+    "description": "Navbar item with label TaishanPi 4M (RK3588)"
   }
 }

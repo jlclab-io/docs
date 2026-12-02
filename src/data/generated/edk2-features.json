@@ -1,0 +1,1605 @@
+{
+  "sources": [
+    "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.1/FEATURES.json"
+  ],
+  "release": {
+    "tag": "0.6.1",
+    "url": "https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.1",
+    "commit": "30452a3d17ae606b1ee5767275e5d5e153c10844"
+  },
+  "board": "TaishanPi3M",
+  "firmwareVersion": "rk3576-TaishanPi3M-0.6.1",
+  "features": {
+    "windows": {
+      "built": true,
+      "acpiTables": true,
+      "configTableDefault": "acpi+fdt"
+    },
+    "armbianOnce": {
+      "built": true,
+      "uefiApp": true,
+      "splBuilt": true,
+      "splTagInImage": true,
+      "requestOn": "emmc",
+      "splSdRequest": false
+    },
+    "hdmi": {
+      "built": true
+    },
+    "dsi": {
+      "built": true
+    },
+    "usbcDp": {
+      "built": true,
+      "default": "off"
+    },
+    "cpuIdle": {
+      "built": true,
+      "default": "off"
+    },
+    "fanControl": {
+      "built": true,
+      "default": "always-on",
+      "bootDutyPercent": 100
+    },
+    "networkBoot": {
+      "built": true,
+      "default": "on"
+    },
+    "httpBoot": {
+      "built": true,
+      "default": "off"
+    },
+    "secureBoot": {
+      "built": true
+    }
+  },
+  "images": [
+    {
+      "file": "TaishanPi3M-emmc-edk2-0.6.1.img",
+      "medium": "emmc",
+      "size": 33554432,
+      "sha256": "6e09f20b96d45a5fa5e499445e549ec32e7d182de20428a818452417ba861121"
+    },
+    {
+      "file": "TaishanPi3M-sdcard-edk2-0.6.1.img",
+      "medium": "sdcard",
+      "size": 33554432,
+      "sha256": "101fd57045d10777009df05f67c20f4b58d4d8532c71124bff98e27cd11aecd7"
+    }
+  ],
+  "settings": [
+    {
+      "id": "MemoryAttributeManagerData",
+      "menu": [
+        "Device Manager",
+        "EFI Memory Attribute Protocol"
+      ],
+      "prompt": {
+        "en": "Enable Protocol",
+        "zh": "启用协议"
+      },
+      "type": "checkbox",
+      "default": {
+        "en": "Enabled",
+        "zh": null
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": null
+        },
+        {
+          "en": "Enabled",
+          "zh": null
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "NetworkStackConfigData@0",
+      "menu": [
+        "Device Manager",
+        "Network Stack Configuration"
+      ],
+      "prompt": {
+        "en": "Network Stack",
+        "zh": "网络协议栈"
+      },
+      "type": "checkbox",
+      "default": {
+        "en": "Enabled",
+        "zh": null
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": null
+        },
+        {
+          "en": "Enabled",
+          "zh": null
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "NetworkStackConfigData@1",
+      "menu": [
+        "Device Manager",
+        "Network Stack Configuration"
+      ],
+      "prompt": {
+        "en": " IPv4 Stack",
+        "zh": " IPv4 协议栈"
+      },
+      "type": "checkbox",
+      "default": {
+        "en": "Enabled",
+        "zh": null
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": null
+        },
+        {
+          "en": "Enabled",
+          "zh": null
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "NetworkStackConfigData@2",
+      "menu": [
+        "Device Manager",
+        "Network Stack Configuration"
+      ],
+      "prompt": {
+        "en": " IPv6 Stack",
+        "zh": " IPv6 协议栈"
+      },
+      "type": "checkbox",
+      "default": {
+        "en": "Disabled",
+        "zh": null
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": null
+        },
+        {
+          "en": "Enabled",
+          "zh": null
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "NetworkStackConfigData@3",
+      "menu": [
+        "Device Manager",
+        "Network Stack Configuration"
+      ],
+      "prompt": {
+        "en": " PXE Boot",
+        "zh": " PXE 启动"
+      },
+      "type": "checkbox",
+      "default": {
+        "en": "Enabled",
+        "zh": null
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": null
+        },
+        {
+          "en": "Enabled",
+          "zh": null
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "NetworkStackConfigData@4",
+      "menu": [
+        "Device Manager",
+        "Network Stack Configuration"
+      ],
+      "prompt": {
+        "en": " HTTP Boot",
+        "zh": " HTTP 启动"
+      },
+      "type": "checkbox",
+      "default": {
+        "en": "Disabled",
+        "zh": null
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": null
+        },
+        {
+          "en": "Enabled",
+          "zh": null
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "BootStyle",
+      "menu": [
+        "Boot Settings"
+      ],
+      "prompt": {
+        "en": "Boot Style",
+        "zh": "开机方式"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Quick start (system picker)",
+        "zh": "快速启动（选择系统）"
+      },
+      "values": [
+        {
+          "en": "Quick start (system picker)",
+          "zh": "快速启动（选择系统）"
+        },
+        {
+          "en": "Normal boot",
+          "zh": "常规启动"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "DefaultBootOs",
+      "menu": [
+        "Boot Settings"
+      ],
+      "prompt": {
+        "en": "Default System",
+        "zh": "默认系统"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Remembered",
+        "zh": "记住的"
+      },
+      "values": [
+        {
+          "en": "Remembered",
+          "zh": "记住的"
+        },
+        {
+          "en": "Windows on eMMC",
+          "zh": "eMMC 上的 Windows"
+        },
+        {
+          "en": "Windows on NVMe",
+          "zh": "NVMe 上的 Windows"
+        },
+        {
+          "en": "Windows on SD card",
+          "zh": "SD 卡上的 Windows"
+        },
+        {
+          "en": "Windows on USB",
+          "zh": "USB 上的 Windows"
+        },
+        {
+          "en": "Armbian (U-Boot)",
+          "zh": "Armbian (U-Boot)"
+        },
+        {
+          "en": "Off",
+          "zh": "关"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "OsPickerTimeout",
+      "menu": [
+        "Boot Settings"
+      ],
+      "prompt": {
+        "en": "OS Selection Timeout",
+        "zh": "选择菜单等待时间"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "3",
+        "zh": null
+      },
+      "values": [],
+      "min": 0,
+      "max": 30
+    },
+    {
+      "id": "CpuMaxFreq",
+      "menu": [
+        "RK3576 Platform Configuration"
+      ],
+      "prompt": {
+        "en": "CPU Maximum Frequency",
+        "zh": "CPU 最高频率"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "1608 MHz",
+        "zh": "1608 MHz"
+      },
+      "values": [
+        {
+          "en": "1608 MHz",
+          "zh": "1608 MHz"
+        },
+        {
+          "en": "Max (2208 / 2016 MHz)",
+          "zh": "最高（2208 / 2016 MHz）"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "GpuRail775",
+      "menu": [
+        "RK3576 Platform Configuration"
+      ],
+      "prompt": {
+        "en": "GPU voltage",
+        "zh": "GPU 电压"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "775 mV (702 MHz)",
+        "zh": "775 mV（702 MHz）"
+      },
+      "values": [
+        {
+          "en": "750 mV (594 MHz)",
+          "zh": "750 mV（594 MHz）"
+        },
+        {
+          "en": "775 mV (702 MHz)",
+          "zh": "775 mV（702 MHz）"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "ScreenshotTarget",
+      "menu": [
+        "RK3576 Platform Configuration"
+      ],
+      "prompt": {
+        "en": "Save Screenshots To",
+        "zh": "截图保存位置"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Automatic (USB stick first)",
+        "zh": "自动（U盘优先）"
+      },
+      "values": [
+        {
+          "en": "Automatic (USB stick first)",
+          "zh": "自动（U盘优先）"
+        },
+        {
+          "en": "USB stick only",
+          "zh": "仅 U盘"
+        },
+        {
+          "en": "SD card only",
+          "zh": "仅 SD 卡"
+        },
+        {
+          "en": "Internal storage only",
+          "zh": "仅内部存储"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "NetworkTimeSync",
+      "menu": [
+        "RK3576 Platform Configuration"
+      ],
+      "prompt": {
+        "en": "Network Time Sync",
+        "zh": "网络对时"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Enabled",
+        "zh": "启用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "RtVarEmmcCommit",
+      "menu": [
+        "RK3576 Platform Configuration"
+      ],
+      "prompt": {
+        "en": "Save OS Variable Changes to eMMC",
+        "zh": "将系统修改的变量保存到 eMMC"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "ConfigTableMode",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Config Table Mode",
+        "zh": "系统配置表模式"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Both",
+        "zh": "两者都提供"
+      },
+      "values": [
+        {
+          "en": "ACPI",
+          "zh": "ACPI"
+        },
+        {
+          "en": "Device Tree",
+          "zh": "设备树"
+        },
+        {
+          "en": "Both",
+          "zh": "两者都提供"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiPcieEcamCompatMode",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "PCIe ECAM Compatibility Mode",
+        "zh": "PCIe ECAM 兼容模式"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Auto",
+        "zh": "自动"
+      },
+      "values": [
+        {
+          "en": "Auto",
+          "zh": "自动"
+        },
+        {
+          "en": "Single Device",
+          "zh": "单设备"
+        },
+        {
+          "en": "NXPMX6",
+          "zh": "NXPMX6"
+        },
+        {
+          "en": "AMAZON GRAVITON",
+          "zh": "AMAZON GRAVITON"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiFanControl",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Fan Mode",
+        "zh": "风扇模式"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Always on",
+        "zh": "常开"
+      },
+      "values": [
+        {
+          "en": "Always on",
+          "zh": "常开"
+        },
+        {
+          "en": "Performance",
+          "zh": "性能"
+        },
+        {
+          "en": "Balanced",
+          "zh": "均衡"
+        },
+        {
+          "en": "Quiet",
+          "zh": "静音"
+        },
+        {
+          "en": "Off",
+          "zh": "关闭"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiCpuIdleStates",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "CPU Idle States",
+        "zh": "CPU 空闲状态"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiNpu",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "NPU (experimental)",
+        "zh": "NPU（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Enabled",
+        "zh": "启用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiVdec",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Video Decoder (experimental)",
+        "zh": "视频解码器（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Enabled",
+        "zh": "启用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "UsbcDp",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "USB-C DisplayPort (experimental)",
+        "zh": "USB-C DisplayPort（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiSdioWifi",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "SDIO Wi-Fi (experimental)",
+        "zh": "SDIO Wi-Fi（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "Pin40Uart",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "40-pin UART (experimental)",
+        "zh": "40针 UART（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "Pin40RhProxy",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "40-pin GPIO/I2C/SPI for apps",
+        "zh": "40针 GPIO/I2C/SPI 供应用使用"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "HwWatchdog",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Hardware watchdog (experimental)",
+        "zh": "硬件看门狗（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiPwrKey",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Power button (experimental)",
+        "zh": "电源键（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiLeds",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Board LEDs (experimental)",
+        "zh": "板载指示灯（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiSaradc",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "ADC keys (experimental)",
+        "zh": "ADC 按键（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Enabled",
+        "zh": "启用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "FdtCompatMode",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Compatibility Mode",
+        "zh": "兼容模式"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Mainline",
+        "zh": "主线"
+      },
+      "values": [
+        {
+          "en": "Vendor",
+          "zh": "厂商"
+        },
+        {
+          "en": "Mainline",
+          "zh": "主线"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "FdtForceGop",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Force UEFI GOP Display",
+        "zh": "强制使用 UEFI GOP 显示"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "FdtSupportOverrides",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Support DTB override & overlays",
+        "zh": "支持替换 DTB 和 overlay"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "FdtOverrideFixup",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Firmware Fix-ups",
+        "zh": "固件修正"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Enabled",
+        "zh": "启用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "FdtOverrideBasePath@0",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Preferred Base DTB Path",
+        "zh": "首选基础 DTB 路径"
+      },
+      "type": "string",
+      "default": {
+        "en": "",
+        "zh": null
+      },
+      "values": [],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "FdtOverrideOverlayPath@0",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Preferred Overlays Path",
+        "zh": "首选 overlay 路径"
+      },
+      "type": "string",
+      "default": {
+        "en": "",
+        "zh": null
+      },
+      "values": [],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "DisplayModePreset",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Display Mode",
+        "zh": "显示模式"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Native Mode (Monitor Preferred)",
+        "zh": "原生模式（显示器首选）"
+      },
+      "values": [
+        {
+          "en": "Native Mode (Monitor Preferred)",
+          "zh": "原生模式（显示器首选）"
+        },
+        {
+          "en": "Custom Mode",
+          "zh": "自定义模式"
+        },
+        {
+          "en": "640x480 @ 60 Hz",
+          "zh": "640x480 @ 60 Hz"
+        },
+        {
+          "en": "800x600 @ 60 Hz",
+          "zh": "800x600 @ 60 Hz"
+        },
+        {
+          "en": "1024x768 @ 60 Hz",
+          "zh": "1024x768 @ 60 Hz"
+        },
+        {
+          "en": "1152x864 @ 60 Hz",
+          "zh": "1152x864 @ 60 Hz"
+        },
+        {
+          "en": "1280x720 @ 60 Hz",
+          "zh": "1280x720 @ 60 Hz"
+        },
+        {
+          "en": "1280x768 @ 60 Hz",
+          "zh": "1280x768 @ 60 Hz"
+        },
+        {
+          "en": "1280x800 @ 60 Hz",
+          "zh": "1280x800 @ 60 Hz"
+        },
+        {
+          "en": "1280x960 @ 60 Hz",
+          "zh": "1280x960 @ 60 Hz"
+        },
+        {
+          "en": "1280x1024 @ 60 Hz",
+          "zh": "1280x1024 @ 60 Hz"
+        },
+        {
+          "en": "1360x768 @ 60 Hz",
+          "zh": "1360x768 @ 60 Hz"
+        },
+        {
+          "en": "1400x1050 @ 60 Hz",
+          "zh": "1400x1050 @ 60 Hz"
+        },
+        {
+          "en": "1440x900 @ 60 Hz",
+          "zh": "1440x900 @ 60 Hz"
+        },
+        {
+          "en": "1600x900 @ 60 Hz",
+          "zh": "1600x900 @ 60 Hz"
+        },
+        {
+          "en": "1600x1200 @ 60 Hz",
+          "zh": "1600x1200 @ 60 Hz"
+        },
+        {
+          "en": "1680x1050 @ 60 Hz",
+          "zh": "1680x1050 @ 60 Hz"
+        },
+        {
+          "en": "1920x1080 @ 60 Hz (1080p)",
+          "zh": "1920x1080 @ 60 Hz (1080p)"
+        },
+        {
+          "en": "1920x1200 @ 60 Hz",
+          "zh": "1920x1200 @ 60 Hz"
+        },
+        {
+          "en": "2048x1152 @ 60 Hz",
+          "zh": "2048x1152 @ 60 Hz"
+        },
+        {
+          "en": "2560x1080 @ 60 Hz",
+          "zh": "2560x1080 @ 60 Hz"
+        },
+        {
+          "en": "2560x1440 @ 60 Hz (1440p)",
+          "zh": "2560x1440 @ 60 Hz (1440p)"
+        },
+        {
+          "en": "2560x1600 @ 60 Hz",
+          "zh": "2560x1600 @ 60 Hz"
+        },
+        {
+          "en": "3440x1440 @ 60 Hz (UltraWide)",
+          "zh": "3440x1440 @ 60 Hz（超宽）"
+        },
+        {
+          "en": "3840x2160 @ 30 Hz (4K)",
+          "zh": "3840x2160 @ 30 Hz (4K)"
+        },
+        {
+          "en": "3840x2160 @ 60 Hz (4K)",
+          "zh": "3840x2160 @ 60 Hz (4K)"
+        },
+        {
+          "en": "4096x2160 @ 30 Hz (4K DCI)",
+          "zh": "4096x2160 @ 30 Hz (4K DCI)"
+        },
+        {
+          "en": "4096x2160 @ 60 Hz (4K DCI)",
+          "zh": "4096x2160 @ 60 Hz (4K DCI)"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "DisplayModeCustom@4",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Pixel Clock (kHz)",
+        "zh": "像素时钟 (kHz)"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "25175",
+        "zh": null
+      },
+      "values": [],
+      "min": 25175,
+      "max": 600000
+    },
+    {
+      "id": "DisplayModeCustom@8",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Horizontal Active",
+        "zh": "水平有效像素"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "640",
+        "zh": null
+      },
+      "values": [],
+      "min": 640,
+      "max": 4096
+    },
+    {
+      "id": "DisplayModeCustom@12",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Horizontal Front Porch",
+        "zh": "水平前沿"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "16",
+        "zh": null
+      },
+      "values": [],
+      "min": 1,
+      "max": 2048
+    },
+    {
+      "id": "DisplayModeCustom@16",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Horizontal Sync Width",
+        "zh": "水平同步宽度"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "96",
+        "zh": null
+      },
+      "values": [],
+      "min": 1,
+      "max": 2048
+    },
+    {
+      "id": "DisplayModeCustom@20",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Horizontal Back Porch",
+        "zh": "水平后沿"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "48",
+        "zh": null
+      },
+      "values": [],
+      "min": 1,
+      "max": 2048
+    },
+    {
+      "id": "DisplayModeCustom@24",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Horizontal Sync Polarity",
+        "zh": "水平同步极性"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "-",
+        "zh": "-"
+      },
+      "values": [
+        {
+          "en": "-",
+          "zh": "-"
+        },
+        {
+          "en": "+",
+          "zh": "+"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "DisplayModeCustom@28",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Vertical Active",
+        "zh": "垂直有效行数"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "480",
+        "zh": null
+      },
+      "values": [],
+      "min": 480,
+      "max": 4320
+    },
+    {
+      "id": "DisplayModeCustom@32",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Vertical Front Porch",
+        "zh": "垂直前沿"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "10",
+        "zh": null
+      },
+      "values": [],
+      "min": 1,
+      "max": 1024
+    },
+    {
+      "id": "DisplayModeCustom@36",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Vertical Sync Width",
+        "zh": "垂直同步宽度"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "2",
+        "zh": null
+      },
+      "values": [],
+      "min": 1,
+      "max": 1024
+    },
+    {
+      "id": "DisplayModeCustom@40",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Vertical Back Porch",
+        "zh": "垂直后沿"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "33",
+        "zh": null
+      },
+      "values": [],
+      "min": 1,
+      "max": 1024
+    },
+    {
+      "id": "DisplayModeCustom@44",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Vertical Sync Polarity",
+        "zh": "垂直同步极性"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "-",
+        "zh": "-"
+      },
+      "values": [
+        {
+          "en": "-",
+          "zh": "-"
+        },
+        {
+          "en": "+",
+          "zh": "+"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "DisplayForceOutput",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Force Output",
+        "zh": "强制输出"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Enabled",
+        "zh": "启用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "DisplayDuplicateOutput",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Duplicate Output",
+        "zh": "复制输出"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "DisplayRotation",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Screen Rotation",
+        "zh": "屏幕旋转"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Default",
+        "zh": "默认"
+      },
+      "values": [
+        {
+          "en": "Default",
+          "zh": "默认"
+        },
+        {
+          "en": "0° (None)",
+          "zh": "0°（不旋转）"
+        },
+        {
+          "en": "90° Clockwise",
+          "zh": "顺时针 90°"
+        },
+        {
+          "en": "270° Clockwise",
+          "zh": "顺时针 270°"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "DisplayBrightness",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "Screen Brightness (%)",
+        "zh": "屏幕亮度 (%)"
+      },
+      "type": "numeric",
+      "default": {
+        "en": "60",
+        "zh": null
+      },
+      "values": [],
+      "min": 10,
+      "max": 100
+    },
+    {
+      "id": "HdmiSignalingMode",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "Display"
+      ],
+      "prompt": {
+        "en": "HDMI Signaling",
+        "zh": "HDMI 信号模式"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Auto",
+        "zh": "自动"
+      },
+      "values": [
+        {
+          "en": "Auto",
+          "zh": "自动"
+        },
+        {
+          "en": "DVI",
+          "zh": "DVI"
+        },
+        {
+          "en": "HDMI",
+          "zh": "HDMI"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "ComboPhy0Mode",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ComboPHY Mode"
+      ],
+      "prompt": {
+        "en": "ComboPHY0 (M.2 PCIe)",
+        "zh": "ComboPHY0 (M.2 PCIe)"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "PCIe",
+        "zh": "PCIe"
+      },
+      "values": [
+        {
+          "en": "Unconnected",
+          "zh": "未连接"
+        },
+        {
+          "en": "PCIe",
+          "zh": "PCIe"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "ComboPhy1Mode",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ComboPHY Mode"
+      ],
+      "prompt": {
+        "en": "ComboPHY1 (USB Type-A)",
+        "zh": "ComboPHY1 (USB Type-A)"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "USB 3.0",
+        "zh": "USB 3.0"
+      },
+      "values": [
+        {
+          "en": "Unconnected",
+          "zh": "未连接"
+        },
+        {
+          "en": "PCIe",
+          "zh": "PCIe"
+        },
+        {
+          "en": "USB 3.0",
+          "zh": "USB 3.0"
+        }
+      ],
+      "min": null,
+      "max": null
+    }
+  ],
+  "generatedAt": "2026-12-02T06:07:00.390Z"
+}

@@ -1,24 +1,26 @@
 /* Site-wide overrides of the Infima theme. */
 :root {
-  --ifm-color-primary: #1565c0;
-  --ifm-color-primary-dark: #135bad;
-  --ifm-color-primary-darker: #1256a3;
-  --ifm-color-primary-darkest: #0f4786;
-  --ifm-color-primary-light: #1770d3;
-  --ifm-color-primary-lighter: #1875dd;
-  --ifm-color-primary-lightest: #3088e8;
+  /* JLCLab blue, from the official logo (#0271fb). */
+  --ifm-color-primary: #0271fb;
+  --ifm-color-primary-dark: #0266e2;
+  --ifm-color-primary-darker: #0260d5;
+  --ifm-color-primary-darkest: #024fb0;
+  --ifm-color-primary-light: #1a80fc;
+  --ifm-color-primary-lighter: #2787fc;
+  --ifm-color-primary-lightest: #4d9dfc;
   --ifm-code-font-size: 95%;
+  --ifm-navbar-shadow: 0 1px 0 var(--ifm-color-emphasis-200);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #64a8f0;
-  --ifm-color-primary-dark: #4798ed;
-  --ifm-color-primary-darker: #3990ec;
-  --ifm-color-primary-darkest: #1677df;
-  --ifm-color-primary-light: #81b8f3;
-  --ifm-color-primary-lighter: #8fc0f4;
-  --ifm-color-primary-lightest: #b8d7f8;
+  --ifm-color-primary: #5ea4fd;
+  --ifm-color-primary-dark: #3f93fd;
+  --ifm-color-primary-darker: #2f8afc;
+  --ifm-color-primary-darkest: #036ff3;
+  --ifm-color-primary-light: #7db5fd;
+  --ifm-color-primary-lighter: #8dbefe;
+  --ifm-color-primary-lightest: #bbd8fe;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
@@ -49,4 +51,14 @@
 
 .board-photo {
   max-width: 480px;
+}
+
+/* Tables: header shading and compact cells. */
+.markdown table thead th {
+  background: var(--ifm-color-emphasis-100);
+}
+
+.markdown table td,
+.markdown table th {
+  padding: 0.45rem 0.75rem;
 }

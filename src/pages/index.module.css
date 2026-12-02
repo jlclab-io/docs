@@ -1,26 +1,29 @@
 .hero {
-  padding: 3rem 1rem 2rem;
+  padding: 2.5rem 1rem 1.5rem;
   text-align: center;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  margin-bottom: 2rem;
 }
 
 .hero h1 {
-  font-size: 2.4rem;
+  font-size: 2.1rem;
   margin-bottom: 0.5rem;
 }
 
 .lead {
-  max-width: 44rem;
+  max-width: 40rem;
   margin: 0 auto;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  color: var(--ifm-color-emphasis-800);
 }
 
 .boards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1.5rem;
-  max-width: 68rem;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+  max-width: 70rem;
   margin: 0 auto;
-  padding: 1rem 1rem 3rem;
+  padding: 0 1rem 2rem;
 }
 
 .card {
@@ -29,23 +32,17 @@
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 8px;
   overflow: hidden;
-  color: inherit;
   background: var(--ifm-background-surface-color);
-}
-
-.card:hover {
-  border-color: var(--ifm-color-primary);
-  text-decoration: none;
-  color: inherit;
 }
 
 .photo {
   background: #fff;
-  height: 220px;
+  height: 200px;
   padding: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .photo img {
@@ -56,27 +53,47 @@
 
 .body {
   padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .body h2 {
   font-size: 1.3rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.15rem;
+}
+
+.body h2 a {
+  color: inherit;
 }
 
 .soc {
   font-weight: 600;
+  font-size: 0.9rem;
   color: var(--ifm-color-primary);
   margin-bottom: 0.5rem;
 }
 
 .body p {
-  margin-bottom: 0;
+  margin-bottom: 0.75rem;
+  flex: 1;
 }
 
-.note {
-  max-width: 44rem;
-  margin: 0 auto;
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.92rem;
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
   padding: 0 1rem 3rem;
-  text-align: center;
-  color: var(--ifm-color-emphasis-700);
 }

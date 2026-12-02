@@ -4,6 +4,8 @@ sidebar_label: UEFI firmware
 description: "The edk2-rk3576 UEFI firmware for the JLCLab TaishanPi 3M: what it is, how to install it, starting Armbian from it, and Windows on Arm."
 ---
 
+import {ReleaseAssets, FirmwareFeatures, FirmwareSettings, LatestRelease} from '@site/src/components/Generated';
+
 # UEFI firmware on the TaishanPi 3M
 
 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) is a community
@@ -22,38 +24,41 @@ who want a UEFI boot, a boot menu with several systems, or Windows.
 
 ## Releases
 
-Download images from the
-[latest release](https://github.com/gahingwoo/edk2-rk3576/releases/latest).
+Images for this board in the latest release:
+
+<ReleaseAssets repo="edk2-rk3576" prefix="TaishanPi3M" />
+
+The `emmc` image goes on the eMMC with a partition table and is needed for
+Windows. The `sdcard` image goes on a microSD card, with the `spl` file on
+the eMMC (sector 64). The `.sfdisk` file is the eMMC partition table alone,
+and the `.png` shows where the MaskROM pads are. The firmware reports
+itself as `rk3576-TaishanPi3M-<version>`.
+
 The pre-release tagged
 [`ci`](https://github.com/gahingwoo/edk2-rk3576/releases/tag/ci) is the
 newest build of `main`, not run on a board as a whole.
 
-| File | Goes on |
-|---|---|
-| `TaishanPi3M-emmc-edk2-<version>.img` | eMMC, with a partition table. Needed for Windows |
-| `TaishanPi3M-sdcard-edk2-<version>.img` | microSD card, with the SPL below on the eMMC |
-| `TaishanPi3M-spl-<version>.bin` | the SPL alone, eMMC sector 64 |
-| `TaishanPi3M-emmc.sfdisk` | the eMMC partition table alone |
-| `TaishanPi3M-msk-pads.png` | photo of the MaskROM pads |
-
-The firmware reports itself as `rk3576-<board>-<version>`.
-
 ## What the firmware supports on this board
 
-From the project's [TaishanPi 3M page](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md)
-and release notes: HDMI with the mode taken from EDID, the official DSI
-screen with touch (setup menus, boot menu and an on-screen keyboard),
-eMMC, microSD, the four USB-A ports, Ethernet, network boot, Secure Boot,
-fan control, and USB-C DisplayPort (off by default). The setup menus can
-be switched to Simplified Chinese.
+What the latest image for the TaishanPi 3M contains, and the default of
+each optional feature:
 
-Board notes from the same page:
+<FirmwareFeatures />
+
+Board notes from the project's [TaishanPi 3M page](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md):
 
 - USB-C: the firmware turns on 5 V only for a device attached at power-on.
 - Clock: the RTC loses its time at every power-off and reset. With a
   network cable, the firmware sets the clock from NTP at every boot.
 - Fan: full speed from power-on.
 - Serial console: 1500000 baud, 8N1.
+
+## Setup options
+
+Every option in the firmware's setup menus, with its default, for the
+latest release. Open a menu to see its options.
+
+<FirmwareSettings />
 
 ## Install the firmware
 
@@ -90,7 +95,7 @@ over WebUSB, in Chrome or Edge, with nothing to install
 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) runs on
 Windows, macOS and Linux
 ([install](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md)).
-It offers the same two firmware writes, plus "Upgrade, keeping Windows",
+Latest release: <LatestRelease repo="maskrom-studio" />. It offers the same two firmware writes, plus "Upgrade, keeping Windows",
 which saves the UEFI settings first and puts them back. Its status table
 lists the firmware writes as CI only (not yet run on a board).
 [Using the app](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#uefi-firmware).
@@ -215,7 +220,8 @@ The main operating system on this site is Armbian. In short, for Windows:
   need ARMv8.1 atomics, which the RK3576's ARMv8.0 cores do not have.
 - **The drivers are test-signed**, so Windows runs in Test Mode and shows
   "Test Mode" on the desktop.
-- Drivers and the installer: [woa-rk3576](https://github.com/gahingwoo/woa-rk3576).
+- Drivers and the installer: [woa-rk3576](https://github.com/gahingwoo/woa-rk3576),
+  latest release <LatestRelease repo="woa-rk3576" />.
   Which hardware works on the TaishanPi 3M is in the status table of its
   [README](https://github.com/gahingwoo/woa-rk3576#status).
 - GPU and display driver: [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52).

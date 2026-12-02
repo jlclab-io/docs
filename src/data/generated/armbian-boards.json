@@ -1,0 +1,46 @@
+{
+  "sources": [
+    "https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi.csc",
+    "https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi-3m.csc"
+  ],
+  "boards": {
+    "lckfb-taishanpi": {
+      "slug": "lckfb-taishanpi",
+      "file": "lckfb-taishanpi.csc",
+      "configUrl": "https://github.com/armbian/build/blob/main/config/boards/lckfb-taishanpi.csc",
+      "downloadPage": "https://www.armbian.com/lckfb-taishanpi/",
+      "support": "community",
+      "boardName": "TaishanPi 1M",
+      "vendor": "jlclab",
+      "maintainer": "",
+      "kernelTargets": [
+        "vendor",
+        "current",
+        "edge"
+      ],
+      "introduced": "2024",
+      "bootConfig": "lckfb-tspi-rk3566_defconfig",
+      "dtb": "rockchip/rk3566-lckfb-tspi.dtb",
+      "uboot": "v2025.04"
+    },
+    "lckfb-taishanpi-3m": {
+      "slug": "lckfb-taishanpi-3m",
+      "file": "lckfb-taishanpi-3m.csc",
+      "configUrl": "https://github.com/armbian/build/blob/main/config/boards/lckfb-taishanpi-3m.csc",
+      "downloadPage": "https://www.armbian.com/lckfb-taishanpi-3m/",
+      "support": "community",
+      "boardName": "TaishanPi 3M",
+      "vendor": "jlclab",
+      "maintainer": "gahingwoo",
+      "kernelTargets": [
+        "vendor",
+        "edge"
+      ],
+      "introduced": "2026",
+      "bootConfig": "lckfb-tspi-3m-rk3576_defconfig",
+      "dtb": "rockchip/rk3576-lckfb-tspi-3m.dtb",
+      "uboot": "v2026.10"
+    }
+  },
+  "generatedAt": "2026-12-02T06:07:17.226Z"
+}

@@ -1,0 +1,109 @@
+---
+title: TaishanPi 3M 快速上手
+sidebar_label: 快速上手
+description: 在 JLCLab TaishanPi 3M 上运行 Armbian：通过 UEFI 固件从 microSD 卡启动，或装到 eMMC。
+---
+
+# TaishanPi 3M 快速上手 {#getting-started-with-the-taishanpi-3m}
+
+本页带你从一块新的 JLCLab TaishanPi 3M 开始，跑起 Armbian。
+
+## 板子从哪里启动 {#how-the-board-boots}
+
+TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 microSD 卡启动。
+卡上的系统只能由 eMMC 上的引导程序从卡里加载
+（[Maskrom Studio 设计说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/design.md#armbian-or-the-firmware-onto-an-sd-card-or-usb-drive)）。
+
+:::danger 不要擦除 eMMC 上的引导程序
+擦掉 eMMC 并不会让板子转而从 microSD 卡启动。eMMC 上没有引导程序时板子根本无法启动，
+只能用 [MaskROM 模式](./hardware.md#boot-modes-and-recovery)恢复。
+:::
+
+运行 Armbian 有两种方式：
+
+- [Armbian 放在 microSD 卡上](#armbian-on-a-microsd-card)，由 eMMC 上的社区 UEFI 固件启动。
+  eMMC 上保留固件。
+- [Armbian 装到 eMMC](#armbian-on-the-emmc)，用 Maskrom Studio 通过 USB 写入。
+
+两种方式都会覆盖 eMMC 上 LCKFB 预装的系统。LCKFB 的镜像可以在
+[资料下载中心](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/download-center.html)重新下载。
+
+## 准备 {#what-you-need}
+
+- 板子和天线。
+- 5 V USB-C 电源。LCKFB 为这块板出了一款 5 V / 3 A 电源适配器
+  （见[配件](./accessories.md#power-and-cooling)）。请接在标有 PWR 的 USB-C 口上。
+- 一根 USB-C 线，把标有 OTG+DP 的口接到电脑，用来写 eMMC。
+- 一块屏幕（HDMI，或官方 MIPI DSI 屏）和一个 USB 键盘。
+- 第一种方式还需要 microSD 卡和读卡器。
+- 可选：3.3 V USB 转串口模块，用于[串口调试](./hardware.md#serial-console)（1500000 波特率，8N1）。
+
+## 下载镜像 {#get-the-image}
+
+到 [armbian.com/lckfb-taishanpi-3m](https://www.armbian.com/lckfb-taishanpi-3m/) 下载这块板的
+Armbian。Armbian 里它的板卡 ID 仍是 `lckfb-taishanpi-3m`。有两个内核分支
+（[详情](./armbian.md)）：
+
+- **vendor**：Rockchip 的 6.1 内核。MIPI 摄像头只在这个分支能用。
+- **edge**：主线内核。接着 DSI 屏时，DisplayPort 可以跑到 2560 x 1440 60 Hz。
+
+## Armbian 放在 microSD 卡上 {#armbian-on-a-microsd-card}
+
+eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件通过启动菜单里的
+**Armbian (U-Boot)** 项从卡上启动 Armbian，之后 Armbian 用它自己的 U-Boot、内核和设备树运行。
+项目方说明这条路径在一块板子上测试过。
+
+1. **把固件写进 eMMC。** 让板子进入 [MaskROM 模式](./hardware.md#boot-modes-and-recovery)，
+   用 Chrome 或 Edge 打开 [flash.gahingwoo.com](https://flash.gahingwoo.com/)，选 TaishanPi 3M，
+   写入 "UEFI firmware, whole image"。Windows 下要先用 [Zadig](https://zadig.akeo.ie/)
+   为 USB ID `2207:350e` 装好 WinUSB 驱动。详细步骤和其他工具见
+   [UEFI 固件](./uefi.md#install-the-firmware)。
+2. **把 Armbian 写进卡里**，用 [balenaEtcher](https://etcher.balena.io/) 或其他任意镜像写入工具。
+3. **上电前插好卡。** 固件每次开机只检测一次 Armbian 的 U-Boot。
+4. **启动 Armbian。** 开机倒计时里按 Esc 或 F2（触摸屏上用两指点按），进入 **Boot Manager**，
+   选 **Armbian (U-Boot)**。板子会重启进入 Armbian。
+
+这样只启动 Armbian 一次，下次开机又回到固件。想每次都启动 Armbian，在固件设置的
+**Boot Settings** 里把 **Default System** 设为 Armbian (U-Boot)
+（[开机时选择系统](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/choose-system.zh-CN.md)）。
+
+:::warning 保护好固件
+在这个 Armbian 里不要运行 `armbian-install`，也不要用 `armbian-config` 的引导程序更新。
+它们可能把 Armbian 的 U-Boot 写到 eMMC 上，覆盖掉固件。
+:::
+
+接着官方 DSI 屏时，Armbian 第一次开机会启用屏幕的 overlay 并重启，这次重启会回到固件：
+再选一次 Armbian (U-Boot) 即可。固件项目还没在这条路径上测试过 DSI 屏。
+
+## Armbian 装到 eMMC {#armbian-on-the-emmc}
+
+[Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) 是一款桌面应用（Windows、macOS、Linux），
+在 MaskROM 模式下通过 USB 把 Armbian 镜像写进 eMMC，写入前会校验 Armbian 的 SHA-256 和签名。
+
+:::caution
+Maskrom Studio 自己的状态表里，"Armbian onto the eMMC, an SD card or a USB drive" 标为
+**CI only**：只在 CI 里对模拟板跑过，还没在真板上测过。
+:::
+
+1. 从[发布页](https://github.com/gahingwoo/maskrom-studio/releases)安装 Maskrom Studio
+   （[安装说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md)）。
+   Windows 下用 Zadig 为 USB ID `2207:350e` 装一次 WinUSB 驱动；Linux 的 `.deb` 和 `.rpm`
+   包会自动装好 udev 规则。
+2. 让板子进入 [MaskROM 模式](./hardware.md#boot-modes-and-recovery)，OTG+DP 口接电脑。
+3. 在应用里选 TaishanPi 3M 和 Armbian 任务，再选择 Armbian 的启动方式：
+   - **Armbian 自己的 U-Boot 替换固件**：普通的 Armbian 安装，eMMC 上的内容全部被替换。
+   - **保留 UEFI 固件**：Armbian 装在 eMMC 上、由
+     [UEFI 固件](./uefi.md#armbian-with-the-uefi-firmware-kept)启动。
+
+完整步骤：[Maskrom Studio 使用说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/use.md)。
+
+## 首次开机 {#first-boot}
+
+Armbian 第一次启动会让你设置 root 密码、创建用户并选择时区。接着官方 DSI 屏时，
+它还会启用屏幕的 overlay 并重启一次（见[屏幕自动识别](./armbian.md#screen-detection)）。
+
+## 接下来 {#next}
+
+- [TaishanPi 3M 上的 Armbian](./armbian.md)：各功能情况、屏幕、4G 模块。
+- [配件](./accessories.md)。
+- [常见问题](./faq.md)。

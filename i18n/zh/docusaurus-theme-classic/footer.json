@@ -1,14 +1,14 @@
 {
   "link.title.Boards": {
-    "message": "Boards",
+    "message": "开发板",
     "description": "The title of the footer links column with title=Boards in the footer"
   },
   "link.title.Elsewhere": {
-    "message": "Elsewhere",
+    "message": "其他资源",
     "description": "The title of the footer links column with title=Elsewhere in the footer"
   },
   "link.title.This site": {
-    "message": "This site",
+    "message": "本站",
     "description": "The title of the footer links column with title=This site in the footer"
   },
   "link.item.label.TaishanPi 3M": {
@@ -24,7 +24,7 @@
     "description": "The label of footer link with label=TaishanPi 4M linking to /taishanpi-4m/"
   },
   "link.item.label.LCKFB wiki (Chinese and English)": {
-    "message": "LCKFB wiki (Chinese and English)",
+    "message": "立创开发板 wiki（中英文）",
     "description": "The label of footer link with label=LCKFB wiki (Chinese and English) linking to https://wiki.lckfb.com/"
   },
   "link.item.label.Armbian": {
@@ -32,15 +32,19 @@
     "description": "The label of footer link with label=Armbian linking to https://www.armbian.com/"
   },
   "link.item.label.LCSC": {
-    "message": "LCSC",
+    "message": "立创商城（LCSC）",
     "description": "The label of footer link with label=LCSC linking to https://www.lcsc.com/"
   },
   "link.item.label.Source on GitHub": {
-    "message": "Source on GitHub",
+    "message": "GitHub 源码",
     "description": "The label of footer link with label=Source on GitHub linking to https://github.com/jlclab-io/docs"
   },
   "link.item.label.Report a problem": {
-    "message": "Report a problem",
+    "message": "反馈问题",
     "description": "The label of footer link with label=Report a problem linking to https://github.com/jlclab-io/docs/issues/new/choose"
+  },
+  "link.item.label.Help and contact": {
+    "message": "帮助与联系",
+    "description": "The label of footer link with label=Help and contact linking to /contact"
   }
 }

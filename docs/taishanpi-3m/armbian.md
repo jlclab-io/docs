@@ -4,19 +4,14 @@ sidebar_label: Armbian
 description: What works on the JLCLab TaishanPi 3M under Armbian's vendor and edge kernels, screen detection, the EC20 4G module and known limits.
 ---
 
+import {ArmbianBoard} from '@site/src/components/Generated';
+
 # Armbian on the TaishanPi 3M
 
 Armbian supports the JLCLab TaishanPi 3M as a community board since
 November 2026.
 
-| | |
-|---|---|
-| Board ID | `lckfb-taishanpi-3m` |
-| Downloads | [armbian.com/lckfb-taishanpi-3m](https://www.armbian.com/lckfb-taishanpi-3m/) |
-| Kernels | vendor (Rockchip 6.1), edge (mainline) |
-| Boot loader | mainline U-Boot v2026.10, both kernels |
-| Device tree | `rockchip/rk3576-lckfb-tspi-3m.dtb` |
-| Board config | [`config/boards/lckfb-taishanpi-3m.csc`](https://github.com/armbian/build/blob/main/config/boards/lckfb-taishanpi-3m.csc), maintainer `gahingwoo` |
+<ArmbianBoard slug="lckfb-taishanpi-3m" />
 
 ## What works
 

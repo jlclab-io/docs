@@ -4,20 +4,42 @@ sidebar_label: Overview
 description: JLCLab TaishanPi 3M (Rockchip RK3576) specifications, interfaces and where to start.
 ---
 
+import {BoardHero, QuickLinks} from '@site/src/components/BoardHome';
+import {LatestRelease, ArmbianKernels} from '@site/src/components/Generated';
+
 # TaishanPi 3M overview
 
-:::tip Where to buy
-Part numbers and shop links for the board and its accessories are on
-[Where to buy](./where-to-buy.md).
-:::
-
 The JLCLab TaishanPi 3M is a single-board computer built around the
-Rockchip RK3576. It has Gigabit Ethernet, HDMI, DisplayPort over USB-C, a
-MIPI DSI screen connector, three MIPI CSI camera connectors, a mini PCIe
-slot and a 40-pin header. It is sold as "LCSC-TaishanPi-3M" and appears
-in older material as the LCKFB Taishan Pi 3M.
+Rockchip RK3576. It is sold as "LCSC-TaishanPi-3M" and appears in older
+material as the LCKFB Taishan Pi 3M.
 
-<img className="board-photo" src={require('@site/static/img/boards/taishanpi-3m.webp').default} alt="TaishanPi 3M board, top side" />
+<BoardHero
+  photo={require('@site/static/img/boards/taishanpi-3m.webp').default}
+  alt="TaishanPi 3M board, top side"
+  facts={[
+    {label: 'SoC', value: 'Rockchip RK3576'},
+    {label: 'CPU', value: '4x Cortex-A72 + 4x Cortex-A53'},
+    {label: 'NPU', value: 'up to 6 TOPS'},
+    {label: 'RAM', value: 'LPDDR5, 2 to 16 GB'},
+    {label: 'Display', value: 'HDMI, DisplayPort over USB-C, MIPI DSI'},
+    {label: 'Network', value: 'Gigabit Ethernet, Wi-Fi and Bluetooth'},
+    {label: 'Armbian', value: <>board ID <code>lckfb-taishanpi-3m</code>, kernels <ArmbianKernels slug="lckfb-taishanpi-3m" /></>},
+    {label: 'UEFI', value: <>edk2-rk3576 <LatestRelease repo="edk2-rk3576" /></>},
+  ]}
+/>
+
+<QuickLinks
+  tiles={[
+    {title: 'Getting started', to: './getting-started', text: 'How the board boots, and two ways to run Armbian.'},
+    {title: 'Hardware', to: './hardware', text: '40-pin pinout, dimensions, schematic, boot modes.'},
+    {title: 'Armbian', to: './armbian', text: 'What works on the vendor and edge kernels.'},
+    {title: 'UEFI firmware', to: './uefi', text: 'Install it, start Armbian from it, Windows on Arm.'},
+    {title: 'Accessories', to: './accessories', text: 'Screens, cameras, 4G, Wi-Fi, power and cooling.'},
+    {title: 'Where to buy', to: './where-to-buy', text: 'LCSC part numbers and shop links.'},
+    {title: 'FAQ', to: './faq', text: 'Common questions and quick answers.'},
+    {title: 'Help and contact', to: '../contact', text: 'Where to ask about hardware, Armbian or UEFI.'},
+  ]}
+/>
 
 ## Specifications
 
@@ -57,27 +79,22 @@ in older material as the LCKFB Taishan Pi 3M.
 
 The box holds the board and a 2.4 GHz antenna.
 
-## Next steps
-
-- [Hardware](./hardware.md): pinout, dimensions, schematic, boot modes.
-- [Getting started](./getting-started.md): how the board boots, and two
-  ways to run Armbian.
-- [Armbian](./armbian.md): what works on the vendor and edge kernels.
-- [UEFI firmware](./uefi.md): an alternative boot firmware, for Armbian
-  through GRUB and for Windows on Arm.
-
 ## Community projects
 
-These projects are maintained outside JLCLab:
+These projects are maintained outside JLCLab. Questions about them go to
+their issue trackers ([contact](../contact.md)).
 
 - [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576): UEFI firmware
-  for RK3576 boards, including this one.
+  for RK3576 boards, including this one. Latest release:
+  <LatestRelease repo="edk2-rk3576" />.
 - [flash.gahingwoo.com](https://flash.gahingwoo.com/): browser page that
   writes the UEFI firmware over USB (WebUSB, Chrome or Edge).
 - [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio): desktop
   app that writes the firmware, Armbian or Windows to the board over USB.
+  Latest release: <LatestRelease repo="maskrom-studio" />.
 - [woa-rk3576](https://github.com/gahingwoo/woa-rk3576): Windows on Arm
-  drivers and a WinPE installer for RK3576 boards.
+  drivers and a WinPE installer for RK3576 boards. Latest release:
+  <LatestRelease repo="woa-rk3576" />.
 - [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52): Windows
   display and GPU driver for the Mali-G52.
 - [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu): Windows

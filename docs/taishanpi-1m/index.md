@@ -4,19 +4,41 @@ sidebar_label: Overview
 description: JLCLab TaishanPi 1M (Rockchip RK3566) specifications, interfaces and where to start.
 ---
 
+import {BoardHero, QuickLinks} from '@site/src/components/BoardHome';
+import {ArmbianKernels} from '@site/src/components/Generated';
+
 # TaishanPi 1M overview
 
-:::tip Where to buy
-LCSC part numbers for each RAM and storage variant are on
-[Where to buy](./where-to-buy.md).
-:::
-
 The JLCLab TaishanPi 1M is a 70 x 45 mm board built around the Rockchip
-RK3566, with micro HDMI, eDP and MIPI DSI outputs, a MIPI CSI camera
-connector, a 40-pin header and a 39-pin expansion connector on the bottom.
-LCKFB's English pages call it the "LCSC Taishan-RK3566-Linux Dev Board".
+RK3566, with a 40-pin header and a 39-pin expansion connector on the
+bottom. LCKFB's English pages call it the "LCSC Taishan-RK3566-Linux Dev
+Board".
 
-<img className="board-photo" src={require('@site/static/img/boards/taishanpi-1m.webp').default} alt="TaishanPi 1M board" />
+<BoardHero
+  photo={require('@site/static/img/boards/taishanpi-1m.webp').default}
+  alt="TaishanPi 1M board"
+  facts={[
+    {label: 'SoC', value: 'Rockchip RK3566'},
+    {label: 'CPU', value: '4x Cortex-A55, up to 1.8 GHz'},
+    {label: 'NPU', value: 'up to 1 TOPS'},
+    {label: 'RAM', value: 'LPDDR4/4X, 1 to 8 GB'},
+    {label: 'Display', value: 'micro HDMI, eDP, MIPI DSI'},
+    {label: 'Size', value: '70 x 45 mm'},
+    {label: 'Armbian', value: <>board ID <code>lckfb-taishanpi</code>, kernels <ArmbianKernels slug="lckfb-taishanpi" /></>},
+  ]}
+/>
+
+<QuickLinks
+  tiles={[
+    {title: 'Getting started', to: './getting-started', text: 'Write Armbian to a microSD card and boot it.'},
+    {title: 'Hardware', to: './hardware', text: '40-pin pinout, dimensions, schematic, boot modes.'},
+    {title: 'Armbian', to: './armbian', text: 'Kernels and public test status.'},
+    {title: 'Accessories', to: './accessories', text: 'Screens, cameras and expansion boards.'},
+    {title: 'Where to buy', to: './where-to-buy', text: 'LCSC part numbers per variant.'},
+    {title: 'FAQ', to: './faq', text: 'Common questions and quick answers.'},
+    {title: 'Help and contact', to: '../contact', text: 'Where to ask about hardware or Armbian.'},
+  ]}
+/>
 
 ## Specifications
 
@@ -52,10 +74,3 @@ LCKFB's English pages call it the "LCSC Taishan-RK3566-Linux Dev Board".
 
 Ethernet, USB 3.0 and the other 39-pin signals need an expansion board on
 the bottom connector.
-
-## Next steps
-
-- [Hardware](./hardware.md): pinout, dimensions, schematic, boot modes.
-- [Getting started](./getting-started.md): write Armbian to a microSD card
-  and boot it.
-- [Armbian](./armbian.md): kernels and test status.

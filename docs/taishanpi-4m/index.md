@@ -4,22 +4,37 @@ sidebar_label: Overview
 description: JLCLab TaishanPi 4M (Rockchip RK3588) specifications and interfaces.
 ---
 
+import {BoardHero, QuickLinks} from '@site/src/components/BoardHome';
+
 # TaishanPi 4M overview
 
-:::tip Where to buy
-See [Where to buy](./where-to-buy.md) for part numbers and shop links.
-:::
-
 The JLCLab TaishanPi 4M is a 120 x 85 mm board built around the Rockchip
-RK3588, with two Gigabit Ethernet ports, two HDMI outputs, an HDMI input,
-four MIPI CSI camera connectors, M.2 and mini PCIe slots.
+RK3588. Armbian does not support it yet; LCKFB publishes Android 14,
+Debian 12 and Buildroot images for it.
 
-<img className="board-photo" src={require('@site/static/img/boards/taishanpi-4m.webp').default} alt="TaishanPi 4M board, top side" />
+<BoardHero
+  photo={require('@site/static/img/boards/taishanpi-4m.webp').default}
+  alt="TaishanPi 4M board, top side"
+  facts={[
+    {label: 'SoC', value: 'Rockchip RK3588'},
+    {label: 'CPU', value: '4x Cortex-A76 + 4x Cortex-A55'},
+    {label: 'NPU', value: 'up to 6 TOPS'},
+    {label: 'Display', value: '2x HDMI out, HDMI in, DisplayPort, eDP, 2x MIPI DSI'},
+    {label: 'Network', value: '2x Gigabit Ethernet'},
+    {label: 'Expansion', value: 'M.2 M-key, M.2 E-key, mini PCIe'},
+    {label: 'Power', value: '12 V DC jack'},
+  ]}
+/>
 
-:::note Software
-Armbian does not support this board yet ([Armbian](./armbian.md)). LCKFB
-publishes Android 14, Debian 12 and Buildroot images for it.
-:::
+<QuickLinks
+  tiles={[
+    {title: 'Hardware', to: './hardware', text: 'Connectors, CAN and ADC, downloads.'},
+    {title: 'Accessories', to: './accessories', text: 'Wi-Fi cards for the M.2 and mini PCIe slots.'},
+    {title: 'Armbian', to: './armbian', text: 'Not supported yet.'},
+    {title: 'Where to buy', to: './where-to-buy', text: 'LCSC part numbers.'},
+    {title: 'Help and contact', to: '../contact', text: 'Where to ask about the board.'},
+  ]}
+/>
 
 ## Specifications
 
