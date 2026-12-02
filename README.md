@@ -35,6 +35,22 @@ Armbian board facts are generated, not written by hand: see
 [SOURCES.md](SOURCES.md#generated-sections). The deploy workflow refreshes
 them on every push and daily.
 
+## System usage pages (GPL-3.0)
+
+`docs/system-usage/` and its Chinese copy under
+`i18n/zh/docusaurus-plugin-content-docs/current/system-usage/` are not
+written here. `scripts/import-armbian-docs.mjs` (run by `npm run generate`
+and by the deploy workflow) converts them from the
+[Armbian documentation](https://github.com/armbian/documentation) at its
+newest commit, recorded in `src/data/generated/armbian-docs.json`. Do not
+edit them by hand: changes belong upstream in armbian/documentation.
+
+These pages are licensed under the GNU General Public License v3.0, the
+licence of armbian/documentation, copyright the Armbian contributors. The
+licence text is in [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt). Each page
+links its original and states the licence. The GPL applies to these pages
+only, not to the rest of the site, whose licence is still open (see below).
+
 ## Open items
 
 - The site is published to GitHub Pages on every push to `main` and daily,
@@ -42,7 +58,8 @@ them on every push and daily.
 - TODO: the final domain is not decided (possibly a docs.jlcpcb.com
   subdomain). Change `url` and `baseUrl` in `docusaurus.config.ts` and add
   `static/CNAME` once it is.
-- TODO: licence of the text and of the images.
+- TODO: licence of the text and of the images (the System usage pages
+  are GPL-3.0, see above).
 - TODO: CODEOWNERS for the JLCLab team.
 - `TODO(source needed)` markers in `docs/` list facts that still need a
   public source: `grep -rn "TODO(source needed)" docs`.

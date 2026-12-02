@@ -86,6 +86,12 @@ their issue trackers ([contact](../contact.md)).
 - [woa-rk3576](https://github.com/gahingwoo/woa-rk3576): Windows on Arm
   drivers and a WinPE installer for RK3576 boards. Latest release:
   <LatestRelease repo="woa-rk3576" />.
+- [charsiu](https://github.com/gahingwoo/charsiu): LLM runtime for the
+  RK3576 NPU on the mainline kernel ([Using the NPU](./npu.md)). Latest
+  release: <LatestRelease repo="charsiu" />.
+- [Charsiu Desktop](https://github.com/gahingwoo/charsiu-desktop): chat
+  app for charsiu, Linux and Windows. Latest release:
+  <LatestRelease repo="charsiu-desktop" />.
 - [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52): Windows
   display and GPU driver for the Mali-G52.
 - [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu): Windows

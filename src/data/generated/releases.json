@@ -2,7 +2,9 @@
   "sources": [
     "https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest",
     "https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest",
-    "https://api.github.com/repos/gahingwoo/woa-rk3576/releases/latest"
+    "https://api.github.com/repos/gahingwoo/woa-rk3576/releases/latest",
+    "https://api.github.com/repos/gahingwoo/charsiu/releases/latest",
+    "https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest"
   ],
   "repos": {
     "edk2-rk3576": {
@@ -176,7 +178,50 @@
           "url": "https://github.com/gahingwoo/woa-rk3576/releases/download/0.6.2/woa-rk3576-winpe-0.6.2.img.xz"
         }
       ]
+    },
+    "charsiu": {
+      "repo": "gahingwoo/charsiu",
+      "tag": "v0.2.0",
+      "name": "charsiu 0.2.0",
+      "publishedAt": "2026-11-25T23:15:36Z",
+      "url": "https://github.com/gahingwoo/charsiu/releases/tag/v0.2.0",
+      "assets": [
+        {
+          "name": "charsiu_0.2.0_arm64.deb",
+          "size": 383928,
+          "url": "https://github.com/gahingwoo/charsiu/releases/download/v0.2.0/charsiu_0.2.0_arm64.deb"
+        }
+      ]
+    },
+    "charsiu-desktop": {
+      "repo": "gahingwoo/charsiu-desktop",
+      "tag": "v0.3.1",
+      "name": "Charsiu Desktop 0.3.1",
+      "publishedAt": "2026-11-29T09:18:39Z",
+      "url": "https://github.com/gahingwoo/charsiu-desktop/releases/tag/v0.3.1",
+      "assets": [
+        {
+          "name": "charsiu-desktop_0.3.1_aarch64.AppImage",
+          "size": 79239688,
+          "url": "https://github.com/gahingwoo/charsiu-desktop/releases/download/v0.3.1/charsiu-desktop_0.3.1_aarch64.AppImage"
+        },
+        {
+          "name": "charsiu-desktop_0.3.1_arm64-setup.exe",
+          "size": 1903397,
+          "url": "https://github.com/gahingwoo/charsiu-desktop/releases/download/v0.3.1/charsiu-desktop_0.3.1_arm64-setup.exe"
+        },
+        {
+          "name": "charsiu-desktop_0.3.1_arm64.deb",
+          "size": 2362006,
+          "url": "https://github.com/gahingwoo/charsiu-desktop/releases/download/v0.3.1/charsiu-desktop_0.3.1_arm64.deb"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 307,
+          "url": "https://github.com/gahingwoo/charsiu-desktop/releases/download/v0.3.1/SHA256SUMS.txt"
+        }
+      ]
     }
   },
-  "generatedAt": "2026-12-02T06:54:47.782Z"
+  "generatedAt": "2026-12-02T07:07:59.612Z"
 }

@@ -4,7 +4,7 @@ sidebar_label: 硬件资料
 description: JLCLab TaishanPi 3M 的接口位置、40-pin 引脚定义、尺寸、原理图和启动模式。
 ---
 
-import BoardCallouts from '@site/src/components/BoardCallouts';
+import {BoardView} from '@site/src/components/BoardCallouts';
 import {tspi3mFront, tspi3mRear} from '@site/src/data/callouts';
 
 # TaishanPi 3M 硬件资料 {#taishanpi-3m-hardware}
@@ -13,9 +13,7 @@ JLCLab TaishanPi 3M 的硬件细节。
 
 ## 正面和背面 {#front-and-rear-views}
 
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-3m-front.webp').default} alt="TaishanPi 3M 正面接口编号图" points={tspi3mFront} />
-
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-3m-rear.webp').default} alt="TaishanPi 3M 背面接口编号图" points={tspi3mRear} maxWidth={560} />
+<BoardView id="front" src={require('@site/static/img/hardware/taishanpi-3m-front.webp').default} alt="TaishanPi 3M 正面接口编号图" points={tspi3mFront}>
 
 | 编号 | 接口 | 说明 |
 |---|---|---|
@@ -37,10 +35,19 @@ JLCLab TaishanPi 3M 的硬件细节。
 | 16 | MIPI CSI1 摄像头接口 | |
 | 17 | 风扇接口 | 5 V |
 | 18 | RTC 电池接口 | |
+
+</BoardView>
+
+<BoardView id="rear" src={require('@site/static/img/hardware/taishanpi-3m-rear.webp').default} alt="TaishanPi 3M 背面接口编号图" points={tspi3mRear}>
+
+| 编号 | 接口 | 说明 |
+|---|---|---|
 | 19 | Mini PCIe 插槽 | 4G 模块、PCIe 无线网卡或 mSATA |
 | 20 | MIPI DSI 屏幕接口及 MIPI CSI2、CSI3 摄像头接口 | 沿这条板边排列 |
 | 21 | microSD 与 SIM 卡座 | 上层 microSD，下层 SIM |
 | 22 | 触摸屏（TP）接口 | |
+
+</BoardView>
 
 两个 MaskROM 焊盘（`MSK`）就在 `RK3576` 丝印正下方。
 
@@ -98,7 +105,7 @@ TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 mi
 
 ### 如何进入 MaskROM 模式 {#how-to-enter-maskrom-mode}
 
-<img className="board-photo" style={{maxWidth: '100%'}} src={require('@site/static/img/boards/taishanpi-3m-maskrom-pads.webp').default} alt="TaishanPi 3M 上 RK3576 丝印下方的两个 MSK 焊盘：左为整板，右为局部放大" />
+<img className="board-photo" style={{maxWidth: '720px', margin: '0 0 1rem'}} src={require('@site/static/img/boards/taishanpi-3m-maskrom-pads.webp').default} alt="TaishanPi 3M 上 RK3576 丝印下方的两个 MSK 焊盘：左为整板，右为局部放大" />
 
 1. 断电。
 2. 用 USB-C 线把标有 OTG+DP 的口接到电脑。PWR 口只用来供电。

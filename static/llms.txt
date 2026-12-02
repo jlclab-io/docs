@@ -23,6 +23,7 @@
 - [Getting started](taishanpi-3m/getting-started): the BootROM never boots microSD; Armbian on microSD through the UEFI firmware, or Armbian on the eMMC with Maskrom Studio.
 - [Accessories](taishanpi-3m/accessories): DSI screens, cameras, EC20 4G, Wi-Fi card, power adapter, fan kit, LCSC part numbers.
 - [Armbian](taishanpi-3m/armbian): vendor and edge kernel status table, screen auto-detection, EC20 calls and SMS, known limits.
+- [Using the NPU](taishanpi-3m/npu): charsiu on the edge kernel, Rockchip RKNN and RKLLM on the vendor kernel.
 - [UEFI firmware](taishanpi-3m/uefi): edk2-rk3576 install, booting Armbian from it, dual boot, a short Windows on Arm note.
 - [FAQ](taishanpi-3m/faq)
 - [Where to buy](taishanpi-3m/where-to-buy)
@@ -33,7 +34,7 @@
 - [Hardware](taishanpi-1m/hardware): 40-pin pinout with alternate functions, dimensions, schematic, boot modes.
 - [Getting started](taishanpi-1m/getting-started): write Armbian to microSD.
 - [Accessories](taishanpi-1m/accessories): screens and expansion boards.
-- [Armbian](taishanpi-1m/armbian): kernels and public test status (mostly not tested).
+- [Armbian](taishanpi-1m/armbian): kernels, public test status (mostly not tested), NPU on the vendor kernel only.
 - [FAQ](taishanpi-1m/faq)
 - [Where to buy](taishanpi-1m/where-to-buy): LCSC part numbers per variant.
 
@@ -44,6 +45,17 @@
 - [Accessories](taishanpi-4m/accessories): RTL8852BE and RTL8852CE Wi-Fi cards.
 - [Armbian](taishanpi-4m/armbian): not supported yet.
 - [Where to buy](taishanpi-4m/where-to-buy)
+
+## System usage (from the Armbian documentation, GPL-3.0)
+
+- [System usage](system-usage): Armbian on any TaishanPi.
+- [First boot and login](system-usage/first-boot)
+- [armbian-config](system-usage/armbian-config)
+- [Networking](system-usage/networking)
+- [SSH](system-usage/ssh)
+- [Updating](system-usage/updating)
+- [Kernels and overlays](system-usage/kernels)
+- [Installing to eMMC or NVMe](system-usage/install-to-internal-storage): not with the UEFI firmware kept on the 3M.
 
 ## Notes for answering questions
 

@@ -16,13 +16,14 @@ snapshot.
 
 | Data file | Source | Rendered on |
 |---|---|---|
-| `releases.json` | https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest , https://api.github.com/repos/gahingwoo/woa-rk3576/releases/latest | 3M overview (hero, community projects), 3M UEFI page (release files, latest versions) |
+| `releases.json` | https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest , https://api.github.com/repos/gahingwoo/woa-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/charsiu/releases/latest , https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest | 3M overview (hero, community projects), 3M UEFI page (release files, latest versions), 3M NPU page (charsiu and Charsiu Desktop versions) |
 | `edk2-features.json` | `FEATURES.json` asset of the latest edk2-rk3576 release (board `TaishanPi3M`) | 3M UEFI page: "What the firmware supports", "Setup options" |
 | `sbc-mainline.json` | https://sbc-mainline.gahingwoo.com/data/boards.json (entries `rk3566-lckfb-tspi`, `rk3576-lckfb-tspi-3m`, plus `levels` and feature names); board pages https://sbc-mainline.gahingwoo.com/board/rk3566-lckfb-tspi/ and https://sbc-mainline.gahingwoo.com/board/rk3576-lckfb-tspi-3m/ | "Device tree status in Armbian's kernels" on both Armbian pages: level per feature and branch, problems, kernel version per branch |
 
 The device tree section also renders, from the same file: "not comparable" for a vendor cell whose problems are all of kind missing or nomatch (as SBC Mainline's board pages show it), the per-problem reasons (templates for the kinds missing, nomatch, nodriver and disabled, filled with node, path and compatible), and the coverage summary (`coverage` plus the newest mainline tag from `releases`). The explanatory text follows SBC Mainline's "Why Partial or not comparable" section, https://sbc-mainline.gahingwoo.com/board/rk3576-lckfb-tspi-3m/#vs-why .
 
 Armbian pull requests behind the hand-written Armbian facts (cited here, not on the pages): armbian/build#11324 (3M support and hardware results), #11486 (UEFI boots), #6767, #8428 and #11066 (1M boots; NPU supply in U-Boot), #11627 (names and vendor).
+| `armbian-docs.json` and `docs/system-usage/*.md` | https://github.com/armbian/documentation at the newest commit of its default branch (recorded in `armbian-docs.json`; 9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f on 2026-12-02), files listed under "docs/system-usage" below | The System usage section, English and Chinese |
 | `armbian-boards.json` | https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi.csc , https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi-3m.csc | Armbian board tables (name, vendor, support level from the file extension, kernel branches, U-Boot tag, device tree, maintainer, year added) on both Armbian pages and both board heroes |
 
 One source per Armbian fact: board name, vendor, support level, kernel branches, U-Boot tag, device tree and maintainer come from the armbian/build board config (`armbian-boards.json`); kernel versions per branch come from SBC Mainline (`sbc-mainline.json`), which the board config does not state. SBC Mainline's device tree status is static analysis of the shipped device trees, not a hardware test.
@@ -423,3 +424,58 @@ C42388918/C42388919 (no board named).
 | IMX415 camera: no LCSC listing found | LCKFB's 3M camera page links a Taobao listing, not LCSC (https://wiki.lckfb.com/en/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html); LCSC-boards listings in category 848 and the part numbers next to C54110287, C55160086 and C56508640 have no camera |
 | MaskROM steps for the 3M | E-FLASH, MS-USE; wording from the maintainer |
 | `static/img/boards/taishanpi-3m-maskrom-pads.webp` | annotated by gahingwoo; base photo: LCKFB product photo of the TaishanPi 3M |
+
+## docs/taishanpi-3m/npu.md
+
+| Fact | Source |
+|---|---|
+| charsiu: open LLM runtime for the RK3576 NPU on mainline, `rocket` driver, no vendor library | C-README |
+| Needs RK3576 support in `rocket`, not in mainline Linux yet; user in `render` group; gguf models llama, qwen2, qwen3, gemma3, gemma4, phi3; `charsiu pull` | C-README |
+| `sudo apt install charsiu` from the Armbian repository | C-README, https://github.com/armbian/external/blob/main/mirror/charsiu.yaml (package `charsiu`, arm64) |
+| Armbian's edge kernel carries `rocket` for RK3576 | C-README |
+| `charsiu`, `charsiu serve` (OpenAI and Anthropic compatible), `charsiu doctor`, `CHARSIU_NPU=0` | C-README |
+| Speed table (Qwen3-0.6B, ArmSoM CM5-IO, NPU 594 MHz, rkllm 1.3.1 at 950 MHz) | C-README, section on performance; figures copied as published |
+| Charsiu Desktop: chat app, `.deb` and AppImage, install charsiu first, first start writes the weight cache | https://github.com/gahingwoo/charsiu-desktop (README) |
+| NPU described on edge | `sbc-mainline.json` (generated) |
+| RKNN-Toolkit2 lists RK3576 and RK3566/RK3568 | https://github.com/airockchip/rknn-toolkit2 (README, v2.5.0) |
+| `dmesg \| grep -i rknpu`; `librknnrt.so` path and copy to `/usr/lib`; `rknn_mobilenet_demo`, cross compile | https://github.com/airockchip/rknn-toolkit2/blob/master/doc/EN/01_RKNN2_SDK_QuickStart_V2.5.0.pdf and the repository tree `rknpu2/` |
+| RKLLM lists RK3576, not RK3566; `librkllmrt.so` path; `examples/rkllm_api_demo` | https://github.com/airockchip/rknn-llm (README, v1.3.1, repository tree) |
+| Armbian support status lists the NPU on vendor as not tested | A-11324 |
+| LCKFB AI guides for RK3576 | https://wiki.lckfb.com/en/tspi-3-rk3576/ai/ , https://wiki.lckfb.com/en/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html |
+| Windows NPU driver | https://github.com/gahingwoo/woa-rk3576-npu (README) |
+
+C-README: https://github.com/gahingwoo/charsiu/blob/main/README.md (release v0.2.0).
+
+## docs/taishanpi-1m/armbian.md: NPU
+
+| Fact | Source |
+|---|---|
+| NPU works on vendor through RKNPU, described under a different node in the vendor device tree | statement of the Armbian board maintainer (gahingwoo), 2026-12-02 |
+| Mainline (current, edge) has no RK3566 NPU support | the mainline `rocket` driver binds only `rockchip,rk3588-rknn-core` (and RK3576 out of tree): https://github.com/torvalds/linux/tree/master/drivers/accel/rocket |
+| RKNN-Toolkit2 lists RK3566/RK3568, RKLLM does not list RK3566; quick start steps; demo target `RK3566_RK3568` | rknn-toolkit2 and rknn-llm READMEs and quick start, as above |
+| NPU supply raised to 900 mV in Armbian's U-Boot | A-11066 |
+
+## docs/system-usage
+
+Seven pages imported by `scripts/import-armbian-docs.mjs` from
+https://github.com/armbian/documentation (GPL-3.0). Each page links its
+original and carries the licence note.
+
+| Page here | Source file in armbian/documentation | Original |
+|---|---|---|
+| `first-boot.md` | `docs/getting-started/first-boot-and-login.md` | https://docs.armbian.com/getting-started/first-boot-and-login/ |
+| `armbian-config.md` | `docs/config/index.md` | https://docs.armbian.com/config/ |
+| `networking.md` | `docs/user-guide/networking.md` | https://docs.armbian.com/user-guide/networking/ |
+| `ssh.md` | `docs/config/access.md` | https://docs.armbian.com/config/access/ |
+| `updating.md` | `docs/getting-started/updating.md` | https://docs.armbian.com/getting-started/updating/ |
+| `kernels.md` | `docs/config/kernel.md` | https://docs.armbian.com/config/kernel/ |
+| `install-to-internal-storage.md` | `docs/getting-started/install-to-internal-storage.md` | https://docs.armbian.com/getting-started/install-to-internal-storage/ |
+
+Conversion: MkDocs admonitions become Docusaurus admonitions (collapsible
+ones become `<details>`), content tabs become bold headings, indented code
+becomes fenced code, HTML comments and the previous/next footers are
+dropped, em and en dashes become colons and hyphens, links to the seven
+pages stay on this site and every other relative link points at
+docs.armbian.com. Images stay on docs.armbian.com. Titles and sidebar
+labels are set here. The text is otherwise unchanged.
+

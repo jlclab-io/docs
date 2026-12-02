@@ -42,6 +42,10 @@ edge 的结果来自手动拷入板级文件的镜像；当时还没烧录过全
 
 <DeviceTreeStatus slug="lckfb-taishanpi-3m" />
 
+## NPU {#npu}
+
+edge 上通过 charsiu、vendor 上通过 Rockchip 的 RKNN 和 RKLLM 使用 NPU，见[使用 NPU](./npu.md)。
+
 ## 屏幕自动识别 {#screen-detection}
 
 服务 `lckfb-tspi-3m-screen` 每次开机都会探测 I2C0 上的触摸芯片，并为接上的官方屏幕启用对应的 overlay：

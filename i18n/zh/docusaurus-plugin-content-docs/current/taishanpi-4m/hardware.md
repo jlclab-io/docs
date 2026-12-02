@@ -4,7 +4,7 @@ sidebar_label: 硬件资料
 description: JLCLab TaishanPi 4M 的接口、尺寸和原理图情况。
 ---
 
-import BoardCallouts from '@site/src/components/BoardCallouts';
+import {BoardView} from '@site/src/components/BoardCallouts';
 import {tspi4mFront, tspi4mRear} from '@site/src/data/callouts';
 
 # TaishanPi 4M 硬件资料 {#taishanpi-4m-hardware}
@@ -13,9 +13,7 @@ JLCLab TaishanPi 4M 的硬件细节。
 
 ## 正面和背面 {#front-and-rear-views}
 
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-4m-front.webp').default} alt="TaishanPi 4M 正面接口编号图" points={tspi4mFront} />
-
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-4m-rear.webp').default} alt="TaishanPi 4M 背面接口编号图" points={tspi4mRear} maxWidth={600} />
+<BoardView id="front" src={require('@site/static/img/hardware/taishanpi-4m-front.webp').default} alt="TaishanPi 4M 正面接口编号图" points={tspi4mFront}>
 
 | 编号 | 接口 | 说明 |
 |---|---|---|
@@ -40,6 +38,13 @@ JLCLab TaishanPi 4M 的硬件细节。
 | 19 | 2 个 LED | |
 | 20 | USB-C OTG 和 DisplayPort（OTG+DP） | |
 | 21 | DC 12 V 供电口 | |
+
+</BoardView>
+
+<BoardView id="rear" src={require('@site/static/img/hardware/taishanpi-4m-rear.webp').default} alt="TaishanPi 4M 背面接口编号图" points={tspi4mRear}>
+
+| 编号 | 接口 | 说明 |
+|---|---|---|
 | 22 | microSD 卡座 | |
 | 23 | eDP 屏幕接口 | |
 | 24 | M.2 插槽 | |
@@ -48,6 +53,8 @@ JLCLab TaishanPi 4M 的硬件细节。
 | 27 | 2 路 ADC 接口 | |
 | 28 | SIM 卡座 | |
 | 29 | 喇叭焊盘，2.54 mm | |
+
+</BoardView>
 
 ## 尺寸 {#dimensions}
 

@@ -38,7 +38,8 @@ are built: vendor, current and edge ([test status](./armbian.md)).
 1. Put the card in the microSD slot.
 2. Connect the screen and keyboard, then the power supply.
 3. On the first start Armbian asks for a root password, a user account
-   and the time zone.
+   and the time zone
+   ([First boot and login](../system-usage/first-boot.md)).
 
 :::note Variants with eMMC
 LCKFB documents microSD boot for the variants without eMMC.
@@ -49,5 +50,7 @@ from the card, and how to install Armbian to the eMMC.
 ## Next
 
 - [Armbian on the TaishanPi 1M](./armbian.md).
+- [System usage](/system-usage): armbian-config, networking, SSH,
+  updates and kernels.
 - [Hardware](./hardware.md): the 40-pin header.
 - [FAQ](./faq.md).

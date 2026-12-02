@@ -47,6 +47,11 @@ in-tree driver. It is not a hardware test.
 
 <DeviceTreeStatus slug="lckfb-taishanpi-3m" />
 
+## NPU {#npu}
+
+The NPU works on edge through charsiu, and on vendor through Rockchip's
+RKNN and RKLLM: see [Using the NPU](./npu.md).
+
 ## Screen detection
 
 A service, `lckfb-tspi-3m-screen`, probes the touch controller on I2C0 at

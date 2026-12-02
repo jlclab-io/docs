@@ -17,13 +17,14 @@
 // GITHUB_TOKEN, when set, is sent to api.github.com to avoid rate limits.
 
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {importArmbianDocs} from './import-armbian-docs.mjs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'src', 'data', 'generated');
 
-const RELEASE_REPOS = ['gahingwoo/edk2-rk3576', 'gahingwoo/maskrom-studio', 'gahingwoo/woa-rk3576'];
+const RELEASE_REPOS = ['gahingwoo/edk2-rk3576', 'gahingwoo/maskrom-studio', 'gahingwoo/woa-rk3576', 'gahingwoo/charsiu', 'gahingwoo/charsiu-desktop'];
 const ARMBIAN_BOARDS = [
   {slug: 'lckfb-taishanpi', file: 'lckfb-taishanpi.csc'},
   {slug: 'lckfb-taishanpi-3m', file: 'lckfb-taishanpi-3m.csc'},
@@ -220,4 +221,6 @@ await generate('releases', releases);
 await generate('edk2-features', edk2Features);
 await generate('armbian-boards', armbianBoards);
 await generate('sbc-mainline', sbcMainline);
+// Writes docs/system-usage/ (GPL-3.0 pages from Armbian) and records the commit.
+await generate('armbian-docs', () => importArmbianDocs({root, fetchJson, fetchText}));
 console.log(warnings ? `done with ${warnings} warning(s)` : 'done');

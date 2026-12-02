@@ -128,11 +128,16 @@ Full steps: [Maskrom Studio, using the app](https://github.com/gahingwoo/maskrom
 On the first start Armbian asks for a root password, a user account and
 the time zone. With an official DSI screen attached, it also enables the
 screen's overlay and reboots once
-([screen detection](./armbian.md#screen-detection)).
+([screen detection](./armbian.md#screen-detection)). The setup wizard,
+SSH and networking are described in
+[First boot and login](../system-usage/first-boot.md).
 
 ## Next
 
 - [Armbian on the TaishanPi 3M](./armbian.md): what works, screens, the
   4G module.
+- [System usage](/system-usage): armbian-config, networking, SSH,
+  updates and kernels. With the UEFI firmware kept, skip its
+  `armbian-install` steps.
 - [Accessories](./accessories.md).
 - [FAQ](./faq.md).

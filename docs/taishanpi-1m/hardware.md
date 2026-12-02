@@ -4,7 +4,7 @@ sidebar_label: Hardware
 description: Connector list, 40-pin header pinout, dimensions, schematic and boot modes of the JLCLab TaishanPi 1M.
 ---
 
-import BoardCallouts from '@site/src/components/BoardCallouts';
+import {BoardView} from '@site/src/components/BoardCallouts';
 import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 
 # TaishanPi 1M hardware
@@ -13,9 +13,7 @@ Hardware details of the JLCLab TaishanPi 1M.
 
 ## Front and rear views
 
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-1m-front.webp').default} alt="TaishanPi 1M, top side, with numbered interfaces" points={tspi1mFront} maxWidth={420} />
-
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-1m-rear.webp').default} alt="TaishanPi 1M, bottom side, with numbered interfaces" points={tspi1mRear} maxWidth={520} />
+<BoardView id="front" src={require('@site/static/img/hardware/taishanpi-1m-front.webp').default} alt="TaishanPi 1M, top side, with numbered interfaces" points={tspi1mFront}>
 
 | No. | Interface | Notes |
 |---|---|---|
@@ -32,9 +30,18 @@ Hardware details of the JLCLab TaishanPi 1M.
 | 11 | PWR button | |
 | 12 | RST button | |
 | 13 | REC (recovery) button | Loader mode |
+
+</BoardView>
+
+<BoardView id="rear" src={require('@site/static/img/hardware/taishanpi-1m-rear.webp').default} alt="TaishanPi 1M, bottom side, with numbered interfaces" points={tspi1mRear}>
+
+| No. | Interface | Notes |
+|---|---|---|
 | 14 | microSD card holder | |
 | 15 | External debugging contacts | |
 | 16 | 39-pin expansion connector | USB 2.0/3.0, Ethernet, SATA and more, through an expansion board |
+
+</BoardView>
 
 The rear photo is of the board sold as LCKFB-TSPI-RK3566-2G-16G-INT.
 The MaskROM contact points are near the micro HDMI port.

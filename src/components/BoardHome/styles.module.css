@@ -1,6 +1,6 @@
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: center;
   border: 1px solid var(--ifm-color-emphasis-300);
@@ -20,7 +20,7 @@
 }
 
 .photo img {
-  max-height: 260px;
+  max-height: 240px;
   width: auto;
   max-width: 100%;
 }

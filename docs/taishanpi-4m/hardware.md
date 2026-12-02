@@ -4,7 +4,7 @@ sidebar_label: Hardware
 description: Connector locations, dimensions and schematic status of the JLCLab TaishanPi 4M.
 ---
 
-import BoardCallouts from '@site/src/components/BoardCallouts';
+import {BoardView} from '@site/src/components/BoardCallouts';
 import {tspi4mFront, tspi4mRear} from '@site/src/data/callouts';
 
 # TaishanPi 4M hardware
@@ -13,9 +13,7 @@ Hardware details of the JLCLab TaishanPi 4M.
 
 ## Front and rear views
 
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-4m-front.webp').default} alt="TaishanPi 4M, top side, with numbered interfaces" points={tspi4mFront} />
-
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-4m-rear.webp').default} alt="TaishanPi 4M, bottom side, with numbered interfaces" points={tspi4mRear} maxWidth={600} />
+<BoardView id="front" src={require('@site/static/img/hardware/taishanpi-4m-front.webp').default} alt="TaishanPi 4M, top side, with numbered interfaces" points={tspi4mFront}>
 
 | No. | Interface | Notes |
 |---|---|---|
@@ -40,6 +38,13 @@ Hardware details of the JLCLab TaishanPi 4M.
 | 19 | 2 LEDs | |
 | 20 | USB-C OTG and DisplayPort (OTG+DP) | |
 | 21 | DC 12 V power input | |
+
+</BoardView>
+
+<BoardView id="rear" src={require('@site/static/img/hardware/taishanpi-4m-rear.webp').default} alt="TaishanPi 4M, bottom side, with numbered interfaces" points={tspi4mRear}>
+
+| No. | Interface | Notes |
+|---|---|---|
 | 22 | microSD card holder | |
 | 23 | eDP screen connector | |
 | 24 | M.2 slot | |
@@ -48,6 +53,8 @@ Hardware details of the JLCLab TaishanPi 4M.
 | 27 | 2x ADC connectors | |
 | 28 | SIM card holder | |
 | 29 | Speaker pads, 2.54 mm | |
+
+</BoardView>
 
 ## Dimensions
 

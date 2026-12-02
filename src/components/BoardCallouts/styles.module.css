@@ -7,7 +7,6 @@
   background: #fff;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 6px;
-  overflow: hidden;
   line-height: 0;
 }
 
@@ -15,6 +14,7 @@
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 6px;
 }
 
 .marker {
@@ -22,24 +22,126 @@
   transform: translate(-50%, -50%);
   width: 1.4rem;
   height: 1.4rem;
+  padding: 0;
   border-radius: 50%;
   background: #0271fb;
   color: #fff;
   border: 2px solid #fff;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.15rem;
+  font: 700 0.72rem / 1 var(--ifm-font-family-base);
   text-align: center;
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.marker:focus-visible {
+  outline: 2px solid #0271fb;
+  outline-offset: 2px;
+}
+
+.markerHot {
+  background: #fff;
+  color: #0271fb;
+  border-color: #0271fb;
+  z-index: 2;
+}
+
+.popover {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: min(240px, 70%);
+  padding: 0.45rem 0.65rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.popover strong {
+  display: block;
+}
+
+.popNote {
+  display: block;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.markerActive {
+  background: #0271fb;
+  color: #fff;
+  border-color: #fff;
+  transform: translate(-50%, -50%) scale(1.25);
+  box-shadow:
+    0 0 0 2px #0271fb,
+    0 0 0 9px rgba(2, 113, 251, 0.28);
+  z-index: 3;
+}
+
+.viewTable tbody tr {
+  cursor: pointer;
+}
+
+.rowActive {
+  box-shadow: inset 3px 0 0 #0271fb;
+  background: rgba(2, 113, 251, 0.1) !important;
+}
+
+[data-theme='dark'] .rowActive {
+  background: rgba(94, 164, 253, 0.18) !important;
+}
+
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.viewPhoto {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1rem);
+  z-index: 1;
+}
+
+.viewPhoto figure {
+  margin: 0;
+}
+
+.viewTable table {
+  margin-bottom: 0;
+}
+
+.viewTable tr {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.viewTable tr:focus-visible {
+  outline: 2px solid #0271fb;
+  outline-offset: -2px;
+}
+
+@media (max-width: 996px) {
+  .view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .viewPhoto {
+    position: static;
+  }
+  .viewPhoto figure {
+    max-width: 100% !important;
+  }
 }
 
 @media (max-width: 600px) {
   .marker {
-    width: 1.1rem;
-    height: 1.1rem;
+    width: 1.15rem;
+    height: 1.15rem;
     font-size: 0.6rem;
-    line-height: 0.85rem;
     border-width: 1.5px;
   }
 }

@@ -14,5 +14,17 @@
   "sidebar.docs.category.TaishanPi 4M (RK3588)": {
     "message": "TaishanPi 4M (RK3588)",
     "description": "The label for category 'TaishanPi 4M (RK3588)' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.System usage": {
+    "message": "系统使用",
+    "description": "The label for category 'System usage' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.System usage.link.generated-index.title": {
+    "message": "系统使用",
+    "description": "The generated-index page title for category 'System usage' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.System usage.link.generated-index.description": {
+    "message": "在任意一块 TaishanPi 上使用 Armbian：首次登录、armbian-config、网络、SSH、更新、内核和安装到内部存储。这些页面来自 Armbian 官方文档（GPL-3.0 许可），仅有英文。",
+    "description": "The generated-index page description for category 'System usage' in sidebar 'docs'"
   }
 }

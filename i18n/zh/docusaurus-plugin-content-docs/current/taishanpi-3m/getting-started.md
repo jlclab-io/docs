@@ -101,9 +101,12 @@ Maskrom Studio 自己的状态表里，"Armbian onto the eMMC, an SD card or a U
 
 Armbian 第一次启动会让你设置 root 密码、创建用户并选择时区。接着官方 DSI 屏时，
 它还会启用屏幕的 overlay 并重启一次（见[屏幕自动识别](./armbian.md#screen-detection)）。
+设置向导、SSH 和网络见[首次启动和登录](../system-usage/first-boot.md)。
 
 ## 接下来 {#next}
 
 - [TaishanPi 3M 上的 Armbian](./armbian.md)：各功能情况、屏幕、4G 模块。
+- [系统使用](/system-usage)：armbian-config、网络、SSH、更新和内核。保留 UEFI 固件时，
+  不要按其中的 `armbian-install` 步骤操作。
 - [配件](./accessories.md)。
 - [常见问题](./faq.md)。

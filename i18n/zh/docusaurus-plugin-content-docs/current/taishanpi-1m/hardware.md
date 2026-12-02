@@ -4,7 +4,7 @@ sidebar_label: 硬件资料
 description: JLCLab TaishanPi 1M 的接口、40-pin 引脚定义、尺寸、原理图和启动模式。
 ---
 
-import BoardCallouts from '@site/src/components/BoardCallouts';
+import {BoardView} from '@site/src/components/BoardCallouts';
 import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 
 # TaishanPi 1M 硬件资料 {#taishanpi-1m-hardware}
@@ -13,9 +13,7 @@ JLCLab TaishanPi 1M 的硬件细节。
 
 ## 正面和背面 {#front-and-rear-views}
 
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-1m-front.webp').default} alt="TaishanPi 1M 正面接口编号图" points={tspi1mFront} maxWidth={420} />
-
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-1m-rear.webp').default} alt="TaishanPi 1M 背面接口编号图" points={tspi1mRear} maxWidth={520} />
+<BoardView id="front" src={require('@site/static/img/hardware/taishanpi-1m-front.webp').default} alt="TaishanPi 1M 正面接口编号图" points={tspi1mFront}>
 
 | 编号 | 接口 | 说明 |
 |---|---|---|
@@ -32,9 +30,18 @@ JLCLab TaishanPi 1M 的硬件细节。
 | 11 | PWR 键 | |
 | 12 | RST 键 | |
 | 13 | REC（Recovery）键 | Loader 模式 |
+
+</BoardView>
+
+<BoardView id="rear" src={require('@site/static/img/hardware/taishanpi-1m-rear.webp').default} alt="TaishanPi 1M 背面接口编号图" points={tspi1mRear}>
+
+| 编号 | 接口 | 说明 |
+|---|---|---|
 | 14 | microSD 卡座 | |
 | 15 | 外接调试触点 | |
 | 16 | 39-pin 扩展接口 | 通过扩展板引出 USB 2.0/3.0、以太网、SATA 等 |
+
+</BoardView>
 
 背面照片是以 LCKFB-TSPI-RK3566-2G-16G-INT 型号销售的板子。MaskROM 触点在 micro HDMI 接口附近。
 

@@ -33,7 +33,8 @@ Armbian 里它的板卡 ID 仍是 `lckfb-taishanpi`。构建了三个内核分�
 
 1. 把卡插进 microSD 卡槽。
 2. 接好屏幕和键盘，最后接电源。
-3. Armbian 第一次启动会让你设置 root 密码、创建用户并选择时区。
+3. Armbian 第一次启动会让你设置 root 密码、创建用户并选择时区
+   （见[首次启动和登录](../system-usage/first-boot.md)）。
 
 :::note 带 eMMC 的版本
 LCKFB 的资料只说明了不带 eMMC 的版本可以从 microSD 卡启动。
@@ -43,5 +44,6 @@ TODO(source needed)：eMMC 上有系统时能否从卡启动，以及如何把 A
 ## 接下来 {#next}
 
 - [TaishanPi 1M 上的 Armbian](./armbian.md)。
+- [系统使用](/system-usage)：armbian-config、网络、SSH、更新和内核。
 - [硬件资料](./hardware.md)：40-pin 排针。
 - [常见问题](./faq.md)。

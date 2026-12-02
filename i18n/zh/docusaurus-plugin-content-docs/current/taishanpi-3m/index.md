@@ -81,6 +81,10 @@ LCSC 编号 [C54110287](https://www.lcsc.com/product-detail/C54110287.html)，�
   把固件、Armbian 或 Windows 写到板子上。最新版本：<LatestRelease repo="maskrom-studio" />。
 - [woa-rk3576](https://github.com/gahingwoo/woa-rk3576)：RK3576 板子的 Windows on Arm
   驱动和 WinPE 安装器。最新版本：<LatestRelease repo="woa-rk3576" />。
+- [charsiu](https://github.com/gahingwoo/charsiu)：主线内核上 RK3576 NPU 的大模型推理运行时
+  （[使用 NPU](./npu.md)）。最新版本：<LatestRelease repo="charsiu" />。
+- [Charsiu Desktop](https://github.com/gahingwoo/charsiu-desktop)：charsiu 的聊天应用，支持 Linux 和 Windows。
+  最新版本：<LatestRelease repo="charsiu-desktop" />。
 - [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52)：Mali-G52 的 Windows
   显示和 GPU 驱动。
 - [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)：Windows 下的 NPU 驱动，

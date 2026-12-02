@@ -4,7 +4,7 @@ sidebar_label: Hardware
 description: Connector locations, 40-pin header pinout, dimensions, schematic and boot modes of the JLCLab TaishanPi 3M.
 ---
 
-import BoardCallouts from '@site/src/components/BoardCallouts';
+import {BoardView} from '@site/src/components/BoardCallouts';
 import {tspi3mFront, tspi3mRear} from '@site/src/data/callouts';
 
 # TaishanPi 3M hardware
@@ -13,9 +13,7 @@ Hardware details of the JLCLab TaishanPi 3M.
 
 ## Front and rear views
 
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-3m-front.webp').default} alt="TaishanPi 3M, top side, with numbered interfaces" points={tspi3mFront} />
-
-<BoardCallouts src={require('@site/static/img/hardware/taishanpi-3m-rear.webp').default} alt="TaishanPi 3M, bottom side, with numbered interfaces" points={tspi3mRear} maxWidth={560} />
+<BoardView id="front" src={require('@site/static/img/hardware/taishanpi-3m-front.webp').default} alt="TaishanPi 3M, top side, with numbered interfaces" points={tspi3mFront}>
 
 | No. | Interface | Notes |
 |---|---|---|
@@ -37,10 +35,19 @@ Hardware details of the JLCLab TaishanPi 3M.
 | 16 | MIPI CSI1 camera connector | |
 | 17 | Fan connector | 5 V |
 | 18 | RTC battery connector | |
+
+</BoardView>
+
+<BoardView id="rear" src={require('@site/static/img/hardware/taishanpi-3m-rear.webp').default} alt="TaishanPi 3M, bottom side, with numbered interfaces" points={tspi3mRear}>
+
+| No. | Interface | Notes |
+|---|---|---|
 | 19 | Mini PCIe slot | 4G module, PCIe Wi-Fi card or mSATA |
 | 20 | MIPI DSI screen connector and MIPI CSI2, CSI3 camera connectors | Along this edge |
 | 21 | microSD and SIM card holder | microSD upper, SIM lower |
 | 22 | Touch panel (TP) connector | |
+
+</BoardView>
 
 The two MaskROM pads (`MSK`) are directly under the `RK3576` silkscreen.
 
@@ -101,7 +108,7 @@ eMMC that loads it ([Getting started](./getting-started.md)).
 
 ### How to enter MaskROM mode {#how-to-enter-maskrom-mode}
 
-<img className="board-photo" style={{maxWidth: '100%'}} src={require('@site/static/img/boards/taishanpi-3m-maskrom-pads.webp').default} alt="TaishanPi 3M: the two MSK pads under the RK3576 silkscreen, whole board on the left and a close-up on the right" />
+<img className="board-photo" style={{maxWidth: '720px', margin: '0 0 1rem'}} src={require('@site/static/img/boards/taishanpi-3m-maskrom-pads.webp').default} alt="TaishanPi 3M: the two MSK pads under the RK3576 silkscreen, whole board on the left and a close-up on the right" />
 
 1. Power off.
 2. Connect the USB-C port marked OTG+DP to the computer. The PWR port is

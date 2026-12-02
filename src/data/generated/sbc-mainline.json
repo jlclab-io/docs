@@ -2,7 +2,7 @@
   "sources": [
     "https://sbc-mainline.gahingwoo.com/data/boards.json"
   ],
-  "upstreamGenerated": "2026-12-02T06:12:41+00:00",
+  "upstreamGenerated": "2026-12-02T07:05:02+00:00",
   "mainlineTag": "v7.3",
   "levels": {
     "described": "every node the feature needs is enabled and claimed by an in-tree driver",
@@ -509,5 +509,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-02T06:54:49.175Z"
+  "generatedAt": "2026-12-02T07:08:00.475Z"
 }
