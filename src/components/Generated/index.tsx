@@ -687,31 +687,7 @@ export function CharsiuSpeed(): ReactNode {
   );
 }
 
-type Part = {code: string; url: string; model: string; stock: number; priceUsd: number | null};
-
-/** Single-piece price and stock of an LCSC part. */
-export function LcscPart({code}: {code: string}): ReactNode {
-  const lang = useLang();
-  const p = (lcsc.parts as Record<string, Part>)[code];
-  if (!p) return <a href={`https://www.lcsc.com/product-detail/${code}.html`}>{code}</a>;
-  const price = p.priceUsd !== null ? `US$${p.priceUsd.toFixed(2)}` : '';
-  const stock =
-    lang === 'zh' ? (p.stock > 0 ? `库存 ${p.stock}` : '无库存') : p.stock > 0 ? `${p.stock} in stock` : 'out of stock';
-  const priced = price ? (lang === 'zh' ? `${price}（1 件）` : `${price} (1 pc)`) : '';
-  return <>{[priced, stock].filter(Boolean).join(lang === 'zh' ? '，' : ', ')}</>;
-}
-
-/** Generated line for the LCSC prices and stock on a page. */
-export function LcscNote(): ReactNode {
-  const lang = useLang();
-  return (
-    <p className={styles.note}>
-      {lang === 'zh'
-        ? `价格和库存自动生成自 LCSC 商品页，生成于 ${day(lcsc.generatedAt)}。下单前请以商品页为准。`
-        : `Prices and stock generated from the LCSC product pages on ${day(lcsc.generatedAt)}. Check the product page before ordering.`}
-    </p>
-  );
-}
+type Part = {code: string; url: string; model: string};
 
 type ABoard = {slug: string; soc: string | null; kernelTargets: string[]; maintainer: string | null; downloadPage: string};
 

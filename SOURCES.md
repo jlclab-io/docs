@@ -30,7 +30,7 @@ Armbian pull requests behind the hand-written Armbian facts (cited here, not on 
 | `woa-status.json` | https://github.com/gahingwoo/woa-rk3576 `README.md` and `README.zh-CN.md`, status table, "TaishanPi 3M" column (rows marked n/a dropped) | 3M UEFI page, "What works under Windows" |
 | `maskrom-status.json` | https://github.com/gahingwoo/maskrom-studio `README.md` and `README.zh-CN.md`, status table | 3M UEFI and Getting started pages, inline status of the firmware writes and Armbian installs |
 | `charsiu-speed.json` | https://github.com/gahingwoo/charsiu `README.md`, setup paragraph and figures block under "Against the vendor" | 3M NPU page, "Speed" |
-| `lcsc.json` | https://www.lcsc.com/product-detail/<part>.html for every part linked from `docs/`: `productModel`, `stockNumber`, first `usdPrice` of the embedded product data | Where to buy (model, price, stock), accessories (name, price, stock), board overview tips |
+| `lcsc.json` | https://www.lcsc.com/product-detail/<part>.html for every part linked from `docs/`: `productModel` of the embedded product data (prices and stock are not shown) | Where to buy (model), accessories (name), board overview tips (model) |
 | `armbian-boards.json` | every file in https://github.com/armbian/build/tree/main/config/boards whose name matches lckfb, taishanpi, tspi or jlclab (today lckfb-taishanpi.csc and lckfb-taishanpi-3m.csc) | Armbian board tables (name, vendor, support level from the file extension, kernel branches, U-Boot tag, device tree, maintainer, year added) on both Armbian pages and both board heroes; board IDs and kernels on the boards page; maintainers on the contact page; the 4M Armbian page (config present or not, matched by the SoC in BOOT_FDT_FILE) |
 
 One source per Armbian fact: board name, vendor, support level, kernel branches, U-Boot tag, device tree and maintainer come from the armbian/build board config (`armbian-boards.json`); kernel versions per branch come from SBC Mainline (`sbc-mainline.json`), which the board config does not state. SBC Mainline's device tree status is static analysis of the shipped device trees, not a hardware test.
@@ -325,7 +325,7 @@ Abbreviations used below:
 
 | Fact | Source |
 |---|---|
-| Wi-Fi card part numbers, models, zero stock, no photos | L-C56508642/3/4 |
+| Wi-Fi card part numbers, models, no photos | L-C56508642/3/4 |
 | Slots for RTL8852BE/CE | W4-POSTER |
 | Four IMX415 cameras at 4K 30 fps | W4-POSTER |
 | No Armbian config | armbian/build tree, 2026-12-02 |

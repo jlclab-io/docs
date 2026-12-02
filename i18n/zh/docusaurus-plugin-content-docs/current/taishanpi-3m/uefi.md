@@ -10,7 +10,7 @@ import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSetti
 
 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) 是面向 RK3576 板子的社区 UEFI 固件
 （EDK2 / TianoCore），支持 JLCLab TaishanPi 3M。装上之后，板子像 PC 一样启动系统：
-Linux 走 GRUB 或内核的 EFI stub，也能启动 Windows 11 on Arm。它不是 JLCLab 出品，也不由 JLCLab 提供支持。
+Linux 走 GRUB 或内核的 EFI stub，也能启动 Windows 11 on Arm。
 
 ```
 BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS

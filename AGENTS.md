@@ -3,6 +3,9 @@
 This repository is the source of the JLCLab TaishanPi documentation site
 (Docusaurus 3, TypeScript config). Read this before changing content.
 
+This site is maintained by the [jlclab-io](https://github.com/jlclab-io)
+organization on GitHub.
+
 ## Layout
 
 - `docs/boards.md`: the board comparison page.
@@ -36,7 +39,7 @@ This repository is the source of the JLCLab TaishanPi documentation site
 
 ## Rules
 
-1. **No invented facts.** Every specification, interface, pin, price and
+1. **No invented facts.** Every specification, interface, pin and
    purchase link must come from a public source and be listed in
    `SOURCES.md` under the page that uses it. If there is none, write
    `TODO(source needed)` in the page instead of guessing.
@@ -64,12 +67,12 @@ This repository is the source of the JLCLab TaishanPi documentation site
    the source URL in `SOURCES.md`. Keep `static/img` under 200 MB.
 8. **Generated, not copied.** Anything with an external source (release
    names and files, versions, kernel versions, Armbian IDs and
-   maintainers, status tables of other repos, LCSC names, prices and
-   stock) is rendered from `src/data/generated/`; never type it into a
+   maintainers, status tables of other repos, LCSC model names) is rendered from `src/data/generated/`; never type it into a
    page. If a new fact has a machine-readable source, add it to the
    generator. If it changes over time and has no such source ("tested on",
    "currently", "not yet"), link the source page with at most one stable
-   sentence. See "How this site stays current" below.
+   sentence. See "How this site stays current" below. Prices and stock
+   are never shown; link the LCSC product page.
 
 ## How this site stays current
 
@@ -91,7 +94,7 @@ then rebuilds and publishes the site.
 | charsiu speed figures | charsiu README, "Against the vendor" | 3M NPU page |
 | Armbian board facts, board IDs, kernels, maintainers | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews, contact, 4M Armbian page |
 | Device tree status, kernel versions, compare links | SBC Mainline `boards.json` | Armbian pages, boards page, NPU and Getting started pages |
-| LCSC model names, prices and stock | the LCSC product page of every part linked from `docs/` | Where to buy, accessories, overviews |
+| LCSC model names | the LCSC product page of every part linked from `docs/` (prices and stock are not shown; the part number links the product page) | Where to buy, accessories, overviews |
 | System usage pages | armbian/documentation (GPL-3.0) | System usage section |
 
 When a source cannot be fetched, or its format changed so that the parser

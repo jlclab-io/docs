@@ -123,7 +123,9 @@ const config: Config = {
           ],
         },
       ],
-      // TODO: copyright and licence line, once JLCLab has decided them.
+      copyright:
+        'This site is maintained by the <a href="https://github.com/jlclab-io">jlclab-io</a> organization on GitHub.',
+      // TODO: licence line, once JLCLab has decided it.
     },
     prism: {
       theme: prismThemes.github,

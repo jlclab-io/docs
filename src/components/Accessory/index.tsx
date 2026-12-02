@@ -1,10 +1,8 @@
 // One accessory per row: a small photo (when the listing has a usable one)
 // beside the name, the LCSC part number and the notes. With `code`, the
-// name (unless given), the link and the price and stock come from the
-// generated LCSC data.
+// name (unless given) and the link come from the generated LCSC data.
 import type {ReactNode} from 'react';
 import lcsc from '@site/src/data/generated/lcsc.json';
-import {LcscPart} from '@site/src/components/Generated';
 import styles from './styles.module.css';
 
 export default function Accessory({
@@ -40,12 +38,6 @@ export default function Accessory({
         {label ? (
           <div className={styles.part}>
             {link ? <a href={link}>{label}</a> : label}
-            {code && listed ? (
-              <>
-                {' · '}
-                <LcscPart code={code} />
-              </>
-            ) : null}
           </div>
         ) : null}
         <div className={styles.notes}>{children}</div>

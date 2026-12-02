@@ -9,7 +9,7 @@ import Accessory from '@site/src/components/Accessory';
 # TaishanPi 4M accessories
 
 Official accessories for the JLCLab TaishanPi 4M. LCSC part numbers link to
-the product page, which has the current price and stock.
+the product page.
 
 ## Wi-Fi cards
 

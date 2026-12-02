@@ -8,7 +8,7 @@ import Accessory from '@site/src/components/Accessory';
 
 # TaishanPi 3M 配件 {#taishanpi-3m-accessories}
 
-JLCLab TaishanPi 3M 的官方配件。编号链接到 LCSC 商品页，价格和库存以商品页为准。
+JLCLab TaishanPi 3M 的官方配件。编号链接到 LCSC 商品页。
 "Armbian" 一项写的是 [Armbian 支持页](./armbian.md)给出的情况。
 
 ## 屏幕 {#screens}

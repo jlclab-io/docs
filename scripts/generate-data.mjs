@@ -318,8 +318,8 @@ async function charsiuSpeed() {
   return {sources: [`https://github.com/${repo}/blob/main/README.md`], url: `https://github.com/${repo}#against-the-vendor`, setup: m[1].replace(/\s*\n\s*/g, ' ').trim(), figures: m[2]};
 }
 
-// LCSC product pages for every part linked from docs/: model, stock and
-// the single-piece price, read from the page's embedded data.
+// LCSC product pages for every part linked from docs/: the model name,
+// read from the page's embedded data. Prices and stock are not kept.
 async function lcsc() {
   const {readdir} = await import('node:fs/promises');
   const codes = new Set();
@@ -350,19 +350,13 @@ async function lcsc() {
         const v = chunk.match(new RegExp(`"${k}":"((?:[^"\\\\]|\\\\.)*)"`))?.[1];
         return v === undefined ? null : JSON.parse(`"${v}"`);
       };
-      const num = (k) => {
-        const v = chunk.match(new RegExp(`"${k}":(-?[0-9.]+)`))?.[1];
-        return v === undefined ? null : Number(v);
-      };
       const model = str('productModel');
-      const stock = num('stockNumber');
-      const price = num('usdPrice');
-      if (!model || stock === null) throw new Error('model or stock missing (format changed?)');
-      parts[code] = {code, url, model, stock, priceUsd: price, fetchedAt: new Date().toISOString()};
+      if (!model) throw new Error('model missing (format changed?)');
+      parts[code] = {code, url, model};
       fetched++;
     } catch (err) {
       warn(`lcsc ${code}: ${err.message}; keeping the last snapshot`);
-      if (old[code]) parts[code] = old[code];
+      if (old[code]) parts[code] = {code, url: old[code].url, model: old[code].model};
     }
     await new Promise((r) => setTimeout(r, 1500));
   }

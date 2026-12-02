@@ -5,5 +5,5 @@
   "url": "https://github.com/gahingwoo/charsiu#against-the-vendor",
   "setup": "ArmSoM CM5-IO, Qwen3-0.6B, the same token ids on both sides. The vendor is rkllm v1.3.1 on its own kernel (Armbian vendor 6.1, rknpu 0.9.8) with its own w4a16 model. charsiu runs the NPU at 594 MHz, the mainline clock. The vendor is shown at 600 MHz and at 950 MHz, its maximum.",
   "figures": "  time to first token, ms        115 tok  124 tok  128 tok  131 tok  139 tok\n  charsiu        594 MHz           405      441      443      459      462\n  vendor         600 MHz           556      584      597      682      696\n  vendor         950 MHz           510      494      502      564      585\n\n  decode, tok/s, speculation off\n  charsiu        594 MHz         27.0 - 28.0\n  vendor         600 MHz         18.2 - 18.8\n  vendor         950 MHz         23.2 - 23.75\n\n  peak memory    charsiu 0.73 GB, vendor 1.12 GB",
-  "generatedAt": "2026-12-02T09:30:12.552Z"
+  "generatedAt": "2026-12-02T09:50:54.387Z"
 }

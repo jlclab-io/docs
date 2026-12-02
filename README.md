@@ -4,6 +4,9 @@ Documentation site for the JLCLab TaishanPi development boards
 (TaishanPi 1M, 3M and 4M), written for hobbyists outside China. Built with
 [Docusaurus](https://docusaurus.io/) 3.
 
+This site is maintained by the [jlclab-io](https://github.com/jlclab-io)
+organization on GitHub.
+
 ## Working on it
 
 Needs Node.js 20 or later.
@@ -48,7 +51,7 @@ then rebuilds and publishes the site.
 | charsiu speed figures | charsiu README, "Against the vendor" | 3M NPU page |
 | Armbian board facts, board IDs, kernels, maintainers | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews, contact, 4M Armbian page |
 | Device tree status, kernel versions, compare links | SBC Mainline `boards.json` | Armbian pages, boards page, NPU and Getting started pages |
-| LCSC model names, prices and stock | the LCSC product page of every part linked from `docs/` | Where to buy, accessories, overviews |
+| LCSC model names | the LCSC product page of every part linked from `docs/` (prices and stock are not shown; the part number links the product page) | Where to buy, accessories, overviews |
 | System usage pages | armbian/documentation (GPL-3.0) | System usage section |
 
 When a source cannot be fetched, or its format changed so that the parser

@@ -11,8 +11,7 @@ import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSetti
 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) is a community
 UEFI firmware (EDK2 / TianoCore) for RK3576 boards, the JLCLab TaishanPi 3M
 among them. With it the board boots operating systems the way a PC does:
-Linux through GRUB or the kernel's EFI stub, and Windows 11 on Arm. It is
-not made or supported by JLCLab.
+Linux through GRUB or the kernel's EFI stub, and Windows 11 on Arm.
 
 ```
 BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS

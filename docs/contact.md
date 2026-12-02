@@ -36,7 +36,7 @@ Where no maintainer is listed, the forum is the place to ask.
 
 ## UEFI firmware and Windows on Arm (TaishanPi 3M)
 
-These community projects are not run by JLCLab. Use their issue trackers:
+Use the projects' issue trackers:
 
 - UEFI firmware: [edk2-rk3576 issues](https://github.com/gahingwoo/edk2-rk3576/issues).
   The firmware's Debug Report (setup, Device Manager) writes a folder to
@@ -48,6 +48,8 @@ Author: Ga Hing Woo, [gahingwoo.com](https://gahingwoo.com),
 [gahing@gahingwoo.com](mailto:gahing@gahingwoo.com).
 
 ## This site
+
+This site is maintained by the [jlclab-io](https://github.com/jlclab-io) organization on GitHub.
 
 Wrong or missing information on these pages:
 [open an issue on jlclab-io/docs](https://github.com/jlclab-io/docs/issues/new/choose).

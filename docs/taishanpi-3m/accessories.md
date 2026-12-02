@@ -9,7 +9,7 @@ import Accessory from '@site/src/components/Accessory';
 # TaishanPi 3M accessories
 
 Official accessories for the JLCLab TaishanPi 3M. LCSC part numbers link to
-the LCSC product page, which has the current price and stock. "Armbian"
+the LCSC product page. "Armbian"
 says what the [Armbian support page](./armbian.md) reports.
 
 ## Screens

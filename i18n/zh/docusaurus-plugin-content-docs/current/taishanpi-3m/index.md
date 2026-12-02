@@ -71,8 +71,6 @@ LCSC 编号 [C54110287](https://www.lcsc.com/product-detail/C54110287.html)，�
 
 ## 社区项目 {#community-projects}
 
-以下是社区项目，不属于 JLCLab，相关问题请到各自的 issue 区反馈（[联系方式](../contact.md)）。
-
 - [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576)：RK3576 板子的 UEFI 固件，
   支持这块板。最新版本：<LatestRelease repo="edk2-rk3576" />。
 - [flash.gahingwoo.com](https://flash.gahingwoo.com/)：在浏览器里通过 USB 烧录 UEFI 固件的网页

@@ -36,7 +36,7 @@ Android、Debian、Buildroot 镜像。
 
 ## UEFI 固件和 Windows on Arm（TaishanPi 3M） {#uefi-firmware-and-windows-on-arm-taishanpi-3m}
 
-以下社区项目不属于 JLCLab，请到各自的 issue 区反馈：
+请到各项目的 issue 区反馈：
 
 - UEFI 固件：[edk2-rk3576 issues](https://github.com/gahingwoo/edk2-rk3576/issues)。
   固件设置里的 Debug Report（Device Manager 下）会生成一个文件夹，可以附在 issue 里。
@@ -47,6 +47,8 @@ Android、Debian、Buildroot 镜像。
 [gahing@gahingwoo.com](mailto:gahing@gahingwoo.com)。
 
 ## 本站 {#this-site}
+
+本站由 GitHub 上的 [jlclab-io](https://github.com/jlclab-io) 组织维护。
 
 页面内容有错或缺：[在 jlclab-io/docs 提 issue](https://github.com/jlclab-io/docs/issues/new/choose)。
 每页底部也有"编辑此页"链接。

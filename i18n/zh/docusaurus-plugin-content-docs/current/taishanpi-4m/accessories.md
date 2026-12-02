@@ -8,7 +8,7 @@ import Accessory from '@site/src/components/Accessory';
 
 # TaishanPi 4M 配件 {#taishanpi-4m-accessories}
 
-JLCLab TaishanPi 4M 的官方配件。编号链接到 LCSC 商品页，价格和库存以商品页为准。
+JLCLab TaishanPi 4M 的官方配件。编号链接到 LCSC 商品页。
 
 ## 无线网卡 {#wi-fi-cards}
 

@@ -46,5 +46,9 @@
   "link.item.label.Help and contact": {
     "message": "帮助与联系",
     "description": "The label of footer link with label=Help and contact linking to /contact"
+  },
+  "copyright": {
+    "message": "本站由 GitHub 上的 <a href=\"https://github.com/jlclab-io\">jlclab-io</a> 组织维护。",
+    "description": "The footer copyright"
   }
 }

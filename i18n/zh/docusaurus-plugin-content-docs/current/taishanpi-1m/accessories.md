@@ -9,7 +9,7 @@ import Accessory from '@site/src/components/Accessory';
 # TaishanPi 1M 配件 {#taishanpi-1m-accessories}
 
 JLCLab TaishanPi 1M 的官方配件。这些配件在这块板上都没有公开的 Armbian 测试结果。
-编号链接到 LCSC 商品页，价格和库存以商品页为准。
+编号链接到 LCSC 商品页。
 
 ## 屏幕 {#screens}
 

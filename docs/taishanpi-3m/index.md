@@ -72,9 +72,6 @@ The box holds the board and a 2.4 GHz antenna.
 
 ## Community projects
 
-These are community projects, not JLCLab's. Questions about them go to
-their issue trackers ([contact](../contact.md)).
-
 - [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576): UEFI firmware
   for RK3576 boards, including this one. Latest release:
   <LatestRelease repo="edk2-rk3576" />.

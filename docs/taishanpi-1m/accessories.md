@@ -10,7 +10,7 @@ import Accessory from '@site/src/components/Accessory';
 
 Official accessories for the JLCLab TaishanPi 1M. None of them has public
 Armbian test results on this board. LCSC part numbers link to the product
-page, which has the current price and stock.
+page.
 
 ## Screens
 
