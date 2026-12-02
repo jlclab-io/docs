@@ -64,8 +64,9 @@ organization on GitHub.
    public READMEs, docs and release notes of the community projects linked
    from the 3M pages. Nothing private, nothing sent by the vendor off the
    record. A schematic is linked only where the vendor published it.
-3. **Conflicting sources:** do not pick one silently. Say on the page that
-   the sources disagree, or leave a TODO.
+3. **Conflicting or unclear sources:** leave the fact out. Do not show
+   the conflict on the page and do not pick one side; record what was
+   dropped and why in `SOURCES.md`.
 4. **Scope:** Armbian, the UEFI firmware on the TaishanPi 3M, and the
    content of the LCKFB wiki for each board, including the vendor SDK,
    Buildroot, Debian, Ubuntu and Android guides, placed by topic in the
