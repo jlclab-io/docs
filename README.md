@@ -30,11 +30,11 @@ translate the copy. Untranslated pages fall back to English.
 
 ## Open items
 
-- TODO: the domain is not decided (possibly a docs.jlcpcb.com subdomain).
-  Set `url` and `baseUrl` in `docusaurus.config.ts` once it is.
-- TODO: the deploy workflow in `.github/workflows/deploy.yml` runs only
-  when started by hand. Enable it (and GitHub Pages) once the domain is
-  decided and the content is reviewed.
+- The site is published to GitHub Pages on every push to `main`, at
+  https://jlclab-io.github.io/docs/ for now.
+- TODO: the final domain is not decided (possibly a docs.jlcpcb.com
+  subdomain). Change `url` and `baseUrl` in `docusaurus.config.ts` and add
+  `static/CNAME` once it is.
 - TODO: licence of the text and of the images.
 - TODO: CODEOWNERS for the JLCLab team.
 - `TODO(source needed)` markers in `docs/` list facts that still need a

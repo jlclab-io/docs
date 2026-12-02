@@ -9,8 +9,8 @@ const config: Config = {
   tagline: 'Documentation for the JLCLab TaishanPi development boards',
   favicon: 'img/favicon.svg',
 
-  url: 'https://docs.example.com',
-  baseUrl: '/',
+  url: 'https://jlclab-io.github.io',
+  baseUrl: '/docs/',
 
   organizationName: 'jlclab-io',
   projectName: 'docs',

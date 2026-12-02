@@ -1,13 +1,13 @@
 # Build the site and publish it to GitHub Pages.
 #
-# DISABLED ON PURPOSE: this workflow runs only when started by hand
-# (Actions tab, "Run workflow"). Do not add `push` or other triggers until
-# the maintainers have agreed to publish, the domain is decided (url and
-# baseUrl in docusaurus.config.ts) and Pages is set to "GitHub Actions" in
-# the repository settings.
+# Runs on every push to main. Until the final domain is decided the site
+# is served at https://jlclab-io.github.io/docs/ (url and baseUrl in
+# docusaurus.config.ts).
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

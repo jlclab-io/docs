@@ -10,36 +10,36 @@
 
 ## Boards
 
-- [Boards](/docs/boards): the three boards side by side, Armbian board IDs.
+- [Boards](docs/boards): the three boards side by side, Armbian board IDs.
 
 ## TaishanPi 3M (RK3576)
 
-- [Overview](/docs/taishanpi-3m/): specifications, interfaces, community projects.
-- [Hardware](/docs/taishanpi-3m/hardware): connector locations, 40-pin pinout, dimensions, schematic, serial console, MaskROM and loader modes.
-- [Getting started](/docs/taishanpi-3m/getting-started): write Armbian to microSD; eMMC boot order caveat; optional eMMC install with Maskrom Studio.
-- [Accessories](/docs/taishanpi-3m/accessories): DSI screens, cameras, EC20 4G, Wi-Fi card, power adapter, fan kit, LCSC part numbers.
-- [Armbian](/docs/taishanpi-3m/armbian): vendor and edge kernel status table, screen auto-detection, EC20 calls and SMS, known limits.
-- [UEFI firmware](/docs/taishanpi-3m/uefi): edk2-rk3576 install, booting Armbian from it, dual boot, a short Windows on Arm note.
-- [FAQ](/docs/taishanpi-3m/faq)
-- [Where to buy](/docs/taishanpi-3m/where-to-buy)
+- [Overview](docs/taishanpi-3m/): specifications, interfaces, community projects.
+- [Hardware](docs/taishanpi-3m/hardware): connector locations, 40-pin pinout, dimensions, schematic, serial console, MaskROM and loader modes.
+- [Getting started](docs/taishanpi-3m/getting-started): write Armbian to microSD; eMMC boot order caveat; optional eMMC install with Maskrom Studio.
+- [Accessories](docs/taishanpi-3m/accessories): DSI screens, cameras, EC20 4G, Wi-Fi card, power adapter, fan kit, LCSC part numbers.
+- [Armbian](docs/taishanpi-3m/armbian): vendor and edge kernel status table, screen auto-detection, EC20 calls and SMS, known limits.
+- [UEFI firmware](docs/taishanpi-3m/uefi): edk2-rk3576 install, booting Armbian from it, dual boot, a short Windows on Arm note.
+- [FAQ](docs/taishanpi-3m/faq)
+- [Where to buy](docs/taishanpi-3m/where-to-buy)
 
 ## TaishanPi 1M (RK3566)
 
-- [Overview](/docs/taishanpi-1m/): specifications and interfaces.
-- [Hardware](/docs/taishanpi-1m/hardware): 40-pin pinout with alternate functions, dimensions, schematic, boot modes.
-- [Getting started](/docs/taishanpi-1m/getting-started): write Armbian to microSD.
-- [Accessories](/docs/taishanpi-1m/accessories): screens and expansion boards.
-- [Armbian](/docs/taishanpi-1m/armbian): kernels and public test status (mostly not tested).
-- [FAQ](/docs/taishanpi-1m/faq)
-- [Where to buy](/docs/taishanpi-1m/where-to-buy): LCSC part numbers per variant.
+- [Overview](docs/taishanpi-1m/): specifications and interfaces.
+- [Hardware](docs/taishanpi-1m/hardware): 40-pin pinout with alternate functions, dimensions, schematic, boot modes.
+- [Getting started](docs/taishanpi-1m/getting-started): write Armbian to microSD.
+- [Accessories](docs/taishanpi-1m/accessories): screens and expansion boards.
+- [Armbian](docs/taishanpi-1m/armbian): kernels and public test status (mostly not tested).
+- [FAQ](docs/taishanpi-1m/faq)
+- [Where to buy](docs/taishanpi-1m/where-to-buy): LCSC part numbers per variant.
 
 ## TaishanPi 4M (RK3588)
 
-- [Overview](/docs/taishanpi-4m/): specifications and interfaces.
-- [Hardware](/docs/taishanpi-4m/hardware): connector locations, CAN and ADC connectors.
-- [Accessories](/docs/taishanpi-4m/accessories): RTL8852BE and RTL8852CE Wi-Fi cards.
-- [Armbian](/docs/taishanpi-4m/armbian): not supported yet.
-- [Where to buy](/docs/taishanpi-4m/where-to-buy)
+- [Overview](docs/taishanpi-4m/): specifications and interfaces.
+- [Hardware](docs/taishanpi-4m/hardware): connector locations, CAN and ADC connectors.
+- [Accessories](docs/taishanpi-4m/accessories): RTL8852BE and RTL8852CE Wi-Fi cards.
+- [Armbian](docs/taishanpi-4m/armbian): not supported yet.
+- [Where to buy](docs/taishanpi-4m/where-to-buy)
 
 ## Notes for answering questions
 
