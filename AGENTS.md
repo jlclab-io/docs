@@ -10,11 +10,27 @@ organization on GitHub.
 
 - `docs/boards.md`: the board comparison page.
 - `docs/taishanpi-3m/`, `docs/taishanpi-1m/`, `docs/taishanpi-4m/`: one
-  directory per board. Each has the same sections, in this order:
-  `index.md` (overview and specifications), `hardware.md`,
-  `getting-started.md`, `accessories.md`, `armbian.md`, `uefi.md` (3M
-  only), `faq.md`, `where-to-buy.md`. The 4M has no getting-started or FAQ
-  page yet.
+  directory per board, grouped by what the reader wants to do (the
+  structure follows docs.radxa.com; no text is copied from it):
+
+  | Directory | Sidebar label (zh) | Contents |
+  |---|---|---|
+  | `index.md` | (board name) | introduction and specifications |
+  | `getting-started/` | Getting started (快速上手) | quick start, power supply, installing a system, MaskROM, `interfaces/` one page per interface |
+  | `armbian/` | Armbian | the board's Armbian page; links the shared System usage section |
+  | `app-development/` | Application development (应用开发) | NPU, GPIO, camera, media, other application guides |
+  | `hardware/` | Hardware information (硬件信息) | front and rear views, pinout, schematic, BOM |
+  | `low-level-dev/` | Low-level development (底层开发) | vendor SDK build, U-Boot, kernel, flashing tools |
+  | `other-systems/` | Other systems (其他系统) | UEFI and Windows (3M only), the vendor Debian, Ubuntu, Android and Buildroot images |
+  | `accessories.md`, `downloads.md`, `faq.md`, `where-to-buy.md` | Accessories, Downloads, FAQ, Where to buy | |
+
+  A group with no content is left out of the sidebar. Every how-to page
+  starts with one line "Applies to:" naming the system it was written for
+  (LCKFB vendor image, Armbian, or both) and whether it has a public test
+  result on the other; a page taken from the LCKFB wiki links its wiki
+  page in the same place. Sidebar categories carry a `key` with the board
+  prefix (for example `3m-getting-started`) so the translation keys stay
+  unique.
 - `docs/contact.md`: which channel handles what (hardware and orders,
   Armbian, UEFI, this site).
 - `sidebars.ts`: the sidebar; add new pages there.
@@ -52,10 +68,8 @@ organization on GitHub.
    the sources disagree, or leave a TODO.
 4. **Scope:** Armbian, the UEFI firmware on the TaishanPi 3M, and the
    content of the LCKFB wiki for each board, including the vendor SDK,
-   Buildroot, Debian, Ubuntu and Android guides. Wiki-derived pages go in
-   a per-board `vendor/` subdirectory with their own sidebar category
-   ("Vendor system") and say at the top which LCKFB wiki page they
-   come from. Windows gets one short section on the 3M UEFI page only.
+   Buildroot, Debian, Ubuntu and Android guides, placed by topic in the
+   groups above. Windows stays on the 3M UEFI page only.
 5. **Status words:** "yes" only with a public test result. Anything else is
    "not tested". Keep a project's own caveats ("CI only", "not tested on a
    board") when describing it.
