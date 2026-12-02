@@ -16,7 +16,7 @@ const boards: Board[] = [
   {
     name: 'TaishanPi 3M',
     soc: 'Rockchip RK3576',
-    to: '/docs/taishanpi-3m/',
+    to: '/taishanpi-3m/',
     photo: '/img/boards/taishanpi-3m.webp',
     summary:
       'Eight cores, Gigabit Ethernet, HDMI, DisplayPort over USB-C, MIPI DSI, mini PCIe. Armbian vendor and edge images, and UEFI firmware.',
@@ -24,7 +24,7 @@ const boards: Board[] = [
   {
     name: 'TaishanPi 1M',
     soc: 'Rockchip RK3566',
-    to: '/docs/taishanpi-1m/',
+    to: '/taishanpi-1m/',
     photo: '/img/boards/taishanpi-1m.webp',
     summary:
       'A 70 x 45 mm board with micro HDMI, eDP, MIPI DSI and a 40-pin header. Armbian vendor, current and edge images.',
@@ -32,7 +32,7 @@ const boards: Board[] = [
   {
     name: 'TaishanPi 4M',
     soc: 'Rockchip RK3588',
-    to: '/docs/taishanpi-4m/',
+    to: '/taishanpi-4m/',
     photo: '/img/boards/taishanpi-4m.webp',
     summary:
       'Two Gigabit ports, two HDMI outputs, HDMI input, M.2 and mini PCIe. Hardware notes only for now; Armbian support is not available yet.',
@@ -73,8 +73,8 @@ export default function Home(): ReactNode {
           ))}
         </section>
         <p className={styles.note}>
-          New here? <Link to="/docs/boards">Compare the boards</Link>, or go
-          straight to <Link to="/docs/taishanpi-3m/getting-started">getting
+          New here? <Link to="/boards">Compare the boards</Link>, or go
+          straight to <Link to="/taishanpi-3m/getting-started">getting
           started with the TaishanPi 3M</Link>.
         </p>
       </main>

@@ -39,7 +39,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          routeBasePath: 'docs',
+          routeBasePath: '/',
           editUrl: 'https://github.com/jlclab-io/docs/edit/main/',
         },
         blog: false,
@@ -60,7 +60,7 @@ const config: Config = {
       {
         hashed: true,
         language: ['en', 'zh'],
-        docsRouteBasePath: 'docs',
+        docsRouteBasePath: '/',
         indexBlog: false,
         highlightSearchTermsOnTargetPage: true,
       },
@@ -92,9 +92,9 @@ const config: Config = {
         {
           title: 'Boards',
           items: [
-            {label: 'TaishanPi 3M', to: '/docs/taishanpi-3m/'},
-            {label: 'TaishanPi 1M', to: '/docs/taishanpi-1m/'},
-            {label: 'TaishanPi 4M', to: '/docs/taishanpi-4m/'},
+            {label: 'TaishanPi 3M', to: '/taishanpi-3m/'},
+            {label: 'TaishanPi 1M', to: '/taishanpi-1m/'},
+            {label: 'TaishanPi 4M', to: '/taishanpi-4m/'},
           ],
         },
         {
