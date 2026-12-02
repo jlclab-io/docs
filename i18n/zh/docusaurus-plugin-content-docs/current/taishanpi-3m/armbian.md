@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: JLCLab TaishanPi 3M 在 Armbian vendor 和 edge 内核下的功能情况、屏幕自动识别、EC20 4G 模块和已知限制。
 ---
 
-import {ArmbianBoard} from '@site/src/components/Generated';
+import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # TaishanPi 3M 上的 Armbian {#armbian-on-the-taishanpi-3m}
 
@@ -12,7 +12,7 @@ import {ArmbianBoard} from '@site/src/components/Generated';
 
 <ArmbianBoard slug="lckfb-taishanpi-3m" />
 
-## 功能情况 {#what-works}
+## 实机测试（armbian/build#11324） {#what-works}
 
 以下取自 [armbian/build#11324](https://github.com/armbian/build/pull/11324) 中的支持状态，
 在一块板上用 Debian trixie 和 GNOME 测试：
@@ -35,6 +35,13 @@ import {ArmbianBoard} from '@site/src/components/Generated';
 耳机麦克风、vendor 下的 NPU，以及 EC20 的 GNSS。
 
 PR 里 edge 的结果来自手动拷入板级文件的镜像；当时还没烧录过全新构建的 edge 桌面镜像。
+
+## Armbian 内核设备树状态 {#device-tree-status}
+
+下表是对 Armbian 各内核为这块板提供的设备树做的静态分析：某项功能需要的节点是否已启用、
+是否有内核自带的驱动。这不是实机测试结果。
+
+<DeviceTreeStatus slug="lckfb-taishanpi-3m" />
 
 ## 屏幕自动识别 {#screen-detection}
 

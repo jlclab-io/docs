@@ -4,25 +4,44 @@ sidebar_label: Accessories
 description: Wi-Fi cards and other accessories for the JLCLab TaishanPi 4M, with LCSC part numbers.
 ---
 
+import Accessory from '@site/src/components/Accessory';
+
 # TaishanPi 4M accessories
 
-Official accessories for the JLCLab TaishanPi 4M.
+Official accessories for the JLCLab TaishanPi 4M. LCSC part numbers link to
+the product page, which has the current price and stock.
 
 ## Wi-Fi cards
 
 Three Realtek Wi-Fi cards are listed on LCSC for this board. The model
-names are LCSC's.
+names are LCSC's. The listings have no product photos.
 
-| LCSC part | Model | Chip | Slot |
-|---|---|---|---|
-| [C56508642](https://www.lcsc.com/product-detail/C56508642.html) | LCKFB-TSPI4M(M.2 E-KEY)-RTL8852CE | RTL8852CE | M.2 E-key |
-| [C56508643](https://www.lcsc.com/product-detail/C56508643.html) | LCKFB-TSPI4M(M.2 E-KEY)-RTL8852BE | RTL8852BE | M.2 E-key |
-| [C56508644](https://www.lcsc.com/product-detail/C56508644.html) | LCKFB-TSPI4M &3M(MINI PCIE)-RTL8852BE | RTL8852BE | mini PCIe; also fits the TaishanPi 3M |
+<Accessory
+  name="LCKFB-TSPI4M(M.2 E-KEY)-RTL8852CE"
+  part="LCSC C56508642"
+  href="https://www.lcsc.com/product-detail/C56508642.html">
 
-:::caution
-At the time of writing these three LCSC listings show no stock and no
-product photos. Check the product page before ordering.
-:::
+Realtek RTL8852CE, M.2 E-key slot.
+
+</Accessory>
+
+<Accessory
+  name="LCKFB-TSPI4M(M.2 E-KEY)-RTL8852BE"
+  part="LCSC C56508643"
+  href="https://www.lcsc.com/product-detail/C56508643.html">
+
+Realtek RTL8852BE, M.2 E-key slot.
+
+</Accessory>
+
+<Accessory
+  name="LCKFB-TSPI4M &3M(MINI PCIE)-RTL8852BE"
+  part="LCSC C56508644"
+  href="https://www.lcsc.com/product-detail/C56508644.html">
+
+Realtek RTL8852BE, mini PCIe slot; also fits the TaishanPi 3M.
+
+</Accessory>
 
 TODO(source needed): Wi-Fi standard, antenna and Bluetooth details of each
 card.

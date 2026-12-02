@@ -27,6 +27,10 @@ JLCLab TaishanPi 3M 是一块基于 Rockchip RK3576 的单板计算机。销售�
   ]}
 />
 
+:::tip 购买
+LCSC 编号 [C54110287](https://www.lcsc.com/product-detail/C54110287.html)，型号 LCKFB-TSPI3M-RK3576-4G-64G。配件见[购买](./where-to-buy.md)。
+:::
+
 ## 规格 {#specifications}
 
 | | |

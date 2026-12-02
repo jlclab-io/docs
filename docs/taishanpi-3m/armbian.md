@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: What works on the JLCLab TaishanPi 3M under Armbian's vendor and edge kernels, screen detection, the EC20 4G module and known limits.
 ---
 
-import {ArmbianBoard} from '@site/src/components/Generated';
+import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # Armbian on the TaishanPi 3M
 
@@ -13,7 +13,7 @@ November 2026.
 
 <ArmbianBoard slug="lckfb-taishanpi-3m" />
 
-## What works
+## Tested on hardware (armbian/build#11324) {#what-works}
 
 From the support status in
 [armbian/build#11324](https://github.com/armbian/build/pull/11324),
@@ -40,6 +40,14 @@ vendor, and GNSS on the EC20.
 The edge results in the PR come from an image with the board files copied
 in by hand; a freshly built edge desktop image had not been flashed at the
 time.
+
+## Device tree status in Armbian's kernels {#device-tree-status}
+
+This table is a static analysis of the device tree each Armbian kernel
+ships for this board: whether a feature's nodes are enabled and have an
+in-tree driver. It is not a hardware test.
+
+<DeviceTreeStatus slug="lckfb-taishanpi-3m" />
 
 ## Screen detection
 

@@ -18,7 +18,10 @@ snapshot.
 |---|---|---|
 | `releases.json` | https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest , https://api.github.com/repos/gahingwoo/woa-rk3576/releases/latest | 3M overview (hero, community projects), 3M UEFI page (release files, latest versions) |
 | `edk2-features.json` | `FEATURES.json` asset of the latest edk2-rk3576 release (board `TaishanPi3M`) | 3M UEFI page: "What the firmware supports", "Setup options" |
+| `sbc-mainline.json` | https://sbc-mainline.gahingwoo.com/data/boards.json (entries `rk3566-lckfb-tspi`, `rk3576-lckfb-tspi-3m`, plus `levels` and feature names); board pages https://sbc-mainline.gahingwoo.com/board/rk3566-lckfb-tspi/ and https://sbc-mainline.gahingwoo.com/board/rk3576-lckfb-tspi-3m/ | "Device tree status in Armbian's kernels" on both Armbian pages: level per feature and branch, problems, kernel version per branch |
 | `armbian-boards.json` | https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi.csc , https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi-3m.csc | Armbian board tables (name, vendor, support level from the file extension, kernel branches, U-Boot tag, device tree, maintainer, year added) on both Armbian pages and both board heroes |
+
+One source per Armbian fact: board name, vendor, support level, kernel branches, U-Boot tag, device tree and maintainer come from the armbian/build board config (`armbian-boards.json`); kernel versions per branch come from SBC Mainline (`sbc-mainline.json`), which the board config does not state. SBC Mainline's device tree status is static analysis of the shipped device trees, not a hardware test.
 
 Not generated: Armbian's image list (https://github.armbian.com/all-images.json)
 changed its field names and contents between two fetches minutes apart, so
@@ -109,7 +112,8 @@ Abbreviations used below:
 | AP6256 module, RK806S-5 PMIC | W3-BOM, W3-POSTER (annotation) |
 | ES8388 codec | W3-POSTER (annotation), A-11324 |
 | Community project list | E-README ("Related projects"), WF |
-| Photo `static/img/boards/taishanpi-3m.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20251230_133407.jpg (W-SERIES), resized |
+| Photo `static/img/boards/taishanpi-3m.webp` | Armbian board image, see "Hardware pages" below |
+| LCSC part C54110287, model LCKFB-TSPI3M-RK3576-4G-64G | https://www.lcsc.com/product-detail/C54110287.html |
 
 ## docs/taishanpi-3m/hardware.md
 
@@ -232,7 +236,7 @@ Abbreviations used below:
 | "LCSC Taishan-RK3566-Linux Dev Board", 70 x 45 mm, 22 nm, 4x A55 at 1.8 GHz, Mali-G52 2EE and APIs, 1 TOPS, video, 8M ISP, LPDDR4/4X 1/2/4/8 GB, eMMC 8 to 128 GB, TF up to 512 GB, USB-C 5 V 3 A, micro HDMI / eDP / DSI modes, CSI 4-lane 30-pin, USB 2.0 Type-A, 2.4 GHz Wi-Fi/BT, debug UART, 40-pin functions, speaker 1.3 W and mic via RK809-5, buttons, RGB LED | W1-POSTER |
 | 39-pin connector signals | L-1M brief ("39Pin 高速信号扩展接口"), W1-POSTER ("Bottom layer, high-speed 39Pin expansion interface") |
 | Variants without eMMC exist ("1+0") | W1-FLASH |
-| Photo `static/img/boards/taishanpi-1m.webp` | https://assets.lcsc.com/images/lcsc/900x900/20260227_LCSC-boards-LCKFB-TSPI-RK3566-2G-16G-International-Edition_C54110288_front.jpg (L-1M) |
+| Photo `static/img/boards/taishanpi-1m.webp` | Armbian board image, see "Hardware pages" below |
 
 ## docs/taishanpi-1m/hardware.md
 
@@ -316,9 +320,10 @@ Abbreviations used below:
 
 | File | Source URL | Notes |
 |---|---|---|
-| `static/img/boards/taishanpi-3m.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20251230_133407.jpg | resized to 1200 px wide |
+| `static/img/boards/taishanpi-3m.webp`, `static/img/hardware/taishanpi-3m-front.webp` | Armbian `board-images/lckfb-taishanpi-3m.png` (see Hardware pages below) | cropped |
 | `static/img/boards/taishanpi-4m.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20261129_173522.png | resized to 1200 px wide |
-| `static/img/boards/taishanpi-1m.webp` | https://assets.lcsc.com/images/lcsc/900x900/20260227_LCSC-boards-LCKFB-TSPI-RK3566-2G-16G-International-Edition_C54110288_front.jpg | cropped to the board |
+| `static/img/boards/taishanpi-1m.webp`, `static/img/hardware/taishanpi-1m-front.webp` | Armbian `board-images/lckfb-taishanpi.png` (see Hardware pages below) | cropped |
+| `static/img/accessories/*.webp` | see "Accessory photos" below | |
 | `static/img/accessories/screen-10-1in-c41409463.webp` | https://assets.lcsc.com/images/lcsc/900x900/20240928_LCSC-boards-LCKFB-TSPI-10-1inch-MIPI-TP_C41409463_front.jpg | LCSC watermark |
 | `static/img/jlclab-logo.webp`, `static/img/favicon.png` | https://github.com/armbian/armbian.github.io/blob/main/board-vendor-logos/jlclab-logo.png (official JLCLab logo, armbian/armbian.github.io#589) | cropped; favicon is the top mark of the same logo |
 
@@ -340,3 +345,68 @@ Abbreviations used below:
 | Fact | Source |
 |---|---|
 | Primary colour #0271fb | the dominant colour of the official logo above |
+
+## Hardware pages: front and rear views
+
+Each number on a photo is a row of the table under it. The connector each
+number marks is identified by LCKFB's annotated interface images; the
+marker is placed where that connector is on the clean photo.
+
+| Board | View | Photo source | Identified by |
+|---|---|---|---|
+| 3M | front, 18 markers | Armbian board image `board-images/lckfb-taishanpi-3m.png`, https://github.com/armbian/armbian.github.io/blob/main/board-images/lckfb-taishanpi-3m.png (added in https://github.com/armbian/armbian.github.io/commit/0690ac18fd63b02cd823c1b2c87c0ac3c24cf414, armbian/armbian.github.io#556) | W3-POSTER, "资源标注" top view |
+| 3M | rear, 4 markers | LCSC C54110287 photo https://assets.lcsc.com/images/lcsc/900x900/20260828_LCSC-boards-LCKFB-TSPI3M-RK3576-4G-64G_C54110287_back.jpg (cropped) | W3-POSTER, "资源标注" bottom view; microSD upper / SIM lower: W3-TF |
+| 1M | front, 13 markers | Armbian board image `board-images/lckfb-taishanpi.png`, https://github.com/armbian/armbian.github.io/blob/main/board-images/lckfb-taishanpi.png (last changed in https://github.com/armbian/armbian.github.io/commit/ecb36126cc2d8b593d89d70e4c50da69cbe9ab85) | W1-POSTER, English "resource annotation diagram", left (top) view |
+| 1M | rear, 3 markers | LCSC C54110288 photo https://assets.lcsc.com/images/lcsc/900x900/20260227_LCSC-boards-LCKFB-TSPI-RK3566-2G-16G-International-Edition_C54110288_back.jpg (cropped) | W1-POSTER, right (bottom) view; "EXP" silkscreen |
+| 4M | front, 21 markers | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20261129_173522.png (cropped) | W4-POSTER, "资源标注图" top view |
+| 4M | rear, 8 markers | https://wiki.lckfb.com/storage/images/zh-hans/tspi-4-rk3588/quick/buildroot/tf/tf_20261113_192824.png (cropped to the board, leaving out the inserted-card graphic) | W4-POSTER, "资源标注图" bottom view |
+
+Left out for lack of a clear identification on the photo: the 3M PWRON
+pads, LEDs on the 1M (RGB, 3V3), the 1M rear FPC connectors (MIPI DSI, TP,
+MIPI CSI), the 1M MaskROM contacts (described in text instead), chips that
+are not interfaces, and the 4M heatsink mounting holes. The 4M rear M.2
+slot is labelled without a key type.
+
+## Accessory photos
+
+| Accessory | Photo source |
+|---|---|
+| 10.1 inch screen C41409463 | https://assets.lcsc.com/images/lcsc/900x900/20240928_LCSC-boards-LCKFB-TSPI-10-1inch-MIPI-TP_C41409463_front.jpg |
+| 3.1 inch screen C42388916 | https://assets.lcsc.com/images/lcsc/900x900/20241127_LCSC-boards-LCKFB-mipi-3-1inch-screen_C42388916_back.jpg |
+| Cooling fan kit C55160086 | https://assets.lcsc.com/images/lcsc/900x900/20260709_LCSC-boards-LCKFB-TSPI3M-COOLING-FAN-KIT_C55160086_front.jpg |
+| Audio board C20598942 | https://assets.lcsc.com/images/lcsc/900x900/20240118_LCSC-boards-LCKFB-TSPI-AUDIO-BOARD-A_C20598942_front.jpg |
+| 4G HUB expansion board C22440611 | https://assets.lcsc.com/images/lcsc/900x900/20240531_LCSC-boards-LCKFB-TSPI-EXP4GHUB2ETH100HS_C22440611_front.jpg |
+| EC20 4G module | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ec20-4g-internet/ec20-4g-internet_20251128_113012.png (LCKFB wiki, 3M EC20 page) |
+
+No photo: the three Wi-Fi cards C56508642/3/4 (listings have none), the
+5 V / 3 A adapter (the only photo carries a Chinese watermark), the 39-pin
+FPC cable C54900253 (Chinese text printed on the cable), the IMX415 camera
+and the 1200 x 1920 screen (no listing found).
+
+## LCSC listings (category 848, brand LCSC-boards)
+
+https://www.lcsc.com/category/848.html?brand=15168 lists 69 items. Those for
+the TaishanPi boards, with the board each model name names:
+
+| LCSC part | Model | Board | Used on |
+|---|---|---|---|
+| C54110287 | LCKFB-TSPI3M-RK3576-4G-64G | 3M | 3M index, where to buy; rear photo |
+| C55160086 | LCKFB-TSPI3M-COOLING-FAN-KIT | 3M | 3M accessories, where to buy |
+| C54110288 | LCKFB-TSPI-RK3566-2G-16G-INT | 1M | 1M index, where to buy; rear photo |
+| C19273641 | LCKFB-TSPI-RK3566-2G-16G | 1M | 1M where to buy |
+| C51484386 | LCKFB-TSPI-RK3566-0G-0G-WIFI(NC) | 1M | 1M where to buy |
+| C41409463 | LCKFB-TSPI-10.1inch-MIPI-TP | 1M (TSPI); 3M per Armbian | accessories of both |
+| C20598942 | LCKFB-TSPI-AUDIO-BOARD-A | 1M | 1M accessories, where to buy |
+| C22440611 | LCKFB-TSPI-EXP4GHUB2ETH100HS | 1M | 1M accessories, where to buy |
+| C54900253 | LCKFB-TSPIEXP-FPC39P0.3MM20MM | 1M | 1M accessories, where to buy |
+| C56508640 | LCKFB-TSPI4M-RK3588-8G-64G-INT | 4M | 4M index, where to buy |
+| C56508641 | LCKFB-TSPI4M-RK3588-0G-0G-INT | 4M | 4M where to buy |
+| C56508642 | LCKFB-TSPI4M(M.2 E-KEY)-RTL8852CE | 4M | 4M accessories |
+| C56508643 | LCKFB-TSPI4M(M.2 E-KEY)-RTL8852BE | 4M | 4M accessories |
+| C56508644 | LCKFB-TSPI4M &3M(MINI PCIE)-RTL8852BE | 4M and 3M | accessories of both |
+
+Also in the category, not listed on this site: C42388916
+LCKFB-mipi-3.1inch-screen (names no board; kept from its product brief),
+C52988835, C52988836, C53184921 and C55085267 (TaishanPi 1F, a different
+board), C55085268 LCKFB-TYPEC-TO-TYPEA and the GC2093 cameras
+C42388918/C42388919 (no board named).

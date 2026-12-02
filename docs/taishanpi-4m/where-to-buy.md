@@ -8,8 +8,12 @@ description: Shops and LCSC part numbers for the JLCLab TaishanPi 4M and its acc
 
 ## The board
 
-TODO(source needed): the LCSC part number and product page of the JLCLab
-TaishanPi 4M. No listing was found on lcsc.com.
+LCSC lists the JLCLab TaishanPi 4M in two variants.
+
+| LCSC part | Model |
+|---|---|
+| [C56508640](https://www.lcsc.com/product-detail/C56508640.html) | LCKFB-TSPI4M-RK3588-8G-64G-INT |
+| [C56508641](https://www.lcsc.com/product-detail/C56508641.html) | LCKFB-TSPI4M-RK3588-0G-0G-INT |
 
 ## Accessories
 

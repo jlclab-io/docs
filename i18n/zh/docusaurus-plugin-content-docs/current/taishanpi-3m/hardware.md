@@ -4,19 +4,45 @@ sidebar_label: 硬件资料
 description: JLCLab TaishanPi 3M 的接口位置、40-pin 引脚定义、尺寸、原理图和启动模式。
 ---
 
+import BoardCallouts from '@site/src/components/BoardCallouts';
+import {tspi3mFront, tspi3mRear} from '@site/src/data/callouts';
+
 # TaishanPi 3M 硬件资料 {#taishanpi-3m-hardware}
 
 JLCLab TaishanPi 3M 的硬件细节。
 
-## 接口位置 {#interface-locations}
+## 正面和背面 {#front-and-rear-views}
 
-TODO(source needed)：带英文标注的接口位置图。
+<BoardCallouts src={require('@site/static/img/hardware/taishanpi-3m-front.webp').default} alt="TaishanPi 3M 正面接口编号图" points={tspi3mFront} />
 
-公开资料里用文字写明的位置：
+<BoardCallouts src={require('@site/static/img/hardware/taishanpi-3m-rear.webp').default} alt="TaishanPi 3M 背面接口编号图" points={tspi3mRear} maxWidth={560} />
 
-- 供电接标有 PWR 的 USB-C 口。另一个标有 OTG+DP 的 USB-C 口用于烧录和 DisplayPort。
-- microSD 与 SIM 二合一卡座在板子背面：上层插 microSD 卡，下层插 SIM 卡。
-- 两个 MaskROM 焊盘（`MSK`）就在 `RK3576` 丝印正下方。
+| 编号 | 接口 | 说明 |
+|---|---|---|
+| 1 | 40-pin 排针 | [引脚定义](#40-pin-header) |
+| 2 | 千兆以太网口（RJ45） | |
+| 3 | 2 个 USB 2.0 Type-A | |
+| 4 | USB 2.0 Type-A 和 USB 3.0 Type-A | 叠层下方为 USB 3.0 |
+| 5 | Wi-Fi 和蓝牙天线座 | |
+| 6 | Wi-Fi 和蓝牙模块（AP6256） | |
+| 7 | RESET 复位键 | |
+| 8 | 板载麦克风 | |
+| 9 | REC 键 | 用于 Loader 和 MaskROM 模式 |
+| 10 | 3.5 mm 耳机和麦克风接口 | |
+| 11 | 电源指示灯和状态灯 | |
+| 12 | USB-C 供电口（PWR） | 5 V |
+| 13 | USB-C OTG 和 DisplayPort（OTG+DP） | 烧录、DisplayPort |
+| 14 | HDMI | |
+| 15 | 调试串口排针 | [串口调试](#serial-console) |
+| 16 | MIPI CSI1 摄像头接口 | |
+| 17 | 风扇接口 | 5 V |
+| 18 | RTC 电池接口 | |
+| 19 | Mini PCIe 插槽 | 4G 模块、PCIe 无线网卡或 mSATA |
+| 20 | MIPI DSI 屏幕接口及 MIPI CSI2、CSI3 摄像头接口 | 沿这条板边排列 |
+| 21 | microSD 与 SIM 卡座 | 上层 microSD，下层 SIM |
+| 22 | 触摸屏（TP）接口 | |
+
+两个 MaskROM 焊盘（`MSK`）就在 `RK3576` 丝印正下方。
 
 ## 尺寸 {#dimensions}
 

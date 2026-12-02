@@ -4,13 +4,50 @@ sidebar_label: Hardware
 description: Connector locations, dimensions and schematic status of the JLCLab TaishanPi 4M.
 ---
 
+import BoardCallouts from '@site/src/components/BoardCallouts';
+import {tspi4mFront, tspi4mRear} from '@site/src/data/callouts';
+
 # TaishanPi 4M hardware
 
 Hardware details of the JLCLab TaishanPi 4M.
 
-## Interface locations
+## Front and rear views
 
-TODO(source needed): an interface location diagram with English labels.
+<BoardCallouts src={require('@site/static/img/hardware/taishanpi-4m-front.webp').default} alt="TaishanPi 4M, top side, with numbered interfaces" points={tspi4mFront} />
+
+<BoardCallouts src={require('@site/static/img/hardware/taishanpi-4m-rear.webp').default} alt="TaishanPi 4M, bottom side, with numbered interfaces" points={tspi4mRear} maxWidth={600} />
+
+| No. | Interface | Notes |
+|---|---|---|
+| 1 | 2x Gigabit Ethernet (RJ45) | |
+| 2 | 2x HDMI output (TX1, TX0) | |
+| 3 | HDMI input (RX) | |
+| 4 | 2x USB 3.0 Type-A | |
+| 5 | 2x USB 2.0 Type-A | |
+| 6 | MIPI DSI screen and touch connector 0 | |
+| 7 | 2x MIPI CSI camera connectors | |
+| 8 | M.2 E-key slot | Wi-Fi card |
+| 9 | Fan connector | |
+| 10 | MIPI DSI screen and touch connector 1 | |
+| 11 | 2x MIPI CSI camera connectors | |
+| 12 | RTC battery connector | |
+| 13 | 4 buttons | Reset, REC, MSK, PWRON |
+| 14 | Onboard microphone | |
+| 15 | 3.5 mm headphone jack | |
+| 16 | 2x speaker connectors | |
+| 17 | IR receiver | |
+| 18 | Debug UART connector | |
+| 19 | 2 LEDs | |
+| 20 | USB-C OTG and DisplayPort (OTG+DP) | |
+| 21 | DC 12 V power input | |
+| 22 | microSD card holder | |
+| 23 | eDP screen connector | |
+| 24 | M.2 slot | |
+| 25 | Mini PCIe slot | |
+| 26 | 2x CAN connectors | |
+| 27 | 2x ADC connectors | |
+| 28 | SIM card holder | |
+| 29 | Speaker pads, 2.54 mm | |
 
 ## Dimensions
 

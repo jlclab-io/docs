@@ -24,5 +24,8 @@ LCSC 上 JLCLab TaishanPi 1M 有多个版本。
 |---|---|
 | 10.1 寸 MIPI DSI 触摸屏，800 x 1280 | [C41409463](https://www.lcsc.com/product-detail/C41409463.html) |
 | 3.1 寸 MIPI 屏幕扩展板 | [C42388916](https://www.lcsc.com/product-detail/C42388916.html) |
+| 4G HUB 2.0 以太网扩展板 | [C22440611](https://www.lcsc.com/product-detail/C22440611.html) |
+| 39-pin FPC 排线，0.3 mm，20 mm | [C54900253](https://www.lcsc.com/product-detail/C54900253.html) |
+| 音频板 | [C20598942](https://www.lcsc.com/product-detail/C20598942.html) |
 
 详情见[配件](./accessories.md)。

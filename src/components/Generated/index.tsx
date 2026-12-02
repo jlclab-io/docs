@@ -7,6 +7,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import releases from '@site/src/data/generated/releases.json';
 import edk2 from '@site/src/data/generated/edk2-features.json';
 import armbian from '@site/src/data/generated/armbian-boards.json';
+import sbc from '@site/src/data/generated/sbc-mainline.json';
 import styles from './styles.module.css';
 
 type Lang = 'en' | 'zh';
@@ -314,4 +315,132 @@ export function ArmbianBoard({slug}: {slug: Slug}): ReactNode {
 /** Inline list of an Armbian board's kernel branches. */
 export function ArmbianKernels({slug}: {slug: Slug}): ReactNode {
   return <>{armbian.boards[slug].kernelTargets.join(', ')}</>;
+}
+
+const LEVEL = {
+  en: {described: 'described', partial: 'partial', disabled: 'disabled', absent: 'absent'} as Record<string, string>,
+  zh: {described: '已描述', partial: '部分', disabled: '未启用', absent: '不存在'} as Record<string, string>,
+};
+
+const LEVEL_MEANING_ZH: Record<string, string> = {
+  described: '该功能需要的所有节点都已启用，并由内核自带驱动接管',
+  partial: '功能本身的节点已启用，但它依赖的某个节点未启用或没有驱动',
+  disabled: 'SoC 有这个节点，但这块板没有启用',
+  absent: '这个内核版本里没有这个节点',
+};
+
+const PROBLEM = {
+  en: {nodriver: 'no driver', missing: 'missing node', nomatch: 'no matching driver'} as Record<string, string>,
+  zh: {nodriver: '无驱动', missing: '缺少节点', nomatch: '没有匹配的驱动'} as Record<string, string>,
+};
+
+const DT = {
+  en: {
+    feature: 'Feature',
+    kernel: 'Kernel',
+    legend: 'Levels',
+    notes: 'Notes',
+    page: 'SBC Mainline',
+    from: 'Generated from',
+    on: ' on ',
+  },
+  zh: {
+    feature: '功能',
+    kernel: '内核',
+    legend: '状态说明',
+    notes: '注',
+    page: 'SBC Mainline',
+    from: '自动生成自',
+    on: '，生成于 ',
+  },
+};
+
+type SbcSlug = keyof typeof sbc.boards;
+
+/** Device tree status of a board in Armbian's kernels, from SBC Mainline. */
+export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
+  const lang = useLang();
+  const t = DT[lang];
+  const b = sbc.boards[slug] as {
+    page: string;
+    features: string[];
+    names: Record<string, {en: string; zh: string}>;
+    branches: Record<string, {kernel: string; features: Record<string, string>; problems: Record<string, {kind: string; node?: string; compatible?: string; path?: string}[]>}>;
+  };
+  const order = ['vendor', 'current', 'edge'].filter((x) => b.branches[x]);
+  const notes: string[] = [];
+  const noteFor = (branch: string, f: string): number | null => {
+    const list = b.branches[branch].problems?.[f];
+    if (!list || list.length === 0) return null;
+    const text =
+      `${branch}, ${b.names[f]?.[lang] ?? f}: ` +
+      list
+        .map((p) => `${PROBLEM[lang][p.kind] ?? p.kind} ${p.node ?? ''}${p.compatible ? ` (${p.compatible})` : ''}`.trim())
+        .join('; ');
+    notes.push(text);
+    return notes.length;
+  };
+  const rows = b.features.map((f) => ({
+    f,
+    cells: order.map((br) => {
+      const level = b.branches[br].features[f];
+      const n = level ? noteFor(br, f) : null;
+      return {level, n};
+    }),
+  }));
+  return (
+    <>
+      <table>
+        <thead>
+          <tr>
+            <th>{t.feature}</th>
+            {order.map((br) => (
+              <th key={br}>{br}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.f}>
+              <td>{b.names[r.f]?.[lang] ?? r.f}</td>
+              {r.cells.map((c, i) => (
+                <td key={order[i]} className={c.level ? styles[`lv_${c.level}`] : undefined}>
+                  {c.level ? LEVEL[lang][c.level] ?? c.level : ''}
+                  {c.n ? <sup>{c.n}</sup> : null}
+                </td>
+              ))}
+            </tr>
+          ))}
+          <tr>
+            <td>{t.kernel}</td>
+            {order.map((br) => (
+              <td key={br}>
+                <code>{b.branches[br].kernel}</code>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+      {notes.length > 0 && (
+        <ol className={styles.notes}>
+          {notes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ol>
+      )}
+      <dl className={styles.legend}>
+        {Object.entries(sbc.levels as Record<string, string>).map(([k, v]) => (
+          <div key={k}>
+            <dt>{LEVEL[lang][k] ?? k}</dt>
+            <dd>{lang === 'zh' ? LEVEL_MEANING_ZH[k] ?? v : v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className={styles.note}>
+        {t.from} <a href={b.page}>{t.page}</a>
+        {t.on}
+        {day(sbc.generatedAt)}.
+      </p>
+    </>
+  );
 }

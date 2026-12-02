@@ -28,6 +28,10 @@ Board".
   ]}
 />
 
+:::tip Where to buy
+LCSC part [C54110288](https://www.lcsc.com/product-detail/C54110288.html), LCKFB-TSPI-RK3566-2G-16G-INT. Other variants and accessories: [Where to buy](./where-to-buy.md).
+:::
+
 ## Specifications
 
 | | |

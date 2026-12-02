@@ -18,3 +18,48 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+.notes {
+  font-size: 0.85rem;
+  margin-top: -0.5rem;
+}
+
+.legend {
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+}
+
+.legend div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.legend dt {
+  min-width: 5.5rem;
+  font-weight: 600;
+}
+
+.legend dd {
+  margin: 0;
+}
+
+.lv_described {
+  color: var(--ifm-color-success-darkest);
+}
+
+.lv_partial {
+  color: var(--ifm-color-warning-darkest);
+}
+
+.lv_disabled,
+.lv_absent {
+  color: var(--ifm-color-emphasis-700);
+}
+
+[data-theme='dark'] .lv_described {
+  color: var(--ifm-color-success-lightest);
+}
+
+[data-theme='dark'] .lv_partial {
+  color: var(--ifm-color-warning-lightest);
+}

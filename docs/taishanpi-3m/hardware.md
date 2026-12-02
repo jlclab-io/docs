@@ -4,21 +4,45 @@ sidebar_label: Hardware
 description: Connector locations, 40-pin header pinout, dimensions, schematic and boot modes of the JLCLab TaishanPi 3M.
 ---
 
+import BoardCallouts from '@site/src/components/BoardCallouts';
+import {tspi3mFront, tspi3mRear} from '@site/src/data/callouts';
+
 # TaishanPi 3M hardware
 
 Hardware details of the JLCLab TaishanPi 3M.
 
-## Interface locations
+## Front and rear views
 
-TODO(source needed): an interface location diagram with English labels.
+<BoardCallouts src={require('@site/static/img/hardware/taishanpi-3m-front.webp').default} alt="TaishanPi 3M, top side, with numbered interfaces" points={tspi3mFront} />
 
-What the sources state in text:
+<BoardCallouts src={require('@site/static/img/hardware/taishanpi-3m-rear.webp').default} alt="TaishanPi 3M, bottom side, with numbered interfaces" points={tspi3mRear} maxWidth={560} />
 
-- Power goes into the USB-C port marked PWR. The other USB-C port, marked
-  OTG+DP, is for flashing and DisplayPort.
-- The combined microSD and SIM holder is on the bottom of the board: the
-  microSD card goes in the upper position, the SIM card in the lower one.
-- The two MaskROM pads (`MSK`) are directly under the `RK3576` silkscreen.
+| No. | Interface | Notes |
+|---|---|---|
+| 1 | 40-pin header | [Pinout](#40-pin-header) |
+| 2 | Gigabit Ethernet (RJ45) | |
+| 3 | 2x USB 2.0 Type-A | |
+| 4 | USB 2.0 Type-A and USB 3.0 Type-A | USB 3.0 is the lower port of the stack |
+| 5 | Wi-Fi and Bluetooth antenna connector | |
+| 6 | Wi-Fi and Bluetooth module (AP6256) | |
+| 7 | RESET button | |
+| 8 | Onboard microphone | |
+| 9 | REC button | Loader and MaskROM modes |
+| 10 | 3.5 mm headphone and microphone jack | |
+| 11 | Power and status LEDs | |
+| 12 | USB-C power input (PWR) | 5 V |
+| 13 | USB-C OTG and DisplayPort (OTG+DP) | Flashing, DisplayPort |
+| 14 | HDMI | |
+| 15 | Debug UART header | [Serial console](#serial-console) |
+| 16 | MIPI CSI1 camera connector | |
+| 17 | Fan connector | 5 V |
+| 18 | RTC battery connector | |
+| 19 | Mini PCIe slot | 4G module, PCIe Wi-Fi card or mSATA |
+| 20 | MIPI DSI screen connector and MIPI CSI2, CSI3 camera connectors | Along this edge |
+| 21 | microSD and SIM card holder | microSD upper, SIM lower |
+| 22 | Touch panel (TP) connector | |
+
+The two MaskROM pads (`MSK`) are directly under the `RK3576` silkscreen.
 
 ## Dimensions
 

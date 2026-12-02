@@ -25,5 +25,8 @@ ordering.
 |---|---|
 | 10.1 inch MIPI DSI touch screen, 800 x 1280 | [C41409463](https://www.lcsc.com/product-detail/C41409463.html) |
 | 3.1 inch MIPI screen board | [C42388916](https://www.lcsc.com/product-detail/C42388916.html) |
+| 4G HUB 2.0 Ethernet expansion board | [C22440611](https://www.lcsc.com/product-detail/C22440611.html) |
+| 39-pin FPC cable, 0.3 mm, 20 mm | [C54900253](https://www.lcsc.com/product-detail/C54900253.html) |
+| Audio board | [C20598942](https://www.lcsc.com/product-detail/C20598942.html) |
 
 Details: [accessories](./accessories.md).

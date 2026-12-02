@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: Armbian kernels, boot loader and public test status for the JLCLab TaishanPi 1M.
 ---
 
-import {ArmbianBoard} from '@site/src/components/Generated';
+import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # Armbian on the TaishanPi 1M
 
@@ -13,30 +13,25 @@ Armbian supports the JLCLab TaishanPi 1M as a community board since June
 
 <ArmbianBoard slug="lckfb-taishanpi" />
 
-## Test status
+## Device tree status in Armbian's kernels {#device-tree-status}
 
-Only results published in Armbian's pull requests count here. Everything
-without public evidence is "not tested".
+This table is a static analysis of the device tree each Armbian kernel
+ships for this board: whether a feature's nodes are enabled and have an
+in-tree driver. It is not a hardware test.
 
-| Feature | vendor | current | edge |
+<DeviceTreeStatus slug="lckfb-taishanpi" />
+
+## Tested on hardware {#test-status}
+
+Hardware tests reported in public Armbian pull requests:
+
+| Test | vendor | current | edge |
 |---|---|---|---|
 | Image builds and the system starts | yes ([#6767](https://github.com/armbian/build/pull/6767), [#11066](https://github.com/armbian/build/pull/11066)) | yes ([#8428](https://github.com/armbian/build/pull/8428)) | yes ([#8428](https://github.com/armbian/build/pull/8428)) |
-| HDMI | not tested | not tested | not tested |
-| eDP, MIPI DSI, touch | not tested | not tested | not tested |
-| microSD, eMMC | not tested | not tested | not tested |
-| USB | not tested | not tested | not tested |
-| Wi-Fi, Bluetooth | not tested | not tested | not tested |
-| Audio | not tested | not tested | not tested |
-| GPU | not tested | not tested | not tested |
-| NPU | not tested | not tested | not tested |
-| MIPI camera | not tested | not tested | not tested |
-| 39-pin expansion (Ethernet, USB 3.0, SATA) | not tested | not tested | not tested |
-| 40-pin header | not tested | not tested | not tested |
 
-#8428 reports that current and edge images compile and start. #11066 set
-the NPU supply (RK809 BUCK4) to 900 mV in U-Boot, because the vendor kernel
-panicked when it powered the NPU with the supply left at 0.5 V; the board
-booted after that change.
+#11066 set the NPU supply (RK809 BUCK4) to 900 mV in U-Boot, because the
+vendor kernel panicked when it powered the NPU with the supply left at
+0.5 V; the board booted after that change.
 
 Tested a feature? Report the result on the
 [Armbian forum](https://forum.armbian.com/) or in an

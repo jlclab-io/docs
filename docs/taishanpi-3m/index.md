@@ -28,6 +28,10 @@ material as the LCKFB Taishan Pi 3M.
   ]}
 />
 
+:::tip Where to buy
+LCSC part [C54110287](https://www.lcsc.com/product-detail/C54110287.html), LCKFB-TSPI3M-RK3576-4G-64G. Accessories: [Where to buy](./where-to-buy.md).
+:::
+
 ## Specifications
 
 | | |

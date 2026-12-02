@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: JLCLab TaishanPi 1M 的 Armbian 内核、引导程序和公开测试情况。
 ---
 
-import {ArmbianBoard} from '@site/src/components/Generated';
+import {ArmbianBoard, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # TaishanPi 1M 上的 Armbian {#armbian-on-the-taishanpi-1m}
 
@@ -12,27 +12,23 @@ import {ArmbianBoard} from '@site/src/components/Generated';
 
 <ArmbianBoard slug="lckfb-taishanpi" />
 
-## 测试情况 {#test-status}
+## Armbian 内核设备树状态 {#device-tree-status}
 
-这里只计入 Armbian pull request 里公开的结果，没有公开依据的一律记为"未测试"。
+下表是对 Armbian 各内核为这块板提供的设备树做的静态分析：某项功能需要的节点是否已启用、
+是否有内核自带的驱动。这不是实机测试结果。
 
-| 功能 | vendor | current | edge |
+<DeviceTreeStatus slug="lckfb-taishanpi" />
+
+## 实机测试 {#test-status}
+
+公开的 Armbian pull request 中报告过的实机测试：
+
+| 测试 | vendor | current | edge |
 |---|---|---|---|
-| 镜像能构建并启动 | 可用（[#6767](https://github.com/armbian/build/pull/6767)、[#11066](https://github.com/armbian/build/pull/11066)） | 可用（[#8428](https://github.com/armbian/build/pull/8428)） | 可用（[#8428](https://github.com/armbian/build/pull/8428)） |
-| HDMI | 未测试 | 未测试 | 未测试 |
-| eDP、MIPI DSI、触摸 | 未测试 | 未测试 | 未测试 |
-| microSD、eMMC | 未测试 | 未测试 | 未测试 |
-| USB | 未测试 | 未测试 | 未测试 |
-| Wi-Fi、蓝牙 | 未测试 | 未测试 | 未测试 |
-| 音频 | 未测试 | 未测试 | 未测试 |
-| GPU | 未测试 | 未测试 | 未测试 |
-| NPU | 未测试 | 未测试 | 未测试 |
-| MIPI 摄像头 | 未测试 | 未测试 | 未测试 |
-| 39-pin 扩展（以太网、USB 3.0、SATA） | 未测试 | 未测试 | 未测试 |
-| 40-pin 排针 | 未测试 | 未测试 | 未测试 |
+| 镜像能构建并启动 | 是（[#6767](https://github.com/armbian/build/pull/6767)、[#11066](https://github.com/armbian/build/pull/11066)） | 是（[#8428](https://github.com/armbian/build/pull/8428)） | 是（[#8428](https://github.com/armbian/build/pull/8428)） |
 
-#8428 说明 current 和 edge 镜像能编译并启动。#11066 在 U-Boot 里把 NPU 供电（RK809 BUCK4）设为
-900 mV：之前这路电压停在 0.5 V，vendor 内核给 NPU 上电时会崩溃；改完后板子能正常启动。
+#11066 在 U-Boot 里把 NPU 供电（RK809 BUCK4）设为 900 mV：之前这路电压停在 0.5 V，
+vendor 内核给 NPU 上电时会崩溃；改完后板子能正常启动。
 
 测过某项功能？欢迎把结果发到 [Armbian 论坛](https://forum.armbian.com/)，或在
 [本站提 issue](https://github.com/jlclab-io/docs/issues/new/choose)。

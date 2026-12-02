@@ -33,5 +33,7 @@ project folder, then edit the copy.
 
 ## Does Armbian support feature X?
 
-Most features have no public test results yet. See
-[test status](./armbian.md#test-status).
+The [device tree status](./armbian.md#device-tree-status) shows which
+features Armbian's kernels enable and have drivers for; that is a static
+analysis, not a test. Hardware tests from public Armbian pull requests are
+listed under [tested on hardware](./armbian.md#test-status).

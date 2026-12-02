@@ -8,7 +8,12 @@ description: JLCLab TaishanPi 4M 及其配件的购买渠道和立创商城编�
 
 ## 开发板 {#the-board}
 
-TODO(source needed)：JLCLab TaishanPi 4M 在 LCSC 的商品编号和商品页。目前在 lcsc.com 上没找到这款板子。
+LCSC 上 JLCLab TaishanPi 4M 有两个型号。
+
+| LCSC 编号 | 型号 |
+|---|---|
+| [C56508640](https://www.lcsc.com/product-detail/C56508640.html) | LCKFB-TSPI4M-RK3588-8G-64G-INT |
+| [C56508641](https://www.lcsc.com/product-detail/C56508641.html) | LCKFB-TSPI4M-RK3588-0G-0G-INT |
 
 ## 配件 {#accessories}
 

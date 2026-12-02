@@ -25,6 +25,10 @@ Armbian 目前还不支持它；LCKFB 提供 Android 14、Debian 12 和 Buildroo
   ]}
 />
 
+:::tip 购买
+LCSC 编号 [C56508640](https://www.lcsc.com/product-detail/C56508640.html)，型号 LCKFB-TSPI4M-RK3588-8G-64G-INT。其他型号和配件见[购买](./where-to-buy.md)。
+:::
+
 ## 规格 {#specifications}
 
 | | |

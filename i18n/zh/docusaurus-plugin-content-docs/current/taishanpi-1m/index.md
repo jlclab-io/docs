@@ -27,6 +27,10 @@ JLCLab TaishanPi 1M（立创·泰山派）是一块基于 Rockchip RK3566 的 70
   ]}
 />
 
+:::tip 购买
+LCSC 编号 [C54110288](https://www.lcsc.com/product-detail/C54110288.html)，型号 LCKFB-TSPI-RK3566-2G-16G-INT。其他型号和配件见[购买](./where-to-buy.md)。
+:::
+
 ## 规格 {#specifications}
 
 | | |

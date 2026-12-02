@@ -26,6 +26,10 @@ Debian 12 and Buildroot images for it.
   ]}
 />
 
+:::tip Where to buy
+LCSC part [C56508640](https://www.lcsc.com/product-detail/C56508640.html), LCKFB-TSPI4M-RK3588-8G-64G-INT. Other variant and accessories: [Where to buy](./where-to-buy.md).
+:::
+
 ## Specifications
 
 | | |

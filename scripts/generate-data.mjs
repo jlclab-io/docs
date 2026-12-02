@@ -29,6 +29,8 @@ const ARMBIAN_BOARDS = [
   {slug: 'lckfb-taishanpi-3m', file: 'lckfb-taishanpi-3m.csc'},
 ];
 const EDK2_BOARD = 'TaishanPi3M';
+const SBC_MAINLINE_URL = 'https://sbc-mainline.gahingwoo.com/data/boards.json';
+const SBC_BOARDS = {'rk3566-lckfb-tspi': 'lckfb-taishanpi', 'rk3576-lckfb-tspi-3m': 'lckfb-taishanpi-3m'};
 
 const isCI = !!process.env.GITHUB_ACTIONS;
 let warnings = 0;
@@ -39,7 +41,7 @@ function warn(msg) {
 }
 
 async function fetchJson(url, {github = false} = {}) {
-  const headers = {'User-Agent': 'jlclab-docs-generator', Accept: 'application/json'};
+  const headers = {'User-Agent': 'jlclab-docs/1.0', Accept: 'application/json'};
   if (github) {
     headers.Accept = 'application/vnd.github+json';
     if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -166,8 +168,54 @@ async function armbianBoards() {
   return {sources, boards};
 }
 
+// Device tree status of the boards in Armbian's kernels, from SBC Mainline
+// (static analysis of the shipped device trees, not hardware tests). Only
+// the two board entries, the level meanings and the feature names are kept.
+async function sbcMainline() {
+  const d = await fetchJson(SBC_MAINLINE_URL);
+  const boards = {};
+  for (const b of d.boards ?? []) {
+    const slug = SBC_BOARDS[b.id];
+    if (!slug) continue;
+    const a = (b.armbian ?? []).find((x) => x.id === slug) ?? b.armbian?.[0];
+    if (!a) continue;
+    const group = d.features?.[b.soc_family] ?? d.features?.other ?? [];
+    const all = Object.values(d.features ?? {}).flat();
+    const names = {};
+    const order = [];
+    const branches = {};
+    for (const [name, br] of Object.entries(a.branches ?? {})) {
+      branches[name] = {
+        kernel: br.kernel,
+        armbianVersion: br.armbian_version,
+        dtb: br.dtb,
+        features: br.features ?? {},
+        problems: br.problems ?? {},
+      };
+      for (const f of Object.keys(br.features ?? {})) {
+        if (!order.includes(f)) order.push(f);
+        const def = group.find((x) => x.id === f) ?? all.find((x) => x.id === f);
+        names[f] = {en: def?.name ?? f, zh: def?.name_zh ?? def?.name ?? f};
+      }
+    }
+    boards[slug] = {
+      id: b.id,
+      page: `https://sbc-mainline.gahingwoo.com/board/${b.id}/`,
+      armbianPage: a.page,
+      features: order,
+      names,
+      branches,
+    };
+  }
+  if (Object.keys(boards).length !== Object.keys(SBC_BOARDS).length) {
+    throw new Error('boards.json is missing a TaishanPi board');
+  }
+  return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, levels: d.levels, boards};
+}
+
 await mkdir(outDir, {recursive: true});
 await generate('releases', releases);
 await generate('edk2-features', edk2Features);
 await generate('armbian-boards', armbianBoards);
+await generate('sbc-mainline', sbcMainline);
 console.log(warnings ? `done with ${warnings} warning(s)` : 'done');
