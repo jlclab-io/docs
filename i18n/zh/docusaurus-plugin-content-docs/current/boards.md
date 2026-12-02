@@ -4,7 +4,7 @@ title: 开发板一览
 description: JLCLab TaishanPi 系列开发板对比，以及各板文档的入口。
 ---
 
-import {CompareBoards} from '@site/src/components/Generated';
+import {ArmbianBoardId, ArmbianKernelsFor, ArmbianNote, CompareBoards} from '@site/src/components/Generated';
 
 # 开发板一览 {#boards}
 
@@ -21,9 +21,11 @@ JLCLab 推出了三款 TaishanPi 开发板。LCKFB（立创开发板）是此前
 | 内存 | 1、2、4、8 GB LPDDR4/4X | 2、4、8、16 GB LPDDR5 | 8 GB LPDDR5 |
 | 板子尺寸 | 70 x 45 mm | 85 x 57 mm | 120 x 85 mm |
 | 供电 | USB-C 5 V 3 A | USB-C 5 V 3 A | DC 12 V，至少 3 A |
-| Armbian 板卡 ID | `lckfb-taishanpi` | `lckfb-taishanpi-3m` | 暂无 |
-| Armbian 内核 | vendor、current、edge | vendor、edge | 即将支持 |
+| Armbian 板卡 ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
+| Armbian 内核 | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
 | UEFI 固件 | 无 | [有](./taishanpi-3m/uefi.md) | 无 |
+
+<ArmbianNote />
 
 以上规格出自各板概览页，来源见概览页。内存和存储容量取决于购买的版本。
 

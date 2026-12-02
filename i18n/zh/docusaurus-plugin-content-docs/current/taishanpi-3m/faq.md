@@ -16,7 +16,7 @@ BootROM 从不直接从 microSD 卡启动，卡上的系统只能由 eMMC 上的
 ## 选 vendor 还是 edge 内核？ {#vendor-or-edge-kernel}
 
 需要 MIPI 摄像头就选 vendor。想在接 DSI 屏的同时让 DisplayPort 超过 1080p，或者要用 NPU
-（只在 edge 上测试过），就选 edge。完整对比见 [Armbian 页面](./armbian.md#what-works)。
+（charsiu），就选 edge。完整对比见 [Armbian 页面](./armbian.md#what-works)。
 
 ## 第一次开机板子自己重启了 {#the-board-rebooted-by-itself-on-the-first-boot}
 

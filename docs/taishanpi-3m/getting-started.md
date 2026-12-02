@@ -4,6 +4,8 @@ sidebar_label: Getting started
 description: Boot Armbian on the JLCLab TaishanPi 3M, from a microSD card through the UEFI firmware or from the eMMC.
 ---
 
+import {BranchKernel, MaskromStatus} from '@site/src/components/Generated';
+
 # Getting started with the TaishanPi 3M
 
 This page takes a new JLCLab TaishanPi 3M to a running Armbian system.
@@ -52,8 +54,8 @@ Download Armbian for the board from
 Armbian still uses the board ID `lckfb-taishanpi-3m`. There are two kernel
 branches ([details](./armbian.md)):
 
-- **vendor**: Rockchip's 6.1 kernel. The MIPI camera works only here.
-- **edge**: a mainline kernel. DisplayPort reaches 2560 x 1440 at 60 Hz
+- **vendor**: Rockchip's kernel, <BranchKernel slug="lckfb-taishanpi-3m" branch="vendor" />. The MIPI camera works only here.
+- **edge**: a mainline kernel, <BranchKernel slug="lckfb-taishanpi-3m" branch="edge" />. DisplayPort reaches 2560 x 1440 at 60 Hz
   with the DSI screen in use.
 
 ## Armbian on a microSD card
@@ -61,7 +63,8 @@ branches ([details](./armbian.md)):
 The [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI firmware
 on the eMMC starts Armbian from the card through its boot menu entry
 **Armbian (U-Boot)**. Armbian then runs with its own U-Boot, kernel and
-device tree. The project reports this path tested on one board.
+device tree. Test status of this path:
+[the firmware's Armbian guide](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/armbian-boot.md).
 
 1. **Write the firmware to the eMMC.** Put the board in
    [MaskROM mode](./hardware.md#boot-modes-and-recovery), open
@@ -91,8 +94,7 @@ eMMC.
 
 With an official DSI screen attached, Armbian enables the screen's overlay
 on the first boot and restarts. That restart lands in the firmware: choose
-Armbian (U-Boot) again. The DSI screen on this path has not been tested by
-the firmware project.
+Armbian (U-Boot) again.
 
 ## Armbian on the eMMC
 
@@ -102,9 +104,7 @@ eMMC over USB in MaskROM mode. It checks the image against Armbian's
 SHA-256 sum and signature.
 
 :::caution
-Maskrom Studio's status table lists "Armbian onto the eMMC, an SD card or
-a USB drive" as **CI only**: it has run in CI against a simulated board,
-not on a real one.
+Status of Armbian writes in Maskrom Studio: <MaskromStatus row="Armbian onto the eMMC" />.
 :::
 
 1. Install Maskrom Studio from its

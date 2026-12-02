@@ -26,7 +26,12 @@ The device tree section also renders, from the same file: "not comparable" for a
 
 Armbian pull requests behind the hand-written Armbian facts (cited here, not on the pages): armbian/build#11324 (3M support and hardware results), #11486 (UEFI boots), #6767, #8428 and #11066 (1M boots; NPU supply in U-Boot), #11627 (names and vendor).
 | `armbian-docs.json` and `docs/system-usage/*.md` | https://github.com/armbian/documentation at the newest commit of its default branch (recorded in `armbian-docs.json`; 9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f on 2026-12-02), files listed under "docs/system-usage" below | The System usage section, English and Chinese |
-| `armbian-boards.json` | https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi.csc , https://raw.githubusercontent.com/armbian/build/main/config/boards/lckfb-taishanpi-3m.csc | Armbian board tables (name, vendor, support level from the file extension, kernel branches, U-Boot tag, device tree, maintainer, year added) on both Armbian pages and both board heroes |
+| `edk2-board.json` | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md and `tspi3m.zh-CN.md`: table under "What works", list under "Board notes" | 3M UEFI page |
+| `woa-status.json` | https://github.com/gahingwoo/woa-rk3576 `README.md` and `README.zh-CN.md`, status table, "TaishanPi 3M" column (rows marked n/a dropped) | 3M UEFI page, "What works under Windows" |
+| `maskrom-status.json` | https://github.com/gahingwoo/maskrom-studio `README.md` and `README.zh-CN.md`, status table | 3M UEFI and Getting started pages, inline status of the firmware writes and Armbian installs |
+| `charsiu-speed.json` | https://github.com/gahingwoo/charsiu `README.md`, setup paragraph and figures block under "Against the vendor" | 3M NPU page, "Speed" |
+| `lcsc.json` | https://www.lcsc.com/product-detail/<part>.html for every part linked from `docs/`: `productModel`, `stockNumber`, first `usdPrice` of the embedded product data | Where to buy (model, price, stock), accessories (name, price, stock), board overview tips |
+| `armbian-boards.json` | every file in https://github.com/armbian/build/tree/main/config/boards whose name matches lckfb, taishanpi, tspi or jlclab (today lckfb-taishanpi.csc and lckfb-taishanpi-3m.csc) | Armbian board tables (name, vendor, support level from the file extension, kernel branches, U-Boot tag, device tree, maintainer, year added) on both Armbian pages and both board heroes; board IDs and kernels on the boards page; maintainers on the contact page; the 4M Armbian page (config present or not, matched by the SoC in BOOT_FDT_FILE) |
 
 One source per Armbian fact: board name, vendor, support level, kernel branches, U-Boot tag, device tree and maintainer come from the armbian/build board config (`armbian-boards.json`); kernel versions per branch come from SBC Mainline (`sbc-mainline.json`), which the board config does not state. SBC Mainline's device tree status is static analysis of the shipped device trees, not a hardware test.
 
@@ -151,11 +156,11 @@ Abbreviations used below:
 | Serial console | E-TSPI3M |
 | Armbian download page and board ID | A-DL, A-CSC3, A-11627 |
 | vendor 6.1, camera vendor only, DP 2560x1440 on edge | A-11324 |
-| Armbian on SD through "Armbian (U-Boot)", own U-Boot/kernel/DT, tested on one board, card in before power-on, Esc/F2, Boot Manager, any image writer, once only, keep-the-firmware-safe warning, DSI restart lands in the firmware and is untested | E-ARMBIAN |
+| Armbian on SD through "Armbian (U-Boot)", own U-Boot/kernel/DT, card in before power-on, Esc/F2, Boot Manager, any image writer, once only, keep-the-firmware-safe warning, DSI restart lands in the firmware; test status linked | E-ARMBIAN |
 | flash.gahingwoo.com steps, Zadig | WF, E-FLASH |
 | Default System in Boot Settings, Armbian (U-Boot) as default | E-CHOOSE, E-MENUS |
 | Maskrom Studio writes Armbian to eMMC, checks SHA-256 and signature, the two "How Armbian starts" choices | MS-USE |
-| Armbian onto the eMMC listed as CI only | MS-README |
+| Armbian onto the eMMC: status | `maskrom-status.json` (generated from MS-README) |
 | Zadig/WinUSB, udev rule in .deb/.rpm | MS-INSTALL |
 | First start asks for root password, user, time zone | MS-USE |
 | Screen detection reboots once | A-SCREEN, A-11324 |
@@ -166,9 +171,9 @@ Abbreviations used below:
 |---|---|
 | 10.1 inch screen C41409463: model, 800x1280, RGB888, 250 cd/m², ILI9881C, GT9271, 5-point, 4-lane DSI, 31-pin 0.3 mm FPC, 6-pin touch, 159 x 240 mm | L-C41409463 (page and brief) |
 | Works on vendor and edge with touch, overlay name | A-11324, A-OVL |
-| 1200x1920 screen overlay, not tested | A-OVL |
+| 1200x1920 screen overlay | A-OVL |
 | 3.1 inch C42388916: model, 75.3 x 43.4 mm, intended for 1M and Lushan Pi K230 | L-C42388916 (page and brief) |
-| 3.1 inch 480x800, CST128, overlay not tested, no touch on edge | A-OVL, A-11324 |
+| 3.1 inch 480x800, CST128, overlay | A-OVL |
 | 2-lane DSI (inferred from the D0/D1/CLK pin list) | L-C42388916 brief, pin table |
 | IMX415 on vendor, GC05A2 enabled, no capture driver on mainline | A-11324 |
 | EC20 data/calls/SMS | A-11324 |
@@ -210,20 +215,20 @@ Abbreviations used below:
 | What it is, boot chain, Linux through GRUB or EFI stub | E-README, E-REL |
 | Release files, `ci` pre-release, firmware name | E-FLASH, E-REL |
 | Firmware support on this board (HDMI/EDID, DSI with touch, eMMC, SD, USB-A, Ethernet, network boot, Secure Boot, fan, DP off by default, Chinese menus, on-screen keyboard) | E-TSPI3M, E-REL, E-MENUS |
-| USB-C 5 V at power-on only, RTC loses time, NTP, fan full speed, serial | E-TSPI3M, E-MENUS |
+| Firmware "What works" table and board notes | `edk2-board.json` (generated from E-TSPI3M) |
 | Whole image replaces everything incl. stock system | E-FLASH, E-TSPI3M |
 | MaskROM steps, Zadig | E-FLASH |
 | flash.gahingwoo.com steps | WF, E-FLASH |
-| Maskrom Studio firmware writes, "Upgrade, keeping Windows", CI only | MS-USE, MS-README |
+| Maskrom Studio firmware writes, "Upgrade, keeping Windows" | MS-USE; status: `maskrom-status.json` (generated) |
 | Keep-the-partitions range 64 to 43647, do not write p1 | E-FLASH, WF |
 | F4, Esc/F2, F9 keys | E-MENUS, E-ARMBIAN |
-| Armbian (U-Boot) entry, steps, requirements, test status, keep-the-firmware-safe warning | E-ARMBIAN |
+| Armbian (U-Boot) entry, steps, requirements, keep-the-firmware-safe warning; test status linked | E-ARMBIAN |
 | Boot list 0.6.0, Boot Settings 0.6.1, Boot Style, Default System, timeout, F10 | E-CHOOSE, E-REL |
 | GRUB path, installed by hand, GPU disabled | E-LINUX |
 | Armbian with the firmware kept (0.2.4+) | MS-CHANGELOG, MS-USE |
-| Windows and Armbian on one eMMC, defaults, UUID warning, untested/off by default | MS-USE, MS-README |
+| Windows and Armbian on one eMMC, defaults, UUID warning; status generated | MS-USE, `maskrom-status.json` |
 | 23H2 ceiling (ARMv8.1), test-signed drivers, Test Mode | E-README, MS-USE, MS-README |
-| Windows hardware status | WOA README (linked, not copied) |
+| Windows hardware status, TaishanPi 3M column | `woa-status.json` (generated from the WOA README) |
 | Reset All Settings, issue tracker | E-FLASH, E-MENUS |
 
 ## docs/taishanpi-3m/faq.md
@@ -438,13 +443,12 @@ C42388918/C42388919 (no board named).
 | `sudo apt install charsiu` from the Armbian repository | C-README, https://github.com/armbian/external/blob/main/mirror/charsiu.yaml (package `charsiu`, arm64) |
 | Armbian's edge kernel carries `rocket` for RK3576 | C-README |
 | `charsiu`, `charsiu serve` (OpenAI and Anthropic compatible), `charsiu doctor`, `CHARSIU_NPU=0` | C-README |
-| Speed table (Qwen3-0.6B, ArmSoM CM5-IO, NPU 594 MHz, rkllm 1.3.1 at 950 MHz) | C-README, section on performance; figures copied as published |
+| Speed comparison | `charsiu-speed.json` (generated from C-README, "Against the vendor") |
 | Charsiu Desktop: chat app, `.deb` and AppImage, install charsiu first, first start writes the weight cache | https://github.com/gahingwoo/charsiu-desktop (README) |
 | NPU described on edge | `sbc-mainline.json` (generated) |
 | RKNN-Toolkit2 lists RK3576 and RK3566/RK3568 | https://github.com/airockchip/rknn-toolkit2 (README, v2.5.0) |
 | `dmesg \| grep -i rknpu`; `librknnrt.so` path and copy to `/usr/lib`; `rknn_mobilenet_demo`, cross compile | https://github.com/airockchip/rknn-toolkit2/blob/master/doc/EN/01_RKNN2_SDK_QuickStart_V2.5.0.pdf and the repository tree `rknpu2/` |
 | RKLLM lists RK3576, not RK3566; `librkllmrt.so` path; `examples/rkllm_api_demo` | https://github.com/airockchip/rknn-llm (README, v1.3.1, repository tree) |
-| Armbian support status lists the NPU on vendor as not tested | A-11324 |
 | LCKFB AI guides for RK3576 | https://wiki.lckfb.com/en/tspi-3-rk3576/ai/ , https://wiki.lckfb.com/en/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html |
 | Windows NPU driver | https://github.com/gahingwoo/woa-rk3576-npu (README) |
 

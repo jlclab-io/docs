@@ -4,12 +4,13 @@ sidebar_label: 概览
 description: JLCLab TaishanPi 4M（Rockchip RK3588）的规格和接口。
 ---
 
+import {LcscModel} from '@site/src/components/Generated';
 import {BoardHero} from '@site/src/components/BoardHome';
 
 # TaishanPi 4M 概览 {#taishanpi-4m-overview}
 
 JLCLab TaishanPi 4M（立创·泰山派 4M）是一块基于 Rockchip RK3588 的 120 x 85 mm 开发板。
-Armbian 目前还不支持它；LCKFB 提供 Android 14、Debian 12 和 Buildroot 镜像。
+LCKFB 提供 Android 14、Debian 12 和 Buildroot 镜像（[Armbian 情况](./armbian.md)）。
 
 <BoardHero
   photo={require('@site/static/img/boards/taishanpi-4m.webp').default}
@@ -26,7 +27,7 @@ Armbian 目前还不支持它；LCKFB 提供 Android 14、Debian 12 和 Buildroo
 />
 
 :::tip 购买
-LCSC 编号 [C56508640](https://www.lcsc.com/product-detail/C56508640.html)，型号 LCKFB-TSPI4M-RK3588-8G-64G-INT。其他型号和配件见[购买](./where-to-buy.md)。
+LCSC 编号 [C56508640](https://www.lcsc.com/product-detail/C56508640.html)，型号 <LcscModel code="C56508640" />。其他型号和配件见[购买](./where-to-buy.md)。
 :::
 
 ## 规格 {#specifications}

@@ -4,6 +4,8 @@ title: Help and contact
 description: Where to ask about TaishanPi hardware and orders, Armbian, the UEFI firmware, and this site.
 ---
 
+import {ArmbianMaintainer} from '@site/src/components/Generated';
+
 # Help and contact
 
 Pick the channel by the kind of problem.
@@ -27,10 +29,10 @@ shipping, and LCKFB's Android, Debian and Buildroot images.
 |---|---|
 | Questions and problems running Armbian | [Armbian forum](https://forum.armbian.com/) |
 | Bugs in the board support (TaishanPi 3M, TaishanPi 1M) | [armbian/build issues](https://github.com/armbian/build/issues) |
-| TaishanPi 3M board maintainer | [gahingwoo](https://github.com/gahingwoo) on GitHub |
+| Armbian maintainer of the TaishanPi 3M | <ArmbianMaintainer slug="lckfb-taishanpi-3m" /> |
+| Armbian maintainer of the TaishanPi 1M | <ArmbianMaintainer slug="lckfb-taishanpi" /> |
 
-The TaishanPi 1M has no maintainer listed in Armbian; the forum is the
-place to ask.
+Where no maintainer is listed, the forum is the place to ask.
 
 ## UEFI firmware and Windows on Arm (TaishanPi 3M)
 
@@ -42,7 +44,7 @@ These community projects are not run by JLCLab. Use their issue trackers:
 - Maskrom Studio: [maskrom-studio issues](https://github.com/gahingwoo/maskrom-studio/issues).
 - Windows drivers: [woa-rk3576 issues](https://github.com/gahingwoo/woa-rk3576/issues).
 
-Maintainer: Ga Hing Woo, [gahingwoo.com](https://gahingwoo.com),
+Author: Ga Hing Woo, [gahingwoo.com](https://gahingwoo.com),
 [gahing@gahingwoo.com](mailto:gahing@gahingwoo.com).
 
 ## This site

@@ -19,9 +19,7 @@ says what the [Armbian support page](./armbian.md) reports.
 <Accessory
   photo={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default}
   alt="10.1 inch MIPI DSI touch screen"
-  name="LCKFB-TSPI-10.1inch-MIPI-TP"
-  part="LCSC C41409463"
-  href="https://www.lcsc.com/product-detail/C41409463.html">
+  code="C41409463">
 
 - 10.1 inch LCD, 800 x 1280, RGB888, 250 cd/m²; ILI9881C driver IC
 - Goodix GT9271 touch, 5-point capacitive
@@ -34,8 +32,8 @@ says what the [Armbian support page](./armbian.md) reports.
 
 <Accessory name="10.1 inch MIPI DSI screen, 1200 x 1920" part="TODO(source needed): LCSC part number">
 
-Armbian has an overlay for it, `dsi-1200x1920-10-1inch`, with Goodix touch.
-The overlay is marked as not tested on hardware.
+Armbian has an overlay for it, `dsi-1200x1920-10-1inch`, with Goodix touch
+([test status](./armbian.md#what-works)).
 
 </Accessory>
 
@@ -44,13 +42,11 @@ The overlay is marked as not tested on hardware.
 <Accessory
   photo={require('@site/static/img/accessories/screen-3-1in-c42388916.webp').default}
   alt="3.1 inch MIPI screen"
-  name="LCKFB-mipi-3.1inch-screen"
-  part="LCSC C42388916"
-  href="https://www.lcsc.com/product-detail/C42388916.html">
+  code="C42388916">
 
 - 3.1 inch, 480 x 800, 2-lane MIPI DSI; Hynitron CST128 touch; board 75.3 x 43.4 mm
 - LCKFB's product brief describes it for the TaishanPi 1M and the LCKFB Lushan Pi K230 board
-- Armbian: overlay `dsi-c42388916`, not tested on hardware; display and backlight only, no touch driver on edge
+- Armbian: overlay `dsi-c42388916` ([test status](./armbian.md#what-works))
 
 </Accessory>
 
@@ -59,9 +55,8 @@ The overlay is marked as not tested on hardware.
 <Accessory name="MIPI camera, IMX415" part="TODO(source needed): LCSC part number">
 
 Armbian supports a MIPI camera with the IMX415 sensor on the vendor
-kernel, and enables the GC05A2 sensor driver for an official accessory.
-Mainline Linux has no RK3576 camera capture driver yet, so neither works on
-edge.
+kernel, and enables the GC05A2 sensor driver for an official accessory
+([test status](./armbian.md#what-works)).
 
 </Accessory>
 
@@ -71,8 +66,7 @@ edge.
   photo={require('@site/static/img/accessories/ec20-module.webp').default}
   alt="EC20 4G module, mini PCIe"
   name="Quectel EC20CEHDLG-MINIPCIE-C"
-  part="LCSC C2916192"
-  href="https://www.lcsc.com/product-detail/C2916192.html">
+  code="C2916192">
 
 The EC20 module LCKFB's 3M guide uses. Goes in the mini PCIe slot; the SIM card goes in the lower position of the
 combined microSD and SIM holder. Armbian supports data, voice calls and SMS
@@ -86,12 +80,10 @@ The board has an onboard AP6256 Wi-Fi and Bluetooth module. A PCIe Wi-Fi
 card can go in the mini PCIe slot instead of a 4G module.
 
 <Accessory
-  name="LCKFB-TSPI4M &3M(MINI PCIE)-RTL8852BE"
-  part="LCSC C56508644"
-  href="https://www.lcsc.com/product-detail/C56508644.html">
+  code="C56508644">
 
 Realtek RTL8852BE, mini PCIe; the listing names the TaishanPi 4M and 3M.
-Armbian: not tested. A PCIe card needs the `pcie` overlay on the vendor
+Under Armbian, a PCIe card needs the `pcie` overlay on the vendor
 kernel, where the slot is set up for the EC20 by default.
 
 </Accessory>
@@ -113,9 +105,7 @@ lcsc.com.
 <Accessory
   photo={require('@site/static/img/accessories/fan-kit-c55160086.webp').default}
   alt="TaishanPi 3M cooling fan kit"
-  name="LCKFB-TSPI3M-COOLING-FAN-KIT"
-  part="LCSC C55160086"
-  href="https://www.lcsc.com/product-detail/C55160086.html">
+  code="C55160086">
 
 Two fans, heatsink, standoffs and screws; SH1.0 cable to the FAN connector,
 which supplies 5 V. Armbian drives the fan on both kernels.

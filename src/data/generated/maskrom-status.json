@@ -1,0 +1,210 @@
+{
+  "sources": [
+    "https://github.com/gahingwoo/maskrom-studio/blob/main/README.md#status",
+    "https://github.com/gahingwoo/maskrom-studio/blob/main/README.zh-CN.md"
+  ],
+  "url": "https://github.com/gahingwoo/maskrom-studio#status",
+  "rows": [
+    {
+      "feature": {
+        "en": "Windows onto the eMMC over MaskROM (the board installs it from a staged WinPE)",
+        "zh": "通过 MaskROM 把 Windows 装到 eMMC（开发板从暂存的 WinPE 自行安装）"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "A 64 or 128 GB eMMC (CM5 module, TaishanPi 3M)",
+        "zh": "64 或 128 GB 的 eMMC（CM5 模组、TaishanPi 3M）"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Windows onto an NVMe drive in the PC",
+        "zh": "把 Windows 写到电脑上的 NVMe 硬盘"
+      },
+      "status": {
+        "en": "board-tested (ROCK 4D)",
+        "zh": "上板测试通过（ROCK 4D）"
+      }
+    },
+    {
+      "feature": {
+        "en": "Windows 10 onto an NVMe drive (Advanced mode)",
+        "zh": "把 Windows 10 装到 NVMe 硬盘（高级模式）"
+      },
+      "status": {
+        "en": "not tested on a board",
+        "zh": "尚未上板测试"
+      }
+    },
+    {
+      "feature": {
+        "en": "Optional drivers of the package (Advanced mode)",
+        "zh": "驱动包中的可选驱动（高级模式）"
+      },
+      "status": {
+        "en": "not tested on a board",
+        "zh": "尚未上板测试"
+      }
+    },
+    {
+      "feature": {
+        "en": "Windows onto an SD card in the PC",
+        "zh": "把 Windows 写到电脑上的 SD 卡"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Windows built on a Windows PC with DISM",
+        "zh": "在 Windows 电脑上用 DISM 生成 Windows"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Windows and Armbian on one eMMC (TaishanPi 3M, Advanced mode)",
+        "zh": "同一块 eMMC 上装 Windows 和 Armbian（TaishanPi 3M，高级模式）"
+      },
+      "status": {
+        "en": "off by default",
+        "zh": "默认关闭"
+      }
+    },
+    {
+      "feature": {
+        "en": "ROCK 4D: Windows on NVMe and Armbian on an SD card (Advanced mode)",
+        "zh": "ROCK 4D：Windows 装到 NVMe，Armbian 写到 SD 卡（高级模式）"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Windows trimming, recommended set",
+        "zh": "精简 Windows（推荐组合）"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Browser switch cleanup (an older tools bundle's `--disable-direct-composition` taken out)",
+        "zh": "浏览器开关清理（去掉旧版工具包加上的 `--disable-direct-composition`）"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Self-test on Windows' first desktop",
+        "zh": "Windows 第一次进桌面时的自检"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Automatic sign-in on every start",
+        "zh": "每次开机自动登录"
+      },
+      "status": {
+        "en": "off by default",
+        "zh": "默认关闭"
+      }
+    },
+    {
+      "feature": {
+        "en": "UEFI firmware: whole image, keep the partitions",
+        "zh": "UEFI 固件：完整映像、保留分区"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "UEFI firmware upgrade keeping Windows and the settings",
+        "zh": "保留 Windows 和设置的固件升级"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "ROCK 4D: UEFI firmware to the SPI NOR, whole or keeping the settings",
+        "zh": "ROCK 4D：把 UEFI 固件写到 SPI NOR，整个写入或保留设置"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Armbian onto the eMMC, an SD card or a USB drive",
+        "zh": "Armbian 写到 eMMC、SD 卡或 U 盘"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Factory `update.img` (Advanced mode)",
+        "zh": "出厂 `update.img`（高级模式）"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "Writing the board from Linux running on it",
+        "zh": "在开发板上的 Linux 里直接写入本机"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    },
+    {
+      "feature": {
+        "en": "WinPE USB stick",
+        "zh": "WinPE 启动 U 盘"
+      },
+      "status": {
+        "en": "CI only",
+        "zh": "仅 CI"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-02T09:30:12.540Z"
+}

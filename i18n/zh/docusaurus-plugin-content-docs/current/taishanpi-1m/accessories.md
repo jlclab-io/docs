@@ -16,9 +16,7 @@ JLCLab TaishanPi 1M 的官方配件。这些配件在这块板上都没有公开
 <Accessory
   photo={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default}
   alt="10.1 寸 MIPI DSI 触摸屏"
-  name="LCKFB-TSPI-10.1inch-MIPI-TP"
-  part="LCSC C41409463"
-  href="https://www.lcsc.com/product-detail/C41409463.html">
+  code="C41409463">
 
 - 10.1 寸 LCD，800 x 1280，RGB888，250 cd/m²；驱动芯片 ILI9881C
 - Goodix GT9271 五点电容触摸
@@ -30,9 +28,7 @@ JLCLab TaishanPi 1M 的官方配件。这些配件在这块板上都没有公开
 <Accessory
   photo={require('@site/static/img/accessories/screen-3-1in-c42388916.webp').default}
   alt="3.1 寸 MIPI 屏"
-  name="LCKFB-mipi-3.1inch-screen"
-  part="LCSC C42388916"
-  href="https://www.lcsc.com/product-detail/C42388916.html">
+  code="C42388916">
 
 3.1 寸屏，配 75.3 x 43.4 mm 的扩展板，接板子的 31-pin MIPI 和 6-pin 触摸接口。
 扩展板上还带有给泰山派用的麦克风和喇叭接口。
@@ -44,9 +40,7 @@ JLCLab TaishanPi 1M 的官方配件。这些配件在这块板上都没有公开
 <Accessory
   photo={require('@site/static/img/accessories/exp-4g-hub-c22440611.webp').default}
   alt="4G HUB 2.0 以太网扩展板"
-  name="LCKFB-TSPI-EXP4GHUB2ETH100HS"
-  part="LCSC C22440611"
-  href="https://www.lcsc.com/product-detail/C22440611.html">
+  code="C22440611">
 
 接在板子背面 39-pin 接口上的扩展板。LCKFB wiki 上的说明见
 [4G HUB2.0 ET100 HS 扩展板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)。
@@ -54,9 +48,7 @@ JLCLab TaishanPi 1M 的官方配件。这些配件在这块板上都没有公开
 </Accessory>
 
 <Accessory
-  name="LCKFB-TSPIEXP-FPC39P0.3MM20MM"
-  part="LCSC C54900253"
-  href="https://www.lcsc.com/product-detail/C54900253.html">
+  code="C54900253">
 
 39-pin FPC 排线，0.3 mm 间距，20 mm 长，用于 39-pin 扩展接口（据型号名）。
 
@@ -65,9 +57,7 @@ JLCLab TaishanPi 1M 的官方配件。这些配件在这块板上都没有公开
 <Accessory
   photo={require('@site/static/img/accessories/audio-board-c20598942.webp').default}
   alt="LCKFB-TSPI-AUDIO-BOARD-A"
-  name="LCKFB-TSPI-AUDIO-BOARD-A"
-  part="LCSC C20598942"
-  href="https://www.lcsc.com/product-detail/C20598942.html">
+  code="C20598942">
 
 泰山派用的音频板；商品页没有更多说明。
 

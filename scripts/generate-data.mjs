@@ -83,6 +83,7 @@ async function releases() {
   const repos = {};
   for (const repo of RELEASE_REPOS) {
     const r = await fetchJson(`https://api.github.com/repos/${repo}/releases/latest`, {github: true});
+    if (!r.tag_name || !Array.isArray(r.assets)) throw new Error(`${repo}: release has no tag_name or assets (API format changed?)`);
     repos[repo.split('/')[1]] = {
       repo,
       tag: r.tag_name,
@@ -149,21 +150,37 @@ function parseCsc(text) {
 
 const SUPPORT = {conf: 'standard', csc: 'community', wip: 'work in progress', eos: 'end of support', tvb: 'TV box'};
 
+// Every JLCLab (LCKFB) board config in armbian/build, found by name, so a
+// new board (the 4M) or a rename shows up without a code change.
+const ARMBIAN_BOARD_RE = /lckfb|taishanpi|tspi|jlclab/i;
+
 async function armbianBoards() {
+  const config = await fetchJson('https://api.github.com/repos/armbian/build/contents/config', {github: true});
+  const dir = config.find((e) => e.name === 'boards');
+  if (!dir) throw new Error('armbian/build has no config/boards directory (layout changed?)');
+  const tree = await fetchJson(`https://api.github.com/repos/armbian/build/git/trees/${dir.sha}`, {github: true});
+  const files = tree.tree.map((e) => e.path).filter((f) => ARMBIAN_BOARD_RE.test(f) && /\.(conf|csc|wip|eos|tvb)$/.test(f));
+  for (const {slug} of ARMBIAN_BOARDS) {
+    if (!files.some((f) => f.replace(/\.[^.]+$/, '') === slug)) warn(`armbian/build: board config ${slug} not found (renamed or removed?)`);
+  }
   const boards = {};
   const sources = [];
-  for (const {slug, file} of ARMBIAN_BOARDS) {
+  for (const file of files) {
+    const slug = file.replace(/\.[^.]+$/, '');
     const url = `https://raw.githubusercontent.com/armbian/build/main/config/boards/${file}`;
     sources.push(url);
     const text = await fetchText(url);
     const ext = file.split('.').pop();
+    const info = parseCsc(text);
+    if (!info.boardName || !info.kernelTargets.length) throw new Error(`${file}: BOARD_NAME or KERNEL_TARGET not found (format changed?)`);
     boards[slug] = {
       slug,
       file,
       configUrl: `https://github.com/armbian/build/blob/main/config/boards/${file}`,
       downloadPage: `https://www.armbian.com/${slug}/`,
       support: SUPPORT[ext] ?? ext,
-      ...parseCsc(text),
+      soc: (info.dtb ?? '').match(/(rk\d{4})/)?.[1] ?? null,
+      ...info,
     };
   }
   return {sources, boards};
@@ -217,8 +234,180 @@ async function sbcMainline() {
   const compare = (d.boards ?? [])
     .filter((b) => b.vendor === 'lckfb' || /lckfb|tspi|taishanpi/i.test(b.id))
     .map((b) => ({id: b.id, soc: b.soc, model: b.model}));
+  if (!d.levels) warn('SBC Mainline boards.json has no "levels" (format changed?)');
   const mainlineTag = Array.isArray(d.releases) ? d.releases[0]?.tag ?? null : null;
   return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, mainlineTag, levels: d.levels, compareUrl: 'https://sbc-mainline.gahingwoo.com/compare/', compare, boards};
+}
+
+
+// A Markdown table under a heading: header cells and rows of cells.
+function mdTable(md, headingRe) {
+  const lines = md.split('\n');
+  let i = lines.findIndex((l) => headingRe.test(l));
+  if (i < 0) return null;
+  for (i++; i < lines.length && !lines[i].startsWith('|'); i++) if (/^#{1,3} /.test(lines[i])) return null;
+  const cells = (l) => l.replace(/^\|/, '').replace(/\|\s*$/, '').split('|').map((c) => c.trim());
+  const header = cells(lines[i] ?? '');
+  const rows = [];
+  for (i += 2; i < lines.length && lines[i].startsWith('|'); i++) rows.push(cells(lines[i]));
+  return {header, rows};
+}
+
+// Markdown links and code in a table cell, rewritten to absolute links.
+function mdCell(text, repo) {
+  return text.replace(/\]\((?!https?:)([^)]+)\)/g, `](https://github.com/${repo}/blob/main/$1)`);
+}
+
+async function readme(repo, file) {
+  return fetchText(`https://raw.githubusercontent.com/${repo}/HEAD/${file}`);
+}
+
+// Windows on Arm hardware status, TaishanPi 3M column of the woa-rk3576
+// README (English and Chinese, rows in the same order).
+async function woaStatus() {
+  const repo = 'gahingwoo/woa-rk3576';
+  const [en, zh] = [await readme(repo, 'README.md'), await readme(repo, 'README.zh-CN.md')];
+  const te = mdTable(en, /^## Status/);
+  const tz = mdTable(zh, /^## (状态|现状|Status)/);
+  if (!te) throw new Error(`${repo} README: no table under "## Status" (format changed?)`);
+  const col = te.header.indexOf('TaishanPi 3M');
+  if (col < 0 || te.header[0] !== 'Feature') throw new Error(`${repo} README: status table has no "TaishanPi 3M" column (format changed?)`);
+  const note = te.header.indexOf('Note');
+  const zcol = tz ? tz.header.indexOf('TaishanPi 3M') : -1;
+  if (!tz || zcol < 0 || tz.rows.length !== te.rows.length) warn(`${repo} README.zh-CN: status table does not match the English one; Chinese pages show English`);
+  const ok = tz && zcol >= 0 && tz.rows.length === te.rows.length;
+  const rows = te.rows
+    .map((r, i) => ({
+      feature: {en: mdCell(r[0], repo), zh: ok ? mdCell(tz.rows[i][0], repo) : mdCell(r[0], repo)},
+      driver: mdCell(r[1], repo),
+      status: {en: r[col], zh: ok ? tz.rows[i][zcol] : r[col]},
+      note: {en: note >= 0 ? mdCell(r[note], repo) : '', zh: ok && note >= 0 ? mdCell(tz.rows[i][note] ?? '', repo) : note >= 0 ? mdCell(r[note], repo) : ''},
+    }))
+    .filter((r) => r.status.en !== 'n/a');
+  return {sources: [`https://github.com/${repo}/blob/main/README.md#status`, `https://github.com/${repo}/blob/main/README.zh-CN.md`], url: `https://github.com/${repo}#status`, rows};
+}
+
+// Maskrom Studio's feature status table (English and Chinese).
+async function maskromStatus() {
+  const repo = 'gahingwoo/maskrom-studio';
+  const [en, zh] = [await readme(repo, 'README.md'), await readme(repo, 'README.zh-CN.md')];
+  const te = mdTable(en, /^## Status/);
+  if (!te || te.header[0] !== 'Feature' || te.header[1] !== 'Status') throw new Error(`${repo} README: no Feature/Status table under "## Status" (format changed?)`);
+  const tz = mdTable(zh, /^## (状态|现状|Status)/);
+  const ok = tz && tz.rows.length === te.rows.length;
+  if (!ok) warn(`${repo} README.zh-CN: status table does not match the English one; Chinese pages show English`);
+  const rows = te.rows.map((r, i) => ({
+    feature: {en: r[0], zh: ok ? tz.rows[i][0] : r[0]},
+    status: {en: r[1], zh: ok ? tz.rows[i][1] : r[1]},
+  }));
+  // Rows the pages look up; a missing one means the README changed.
+  for (const key of MASKROM_ROWS) {
+    if (!rows.some((r) => r.feature.en.startsWith(key))) warn(`${repo} README: status row "${key}" not found (renamed?)`);
+  }
+  return {sources: [`https://github.com/${repo}/blob/main/README.md#status`, `https://github.com/${repo}/blob/main/README.zh-CN.md`], url: `https://github.com/${repo}#status`, rows};
+}
+const MASKROM_ROWS = ['UEFI firmware: whole image', 'UEFI firmware upgrade keeping Windows', 'Armbian onto the eMMC', 'Windows and Armbian on one eMMC', 'Windows onto the eMMC over MaskROM'];
+
+// charsiu's speed comparison: the setup paragraph and the figures block
+// under "## Against the vendor" in its README, as published.
+async function charsiuSpeed() {
+  const repo = 'gahingwoo/charsiu';
+  const md = await readme(repo, 'README.md');
+  const m = md.match(/^## Against the vendor\n+([\s\S]*?)\n+```\n([\s\S]*?)\n```/m);
+  if (!m || !/time to first token/.test(m[2])) throw new Error(`${repo} README: no figures block under "## Against the vendor" (format changed?)`);
+  return {sources: [`https://github.com/${repo}/blob/main/README.md`], url: `https://github.com/${repo}#against-the-vendor`, setup: m[1].replace(/\s*\n\s*/g, ' ').trim(), figures: m[2]};
+}
+
+// LCSC product pages for every part linked from docs/: model, stock and
+// the single-piece price, read from the page's embedded data.
+async function lcsc() {
+  const {readdir} = await import('node:fs/promises');
+  const codes = new Set();
+  const walk = async (d) => {
+    for (const e of await readdir(d, {withFileTypes: true})) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) await walk(p);
+      else if (e.name.endsWith('.md')) for (const m of (await readFile(p, 'utf8')).matchAll(/lcsc\.com\/product-detail\/(C\d+)\.html/g)) codes.add(m[1]);
+    }
+  };
+  await walk(join(root, 'docs'));
+  let old = {};
+  try {
+    old = JSON.parse(await readFile(join(outDir, 'lcsc.json'), 'utf8')).parts ?? {};
+  } catch {}
+  const parts = {};
+  let fetched = 0;
+  for (const code of [...codes].sort()) {
+    const url = `https://www.lcsc.com/product-detail/${code}.html`;
+    try {
+      const res = await fetch(url, {headers: {'User-Agent': 'Mozilla/5.0 (compatible; jlclab-docs/1.0)', Accept: 'text/html'}, signal: AbortSignal.timeout(60000)});
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const html = await res.text();
+      const i = html.indexOf(`"productCode":"${code}"`);
+      if (i < 0) throw new Error('no product data in the page (blocked or format changed?)');
+      const chunk = html.slice(i, i + 20000);
+      const str = (k) => {
+        const v = chunk.match(new RegExp(`"${k}":"((?:[^"\\\\]|\\\\.)*)"`))?.[1];
+        return v === undefined ? null : JSON.parse(`"${v}"`);
+      };
+      const num = (k) => {
+        const v = chunk.match(new RegExp(`"${k}":(-?[0-9.]+)`))?.[1];
+        return v === undefined ? null : Number(v);
+      };
+      const model = str('productModel');
+      const stock = num('stockNumber');
+      const price = num('usdPrice');
+      if (!model || stock === null) throw new Error('model or stock missing (format changed?)');
+      parts[code] = {code, url, model, stock, priceUsd: price, fetchedAt: new Date().toISOString()};
+      fetched++;
+    } catch (err) {
+      warn(`lcsc ${code}: ${err.message}; keeping the last snapshot`);
+      if (old[code]) parts[code] = old[code];
+    }
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+  if (!fetched) throw new Error('no LCSC product page could be read');
+  return {sources: [...codes].sort().map((c) => `https://www.lcsc.com/product-detail/${c}.html`), parts};
+}
+
+
+// The firmware project's TaishanPi 3M page: the "What works" table and
+// the "Board notes" list, English and Chinese.
+async function edk2Board() {
+  const repo = 'gahingwoo/edk2-rk3576';
+  const [en, zh] = [await readme(repo, 'docs/boards/tspi3m.md'), await readme(repo, 'docs/boards/tspi3m.zh-CN.md')];
+  const te = mdTable(en, /^## What works/);
+  if (!te || te.header.length < 3) throw new Error(`${repo} docs/boards/tspi3m.md: no table under "## What works" (format changed?)`);
+  const tz = mdTable(zh, /^## (能用什么|What works)/);
+  const ok = tz && tz.rows.length === te.rows.length && tz.header.length === te.header.length;
+  if (!ok) warn(`${repo} tspi3m.zh-CN.md: "What works" table does not match the English one; Chinese pages show English`);
+  const fix = (t) => mdCell(t, repo).replace(/blob\/main\/(?!docs\/)/g, 'blob/main/docs/boards/').replace(/blob\/main\/docs\/boards\/\.\.\//g, 'blob/main/docs/');
+  const bullets = (md, re) => {
+    const lines = md.split('\n');
+    let i = lines.findIndex((l) => re.test(l));
+    if (i < 0) return null;
+    const items = [];
+    for (i++; i < lines.length && !/^## /.test(lines[i]); i++) {
+      if (lines[i].startsWith('- ')) items.push(lines[i].slice(2));
+      else if (/^\s+\S/.test(lines[i]) && items.length) {
+        const prev = items[items.length - 1];
+        items[items.length - 1] = prev + (/[\u3000-\u9fff\uff00-\uffef]$/.test(prev) ? '' : ' ') + lines[i].trim();
+      }
+    }
+    return items.map(fix);
+  };
+  const ne = bullets(en, /^## Board notes/);
+  if (!ne?.length) throw new Error(`${repo} docs/boards/tspi3m.md: no list under "## Board notes" (format changed?)`);
+  const nz = bullets(zh, /^## (板子说明|Board notes)/);
+  if (!nz || nz.length !== ne.length) warn(`${repo} tspi3m.zh-CN.md: board notes do not match the English ones; Chinese pages show English`);
+  const zok = nz && nz.length === ne.length;
+  return {
+    sources: [`https://github.com/${repo}/blob/main/docs/boards/tspi3m.md`, `https://github.com/${repo}/blob/main/docs/boards/tspi3m.zh-CN.md`],
+    url: `https://github.com/${repo}/blob/main/docs/boards/tspi3m.md`,
+    header: {en: te.header.map(fix), zh: ok ? tz.header.map(fix) : te.header.map(fix)},
+    rows: te.rows.map((r, i) => ({en: r.map(fix), zh: ok ? tz.rows[i].map(fix) : r.map(fix)})),
+    notes: ne.map((n, i) => ({en: n, zh: zok ? nz[i] : n})),
+  };
 }
 
 await mkdir(outDir, {recursive: true});
@@ -226,6 +415,11 @@ await generate('releases', releases);
 await generate('edk2-features', edk2Features);
 await generate('armbian-boards', armbianBoards);
 await generate('sbc-mainline', sbcMainline);
+await generate('edk2-board', edk2Board);
+await generate('woa-status', woaStatus);
+await generate('maskrom-status', maskromStatus);
+await generate('charsiu-speed', charsiuSpeed);
+await generate('lcsc', lcsc);
 // Writes docs/system-usage/ (GPL-3.0 pages from Armbian) and records the commit.
 await generate('armbian-docs', () => importArmbianDocs({root, fetchJson, fetchText}));
 console.log(warnings ? `done with ${warnings} warning(s)` : 'done');

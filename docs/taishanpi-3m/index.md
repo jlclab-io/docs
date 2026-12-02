@@ -5,7 +5,7 @@ description: JLCLab TaishanPi 3M (Rockchip RK3576) specifications, interfaces an
 ---
 
 import {BoardHero} from '@site/src/components/BoardHome';
-import {LatestRelease, ArmbianKernels} from '@site/src/components/Generated';
+import {ArmbianBoardId, ArmbianKernels, LatestRelease, LcscModel} from '@site/src/components/Generated';
 
 # TaishanPi 3M overview
 
@@ -23,13 +23,13 @@ material as the LCKFB Taishan Pi 3M.
     {label: 'RAM', value: 'LPDDR5, 2 to 16 GB'},
     {label: 'Display', value: 'HDMI, DisplayPort over USB-C, MIPI DSI'},
     {label: 'Network', value: 'Gigabit Ethernet, Wi-Fi and Bluetooth'},
-    {label: 'Armbian', value: <>board ID <code>lckfb-taishanpi-3m</code>, kernels <ArmbianKernels slug="lckfb-taishanpi-3m" /></>},
+    {label: 'Armbian', value: <>board ID <ArmbianBoardId soc="rk3576" />, kernels <ArmbianKernels slug="lckfb-taishanpi-3m" /></>},
     {label: 'UEFI', value: <>edk2-rk3576 <LatestRelease repo="edk2-rk3576" /></>},
   ]}
 />
 
 :::tip Where to buy
-LCSC part [C54110287](https://www.lcsc.com/product-detail/C54110287.html), LCKFB-TSPI3M-RK3576-4G-64G. Accessories: [Where to buy](./where-to-buy.md).
+LCSC part [C54110287](https://www.lcsc.com/product-detail/C54110287.html), <LcscModel code="C54110287" />. Accessories: [Where to buy](./where-to-buy.md).
 :::
 
 ## Specifications
@@ -72,7 +72,7 @@ The box holds the board and a 2.4 GHz antenna.
 
 ## Community projects
 
-These projects are maintained outside JLCLab. Questions about them go to
+These are community projects, not JLCLab's. Questions about them go to
 their issue trackers ([contact](../contact.md)).
 
 - [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576): UEFI firmware

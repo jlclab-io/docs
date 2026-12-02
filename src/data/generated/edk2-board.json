@@ -1,0 +1,228 @@
+{
+  "sources": [
+    "https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md",
+    "https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.zh-CN.md"
+  ],
+  "url": "https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md",
+  "header": {
+    "en": [
+      "",
+      "In the firmware",
+      "Windows 11 23H2",
+      "Linux (Armbian edge)"
+    ],
+    "zh": [
+      "",
+      "固件里",
+      "Windows 11 23H2",
+      "Linux（Armbian edge）"
+    ]
+  },
+  "rows": [
+    {
+      "en": [
+        "HDMI",
+        "works, mode from EDID",
+        "works; hot-plug and HDMI audio with [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52)",
+        "not tried with \"Force UEFI GOP Display\" off"
+      ],
+      "zh": [
+        "HDMI",
+        "可用，分辨率取自 EDID",
+        "可用；配合 [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52) 支持热插拔和 HDMI 音频",
+        "关掉\"Force UEFI GOP Display\"时未试过"
+      ]
+    },
+    {
+      "en": [
+        "DSI screen (LCKFB 800x1280)",
+        "works, with touch",
+        "works, landscape and touch with wddm-mali-g52 and gt9271",
+        "works (Armbian's panel driver)"
+      ],
+      "zh": [
+        "DSI 屏（立创 800x1280）",
+        "可用，带触摸",
+        "配合 wddm-mali-g52 和 gt9271 可横屏、可触摸",
+        "可用（Armbian 的屏驱动）"
+      ]
+    },
+    {
+      "en": [
+        "eMMC",
+        "works, settings saved",
+        "works, boot disk",
+        "works"
+      ],
+      "zh": [
+        "eMMC",
+        "可用，设置能保存",
+        "可用，作为系统盘",
+        "可用"
+      ]
+    },
+    {
+      "en": [
+        "SD card",
+        "works",
+        "driver starts; no card tried",
+        "not tried"
+      ],
+      "zh": [
+        "SD 卡",
+        "可用",
+        "驱动能启动；没插卡试过",
+        "未试过"
+      ]
+    },
+    {
+      "en": [
+        "USB-A (4 ports)",
+        "works",
+        "works",
+        "works"
+      ],
+      "zh": [
+        "USB-A（4 个）",
+        "可用",
+        "可用",
+        "可用"
+      ]
+    },
+    {
+      "en": [
+        "USB-C",
+        "VBUS only for a device attached at power-on",
+        "the same",
+        "a disk did not enumerate"
+      ],
+      "zh": [
+        "USB-C",
+        "只给上电时插着的设备供 VBUS",
+        "同左",
+        "硬盘没能枚举"
+      ]
+    },
+    {
+      "en": [
+        "Ethernet",
+        "works",
+        "works",
+        "works"
+      ],
+      "zh": [
+        "以太网",
+        "可用",
+        "可用",
+        "可用"
+      ]
+    },
+    {
+      "en": [
+        "Headphone jack",
+        "not used",
+        "playback and microphone",
+        "playback through ALSA; desktop sound not set up"
+      ],
+      "zh": [
+        "耳机孔",
+        "不用",
+        "播放和麦克风",
+        "ALSA 可以播放；桌面声音还没调通"
+      ]
+    },
+    {
+      "en": [
+        "Bluetooth",
+        "not used",
+        "pairing, file transfer; no voice",
+        "not tried"
+      ],
+      "zh": [
+        "蓝牙",
+        "不用",
+        "配对、传文件；不能通话",
+        "未试过"
+      ]
+    },
+    {
+      "en": [
+        "WiFi",
+        "not used",
+        "not working",
+        "not tried"
+      ],
+      "zh": [
+        "WiFi",
+        "不用",
+        "不能用",
+        "未试过"
+      ]
+    },
+    {
+      "en": [
+        "GPU",
+        "powered for the OS",
+        "wddm-mali-g52, up to 702 MHz",
+        "disabled in the firmware's device tree"
+      ],
+      "zh": [
+        "GPU",
+        "为系统上电",
+        "wddm-mali-g52，最高 702 MHz",
+        "固件设备树里关掉了"
+      ]
+    },
+    {
+      "en": [
+        "NPU",
+        "powered when the setup option is on",
+        "[woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)",
+        "disabled in the firmware's device tree"
+      ],
+      "zh": [
+        "NPU",
+        "打开设置项时上电",
+        "[woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)",
+        "固件设备树里关掉了"
+      ]
+    },
+    {
+      "en": [
+        "Fan",
+        "100%",
+        "100%, or by temperature with the setup option",
+        "100%"
+      ],
+      "zh": [
+        "风扇",
+        "100%",
+        "100%，或打开设置项后按温度调速",
+        "100%"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "en": "DSI screen: the firmware uses it when the touch controller answers on I2C0, otherwise HDMI. Plug the ribbon only with the power off. The menus are drawn in landscape (\"Screen Rotation\" changes that); an OS gets the panel in portrait. If only the backlight comes on while touch works, re-seat the ribbon first.",
+      "zh": "DSI 屏：I2C0 上的触摸芯片有应答时固件用屏幕，否则用 HDMI。排线只能在断电时插拔。菜单以横屏显示（\"Screen Rotation\" 可以改），操作系统拿到的是竖屏。如果只亮背光而触摸还能用，先重新插好排线。"
+    },
+    {
+      "en": "USB-C: the firmware turns on 5 V only for a device that needs power (USB disk, hub) attached at power-on, and nothing watches the port after that. Plug devices in before power-on; reboot before connecting a charger or a PC.",
+      "zh": "USB-C：只有上电时接着需要供电的设备（U 盘、硬盘、Hub），固件才打开 5 V，之后没人管这个口。设备要在上电前插好；接充电器或电脑前先重启。"
+    },
+    {
+      "en": "Clock: the RTC loses its time at every power-off and reset. With a network cable the firmware sets it over NTP ([firmware menus](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/firmware-menus.md#clock)).",
+      "zh": "时钟：RTC 每次断电和复位都丢时间。插着网线时固件用 NTP 校时（见[固件菜单](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/firmware-menus.zh-CN.md#时钟)）。"
+    },
+    {
+      "en": "eMMC: the board comes with 32, 64 or 128 GB. The `TaishanPi3M-emmc` image's partition table is made for 29 GiB, so it fits all three; on a bigger eMMC the rest is left free. Maskrom Studio writes its own table for the whole eMMC.",
+      "zh": "eMMC：板子有 32、64、128 GB 三种。`TaishanPi3M-emmc` 映像的分区表按 29 GiB 做，三种都放得下；更大的 eMMC 上多出来的部分留空。Maskrom Studio 会按整块 eMMC 重写分区表。"
+    },
+    {
+      "en": "Fan (CN2): full speed from power-on. Under Windows \"Fan Mode\" (Always on by default) can switch it with the temperature; under Linux it stays at full speed.",
+      "zh": "风扇（CN2）：上电即全速。Windows 下 \"Fan Mode\"（默认常开）可改为按温度开关；Linux 下保持全速。"
+    }
+  ],
+  "generatedAt": "2026-12-02T09:30:12.495Z"
+}

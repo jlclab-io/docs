@@ -1,18 +1,16 @@
 ---
 title: Armbian on the TaishanPi 4M
 sidebar_label: Armbian
-description: Armbian support for the JLCLab TaishanPi 4M is not available yet.
+description: Armbian for the JLCLab TaishanPi 4M, and LCKFB's own images.
 ---
 
 # Armbian on the TaishanPi 4M
 
-:::info Coming soon
-Armbian does not support the JLCLab TaishanPi 4M yet: there is no board
-config for it in [armbian/build](https://github.com/armbian/build). This
-page will list the board ID, kernels and test status once there is.
-:::
+import {ArmbianAvailability} from '@site/src/components/Generated';
 
-Until then, LCKFB's own Android 14, Debian 12 and Buildroot images are on
+<ArmbianAvailability soc="rk3588" name="TaishanPi 4M" />
+
+LCKFB's own Android 14, Debian 12 and Buildroot images are on
 the board's
 [download center](https://pan.baidu.com/s/1rN2OXfdXVl_FwvmPJ2Dfaw?pwd=LJPI)
 (extraction code `LJPI`).

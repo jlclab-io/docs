@@ -17,9 +17,7 @@ page, which has the current price and stock.
 <Accessory
   photo={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default}
   alt="10.1 inch MIPI DSI touch screen"
-  name="LCKFB-TSPI-10.1inch-MIPI-TP"
-  part="LCSC C41409463"
-  href="https://www.lcsc.com/product-detail/C41409463.html">
+  code="C41409463">
 
 - 10.1 inch LCD, 800 x 1280, RGB888, 250 cd/m²; ILI9881C driver IC
 - Goodix GT9271 touch, 5-point capacitive
@@ -31,9 +29,7 @@ page, which has the current price and stock.
 <Accessory
   photo={require('@site/static/img/accessories/screen-3-1in-c42388916.webp').default}
   alt="3.1 inch MIPI screen"
-  name="LCKFB-mipi-3.1inch-screen"
-  part="LCSC C42388916"
-  href="https://www.lcsc.com/product-detail/C42388916.html">
+  code="C42388916">
 
 3.1 inch screen on a 75.3 x 43.4 mm adapter board that connects to the
 board's 31-pin MIPI and 6-pin touch connectors. The adapter also carries a
@@ -46,9 +42,7 @@ microphone and a speaker connector for the TaishanPi.
 <Accessory
   photo={require('@site/static/img/accessories/exp-4g-hub-c22440611.webp').default}
   alt="4G HUB 2.0 Ethernet expansion board"
-  name="LCKFB-TSPI-EXP4GHUB2ETH100HS"
-  part="LCSC C22440611"
-  href="https://www.lcsc.com/product-detail/C22440611.html">
+  code="C22440611">
 
 Expansion board for the 39-pin connector on the bottom of the board.
 LCKFB's wiki documents it as the
@@ -57,9 +51,7 @@ LCKFB's wiki documents it as the
 </Accessory>
 
 <Accessory
-  name="LCKFB-TSPIEXP-FPC39P0.3MM20MM"
-  part="LCSC C54900253"
-  href="https://www.lcsc.com/product-detail/C54900253.html">
+  code="C54900253">
 
 39-pin FPC cable, 0.3 mm pitch, 20 mm, for the 39-pin expansion
 connector (from the model name).
@@ -69,9 +61,7 @@ connector (from the model name).
 <Accessory
   photo={require('@site/static/img/accessories/audio-board-c20598942.webp').default}
   alt="LCKFB-TSPI-AUDIO-BOARD-A"
-  name="LCKFB-TSPI-AUDIO-BOARD-A"
-  part="LCSC C20598942"
-  href="https://www.lcsc.com/product-detail/C20598942.html">
+  code="C20598942">
 
 Audio board for the TaishanPi; the listing gives no further details.
 

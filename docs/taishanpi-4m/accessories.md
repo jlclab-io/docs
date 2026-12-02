@@ -17,27 +17,21 @@ Three Realtek Wi-Fi cards are listed on LCSC for this board. The model
 names are LCSC's. The listings have no product photos.
 
 <Accessory
-  name="LCKFB-TSPI4M(M.2 E-KEY)-RTL8852CE"
-  part="LCSC C56508642"
-  href="https://www.lcsc.com/product-detail/C56508642.html">
+  code="C56508642">
 
 Realtek RTL8852CE, M.2 E-key slot.
 
 </Accessory>
 
 <Accessory
-  name="LCKFB-TSPI4M(M.2 E-KEY)-RTL8852BE"
-  part="LCSC C56508643"
-  href="https://www.lcsc.com/product-detail/C56508643.html">
+  code="C56508643">
 
 Realtek RTL8852BE, M.2 E-key slot.
 
 </Accessory>
 
 <Accessory
-  name="LCKFB-TSPI4M &3M(MINI PCIE)-RTL8852BE"
-  part="LCSC C56508644"
-  href="https://www.lcsc.com/product-detail/C56508644.html">
+  code="C56508644">
 
 Realtek RTL8852BE, mini PCIe slot; also fits the TaishanPi 3M.
 

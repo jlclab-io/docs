@@ -18,7 +18,7 @@ eMMC to make the card boot: the board then does not boot at all. See
 ## Vendor or edge kernel?
 
 Vendor if you need the MIPI camera. Edge if you want DisplayPort above
-1080p together with the DSI screen, or the NPU (tested on edge only). The full comparison is on the
+1080p together with the DSI screen, or charsiu on the NPU. The full comparison is on the
 [Armbian page](./armbian.md#what-works).
 
 ## The board rebooted by itself on the first boot

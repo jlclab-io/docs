@@ -5,7 +5,7 @@ description: JLCLab TaishanPi 1M (Rockchip RK3566) specifications, interfaces an
 ---
 
 import {BoardHero} from '@site/src/components/BoardHome';
-import {ArmbianKernels} from '@site/src/components/Generated';
+import {ArmbianBoardId, ArmbianKernels, LcscModel} from '@site/src/components/Generated';
 
 # TaishanPi 1M overview
 
@@ -24,12 +24,12 @@ Board".
     {label: 'RAM', value: 'LPDDR4/4X, 1 to 8 GB'},
     {label: 'Display', value: 'micro HDMI, eDP, MIPI DSI'},
     {label: 'Size', value: '70 x 45 mm'},
-    {label: 'Armbian', value: <>board ID <code>lckfb-taishanpi</code>, kernels <ArmbianKernels slug="lckfb-taishanpi" /></>},
+    {label: 'Armbian', value: <>board ID <ArmbianBoardId soc="rk3566" />, kernels <ArmbianKernels slug="lckfb-taishanpi" /></>},
   ]}
 />
 
 :::tip Where to buy
-LCSC part [C54110288](https://www.lcsc.com/product-detail/C54110288.html), LCKFB-TSPI-RK3566-2G-16G-INT. Other variants and accessories: [Where to buy](./where-to-buy.md).
+LCSC part [C54110288](https://www.lcsc.com/product-detail/C54110288.html), <LcscModel code="C54110288" />. Other variants and accessories: [Where to buy](./where-to-buy.md).
 :::
 
 ## Specifications

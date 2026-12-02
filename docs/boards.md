@@ -4,7 +4,7 @@ title: Boards
 description: The JLCLab TaishanPi boards side by side, and where each one's documentation starts.
 ---
 
-import {CompareBoards} from '@site/src/components/Generated';
+import {ArmbianBoardId, ArmbianKernelsFor, ArmbianNote, CompareBoards} from '@site/src/components/Generated';
 
 # Boards
 
@@ -22,9 +22,11 @@ names such as `LCKFB-TSPI-...` and in the Armbian board IDs.
 | RAM options | 1, 2, 4, 8 GB LPDDR4/4X | 2, 4, 8, 16 GB LPDDR5 | 8 GB LPDDR5 |
 | Board size | 70 x 45 mm | 85 x 57 mm | 120 x 85 mm |
 | Power input | USB-C 5 V 3 A | USB-C 5 V 3 A | DC jack 12 V, at least 3 A |
-| Armbian board ID | `lckfb-taishanpi` | `lckfb-taishanpi-3m` | none yet |
-| Armbian kernels | vendor, current, edge | vendor, edge | coming soon |
+| Armbian board ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
+| Armbian kernels | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
 | UEFI firmware | no | [yes](./taishanpi-3m/uefi.md) | no |
+
+<ArmbianNote />
 
 The specifications come from each board's overview page, which lists its
 sources. RAM and storage depend on the variant you buy.

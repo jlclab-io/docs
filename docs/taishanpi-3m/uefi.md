@@ -4,7 +4,7 @@ sidebar_label: UEFI firmware
 description: "The edk2-rk3576 UEFI firmware for the JLCLab TaishanPi 3M: what it is, how to install it, starting Armbian from it, and Windows on Arm."
 ---
 
-import {ReleaseAssets, FirmwareFeatures, FirmwareSettings, LatestRelease} from '@site/src/components/Generated';
+import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, MaskromStatus, ReleaseAssets, WindowsStatus} from '@site/src/components/Generated';
 
 # UEFI firmware on the TaishanPi 3M
 
@@ -45,13 +45,14 @@ each optional feature:
 
 <FirmwareFeatures />
 
-Board notes from the project's [TaishanPi 3M page](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md):
+What works on the TaishanPi 3M in the firmware, under Windows and under
+Linux, from the project's board page:
 
-- USB-C: the firmware turns on 5 V only for a device attached at power-on.
-- Clock: the RTC loses its time at every power-off and reset. With a
-  network cable, the firmware sets the clock from NTP at every boot.
-- Fan: full speed from power-on.
-- Serial console: 1500000 baud, 8N1.
+<FirmwareBoardStatus />
+
+Board notes from the same page:
+
+<FirmwareBoardNotes />
 
 ## Setup options
 
@@ -96,8 +97,8 @@ over WebUSB, in Chrome or Edge, with nothing to install
 Windows, macOS and Linux
 ([install](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md)).
 Latest release: <LatestRelease repo="maskrom-studio" />. It offers the same two firmware writes, plus "Upgrade, keeping Windows",
-which saves the UEFI settings first and puts them back. Its status table
-lists the firmware writes as CI only (not yet run on a board).
+which saves the UEFI settings first and puts them back. Status of the
+firmware writes: <MaskromStatus row="UEFI firmware: whole image" />.
 [Using the app](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#uefi-firmware).
 
 ### Updates
@@ -136,8 +137,9 @@ Requirements, from the
 - An Armbian image for the TaishanPi 3M that uses Armbian's mainline
   U-Boot (vendor or edge). Images with Rockchip's vendor U-Boot are not
   supported.
-- Armbian on a microSD card (tested on one board), a partition of the
-  eMMC, or a USB disk on a USB-A port (both not tested yet).
+- Armbian on a microSD card, a partition of the eMMC, or a USB disk on a
+  USB-A port. The user guide says which of these have been tried on a
+  board.
 - The entry is listed only when the firmware finds an Armbian U-Boot at
   boot; a card inserted after power-on is seen at the next boot.
 
@@ -187,8 +189,7 @@ Armbian starts** choose **Keep the UEFI firmware**.
   way, and writes nothing if it cannot.
 
 :::caution
-Maskrom Studio's status table lists Armbian installs as CI only: not yet
-run on a board.
+Status of Armbian installs: <MaskromStatus row="Armbian onto the eMMC" />.
 :::
 
 Details: [Maskrom Studio, Armbian alone, the UEFI firmware kept](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#armbian-alone-the-uefi-firmware-kept)
@@ -204,8 +205,7 @@ through **Armbian (U-Boot)**. The install asks which system starts by
 default.
 
 :::caution
-Maskrom Studio marks "Armbian next to Windows" as not tested on a board
-yet, and lists "Windows and Armbian on one eMMC" as off by default.
+Status: <MaskromStatus row="Windows and Armbian on one eMMC" />.
 :::
 
 Do not also keep a microSD card with the same Armbian image in the board:
@@ -222,16 +222,19 @@ The main operating system on this site is Armbian. In short, for Windows:
   "Test Mode" on the desktop.
 - **Any eMMC size from 28 GB** installs with edk2-rk3576 0.6.2,
   woa-rk3576 0.6.3 and Maskrom Studio 0.2.6 or later; older releases refuse
-  some sizes. What has been tested on a board is in the
-  [woa-rk3576 status table](https://github.com/gahingwoo/woa-rk3576#status).
+  some sizes.
 - Drivers and the installer: [woa-rk3576](https://github.com/gahingwoo/woa-rk3576),
   latest release <LatestRelease repo="woa-rk3576" />.
-  Which hardware works on the TaishanPi 3M is in the status table of its
-  [README](https://github.com/gahingwoo/woa-rk3576#status).
 - GPU and display driver: [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52).
 - NPU driver: [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu).
 - Maskrom Studio can install Windows from a PC without a USB stick. You
   bring the Windows image and the licence.
+
+### What works under Windows
+
+The TaishanPi 3M column of the woa-rk3576 status table:
+
+<WindowsStatus />
 
 ## Recovery
 

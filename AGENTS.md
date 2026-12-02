@@ -62,7 +62,48 @@ This repository is the source of the JLCLab TaishanPi documentation site
 7. **Images:** real photos, interface diagrams or pinouts without Chinese
    captions. No posters, no Chinese screenshots. Convert to WebP. Record
    the source URL in `SOURCES.md`. Keep `static/img` under 200 MB.
-8. **Prices** change; link the product page instead of quoting one.
+8. **Generated, not copied.** Anything with an external source (release
+   names and files, versions, kernel versions, Armbian IDs and
+   maintainers, status tables of other repos, LCSC names, prices and
+   stock) is rendered from `src/data/generated/`; never type it into a
+   page. If a new fact has a machine-readable source, add it to the
+   generator. If it changes over time and has no such source ("tested on",
+   "currently", "not yet"), link the source page with at most one stable
+   sentence. See "How this site stays current" below.
+
+## How this site stays current
+
+Anything that has an external source is generated or linked, never copied
+by hand. `scripts/generate-data.mjs` (and `scripts/import-armbian-docs.mjs`,
+which it calls) fetches the sources below and writes
+`src/data/generated/*.json`; components in `src/components/Generated/`
+render them with a "Generated from ... on <date>" line. The deploy workflow
+runs it on every push to `main`, daily at 03:17 UTC and on manual runs,
+then rebuilds and publishes the site.
+
+| What | Source | Shown on |
+|---|---|---|
+| Latest releases and their files | GitHub releases of edk2-rk3576, maskrom-studio, woa-rk3576, charsiu, charsiu-desktop | 3M overview, UEFI and NPU pages |
+| Firmware features and setup options | `FEATURES.json` of the latest edk2-rk3576 release | 3M UEFI page |
+| Firmware "What works" table and board notes | edk2-rk3576 `docs/boards/tspi3m.md` (and `.zh-CN.md`) | 3M UEFI page |
+| Windows status, TaishanPi 3M column | woa-rk3576 README status table (and `README.zh-CN.md`) | 3M UEFI page |
+| Maskrom Studio feature status | maskrom-studio README status table (and `README.zh-CN.md`) | 3M UEFI and Getting started pages |
+| charsiu speed figures | charsiu README, "Against the vendor" | 3M NPU page |
+| Armbian board facts, board IDs, kernels, maintainers | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews, contact, 4M Armbian page |
+| Device tree status, kernel versions, compare links | SBC Mainline `boards.json` | Armbian pages, boards page, NPU and Getting started pages |
+| LCSC model names, prices and stock | the LCSC product page of every part linked from `docs/` | Where to buy, accessories, overviews |
+| System usage pages | armbian/documentation (GPL-3.0) | System usage section |
+
+When a source cannot be fetched, or its format changed so that the parser
+no longer finds what it expects, the script prints a `::warning::` in the
+workflow log and keeps the committed snapshot, so the site still builds.
+Check the warnings in the deploy runs to see drift.
+
+Hand-written content is limited to stable facts: specifications from the
+LCKFB wiki and product briefs, pinouts, how-tos and explanations, and
+minimum versions ("0.6.0 and later"). Facts that change and have no
+machine-readable source are a link to their source page plus at most one
+stable sentence. Sources for everything are in [SOURCES.md](SOURCES.md).
 
 ## Checks before a pull request
 

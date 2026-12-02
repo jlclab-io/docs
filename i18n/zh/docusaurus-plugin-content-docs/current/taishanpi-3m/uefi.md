@@ -4,7 +4,7 @@ sidebar_label: UEFI 固件
 description: "JLCLab TaishanPi 3M 的 edk2-rk3576 UEFI 固件：它是什么、怎么安装、如何从它启动 Armbian，以及 Windows on Arm。"
 ---
 
-import {ReleaseAssets, FirmwareFeatures, FirmwareSettings, LatestRelease} from '@site/src/components/Generated';
+import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, MaskromStatus, ReleaseAssets, WindowsStatus} from '@site/src/components/Generated';
 
 # TaishanPi 3M 的 UEFI 固件 {#uefi-firmware-on-the-taishanpi-3m}
 
@@ -38,12 +38,13 @@ BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
 
 <FirmwareFeatures />
 
-摘自项目的 [TaishanPi 3M 说明](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.zh-CN.md)：
+项目板子页面里 TaishanPi 3M 在固件、Windows 和 Linux 下的情况：
 
-- USB-C：固件只给开机时已接上的设备提供 5 V。
-- 时钟：每次断电和复位后 RTC 都会丢失时间。接着网线时，固件每次开机都会通过 NTP 校时。
-- 风扇：上电即全速。
-- 串口：1500000 波特率，8N1。
+<FirmwareBoardStatus />
+
+同一页面的板子说明：
+
+<FirmwareBoardNotes />
 
 ## 设置选项 {#setup-options}
 
@@ -79,8 +80,8 @@ BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) 支持 Windows、macOS 和 Linux
 （[安装说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md)），
 最新版本：<LatestRelease repo="maskrom-studio" />。它提供同样的两种固件写入方式，另有
-"Upgrade, keeping Windows"：先备份 UEFI 设置，升级后再写回。它的状态表把固件写入标为 CI only
-（还没在真板上跑过）。参见
+"Upgrade, keeping Windows"：先备份 UEFI 设置，升级后再写回。固件写入的状态：
+<MaskromStatus row="UEFI firmware: whole image" />。参见
 [使用说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/use.md)。
 
 ### 更新固件 {#updates}
@@ -112,8 +113,8 @@ BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
 - eMMC 上是 0.5.0 或更新的固件。
 - 为 TaishanPi 3M 构建、使用 Armbian 主线 U-Boot 的 Armbian 镜像（vendor 或 edge 均可）。
   使用 Rockchip 厂商 U-Boot 的镜像不支持。
-- Armbian 可以放在 microSD 卡上（已在一块板上测试）、eMMC 的一个分区里，或插在 USB-A
-  口的 U 盘上（后两种尚未测试）。
+- Armbian 可以放在 microSD 卡上、eMMC 的一个分区里，或插在 USB-A 口的 U 盘上。
+  哪些在板子上试过，见用户指南。
 - 只有开机时固件找到了 Armbian 的 U-Boot，这一项才会出现；开机后才插入的卡要到下次开机才能识别。
 
 :::danger 保护好固件
@@ -152,7 +153,7 @@ Armbian 的镜像不会自动这样安装。这种方式使用固件的设备树
 - 写入前应用会检查固件能否这样启动 Armbian，不能的话什么都不写。
 
 :::caution
-Maskrom Studio 的状态表把 Armbian 安装标为 CI only：还没在真板上跑过。
+Armbian 安装的状态：<MaskromStatus row="Armbian onto the eMMC" />。
 :::
 
 详见 [Maskrom Studio 使用说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#armbian-alone-the-uefi-firmware-kept)
@@ -166,8 +167,7 @@ Maskrom Studio 的状态表把 Armbian 安装标为 CI only：还没在真板上
 安装时会询问默认启动哪个系统。
 
 :::caution
-Maskrom Studio 把 "Armbian next to Windows" 标为尚未在真板上测试，并把
-"Windows and Armbian on one eMMC" 列为默认关闭。
+状态：<MaskromStatus row="Windows and Armbian on one eMMC" />。
 :::
 
 不要再在板子上插一张写了同一个 Armbian 镜像的 microSD 卡：两者的文件系统 UUID 相同。详见：
@@ -181,14 +181,18 @@ Maskrom Studio 把 "Armbian next to Windows" 标为尚未在真板上测试，�
   ARMv8.0 核心不支持。
 - **驱动是测试签名的**，所以 Windows 运行在测试模式下，桌面上会显示 "Test Mode"。
 - **28 GB 以上任何容量的 eMMC 都能安装**，需要 edk2-rk3576 0.6.2、woa-rk3576 0.6.3 和
-  Maskrom Studio 0.2.6 或更新版本；更早的版本会拒绝部分容量。哪些容量在板子上测过，见
-  [woa-rk3576 状态表](https://github.com/gahingwoo/woa-rk3576#status)。
+  Maskrom Studio 0.2.6 或更新版本；更早的版本会拒绝部分容量。
 - 驱动和安装器：[woa-rk3576](https://github.com/gahingwoo/woa-rk3576)，最新版本
-  <LatestRelease repo="woa-rk3576" />。TaishanPi 3M 上哪些硬件可用，见其
-  [README](https://github.com/gahingwoo/woa-rk3576#status) 中的状态表。
+  <LatestRelease repo="woa-rk3576" />。
 - GPU 和显示驱动：[wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52)。
 - NPU 驱动：[woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)。
 - Maskrom Studio 可以直接从电脑安装 Windows，不需要 U 盘。Windows 镜像和授权需自备。
+
+### Windows 下能用什么 {#what-works-under-windows}
+
+woa-rk3576 状态表里 TaishanPi 3M 这一列：
+
+<WindowsStatus />
 
 ## 救砖 {#recovery}
 

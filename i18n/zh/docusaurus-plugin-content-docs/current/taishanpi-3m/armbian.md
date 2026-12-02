@@ -99,11 +99,11 @@ vendor 内核的镜像会安装 `camera-engine-rkaiq-rk3576`（Rockchip 的 3A �
 
 ## 已知限制 {#known-limits}
 
+以下是 Armbian 加入这块板时（2026 年 11 月）列出的限制；之后的反馈见 [Armbian 论坛](https://forum.armbian.com/)。
+
 - vendor 内核下，使用 DSI 屏时 DisplayPort 最高只到 1080p。edge 没有这个限制。
 - 3.1 寸屏在 edge 下没有触摸：CST128 触摸芯片的驱动没有启用。
 - Ubuntu noble：WirePlumber 规则采用 0.5 格式，noble 的 WirePlumber 0.4.17 读不了。
-  那里的默认音频设备和通话音频路由尚未测试。
-- `rockchip64-7.4` 内核（bleeding edge）还没有加入这块板的设备树补丁。
 
 ## 配合 UEFI 固件 {#with-the-uefi-firmware}
 

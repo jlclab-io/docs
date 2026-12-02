@@ -4,7 +4,7 @@ sidebar_label: 使用 NPU
 description: 在 Armbian 下使用 JLCLab TaishanPi 3M 的 RK3576 NPU：edge 内核用 charsiu，vendor 内核用 Rockchip 的 RKNN 和 RKLLM。
 ---
 
-import {LatestRelease} from '@site/src/components/Generated';
+import {BranchKernel, CharsiuSpeed, LatestRelease} from '@site/src/components/Generated';
 
 # 在 TaishanPi 3M 上使用 NPU {#using-the-npu-on-the-taishanpi-3m}
 
@@ -12,8 +12,8 @@ JLCLab TaishanPi 3M 的 RK3576 NPU 在两种 Armbian 内核上走不同的软件
 
 | 内核 | 软件栈 | 安装什么 |
 |---|---|---|
-| edge（主线） | charsiu，基于主线 `rocket` 驱动 | `sudo apt install charsiu` |
-| vendor（Rockchip 6.1） | Rockchip RKNPU 驱动 + RKNN、RKLLM | Rockchip 仓库里的 `librknnrt.so`、`librkllmrt.so` |
+| edge（主线 <BranchKernel slug="lckfb-taishanpi-3m" branch="edge" />） | charsiu，基于主线 `rocket` 驱动 | `sudo apt install charsiu` |
+| vendor（Rockchip <BranchKernel slug="lckfb-taishanpi-3m" branch="vendor" />） | Rockchip RKNPU 驱动 + RKNN、RKLLM | Rockchip 仓库里的 `librknnrt.so`、`librkllmrt.so` |
 
 [设备树状态](./armbian.md#device-tree-status)显示 edge 内核里 NPU 为"已描述"。
 
@@ -25,8 +25,8 @@ JLCLab TaishanPi 3M 的 RK3576 NPU 在两种 Armbian 内核上走不同的软件
 
 ### 准备 {#what-you-need}
 
-- 使用 **edge** 内核的 Armbian。charsiu 需要 `rocket` 支持 RK3576，这部分还没进主线 Linux，
-  Armbian 的 edge 内核已经带上了。可以用 `armbian-config` 切换内核
+- 使用 **edge** 内核的 Armbian。charsiu 需要 `rocket` 驱动支持 RK3576，
+  Armbian 的 edge 内核带有这部分支持。可以用 `armbian-config` 切换内核
   （见[内核和 overlay](../system-usage/kernels.md)）。
 - 当前用户在 `render` 组里。
 - gguf 格式的模型：llama、qwen2、qwen3、gemma3、gemma4 或 phi3。`charsiu pull` 可以下载。
@@ -46,16 +46,11 @@ Anthropic 的接口，`charsiu doctor` 检查环境。设置 `CHARSIU_NPU=0` 则
 
 ### 速度 {#speed}
 
-charsiu 的 README 给出了以下 Qwen3-0.6B 数据，测于另一块 RK3576 板子（ArmSoM CM5-IO），
-NPU 594 MHz，对比 vendor 内核上 950 MHz 的 Rockchip rkllm 1.3.1：
+charsiu 的 README 把它和 Rockchip 的 rkllm 在另一块 RK3576 板子上做了对比：
 
-| | charsiu | rkllm（950 MHz） |
-|---|---|---|
-| 首 token 时间，115 到 139 token 的提示词 | 405 到 462 ms | 494 到 585 ms |
-| 解码速度，关闭推测解码 | 27.0 到 28.0 token/s | 23.2 到 23.75 token/s |
-| 峰值内存 | 0.73 GB | 1.12 GB |
+<CharsiuSpeed />
 
-TODO(source needed)：在 TaishanPi 3M 上 Linux 下测得的数据。
+TODO(source needed)：在 TaishanPi 3M 上于 Linux 下实测的数据。
 
 ### 聊天窗口 {#chat-window}
 
@@ -76,8 +71,7 @@ vendor 内核上，NPU 由 Rockchip 的 RKNPU 驱动管理。模型需要在 PC 
 [RKLLM-Toolkit](https://github.com/airockchip/rknn-llm)。两者都把 RK3576 列为支持平台，
 转换方法见这两个仓库里的 Rockchip 文档。
 
-TODO(source needed)：Armbian 的 TaishanPi 3M vendor 镜像是否加载 RKNPU 驱动；Armbian 的支持状态里
-vendor 下的 NPU 标为未测试。
+TODO(source needed)：Armbian 的 TaishanPi 3M vendor 镜像是否加载 RKNPU 驱动（[测试情况](./armbian.md#what-works)）。
 
 1. **检查驱动。** Rockchip 快速入门文档用下面的命令查询驱动版本：
 

@@ -5,7 +5,7 @@ description: JLCLab TaishanPi 3M（Rockchip RK3576）的规格、接口和入门
 ---
 
 import {BoardHero} from '@site/src/components/BoardHome';
-import {LatestRelease, ArmbianKernels} from '@site/src/components/Generated';
+import {ArmbianBoardId, ArmbianKernels, LatestRelease, LcscModel} from '@site/src/components/Generated';
 
 # TaishanPi 3M 概览 {#taishanpi-3m-overview}
 
@@ -22,13 +22,13 @@ JLCLab TaishanPi 3M 是一块基于 Rockchip RK3576 的单板计算机。销售�
     {label: '内存', value: 'LPDDR5，2 到 16 GB'},
     {label: '显示', value: 'HDMI、USB-C DisplayPort、MIPI DSI'},
     {label: '网络', value: '千兆以太网、Wi-Fi 和蓝牙'},
-    {label: 'Armbian', value: <>板卡 ID <code>lckfb-taishanpi-3m</code>，内核 <ArmbianKernels slug="lckfb-taishanpi-3m" /></>},
+    {label: 'Armbian', value: <>板卡 ID <ArmbianBoardId soc="rk3576" />，内核 <ArmbianKernels slug="lckfb-taishanpi-3m" /></>},
     {label: 'UEFI', value: <>edk2-rk3576 <LatestRelease repo="edk2-rk3576" /></>},
   ]}
 />
 
 :::tip 购买
-LCSC 编号 [C54110287](https://www.lcsc.com/product-detail/C54110287.html)，型号 LCKFB-TSPI3M-RK3576-4G-64G。配件见[购买](./where-to-buy.md)。
+LCSC 编号 [C54110287](https://www.lcsc.com/product-detail/C54110287.html)，型号 <LcscModel code="C54110287" />。配件见[购买](./where-to-buy.md)。
 :::
 
 ## 规格 {#specifications}
@@ -71,7 +71,7 @@ LCSC 编号 [C54110287](https://www.lcsc.com/product-detail/C54110287.html)，�
 
 ## 社区项目 {#community-projects}
 
-以下项目不由 JLCLab 维护，相关问题请到各自的 issue 区反馈（[联系方式](../contact.md)）。
+以下是社区项目，不属于 JLCLab，相关问题请到各自的 issue 区反馈（[联系方式](../contact.md)）。
 
 - [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576)：RK3576 板子的 UEFI 固件，
   支持这块板。最新版本：<LatestRelease repo="edk2-rk3576" />。

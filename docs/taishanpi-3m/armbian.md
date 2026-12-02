@@ -118,15 +118,15 @@ apps can use the ISP. GNOME images on vendor include GNOME Snapshot.
 
 ## Known limits
 
+As listed when Armbian added the board (November 2026); newer reports are
+on the [Armbian forum](https://forum.armbian.com/).
+
 - DisplayPort on the vendor kernel tops out at 1080p while the DSI screen
   is in use. Edge does not have this limit.
 - The 3.1 inch screen has no touch on edge: its CST128 controller has no
   driver enabled there.
 - Ubuntu noble: the WirePlumber rules use the 0.5 format, which noble's
-  WirePlumber 0.4.17 does not read. Audio defaults and call routing are
-  untested there.
-- The `rockchip64-7.4` kernel (bleeding edge) does not carry the board's
-  device tree patch yet.
+  WirePlumber 0.4.17 does not read.
 
 ## With the UEFI firmware
 

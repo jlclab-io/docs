@@ -15,27 +15,21 @@ JLCLab TaishanPi 4M 的官方配件。编号链接到 LCSC 商品页，价格和
 LCSC 上为这块板列出了三款 Realtek 无线网卡，型号名照录 LCSC。这些商品页没有商品图片。
 
 <Accessory
-  name="LCKFB-TSPI4M(M.2 E-KEY)-RTL8852CE"
-  part="LCSC C56508642"
-  href="https://www.lcsc.com/product-detail/C56508642.html">
+  code="C56508642">
 
 Realtek RTL8852CE，M.2 E-key 插槽。
 
 </Accessory>
 
 <Accessory
-  name="LCKFB-TSPI4M(M.2 E-KEY)-RTL8852BE"
-  part="LCSC C56508643"
-  href="https://www.lcsc.com/product-detail/C56508643.html">
+  code="C56508643">
 
 Realtek RTL8852BE，M.2 E-key 插槽。
 
 </Accessory>
 
 <Accessory
-  name="LCKFB-TSPI4M &3M(MINI PCIE)-RTL8852BE"
-  part="LCSC C56508644"
-  href="https://www.lcsc.com/product-detail/C56508644.html">
+  code="C56508644">
 
 Realtek RTL8852BE，Mini PCIe 插槽；TaishanPi 3M 也能用。
 

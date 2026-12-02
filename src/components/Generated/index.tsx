@@ -8,6 +8,11 @@ import releases from '@site/src/data/generated/releases.json';
 import edk2 from '@site/src/data/generated/edk2-features.json';
 import armbian from '@site/src/data/generated/armbian-boards.json';
 import sbc from '@site/src/data/generated/sbc-mainline.json';
+import woa from '@site/src/data/generated/woa-status.json';
+import maskrom from '@site/src/data/generated/maskrom-status.json';
+import charsiuSpeed from '@site/src/data/generated/charsiu-speed.json';
+import lcsc from '@site/src/data/generated/lcsc.json';
+import edk2Board from '@site/src/data/generated/edk2-board.json';
 import Admonition from '@theme/Admonition';
 import styles from './styles.module.css';
 
@@ -589,5 +594,257 @@ export function CompareWithOthers({slug}: {slug: Slug}): ReactNode {
       </a>
     </p>
   );
+}
+
+// Inline Markdown from upstream tables: links and code only.
+function Md({text}: {text: string}): ReactNode {
+  const out: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[3] !== undefined) out.push(<code key={m.index}>{m[3]}</code>);
+    else if (m[4] !== undefined) out.push(<strong key={m.index}>{m[4]}</strong>);
+    else out.push(<a key={m.index} href={m[2]}>{m[1]}</a>);
+    last = re.lastIndex;
+  }
+  out.push(text.slice(last));
+  return <>{out}</>;
+}
+
+type L2 = {en: string; zh: string};
+
+/** Windows on Arm hardware status on the TaishanPi 3M (woa-rk3576 README). */
+export function WindowsStatus(): ReactNode {
+  const lang = useLang();
+  const h = lang === 'zh' ? ['功能', '驱动', 'TaishanPi 3M', '备注'] : ['Feature', 'Driver', 'TaishanPi 3M', 'Note'];
+  return (
+    <>
+      <table>
+        <thead>
+          <tr>
+            {h.map((x) => (
+              <th key={x}>{x}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {(woa.rows as {feature: L2; driver: string; status: L2; note: L2}[]).map((r) => (
+            <tr key={r.feature.en}>
+              <td>
+                <Md text={r.feature[lang]} />
+              </td>
+              <td>
+                <Md text={r.driver} />
+              </td>
+              <td>{r.status[lang]}</td>
+              <td>
+                <Md text={r.note[lang]} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <GeneratedNote sources={[woa.url]} date={woa.generatedAt} />
+    </>
+  );
+}
+
+/**
+ * One row of Maskrom Studio's status table, looked up by the start of its
+ * English feature text: "CI only (Maskrom Studio's status table, date)".
+ * Falls back to a plain link when the row is gone.
+ */
+export function MaskromStatus({row}: {row: string}): ReactNode {
+  const lang = useLang();
+  const r = (maskrom.rows as {feature: L2; status: L2}[]).find((x) => x.feature.en.startsWith(row));
+  const link = <a href={maskrom.url}>{lang === 'zh' ? 'Maskrom Studio 现状表' : "Maskrom Studio's status table"}</a>;
+  if (!r) return link;
+  return (
+    <>
+      <strong>{r.status[lang]}</strong> ({link}
+      {lang === 'zh' ? '，生成于 ' : ', generated '}
+      {day(maskrom.generatedAt)})
+    </>
+  );
+}
+
+/** charsiu's published speed comparison, as in its README. */
+export function CharsiuSpeed(): ReactNode {
+  const lang = useLang();
+  return (
+    <>
+      {lang === 'zh' && <p>以下为 charsiu README 的英文原文：</p>}
+      <p>
+        <Md text={charsiuSpeed.setup} />
+      </p>
+      <pre>
+        <code>{charsiuSpeed.figures}</code>
+      </pre>
+      <GeneratedNote sources={[charsiuSpeed.url]} date={charsiuSpeed.generatedAt} />
+    </>
+  );
+}
+
+type Part = {code: string; url: string; model: string; stock: number; priceUsd: number | null};
+
+/** Single-piece price and stock of an LCSC part. */
+export function LcscPart({code}: {code: string}): ReactNode {
+  const lang = useLang();
+  const p = (lcsc.parts as Record<string, Part>)[code];
+  if (!p) return <a href={`https://www.lcsc.com/product-detail/${code}.html`}>{code}</a>;
+  const price = p.priceUsd !== null ? `US$${p.priceUsd.toFixed(2)}` : '';
+  const stock =
+    lang === 'zh' ? (p.stock > 0 ? `库存 ${p.stock}` : '无库存') : p.stock > 0 ? `${p.stock} in stock` : 'out of stock';
+  const priced = price ? (lang === 'zh' ? `${price}（1 件）` : `${price} (1 pc)`) : '';
+  return <>{[priced, stock].filter(Boolean).join(lang === 'zh' ? '，' : ', ')}</>;
+}
+
+/** Generated line for the LCSC prices and stock on a page. */
+export function LcscNote(): ReactNode {
+  const lang = useLang();
+  return (
+    <p className={styles.note}>
+      {lang === 'zh'
+        ? `价格和库存自动生成自 LCSC 商品页，生成于 ${day(lcsc.generatedAt)}。下单前请以商品页为准。`
+        : `Prices and stock generated from the LCSC product pages on ${day(lcsc.generatedAt)}. Check the product page before ordering.`}
+    </p>
+  );
+}
+
+type ABoard = {slug: string; soc: string | null; kernelTargets: string[]; maintainer: string | null; downloadPage: string};
+
+function armbianFor(soc: string): ABoard | undefined {
+  return Object.values(armbian.boards as Record<string, ABoard>).find((b) => b.soc === soc);
+}
+
+/** Armbian board ID for a SoC's TaishanPi, or "none". */
+export function ArmbianBoardId({soc}: {soc: string}): ReactNode {
+  const lang = useLang();
+  const b = armbianFor(soc);
+  return b ? <code>{b.slug}</code> : <>{lang === 'zh' ? '无' : 'none'}</>;
+}
+
+/** Armbian kernel branches for a SoC's TaishanPi, or "none". */
+export function ArmbianKernelsFor({soc}: {soc: string}): ReactNode {
+  const lang = useLang();
+  const b = armbianFor(soc);
+  return <>{b ? b.kernelTargets.join(', ') : lang === 'zh' ? '无' : 'none'}</>;
+}
+
+/**
+ * Whether armbian/build has a board config for a SoC's TaishanPi, with the
+ * generated line. Used where no config is known yet.
+ */
+export function ArmbianAvailability({soc, name}: {soc: string; name: string}): ReactNode {
+  const lang = useLang();
+  const b = armbianFor(soc);
+  const list = 'https://github.com/armbian/build/tree/main/config/boards';
+  let text: ReactNode;
+  if (b && lang === 'zh') {
+    text = (
+      <>
+        Armbian 有 {name} 的板卡配置 <code>{b.slug}</code>（{b.kernelTargets.join('、')}），下载见{' '}
+        <a href={b.downloadPage}>{b.downloadPage}</a>。
+      </>
+    );
+  } else if (b) {
+    text = (
+      <>
+        Armbian has a board config for the {name}, <code>{b.slug}</code> ({b.kernelTargets.join(', ')}); downloads at{' '}
+        <a href={b.downloadPage}>{b.downloadPage}</a>.
+      </>
+    );
+  } else if (lang === 'zh') {
+    text = (
+      <>
+        Armbian 的<a href={list}>板卡配置</a>里没有 {name}。
+      </>
+    );
+  } else {
+    text = (
+      <>
+        Armbian's <a href={list}>board configs</a> have none for the {name}.
+      </>
+    );
+  }
+  return (
+    <>
+      <p>{text}</p>
+      <GeneratedNote sources={[list]} date={armbian.generatedAt} />
+    </>
+  );
+}
+
+/** The Armbian maintainer of a board, linked to GitHub, or "none listed". */
+export function ArmbianMaintainer({slug}: {slug: Slug}): ReactNode {
+  const t = T[useLang()];
+  const m = (armbian.boards as Record<string, ABoard>)[slug]?.maintainer;
+  return m ? <a href={`https://github.com/${m}`}>{m}</a> : <>{t.none}</>;
+}
+
+/** Kernel version of an Armbian branch for a board, from SBC Mainline. */
+export function BranchKernel({slug, branch}: {slug: Slug; branch: string}): ReactNode {
+  const b = (sbc.boards as Record<string, {branches: Record<string, {kernel: string}>}>)[slug];
+  return <>{b?.branches[branch]?.kernel ?? branch}</>;
+}
+
+/** The firmware project's "What works" table for the TaishanPi 3M. */
+export function FirmwareBoardStatus(): ReactNode {
+  const lang = useLang();
+  return (
+    <>
+      <table>
+        <thead>
+          <tr>
+            {edk2Board.header[lang].map((x, i) => (
+              <th key={i}>{x}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {edk2Board.rows.map((r) => (
+            <tr key={r.en[0]}>
+              {r[lang].map((c, i) => (
+                <td key={i}>
+                  <Md text={c} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <GeneratedNote sources={[edk2Board.url]} date={edk2Board.generatedAt} />
+    </>
+  );
+}
+
+/** The firmware project's board notes for the TaishanPi 3M. */
+export function FirmwareBoardNotes(): ReactNode {
+  const lang = useLang();
+  return (
+    <>
+      <ul>
+        {edk2Board.notes.map((n) => (
+          <li key={n.en}>
+            <Md text={n[lang]} />
+          </li>
+        ))}
+      </ul>
+      <GeneratedNote sources={[edk2Board.url]} date={edk2Board.generatedAt} />
+    </>
+  );
+}
+
+/** Generated line for the Armbian rows of a table. */
+export function ArmbianNote(): ReactNode {
+  return <GeneratedNote sources={['https://github.com/armbian/build/tree/main/config/boards']} date={armbian.generatedAt} />;
+}
+
+/** Model name of an LCSC part, as LCSC lists it. */
+export function LcscModel({code}: {code: string}): ReactNode {
+  const p = (lcsc.parts as Record<string, Part>)[code];
+  return <>{p ? p.model : code}</>;
 }
 

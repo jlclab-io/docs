@@ -4,7 +4,7 @@ sidebar_label: Using the NPU
 description: Run models on the RK3576 NPU of the JLCLab TaishanPi 3M under Armbian, with charsiu on the edge kernel or Rockchip's RKNN and RKLLM on the vendor kernel.
 ---
 
-import {LatestRelease} from '@site/src/components/Generated';
+import {BranchKernel, CharsiuSpeed, LatestRelease} from '@site/src/components/Generated';
 
 # Using the NPU on the TaishanPi 3M
 
@@ -13,8 +13,8 @@ software stack on each Armbian kernel:
 
 | Kernel | Stack | What to install |
 |---|---|---|
-| edge (mainline) | charsiu, on the mainline `rocket` driver | `sudo apt install charsiu` |
-| vendor (Rockchip 6.1) | Rockchip RKNPU driver with RKNN and RKLLM | `librknnrt.so`, `librkllmrt.so` from Rockchip's repositories |
+| edge (mainline <BranchKernel slug="lckfb-taishanpi-3m" branch="edge" />) | charsiu, on the mainline `rocket` driver | `sudo apt install charsiu` |
+| vendor (Rockchip <BranchKernel slug="lckfb-taishanpi-3m" branch="vendor" />) | Rockchip RKNPU driver with RKNN and RKLLM | `librknnrt.so`, `librkllmrt.so` from Rockchip's repositories |
 
 The [device tree status](./armbian.md#device-tree-status) shows the NPU
 described on the edge kernel.
@@ -28,9 +28,8 @@ the RK3576 NPU on a mainline kernel. It drives the NPU through the mainline
 
 ### What you need
 
-- Armbian with the **edge** kernel. charsiu needs RK3576 support in
-  `rocket`, which is not in mainline Linux yet; Armbian's edge kernel
-  carries it. `armbian-config` switches kernels
+- Armbian with the **edge** kernel. charsiu needs RK3576 support in the
+  `rocket` driver, which Armbian's edge kernel carries. `armbian-config` switches kernels
   ([Kernels and overlays](../system-usage/kernels.md)).
 - Your user in the `render` group.
 - A model in gguf format: llama, qwen2, qwen3, gemma3, gemma4 or phi3.
@@ -52,15 +51,10 @@ charsiu "The capital of France is"
 
 ### Speed
 
-charsiu's README publishes these figures for Qwen3-0.6B, measured on another
-RK3576 board (ArmSoM CM5-IO) with the NPU at 594 MHz, against Rockchip's
-rkllm 1.3.1 at 950 MHz on the vendor kernel:
+charsiu's README compares it with Rockchip's rkllm on another RK3576
+board. As published there:
 
-| | charsiu | rkllm at 950 MHz |
-|---|---|---|
-| Time to first token, 115 to 139 token prompts | 405 to 462 ms | 494 to 585 ms |
-| Decode, speculation off | 27.0 to 28.0 tokens/s | 23.2 to 23.75 tokens/s |
-| Peak memory | 0.73 GB | 1.12 GB |
+<CharsiuSpeed />
 
 TODO(source needed): figures measured on the TaishanPi 3M under Linux.
 
@@ -87,8 +81,7 @@ for LLMs. Both list the RK3576 as supported. See Rockchip's documentation
 in those repositories for conversion.
 
 TODO(source needed): whether Armbian's vendor image for the TaishanPi 3M
-loads the RKNPU driver; the Armbian support status lists the NPU on vendor
-as not tested.
+loads the RKNPU driver ([test status](./armbian.md#what-works)).
 
 1. **Check the driver.** Rockchip's quick start queries the driver version
    with:

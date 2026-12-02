@@ -5,7 +5,7 @@ description: JLCLab TaishanPi 1M（Rockchip RK3566）的规格、接口和入门
 ---
 
 import {BoardHero} from '@site/src/components/BoardHome';
-import {ArmbianKernels} from '@site/src/components/Generated';
+import {ArmbianBoardId, ArmbianKernels, LcscModel} from '@site/src/components/Generated';
 
 # TaishanPi 1M 概览 {#taishanpi-1m-overview}
 
@@ -23,12 +23,12 @@ JLCLab TaishanPi 1M（立创·泰山派）是一块基于 Rockchip RK3566 的 70
     {label: '内存', value: 'LPDDR4/4X，1 到 8 GB'},
     {label: '显示', value: 'micro HDMI、eDP、MIPI DSI'},
     {label: '尺寸', value: '70 x 45 mm'},
-    {label: 'Armbian', value: <>板卡 ID <code>lckfb-taishanpi</code>，内核 <ArmbianKernels slug="lckfb-taishanpi" /></>},
+    {label: 'Armbian', value: <>板卡 ID <ArmbianBoardId soc="rk3566" />，内核 <ArmbianKernels slug="lckfb-taishanpi" /></>},
   ]}
 />
 
 :::tip 购买
-LCSC 编号 [C54110288](https://www.lcsc.com/product-detail/C54110288.html)，型号 LCKFB-TSPI-RK3566-2G-16G-INT。其他型号和配件见[购买](./where-to-buy.md)。
+LCSC 编号 [C54110288](https://www.lcsc.com/product-detail/C54110288.html)，型号 <LcscModel code="C54110288" />。其他型号和配件见[购买](./where-to-buy.md)。
 :::
 
 ## 规格 {#specifications}

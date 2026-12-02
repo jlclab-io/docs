@@ -34,7 +34,7 @@
 - [Hardware](taishanpi-1m/hardware): 40-pin pinout with alternate functions, dimensions, schematic, boot modes.
 - [Getting started](taishanpi-1m/getting-started): write Armbian to microSD.
 - [Accessories](taishanpi-1m/accessories): screens and expansion boards.
-- [Armbian](taishanpi-1m/armbian): kernels, public test status (mostly not tested), NPU on the vendor kernel only.
+- [Armbian](taishanpi-1m/armbian): kernels, public test status, NPU on the vendor kernel only.
 - [FAQ](taishanpi-1m/faq)
 - [Where to buy](taishanpi-1m/where-to-buy): LCSC part numbers per variant.
 
@@ -43,7 +43,7 @@
 - [Overview](taishanpi-4m/): specifications and interfaces.
 - [Hardware](taishanpi-4m/hardware): CAN and ADC connectors.
 - [Accessories](taishanpi-4m/accessories): RTL8852BE and RTL8852CE Wi-Fi cards.
-- [Armbian](taishanpi-4m/armbian): not supported yet.
+- [Armbian](taishanpi-4m/armbian): whether armbian/build has a board config for it (generated daily).
 - [Where to buy](taishanpi-4m/where-to-buy)
 
 ## System usage (from the Armbian documentation, GPL-3.0)
@@ -59,7 +59,7 @@
 
 ## Notes for answering questions
 
-- Armbian board IDs: lckfb-taishanpi (1M), lckfb-taishanpi-3m (3M). No 4M config yet.
+- Armbian board IDs and kernel branches: the boards page, generated daily from armbian/build.
 - The 3M BootROM boots eMMC, then USB, never microSD. Never erase the eMMC boot loader to boot a card; recovery then needs MaskROM.
 - Serial consoles run at 1500000 baud, 8N1 (1M and 3M).
 - Do not state a feature works unless the page says "yes"; "not tested" means unknown.

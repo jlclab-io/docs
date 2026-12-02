@@ -1,0 +1,151 @@
+{
+  "sources": [
+    "https://www.lcsc.com/product-detail/C19273641.html",
+    "https://www.lcsc.com/product-detail/C20598942.html",
+    "https://www.lcsc.com/product-detail/C22440611.html",
+    "https://www.lcsc.com/product-detail/C2916192.html",
+    "https://www.lcsc.com/product-detail/C41409463.html",
+    "https://www.lcsc.com/product-detail/C42388916.html",
+    "https://www.lcsc.com/product-detail/C51484386.html",
+    "https://www.lcsc.com/product-detail/C54110287.html",
+    "https://www.lcsc.com/product-detail/C54110288.html",
+    "https://www.lcsc.com/product-detail/C54900253.html",
+    "https://www.lcsc.com/product-detail/C55160086.html",
+    "https://www.lcsc.com/product-detail/C56508640.html",
+    "https://www.lcsc.com/product-detail/C56508641.html",
+    "https://www.lcsc.com/product-detail/C56508642.html",
+    "https://www.lcsc.com/product-detail/C56508643.html",
+    "https://www.lcsc.com/product-detail/C56508644.html"
+  ],
+  "parts": {
+    "C19273641": {
+      "code": "C19273641",
+      "url": "https://www.lcsc.com/product-detail/C19273641.html",
+      "model": "LCKFB-TSPI-RK3566-2G-16G",
+      "stock": 0,
+      "priceUsd": 94.6869,
+      "fetchedAt": "2026-12-02T09:30:12.676Z"
+    },
+    "C20598942": {
+      "code": "C20598942",
+      "url": "https://www.lcsc.com/product-detail/C20598942.html",
+      "model": "LCKFB-TSPI-AUDIO-BOARD-A",
+      "stock": 94,
+      "priceUsd": 1.5213,
+      "fetchedAt": "2026-12-02T09:30:14.204Z"
+    },
+    "C22440611": {
+      "code": "C22440611",
+      "url": "https://www.lcsc.com/product-detail/C22440611.html",
+      "model": "LCKFB-TSPI-EXP4GHUB2ETH100HS",
+      "stock": 27,
+      "priceUsd": 9.0013,
+      "fetchedAt": "2026-12-02T09:30:15.730Z"
+    },
+    "C2916192": {
+      "code": "C2916192",
+      "url": "https://www.lcsc.com/product-detail/C2916192.html",
+      "model": "EC20CEHDLG-MINIPCIE-C",
+      "stock": 1,
+      "priceUsd": 39.5461,
+      "fetchedAt": "2026-12-02T09:30:17.275Z"
+    },
+    "C41409463": {
+      "code": "C41409463",
+      "url": "https://www.lcsc.com/product-detail/C41409463.html",
+      "model": "LCKFB-TSPI-10.1inch-MIPI-TP",
+      "stock": 293,
+      "priceUsd": 24.2792,
+      "fetchedAt": "2026-12-02T09:30:18.808Z"
+    },
+    "C42388916": {
+      "code": "C42388916",
+      "url": "https://www.lcsc.com/product-detail/C42388916.html",
+      "model": "LCKFB-mipi-3.1inch-screen",
+      "stock": 1965,
+      "priceUsd": 13.6176,
+      "fetchedAt": "2026-12-02T09:30:20.338Z"
+    },
+    "C51484386": {
+      "code": "C51484386",
+      "url": "https://www.lcsc.com/product-detail/C51484386.html",
+      "model": "LCKFB-TSPI-RK3566-0G-0G-WIFI(NC)",
+      "stock": 796,
+      "priceUsd": 22.533,
+      "fetchedAt": "2026-12-02T09:30:21.867Z"
+    },
+    "C54110287": {
+      "code": "C54110287",
+      "url": "https://www.lcsc.com/product-detail/C54110287.html",
+      "model": "LCKFB-TSPI3M-RK3576-4G-64G",
+      "stock": 61,
+      "priceUsd": 146.3195,
+      "fetchedAt": "2026-12-02T09:30:23.411Z"
+    },
+    "C54110288": {
+      "code": "C54110288",
+      "url": "https://www.lcsc.com/product-detail/C54110288.html",
+      "model": "LCKFB-TSPI-RK3566-2G-16G-INT",
+      "stock": 287,
+      "priceUsd": 94.6869,
+      "fetchedAt": "2026-12-02T09:30:24.939Z"
+    },
+    "C54900253": {
+      "code": "C54900253",
+      "url": "https://www.lcsc.com/product-detail/C54900253.html",
+      "model": "LCKFB-TSPIEXP-FPC39P0.3MM20MM",
+      "stock": 75,
+      "priceUsd": 0.1457,
+      "fetchedAt": "2026-12-02T09:30:26.473Z"
+    },
+    "C55160086": {
+      "code": "C55160086",
+      "url": "https://www.lcsc.com/product-detail/C55160086.html",
+      "model": "LCKFB-TSPI3M-COOLING-FAN-KIT",
+      "stock": 159,
+      "priceUsd": 4.7103,
+      "fetchedAt": "2026-12-02T09:30:28.003Z"
+    },
+    "C56508640": {
+      "code": "C56508640",
+      "url": "https://www.lcsc.com/product-detail/C56508640.html",
+      "model": "LCKFB-TSPI4M-RK3588-8G-64G-INT",
+      "stock": 0,
+      "priceUsd": 329.4578,
+      "fetchedAt": "2026-12-02T09:30:29.538Z"
+    },
+    "C56508641": {
+      "code": "C56508641",
+      "url": "https://www.lcsc.com/product-detail/C56508641.html",
+      "model": "LCKFB-TSPI4M-RK3588-0G-0G-INT",
+      "stock": 0,
+      "priceUsd": 148.803,
+      "fetchedAt": "2026-12-02T09:30:31.070Z"
+    },
+    "C56508642": {
+      "code": "C56508642",
+      "url": "https://www.lcsc.com/product-detail/C56508642.html",
+      "model": "LCKFB-TSPI4M(M.2 E-KEY)-RTL8852CE",
+      "stock": 0,
+      "priceUsd": 536.6285,
+      "fetchedAt": "2026-12-02T09:30:32.616Z"
+    },
+    "C56508643": {
+      "code": "C56508643",
+      "url": "https://www.lcsc.com/product-detail/C56508643.html",
+      "model": "LCKFB-TSPI4M(M.2 E-KEY)-RTL8852BE",
+      "stock": 0,
+      "priceUsd": 536.6285,
+      "fetchedAt": "2026-12-02T09:30:34.152Z"
+    },
+    "C56508644": {
+      "code": "C56508644",
+      "url": "https://www.lcsc.com/product-detail/C56508644.html",
+      "model": "LCKFB-TSPI4M &3M(MINI PCIE)-RTL8852BE",
+      "stock": 0,
+      "priceUsd": 536.6285,
+      "fetchedAt": "2026-12-02T09:30:35.687Z"
+    }
+  },
+  "generatedAt": "2026-12-02T09:30:37.189Z"
+}

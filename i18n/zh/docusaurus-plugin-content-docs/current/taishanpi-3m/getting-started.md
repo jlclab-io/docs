@@ -4,6 +4,8 @@ sidebar_label: 快速上手
 description: 在 JLCLab TaishanPi 3M 上运行 Armbian：通过 UEFI 固件从 microSD 卡启动，或装到 eMMC。
 ---
 
+import {BranchKernel, MaskromStatus} from '@site/src/components/Generated';
+
 # TaishanPi 3M 快速上手 {#getting-started-with-the-taishanpi-3m}
 
 本页带你从一块新的 JLCLab TaishanPi 3M 开始，跑起 Armbian。
@@ -44,14 +46,14 @@ TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 mi
 Armbian。Armbian 里它的板卡 ID 仍是 `lckfb-taishanpi-3m`。有两个内核分支
 （[详情](./armbian.md)）：
 
-- **vendor**：Rockchip 的 6.1 内核。MIPI 摄像头只在这个分支能用。
-- **edge**：主线内核。接着 DSI 屏时，DisplayPort 可以跑到 2560 x 1440 60 Hz。
+- **vendor**：Rockchip 的内核，<BranchKernel slug="lckfb-taishanpi-3m" branch="vendor" />。MIPI 摄像头只在这个分支能用。
+- **edge**：主线内核，<BranchKernel slug="lckfb-taishanpi-3m" branch="edge" />。接着 DSI 屏时，DisplayPort 可以跑到 2560 x 1440 60 Hz。
 
 ## Armbian 放在 microSD 卡上 {#armbian-on-a-microsd-card}
 
 eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件通过启动菜单里的
 **Armbian (U-Boot)** 项从卡上启动 Armbian，之后 Armbian 用它自己的 U-Boot、内核和设备树运行。
-项目方说明这条路径在一块板子上测试过。
+这条路径的测试情况见[固件的 Armbian 指南](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/armbian-boot.md)。
 
 1. **把固件写进 eMMC。** 让板子进入 [MaskROM 模式](./hardware.md#boot-modes-and-recovery)，
    用 Chrome 或 Edge 打开 [flash.gahingwoo.com](https://flash.gahingwoo.com/)，选 TaishanPi 3M，
@@ -73,7 +75,7 @@ eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件�
 :::
 
 接着官方 DSI 屏时，Armbian 第一次开机会启用屏幕的 overlay 并重启，这次重启会回到固件：
-再选一次 Armbian (U-Boot) 即可。固件项目还没在这条路径上测试过 DSI 屏。
+再选一次 Armbian (U-Boot) 即可。
 
 ## Armbian 装到 eMMC {#armbian-on-the-emmc}
 
@@ -81,8 +83,7 @@ eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件�
 在 MaskROM 模式下通过 USB 把 Armbian 镜像写进 eMMC，写入前会校验 Armbian 的 SHA-256 和签名。
 
 :::caution
-Maskrom Studio 自己的状态表里，"Armbian onto the eMMC, an SD card or a USB drive" 标为
-**CI only**：只在 CI 里对模拟板跑过，还没在真板上测过。
+Maskrom Studio 里 Armbian 写入的状态：<MaskromStatus row="Armbian onto the eMMC" />。
 :::
 
 1. 从[发布页](https://github.com/gahingwoo/maskrom-studio/releases)安装 Maskrom Studio
