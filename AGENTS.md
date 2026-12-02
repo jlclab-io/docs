@@ -50,9 +50,12 @@ organization on GitHub.
    record. A schematic is linked only where the vendor published it.
 3. **Conflicting sources:** do not pick one silently. Say on the page that
    the sources disagree, or leave a TODO.
-4. **Scope:** Armbian, plus the UEFI firmware on the TaishanPi 3M. No
-   vendor SDK, Buildroot, Yocto or Android build guides. Windows gets one
-   short section on the 3M UEFI page only.
+4. **Scope:** Armbian, the UEFI firmware on the TaishanPi 3M, and the
+   content of the LCKFB wiki for each board, including the vendor SDK,
+   Buildroot, Debian, Ubuntu and Android guides. Wiki-derived pages go in
+   a per-board `vendor/` subdirectory with their own sidebar category
+   ("Vendor system (LCKFB)") and say at the top which LCKFB wiki page they
+   come from. Windows gets one short section on the 3M UEFI page only.
 5. **Status words:** "yes" only with a public test result. Anything else is
    "not tested". Keep a project's own caveats ("CI only", "not tested on a
    board") when describing it.
