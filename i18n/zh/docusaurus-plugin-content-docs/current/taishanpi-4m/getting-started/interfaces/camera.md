@@ -1,0 +1,35 @@
+---
+title: TaishanPi 4M 的 MIPI CSI 摄像头
+sidebar_label: 摄像头
+description: LCKFB 镜像上 JLCLab TaishanPi 4M 的四个 MIPI CSI 摄像头接口。
+---
+
+# 摄像头 {#cameras}
+
+**适用于：** LCKFB 厂商镜像（Android 14、Buildroot、Debian 12、Ubuntu）。Armbian 上没有公开的测试结果。
+**来源：** LCKFB wiki 摄像头页面：[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/camera.html)、[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/camera.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/camera.html)、[Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/camera.html)。
+
+JLCLab TaishanPi 4M 有四个 MIPI CSI 接口，两侧各两个：右侧是 CSI0 和 CSI1，左侧是 CSI2 和 CSI3。
+
+![TaishanPi 4M 正面，标出 CSI0 到 CSI3](/img/taishanpi-4m/camera-csi.webp)
+
+## 支持的摄像头 {#supported-cameras}
+
+- **IMX415**：LCKFB 使用的摄像头。LCKFB 给出了一个淘宝模块链接，仅供参考，与商家没有合作。所有镜像都打开了四个摄像头接口，接哪个都能识别。
+- **OV5695**：TaishanPi 1M 和 1F 用的摄像头。配合 LCKFB 自己调的 ISP 文件可以使用，画质一般，对画质有要求请用 IMX415。镜像只在 MIPI-CSI0 上支持 OV5695，其他接口需要自己修改并编译。
+  Android 上把 `ov5695_TSPI-4M_CHT842-MD.json`（百度网盘里提供）放进
+  `TSPI-4M-Android14\external\camera_engine_rkaiq\iqfiles\isp3x\` 即可。
+
+如果多次尝试摄像头仍然打不开，请断电后重新插拔摄像头排线再试。
+
+## Android 14 {#android-14}
+
+打开预装的 **Camera** 应用。可以同时接两个摄像头。四个摄像头同屏显示需要另外的 APP，LCKFB 放在百度网盘里。
+
+## Buildroot、Debian 和 Ubuntu {#buildroot-debian-and-ubuntu}
+
+用 GStreamer 把摄像头画面显示到屏幕上：
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video-camera0 ! video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 ! autovideosink
+```

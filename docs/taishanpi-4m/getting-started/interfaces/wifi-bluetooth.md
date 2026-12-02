@@ -1,0 +1,121 @@
+---
+title: Wi-Fi and Bluetooth on the TaishanPi 4M
+sidebar_label: Wi-Fi and Bluetooth
+description: Use the RTL8852BE and RTL8852CE Wi-Fi and Bluetooth cards on the JLCLab TaishanPi 4M with the LCKFB images.
+---
+
+# Wi-Fi and Bluetooth
+
+**Applies to:** LCKFB vendor images (Android 14, Buildroot, Debian 12,
+Ubuntu). No public test result on Armbian.
+**Source:** LCKFB wiki, PCIe pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html), [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html), [Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html), [Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html).
+
+The JLCLab TaishanPi 4M has no onboard wireless. LCKFB sells three
+Wi-Fi and Bluetooth cards for it, with antennas
+([accessories](../../accessories.md)):
+
+| Card | Slot | LCSC part |
+|---|---|---|
+| RTL8852CE | M.2 E-key | [C56508642](https://www.lcsc.com/product-detail/C56508642.html) |
+| RTL8852BE | M.2 E-key | [C56508643](https://www.lcsc.com/product-detail/C56508643.html) |
+| RTL8852BE | mini PCIe | [C56508644](https://www.lcsc.com/product-detail/C56508644.html) |
+
+- An **M.2 E-key** card works with every LCKFB image.
+- A **mini PCIe** card needs a specific image. The mini PCIe slot is shared
+  with the 4G module and mSATA; see
+  [4G, mSATA or mini PCIe Wi-Fi](../../low-level-dev/device-tree-options.md#mini-pcie-4g-or-msata).
+
+![RTL8852BE card in the M.2 E-key slot](/img/taishanpi-4m/wifi-m2-e-key.webp)
+
+![RTL8852BE card in the mini PCIe slot](/img/taishanpi-4m/wifi-mini-pcie.webp)
+
+With the right image, Wi-Fi and Bluetooth can be switched on after boot.
+
+## Wi-Fi on Buildroot
+
+Check that the interface exists and which driver it uses:
+
+```bash
+ifconfig
+readlink -f /sys/class/net/wlan0/device/driver
+```
+
+The interface may have another name, such as `wlP2p33s0`; use the name
+the system shows in the commands below.
+
+Put the network name (`ssid`) and password (`psk`) in
+`/etc/wpa_supplicant.conf`:
+
+```text
+ctrl_interface=/var/run/wpa_supplicant
+ap_scan=1
+update_config=1
+network={
+        ssid="wifi名称"
+        psk="WiFi密码"
+        key_mgmt=WPA-PSK
+}
+```
+
+Then connect:
+
+```bash
+mkdir -p /var/run/wpa_supplicant
+killall wpa_supplicant
+wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf
+udhcpc -i wlan0   # only if no address was assigned
+```
+
+Test with `ping`.
+
+## Wi-Fi on Debian and Ubuntu
+
+The interface is `wlan0` or `wlP2p33s0`. Scan (press `q` to leave the
+list) and connect with NetworkManager:
+
+```bash
+sudo nmcli device wifi list
+sudo nmcli dev wifi connect "WIFI名字" password "WIFI密码" ifname wlan0
+```
+
+Replace `wlan0` with the interface name the system shows. Check that an
+address was assigned and test with `ping`.
+
+## Bluetooth on Buildroot
+
+```bash
+hciconfig
+hciconfig hci0 up
+bluetoothctl
+```
+
+## Bluetooth on Debian and Ubuntu
+
+Check that `hci0` exists:
+
+```bash
+hciconfig -a
+```
+
+## Scan and pair
+
+In `bluetoothctl` (all three Linux systems):
+
+```text
+power on
+agent on
+discoverable-timeout 0
+scan on
+scan off
+```
+
+Stop the scan with `scan off` once your device shows up. On Debian and
+Ubuntu, LCKFB then pairs with:
+
+```text
+pair <MAC address>
+trust <MAC address>
+connect <MAC address>
+```
+
+`exit` leaves `bluetoothctl`.

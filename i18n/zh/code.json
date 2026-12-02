@@ -383,7 +383,7 @@
     "message": "70 x 45 mm 的小板，带 micro HDMI、eDP、MIPI DSI 和 40-pin 排针。有 Armbian vendor、current 和 edge 镜像。"
   },
   "home.4m.summary": {
-    "message": "双千兆网口、两路 HDMI 输出、HDMI 输入、M.2 和 Mini PCIe。目前只有硬件资料，Armbian 暂未支持。"
+    "message": "双千兆网口、两路 HDMI 输出、HDMI 输入、M.2 和 Mini PCIe。附 LCKFB Android、Buildroot、Debian 和 Ubuntu 镜像的使用教程。"
   },
   "home.title": {
     "message": "TaishanPi 开发板文档"

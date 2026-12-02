@@ -61,7 +61,13 @@ Abbreviations used below:
 | W1-OSHW | LCKFB wiki, 1M open-source hardware: https://wiki.lckfb.com/en/tspi-rk3566/open-source-hardware/ |
 | W1-FAQ | LCKFB wiki, 1M FAQ: https://wiki.lckfb.com/en/tspi-rk3566/question/ |
 | W4-POSTER | LCKFB wiki, 4M overview (Chinese product poster image): https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/ , image https://wiki.lckfb.com/storage/images/zh-hans/tspi-4-rk3588/index/index_20261130_095220.png |
-| W4-OSHW | LCKFB wiki, 4M open-source hardware (link empty): https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/open-source-hardware/ |
+| W4-OSHW | LCKFB wiki, 4M open-source hardware (links the OSHWHub project https://oshwhub.com/li-chuang-kai-fa-ban/project_milnigbx): https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/open-source-hardware/ |
+| W4-SHOP | LCKFB wiki, 4M purchase links (0+0 variant terms, Wi-Fi kits with antennas): https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/shell/ |
+| W4-Q | LCKFB wiki, 4M system usage pages, `https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/<system>/<page>.html` with system android14, buildroot, debian, ubuntu |
+| W4-FLASH | LCKFB wiki, 4M image flashing: https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html , .../distributed-image.html , .../tf-card-launch.html |
+| W4-SDK | LCKFB wiki, 4M system development, `https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/<section>/<page>.html` |
+| W4-RKLLM | LCKFB wiki, 4M RKLLM quick start: https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/ai/rkllm-quick-start.html |
+| W-MEM | LCKFB wiki, series LPDDR and eMMC selection: https://wiki.lckfb.com/zh-hans/tspi-series/lpddr-emmc-explain.html , https://wiki.lckfb.com/zh-hans/tspi-series/lpddr-selection.html , https://wiki.lckfb.com/zh-hans/tspi-series/emmc-selection.html |
 | W4-DL | LCKFB wiki, 4M download center: https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/download-center.html |
 | W4-IO | LCKFB wiki, 4M I2C-IO page ("to be updated"): https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/expand-io/I2C-IO.html |
 | L-C41409463 | LCSC product page and brief, 10.1 inch screen: https://www.lcsc.com/product-detail/C41409463.html , brief https://datasheet.lcsc.com/datasheet/pdf/a63d5e26ca098c45b94fb66c7411cf3d.pdf?productCode=C41409463 |
@@ -311,24 +317,112 @@ Abbreviations used below:
 | 8 GB LPDDR5, 64 GB eMMC (the values the poster headline and its table share) | W4-POSTER |
 | Photo `static/img/boards/taishanpi-4m.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20261129_173522.png (W-SERIES), resized |
 
-## docs/taishanpi-4m/hardware.md
+## docs/taishanpi-4m/hardware/index.md
 
 | Fact | Source |
 |---|---|
 | CAN and ADC connectors | W4-POSTER |
 | I2C-IO page "to be updated" | W4-IO |
-| Schematic link empty | W4-OSHW |
-| Download center | W4-DL |
+| Schematic and PCB on OSHWHub | W4-OSHW |
+| Debug UART: three-pin header on the side, 1500000 baud | W4-Q (buildroot/serial-debug) |
 | REC and MSK buttons | W4-POSTER |
+| Loader mode sequence, MaskROM when REC is held longer, eMMC before microSD | W4-FLASH |
+| CAN1_RX shared with audio output control, AUTO/MAN jumper | W4-SDK (android14/can, buildroot/can, debian/can) |
+| 0+0 variant: LPDDR5 315-ball, eMMC 5.1, vendor list file names and status flags | W-MEM |
 
-## docs/taishanpi-4m/accessories.md, armbian.md, where-to-buy.md
+## docs/taishanpi-4m/getting-started/ (index, install-system, boot-from-microsd, maskrom)
 
 | Fact | Source |
 |---|---|
-| Wi-Fi card part numbers, models, no photos | L-C56508642/3/4 |
+| Complete and partition images, driver and tool file names, RKDevTool tabs, Erase All, partition files, RK3566 display bug, Loader sequence | W4-FLASH |
+| eMMC boots before microSD, SDDiskTool steps | W4-FLASH (tf-card-launch) |
+| 12 V, 5.5 x 2.5 mm, at least 3 A | W4-POSTER |
+
+## docs/taishanpi-4m/getting-started/interfaces/
+
+Each page links the wiki pages it comes from at the top (W4-Q). Notes:
+
+| Fact | Source |
+|---|---|
+| HDMI TX1 left, TX0 right | W4-Q HDMI-TX |
+| HDMI input commands, `hdmi-view` | W4-Q debian/HDMI-RX, ubuntu/HDMI-RX |
+| DP and ADB share the OTG port; tested cable | W4-Q dp |
+| eDP from DP1, VP2 only, cable under 10 cm, black borders; 11.6 inch 1366 x 768 30-pin panel | W4-Q edp; W4-SDK android14/display-switch (panel from the shop screenshot on that page) |
+| MIPI image names, screens C41409463 and C42388916, short cables | W4-Q mipi, mipi-display |
+| CSI0 to CSI3 positions, IMX415, OV5695 on CSI0 only, tuning file path | W4-Q camera |
+| ES8388 card numbers, recording commands, 10 cm | W4-Q audio |
+| Two Ethernet ports cannot share an IP address | W4-Q android14/ethernet |
+| Wi-Fi cards, M.2 E-key works with every image, mini PCIe needs its own image, commands | W4-Q pcie, W4-SHOP |
+| EC20 model, Debian `usbnet` command, Ubuntu settings | W4-Q pcie |
+| NVMe 2280, PCIe 3.0, shown as USB drive on Android, accelerator needs driver loaded by hand | W4-Q pcie |
+| mSATA image names and mount commands; desktop password `lckfb` | W4-Q pcie |
+| USB 3.0 blue, mount points, speed loop | W4-Q usb |
+| microSD mount points | W4-Q tf |
+| RTC commands | W4-Q buildroot/rtc |
+| IR receiver, no VDD_LOGIC wake-up, `evtest` | W4-Q Infrared |
+| ADB install, scrcpy | W4-Q adb |
+| Serial header, 1500000 baud, MobaXterm | W4-Q serial-debug |
+
+## docs/taishanpi-4m/low-level-dev/
+
+| Fact | Source |
+|---|---|
+| VMware and Samba setup | W4-SDK host-setup/vmware-ubuntu22, host-setup/samba-setup |
+| Android host minimum, kernel 6.1.99, lunch targets, build.sh options, kernel-only steps (the wiki page ends after the alias) | W4-SDK android14/sdk-setup, image-compilation, kernel-compilation. The Android image page also names rk3576 kernel configs; left out as a conflict |
+| Linux host minimum, kernel 6.1.141, configs, dl cache, build and kernel commands | W4-SDK buildroot/*, debian/* |
+| Display paths, include lines, 8K defines, DSI and eDP | W4-SDK */display-switch. The vp1 and vp2 resolution figures on that page are left out (4096x4320 looks wrong); the DP .dtsi file name differs between two places on the page, so only the include line is given |
+| `mSATA_AND_PCIE`, `Audio_AND_CAN_Control` | W4-SDK */PCie, */PCie-mSATA, */can |
+
+## docs/taishanpi-4m/app-development/rkllm.md
+
+| Fact | Source |
+|---|---|
+| Model zoo share and password, files, commands, special tokens | W4-RKLLM |
+
+## docs/taishanpi-4m/other-systems/index.md, downloads.md, faq.md
+
+| Fact | Source |
+|---|---|
+| Image folders and variants, kernels, logins | W4-DL, W4-Q, W4-SDK |
+| Download center link, tool file names, extra ADB and scrcpy shares | W4-DL, W4-FLASH, W4-Q adb |
+| FAQ answers | the pages linked from each answer |
+
+## docs/taishanpi-4m/accessories.md, armbian/index.md, where-to-buy.md
+
+| Fact | Source |
+|---|---|
+| Wi-Fi card part numbers, models | L-C56508642/3/4 |
+| Wi-Fi kits include antennas, Wi-Fi and Bluetooth | W4-SHOP |
 | Slots for RTL8852BE/CE | W4-POSTER |
+| EC20, screens | W4-Q pcie, mipi |
 | Four IMX415 cameras at 4K 30 fps | W4-POSTER |
+| 0+0 variant: no support, no after-sales, no returns | W4-SHOP |
 | No Armbian config | armbian/build tree, 2026-12-02 |
+
+## TaishanPi 4M images
+
+All from the LCKFB wiki, converted to WebP (at most 1000 px wide).
+Base URL `https://wiki.lckfb.com/storage/images/zh-hans/tspi-4-rk3588/`.
+
+| File | Source (under the base URL) | Wiki page |
+|---|---|---|
+| `static/img/taishanpi-4m/hdmi-out.webp` | `quick/android14/HDMI-TX/HDMI-TX_20261116_115822.png` | android14/HDMI-TX |
+| `static/img/taishanpi-4m/camera-csi.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | camera pages |
+| `static/img/taishanpi-4m/edp.webp` | `quick/android14/edp/edp_20261127_193952.png` | edp pages |
+| `static/img/taishanpi-4m/mipi-dsi.webp` | `quick/android14/mipi/mipi_20261116_120021.png` | android14/mipi |
+| `static/img/taishanpi-4m/usb.webp` | `quick/buildroot/usb/usb_20261113_174211.png` | usb pages |
+| `static/img/taishanpi-4m/nvme.webp` | `quick/android14/pcie/pcie_20261202_162415.png` | android14/pcie |
+| `static/img/taishanpi-4m/msata.webp` | `quick/android14/pcie/pcie_20261202_153722.png` | android14/pcie |
+| `static/img/taishanpi-4m/wifi-mini-pcie.webp` | `quick/android14/pcie/pcie_20261202_162502.png` | android14/pcie |
+| `static/img/taishanpi-4m/wifi-m2-e-key.webp` | `quick/android14/pcie/pcie_20261202_162524.png` | android14/pcie |
+| `static/img/taishanpi-4m/microsd.webp` | `quick/android14/tf/tf_20261202_154154.png` | android14/tf |
+| `static/img/accessories/rtl8852ce-m2-c56508642.webp` | `quick/android14/pcie/pcie_20261127_193020.png` | android14/pcie, shell |
+| `static/img/accessories/rtl8852be-m2-c56508643.webp` | `quick/android14/pcie/pcie_20261127_193039.png` | android14/pcie, shell |
+| `static/img/accessories/rtl8852be-mini-pcie-c56508644.webp` | `quick/android14/pcie/pcie_20261127_191859.png` | android14/pcie, shell |
+
+Left out: screenshots with Chinese UI or Chinese captions (the Ethernet,
+DP, audio and AUTO/MAN jumper photos carry Chinese labels), terminal
+screenshots, and the product poster.
 
 ## Images
 
@@ -392,7 +486,7 @@ slot is labelled without a key type.
 | 4G HUB expansion board C22440611 | https://assets.lcsc.com/images/lcsc/900x900/20240531_LCSC-boards-LCKFB-TSPI-EXP4GHUB2ETH100HS_C22440611_front.jpg |
 | EC20 4G module C2916192 | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ec20-4g-internet/ec20-4g-internet_20251128_113012.png (LCKFB wiki, 3M EC20 page; the LCSC listing photos carry the LCSC watermark) |
 
-No photo: the three Wi-Fi cards C56508642/3/4 (listings have none), the
+No photo: the
 5 V / 3 A adapter (the only photo carries a Chinese watermark), the 39-pin
 FPC cable C54900253 (Chinese text printed on the cable), the IMX415 camera
 and the 1200 x 1920 screen (no listing found).

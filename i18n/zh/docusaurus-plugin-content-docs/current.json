@@ -26,5 +26,33 @@
   "sidebar.docs.category.System usage.link.generated-index.description": {
     "message": "在任意一块 TaishanPi 上使用 Armbian：首次登录、armbian-config、网络、SSH、更新、内核和安装到内部存储。这些页面来自 Armbian 官方文档（GPL-3.0 许可），仅有英文。",
     "description": "The generated-index page description for category 'System usage' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.4m-getting-started": {
+    "message": "快速上手",
+    "description": "The label for category '4m-getting-started' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.4m-interfaces": {
+    "message": "接口",
+    "description": "The label for category '4m-interfaces' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.4m-armbian": {
+    "message": "Armbian",
+    "description": "The label for category '4m-armbian' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.4m-app-development": {
+    "message": "应用开发",
+    "description": "The label for category '4m-app-development' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.4m-hardware": {
+    "message": "硬件信息",
+    "description": "The label for category '4m-hardware' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.4m-low-level-dev": {
+    "message": "底层开发",
+    "description": "The label for category '4m-low-level-dev' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.4m-other-systems": {
+    "message": "其他系统",
+    "description": "The label for category '4m-other-systems' in sidebar 'docs'"
   }
 }

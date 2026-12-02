@@ -1,0 +1,51 @@
+---
+title: ADB on the TaishanPi 4M
+sidebar_label: ADB
+description: Connect to the JLCLab TaishanPi 4M over ADB from a Windows PC, and mirror the Android screen with scrcpy.
+---
+
+# ADB
+
+**Applies to:** LCKFB vendor images (Android 14, Buildroot, Debian 12,
+Ubuntu). No public test result on Armbian.
+**Source:** LCKFB wiki, ADB pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/adb.html), [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/adb.html), [Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/adb.html), [Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/adb.html).
+
+ADB (Android Debug Bridge) is Google's command-line tool for talking to an
+Android device: shell access, file transfer, app install, logs, port
+forwarding, screenshots and reboots. On Android, LCKFB recommends ADB over
+the serial console for debugging and logs. The Buildroot, Debian and Ubuntu
+images run an ADB service too, next to the serial console and SSH.
+
+ADB uses the USB-C port marked OTG, which also carries DisplayPort. ADB and
+DP cannot be used at the same time.
+
+## Install ADB on Windows
+
+1. Get the platform tools, either from
+   [developer.android.com](https://developer.android.com/studio/releases/platform-tools)
+   or from the [download center](../../downloads.md), file
+   `开发工具/ADB工具/platform-tools-latest-windows.zip`.
+2. Unpack it, for example to `C:\adb-tools`.
+3. Add the `platform-tools` folder to the `Path` environment variable:
+   **This PC** > **Properties** > **Advanced system settings** >
+   **Environment Variables**, select `Path`, **Edit**, **New**.
+4. Open a new command prompt (Win+R, `cmd`) and check:
+
+   ```bat
+   adb version
+   ```
+
+## Connect
+
+Connect the OTG port to the PC with a data cable and wait until the system
+has booted; the device shows up in Device Manager. Then:
+
+```bat
+adb shell
+```
+
+## Mirror the Android screen
+
+[scrcpy](https://github.com/Genymobile/scrcpy) mirrors the Android screen
+over ADB. Get it from GitHub or from LCKFB's Baidu Netdisk share
+(`ADB投屏工具/scrcpy-win64-v3.3.3.zip`), unpack it and run `scrcpy.exe`.

@@ -66,12 +66,13 @@ const boards: Board[] = [
     photo: '/img/boards/taishanpi-4m.webp',
     summary: (
       <Translate id="home.4m.summary">
-        Two Gigabit ports, two HDMI outputs, HDMI input, M.2 and mini PCIe. Hardware notes; Armbian support is not
-        available yet.
+        Two Gigabit ports, two HDMI outputs, HDMI input, M.2 and mini PCIe. Guides for LCKFB's Android, Buildroot,
+        Debian and Ubuntu images.
       </Translate>
     ),
     links: [
-      {label: T.hardware, to: '/taishanpi-4m/hardware'},
+      {label: T.start, to: '/taishanpi-4m/getting-started/'},
+      {label: T.hardware, to: '/taishanpi-4m/hardware/'},
       {label: T.buy, to: '/taishanpi-4m/where-to-buy'},
     ],
   },

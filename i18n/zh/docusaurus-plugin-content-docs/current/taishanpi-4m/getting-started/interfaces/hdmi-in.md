@@ -1,0 +1,43 @@
+---
+title: TaishanPi 4M 的 HDMI 输入
+sidebar_label: HDMI 输入
+description: 在 LCKFB 镜像上采集 JLCLab TaishanPi 4M 的 HDMI 输入。
+---
+
+# HDMI 输入 {#hdmi-input}
+
+**适用于：** LCKFB 厂商镜像（Android 14、Debian 12、Ubuntu）。Armbian 上没有公开的测试结果。
+**来源：** LCKFB wiki HDMI RX 页面：[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-RX.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-RX.html)、[Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-RX.html)。
+
+JLCLab TaishanPi 4M 上边沿有一个 HDMI 输入口。LCKFB 说明所有镜像都支持 HDMI 输入采集。LCKFB wiki 没有 Buildroot 的 HDMI 输入页面。
+
+## Android 14 {#android-14}
+
+打开 **HdmiIn** 应用。
+
+## Debian {#debian}
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video80 ! videoconvert ! autovideosink sync=false
+```
+
+这条命令不会跟随信号源分辨率的变化。需要反复切换分辨率时，要自己写脚本判断。
+
+## Ubuntu {#ubuntu}
+
+镜像里有一个 LCKFB 自己写的脚本，支持分辨率切换：
+
+```bash
+hdmi-view
+```
+
+也可以按信号源分辨率直接运行 GStreamer：
+
+```bash
+# 1080P 信号
+gst-launch-1.0 v4l2src device=/dev/video80 io-mode=mmap ! video/x-raw,format=NV12,width=1920,height=1080 ! waylandsink sync=false
+# 4K 信号
+gst-launch-1.0 v4l2src device=/dev/video80 io-mode=mmap ! video/x-raw,format=NV12,width=3840,height=2160 ! waylandsink sync=false
+```
+
+这些命令没有音频，每条只对应一种分辨率。

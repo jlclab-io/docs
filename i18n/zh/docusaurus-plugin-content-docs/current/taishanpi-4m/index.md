@@ -10,7 +10,7 @@ import {BoardHero} from '@site/src/components/BoardHome';
 # TaishanPi 4M 概览 {#taishanpi-4m-overview}
 
 JLCLab TaishanPi 4M（立创·泰山派 4M）是一块基于 Rockchip RK3588 的 120 x 85 mm 开发板。
-LCKFB 提供 Android 14、Debian 12 和 Buildroot 镜像（[Armbian 情况](./armbian.md)）。
+LCKFB 提供 Android 14、Debian 12 和 Buildroot 镜像（[Armbian 情况](./armbian/index.md)、[LCKFB 镜像](./other-systems/index.md)）。
 
 <BoardHero
   photo={require('@site/static/img/boards/taishanpi-4m.webp').default}
