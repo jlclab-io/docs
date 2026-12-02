@@ -82,7 +82,9 @@ const config: Config = {
         {type: 'doc', docId: 'taishanpi-3m/index', position: 'left', label: 'TaishanPi 3M'},
         {type: 'doc', docId: 'taishanpi-1m/index', position: 'left', label: 'TaishanPi 1M'},
         {type: 'doc', docId: 'taishanpi-4m/index', position: 'left', label: 'TaishanPi 4M'},
-        {type: 'localeDropdown', position: 'right'},
+        // The Chinese locale has no translated pages yet and is not deployed
+        // (see the deploy workflow). Re-add the language switcher with it:
+        // {type: 'localeDropdown', position: 'right'},
         {href: 'https://github.com/jlclab-io/docs', label: 'GitHub', position: 'right'},
       ],
     },

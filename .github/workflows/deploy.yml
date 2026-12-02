@@ -29,7 +29,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # English only until the zh pages are translated.
+      - run: npm run build -- --locale en
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build

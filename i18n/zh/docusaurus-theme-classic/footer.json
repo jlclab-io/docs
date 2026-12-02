@@ -13,15 +13,15 @@
   },
   "link.item.label.TaishanPi 3M": {
     "message": "TaishanPi 3M",
-    "description": "The label of footer link with label=TaishanPi 3M linking to /docs/taishanpi-3m/"
+    "description": "The label of footer link with label=TaishanPi 3M linking to /taishanpi-3m/"
   },
   "link.item.label.TaishanPi 1M": {
     "message": "TaishanPi 1M",
-    "description": "The label of footer link with label=TaishanPi 1M linking to /docs/taishanpi-1m/"
+    "description": "The label of footer link with label=TaishanPi 1M linking to /taishanpi-1m/"
   },
   "link.item.label.TaishanPi 4M": {
     "message": "TaishanPi 4M",
-    "description": "The label of footer link with label=TaishanPi 4M linking to /docs/taishanpi-4m/"
+    "description": "The label of footer link with label=TaishanPi 4M linking to /taishanpi-4m/"
   },
   "link.item.label.LCKFB wiki (Chinese and English)": {
     "message": "LCKFB wiki (Chinese and English)",
