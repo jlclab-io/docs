@@ -12,7 +12,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 <InterfaceLocator board="1m" side="front" n={17} label="RGB 三色灯" />
 
-JLCLab TaishanPi 1M 右下方有一颗 [RGB 三色灯](https://item.szlcsc.com/347869.html)，上电一会儿后开始闪烁，表示系统已正常运行。每种颜色是一个 LED 节点：`rgb-led-b`（蓝）、`rgb-led-g`（绿）、`rgb-led-r`（红）。
+JLCLab TaishanPi 1M 有一颗 [RGB 三色灯](https://item.szlcsc.com/347869.html)（上图 17 号），上电一会儿后开始闪烁，表示系统已正常运行。每种颜色是一个 LED 节点：`rgb-led-b`（蓝）、`rgb-led-g`（绿）、`rgb-led-r`（红）。
 
 ![RGB 三色灯（箭头处）](/img/taishanpi-1m/interfaces/led-location.webp)
 

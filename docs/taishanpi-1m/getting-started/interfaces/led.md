@@ -12,7 +12,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 <InterfaceLocator board="1m" side="front" n={17} label="RGB LED" />
 
-The JLCLab TaishanPi 1M has one [RGB LED](https://item.szlcsc.com/347869.html) at the lower right. It starts blinking shortly after power-on to show that the system is running. Each color is a separate LED node: `rgb-led-b` (blue), `rgb-led-g` (green), `rgb-led-r` (red).
+The JLCLab TaishanPi 1M has one [RGB LED](https://item.szlcsc.com/347869.html), number 17 in the figure above. It starts blinking shortly after power-on to show that the system is running. Each color is a separate LED node: `rgb-led-b` (blue), `rgb-led-g` (green), `rgb-led-r` (red).
 
 ![The RGB LED (arrow)](/img/taishanpi-1m/interfaces/led-location.webp)
 
