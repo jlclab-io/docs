@@ -1867,7 +1867,7 @@ Base URL `https://wiki.lckfb.com/storage/images/zh-hans/tspi-4-rk3588/`.
 
 | File | Source (under the base URL) | Wiki page |
 |---|---|---|
-| `static/img/taishanpi-4m/hdmi-out.webp` | `quick/android14/HDMI-TX/HDMI-TX_20261116_115822.png` | android14/HDMI-TX |
+| `static/img/taishanpi-4m/hdmi-out.webp` | `quick/android14/HDMI-TX/HDMI-TX_20261116_115822.png` | android14/HDMI-TX; cropped to the HDMI ports with the wiki's English TX1/TX0 labels, enlarged |
 | `static/img/taishanpi-4m/camera-csi.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | camera pages |
 | `static/img/taishanpi-4m/edp.webp` | `quick/android14/edp/edp_20261127_193952.png` | edp pages |
 | `static/img/taishanpi-4m/mipi-dsi.webp` | `quick/android14/mipi/mipi_20261116_120021.png` | android14/mipi |
@@ -1877,11 +1877,11 @@ Base URL `https://wiki.lckfb.com/storage/images/zh-hans/tspi-4-rk3588/`.
 | `static/img/taishanpi-4m/wifi-mini-pcie.webp` | `quick/android14/pcie/pcie_20261202_162502.png` | android14/pcie |
 | `static/img/taishanpi-4m/wifi-m2-e-key.webp` | `quick/android14/pcie/pcie_20261202_162524.png` | android14/pcie |
 | `static/img/taishanpi-4m/microsd.webp` | `quick/android14/tf/tf_20261202_154154.png` | android14/tf |
-| `static/img/taishanpi-4m/audio-connectors.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | camera pages; cropped to the bottom edge, enlarged, re-annotated with numbered markers (the wiki's audio photos carry Chinese labels) |
+| `static/img/taishanpi-4m/audio-connectors.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | camera pages; cropped to the bottom edge, enlarged, re-annotated with the Hardware page numbers 14, 15, 16 and the letter A for the AUTO/MAN jumper (the wiki's audio photos carry Chinese labels) |
 | `static/img/taishanpi-4m/serial-connector.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | cropped to the debug connector and its R, T, G silkscreen, enlarged |
 | `static/img/taishanpi-4m/rtc-connector.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | cropped to the RTC connector and its + silkscreen, enlarged |
 | `static/img/taishanpi-4m/buttons.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | cropped to the RST, REC, MSK, PWR buttons, enlarged |
-| `static/img/taishanpi-4m/4g-install.webp` | `quick/android14/pcie/pcie_20261202_151458.png` | android14/pcie; cropped to remove the Chinese caption, re-annotated with markers 1 (screw post) and 2 (SIM holder) |
+| `static/img/taishanpi-4m/4g-install.webp` | `quick/android14/pcie/pcie_20261202_151458.png` | android14/pcie; cropped to remove the Chinese caption, re-annotated with markers 1 (screw post) and 2 (on the SIM holder); orientation kept as published (upside down relative to the Hardware page rear view), stated in the caption |
 | `static/img/accessories/rtl8852ce-m2-c56508642.webp` | `quick/android14/pcie/pcie_20261127_193020.png` | android14/pcie, shell |
 | `static/img/accessories/rtl8852be-m2-c56508643.webp` | `quick/android14/pcie/pcie_20261127_193039.png` | android14/pcie, shell |
 | `static/img/accessories/rtl8852be-mini-pcie-c56508644.webp` | `quick/android14/pcie/pcie_20261127_191859.png` | android14/pcie, shell |

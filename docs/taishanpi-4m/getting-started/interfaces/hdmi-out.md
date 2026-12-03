@@ -16,7 +16,10 @@ The JLCLab TaishanPi 4M has two HDMI outputs on the top edge. Seen from
 the top with the Ethernet ports on the left, the left one is HDMI TX1 and
 the right one is HDMI TX0.
 
-![TaishanPi 4M top side with the HDMI TX1 and TX0 ports marked](/img/taishanpi-4m/hdmi-out.webp)
+![Close-up of the two HDMI outputs labelled TX1 and TX0](/img/taishanpi-4m/hdmi-out.webp)
+
+The locator marks both outputs as 2; the close-up shows which one is TX1
+and which is TX0.
 
 Every LCKFB image drives HDMI. Flash any image from the system images
 folder of the [download center](../../downloads.md)

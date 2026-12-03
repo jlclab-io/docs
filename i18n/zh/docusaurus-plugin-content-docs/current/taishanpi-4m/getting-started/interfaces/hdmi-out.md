@@ -14,7 +14,9 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 JLCLab TaishanPi 4M 上边沿有两个 HDMI 输出口。从正面看、网口在左侧时，左边是 HDMI TX1，右边是 HDMI TX0。
 
-![TaishanPi 4M 正面，标出 HDMI TX1 和 TX0](/img/taishanpi-4m/hdmi-out.webp)
+![两个 HDMI 输出口特写，标出 TX1 和 TX0](/img/taishanpi-4m/hdmi-out.webp)
+
+定位图把两个输出口都标为 2；特写图标出了哪个是 TX1、哪个是 TX0。
 
 LCKFB 的所有镜像都支持 HDMI。从[下载中心](../../downloads.md)的系统镜像目录下载任一镜像并烧录（[安装系统](../install-system.md)），接上显示器后上电即可。
 

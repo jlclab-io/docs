@@ -18,12 +18,9 @@ JLCLab TaishanPi 4M 上有：
 - 板载麦克风；
 - 喇叭接口（MX1.25 2P），板子背面留有 2.54 mm 2P 焊盘。
 
-![TaishanPi 4M 正面下边沿，音频相关部件已编号](/img/taishanpi-4m/audio-connectors.webp)
+![TaishanPi 4M 正面下边沿，标出音频相关部件](/img/taishanpi-4m/audio-connectors.webp)
 
-1. 板载麦克风（MIC）。
-2. 3.5 mm 耳机口（AUDIO）。
-3. 音频输出控制的 AUTO/MAN 跳线帽（[CAN 与音频](../../low-level-dev/device-tree-options.md#can-and-audio)）。
-4. 喇叭接口 ROUT 和 LOUT。
+编号与硬件页一致：14 是板载麦克风（MIC），15 是 3.5 mm 耳机口（AUDIO），16 是喇叭接口 ROUT 和 LOUT。A 是音频输出控制的 AUTO/MAN 跳线帽（[CAN 与音频](../../low-level-dev/device-tree-options.md#can-and-audio)）。
 
 音频编解码芯片是 ES8388（声卡 `rockchip-es8388`）。所有镜像都打开了全部音频接口。
 

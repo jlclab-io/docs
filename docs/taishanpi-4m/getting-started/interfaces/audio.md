@@ -19,13 +19,12 @@ The JLCLab TaishanPi 4M has:
 - speaker connectors (MX1.25 2-pin), with 2.54 mm 2-pin pads on the
   bottom of the board.
 
-![Bottom edge of the TaishanPi 4M with the audio parts numbered](/img/taishanpi-4m/audio-connectors.webp)
+![Bottom edge of the TaishanPi 4M with the audio parts marked](/img/taishanpi-4m/audio-connectors.webp)
 
-1. Onboard microphone (MIC).
-2. 3.5 mm headphone jack (AUDIO).
-3. AUTO/MAN jumper for the audio output control
-   ([CAN and audio](../../low-level-dev/device-tree-options.md#can-and-audio)).
-4. Speaker connectors ROUT and LOUT.
+Numbers as on the Hardware page: 14 onboard microphone (MIC), 15 3.5 mm
+headphone jack (AUDIO), 16 speaker connectors ROUT and LOUT. A is the
+AUTO/MAN jumper for the audio output control
+([CAN and audio](../../low-level-dev/device-tree-options.md#can-and-audio)).
 
 The codec is an ES8388 (sound card `rockchip-es8388`). All images enable
 every audio interface.
