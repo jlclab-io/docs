@@ -6,8 +6,7 @@ description: 让 JLCLab TaishanPi 4M 进入 Rockchip 的 Loader 或 MaskROM 模�
 
 # Loader 和 MaskROM 模式 {#loader-and-maskrom-mode}
 
-**适用于：** 开发板本身，LCKFB 的烧录工具会用到。**来源：** LCKFB wiki
-[成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)。
+**适用于：** 任何系统 · **来源：** [LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)
 
 RKDevTool 在 Rockchip 的 Loader 模式下给 JLCLab TaishanPi 4M 烧录镜像。进入方法：
 

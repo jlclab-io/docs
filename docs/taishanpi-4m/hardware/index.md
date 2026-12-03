@@ -9,8 +9,6 @@ import {tspi4mFront, tspi4mRear} from '@site/src/data/callouts';
 
 # TaishanPi 4M hardware
 
-Hardware details of the JLCLab TaishanPi 4M.
-
 ## Front and rear views
 
 <BoardView id="front" src={require('@site/static/img/hardware/taishanpi-4m-front.webp').default} alt="TaishanPi 4M, top side, with numbered interfaces" points={tspi4mFront}>
@@ -47,7 +45,7 @@ Hardware details of the JLCLab TaishanPi 4M.
 |---|---|---|
 | 22 | microSD card holder | |
 | 23 | eDP screen connector | |
-| 24 | M.2 slot | |
+| 24 | M.2 M-key slot | PCIe 3.0 x4, 2280 SSD or accelerator card |
 | 25 | Mini PCIe slot | |
 | 26 | 2x CAN connectors | |
 | 27 | 2x ADC connectors | |
@@ -85,10 +83,10 @@ LCKFB publishes the schematic and PCB as an open-source project on OSHWHub:
 
 ## Serial console
 
-The debug UART is a three-pin header on the side of the board, at 1500000
-baud ([Serial console](../getting-started/interfaces/serial-console.md)).
-
-TODO(source needed): pin order of the debug UART.
+The debug UART is the three-pin connector on the bottom edge of the top
+side (item 18), at 1500000 baud. The silkscreen reads R, T, G (RX, TX,
+GND) from left to right
+([Serial console](../getting-started/interfaces/serial-console.md)).
 
 ## Boot modes and recovery
 
@@ -110,9 +108,8 @@ eMMC 5.1 chips. LCKFB advises choosing parts that Rockchip lists as
 supported, from Rockchip's approved vendor lists for DDR and eMMC
 (`Rockchip_DDR_Approved_Vendor_List_ver*.pdf` and
 `Rockchip_EMMC_Approved_Vendor_List_Ver*.pdf`). Ask your distributor for
-them; LCKFB's guides point to the folder
-`Rockchip芯片原厂资料/LPDDR&eMMC选型/` of the TaishanPi 3M download
-center.
+them, or take them from the `AVL` folder of the Rockchip documents in the
+[download center](../downloads.md).
 
 In the RK3588 column of the list, look for:
 

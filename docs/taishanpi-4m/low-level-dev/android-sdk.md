@@ -6,10 +6,7 @@ description: Get, build and flash the LCKFB Android 14 SDK of the JLCLab Taishan
 
 # Android 14 SDK
 
-**Applies to:** the LCKFB Android 14 image. **Source:** LCKFB wiki,
-[SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/sdk-setup.html),
-[image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/image-compilation.html),
-[kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/kernel-compilation.html).
+**Applies to:** LCKFB Android 14 SDK, not Armbian · **Source:** [LCKFB wiki: Android 14 SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/sdk-setup.html), [LCKFB wiki: Android 14 image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/image-compilation.html), [LCKFB wiki: Android 14 kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/kernel-compilation.html)
 
 The host is Ubuntu 22.04 ([Build host](./build-host.md)).
 
@@ -46,14 +43,14 @@ archives may exist.
    line must say `OK`, otherwise download that part again:
 
    ```bash
-   md5sum -c file_*_md5sum.txt
+   md5sum -c TaishanPi_4_rk3588_android14_sdk_*_md5sum.txt
    ```
 
-4. Join and unpack:
+4. Join and unpack. Replace `<date>` with the date in the file names:
 
    ```bash
-   cat TaishanPi_4_rk3588_android14_sdk_*.tar.gz* > TaishanPi_4_rk3588_android14_sdk_*.tar.gz
-   tar xf TaishanPi_4_rk3588_android14_sdk_*.tar.gz -C ~/
+   cat TaishanPi_4_rk3588_android14_sdk_<date>.tar.gz* > TaishanPi_4_rk3588_android14_sdk_<date>.tar.gz
+   tar xf TaishanPi_4_rk3588_android14_sdk_<date>.tar.gz -C ~/
    ```
 
    This creates `~/TSPI-4M-Android14`.

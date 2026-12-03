@@ -15,7 +15,7 @@ LCKFB 在 wiki 上为 JLCLab TaishanPi 4M 使用的配件。编号链接到 LCSC
 LCKFB 为这块板出了三款 Realtek Wi-Fi 蓝牙模组，都是带天线的套装。型号名称来自 LCSC。用法见 [Wi-Fi 和蓝牙](./getting-started/interfaces/wifi-bluetooth.md)。
 
 <Accessory
-  photo="/img/accessories/rtl8852ce-m2-c56508642.webp"
+  photo={require('@site/static/img/accessories/rtl8852ce-m2-c56508642.webp').default}
   alt="RTL8852CE Wi-Fi 模组，M.2 E-KEY"
   code="C56508642">
 
@@ -24,7 +24,7 @@ Realtek RTL8852CE，M.2 E-KEY 插槽。所有 LCKFB 镜像都支持。
 </Accessory>
 
 <Accessory
-  photo="/img/accessories/rtl8852be-m2-c56508643.webp"
+  photo={require('@site/static/img/accessories/rtl8852be-m2-c56508643.webp').default}
   alt="RTL8852BE Wi-Fi 模组，M.2 E-KEY"
   code="C56508643">
 
@@ -33,7 +33,7 @@ Realtek RTL8852BE，M.2 E-KEY 插槽。所有 LCKFB 镜像都支持。
 </Accessory>
 
 <Accessory
-  photo="/img/accessories/rtl8852be-mini-pcie-c56508644.webp"
+  photo={require('@site/static/img/accessories/rtl8852be-mini-pcie-c56508644.webp').default}
   alt="RTL8852BE Wi-Fi 模组，MINI PCIe"
   code="C56508644">
 
@@ -46,7 +46,7 @@ TODO(source needed)：各模组的 Wi-Fi 标准和频段。
 ## 4G 模块 {#4g-module}
 
 <Accessory
-  photo="/img/accessories/ec20-module.webp"
+  photo={require('@site/static/img/accessories/ec20-module.webp').default}
   alt="移远 EC20 4G 模块，MINI PCIe"
   code="C2916192">
 
@@ -59,7 +59,7 @@ TODO(source needed)：各模组的 Wi-Fi 标准和频段。
 LCKFB 的镜像支持两款 MIPI DSI 触摸屏，每个镜像对应一款（[MIPI DSI 屏幕](./getting-started/interfaces/mipi-dsi.md)）。
 
 <Accessory
-  photo="/img/accessories/screen-10-1in-c41409463.webp"
+  photo={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default}
   alt="10.1 寸 MIPI DSI 触摸屏"
   code="C41409463">
 
@@ -68,7 +68,7 @@ LCKFB 的镜像支持两款 MIPI DSI 触摸屏，每个镜像对应一款（[MIP
 </Accessory>
 
 <Accessory
-  photo="/img/accessories/screen-3-1in-c42388916.webp"
+  photo={require('@site/static/img/accessories/screen-3-1in-c42388916.webp').default}
   alt="3.1 寸 MIPI DSI 触摸屏"
   code="C42388916">
 

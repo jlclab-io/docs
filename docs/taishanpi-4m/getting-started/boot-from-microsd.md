@@ -6,8 +6,7 @@ description: Write an LCKFB image to a microSD card with SDDiskTool and boot the
 
 # Boot from microSD
 
-**Applies to:** LCKFB vendor images. **Source:** LCKFB wiki,
-[TF card boot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/tf-card-launch.html).
+**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: TF card boot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/tf-card-launch.html)
 
 A microSD card with a system on it lets you try images without writing the
 eMMC of the JLCLab TaishanPi 4M each time.
@@ -22,8 +21,9 @@ To boot from the card, erase the eMMC first: put the board in
 
 ## Write the card
 
-1. From the [download center](../downloads.md), download
-   `开发工具/SDDiskTool_v1.78.zip` and unpack it.
+1. Get Rockchip's SDDiskTool and unpack it.
+   TODO(source needed): where to get it; the TaishanPi 4M download center
+   does not have it.
 2. Connect the microSD card to the PC with a card reader.
 3. Run `SD_Firmware_Tool.exe`. It detects the card.
 4. Select the card, tick **SD Boot**, click **Firmware** and choose the

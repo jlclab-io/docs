@@ -7,7 +7,7 @@ description: Common questions about the JLCLab TaishanPi 4M and the LCKFB images
 # TaishanPi 4M FAQ
 
 The answers below come from notes on the LCKFB wiki pages linked in each
-answer. The wiki's own FAQ page for the board is empty so far.
+answer.
 
 ## Can DisplayPort and ADB be used at the same time?
 

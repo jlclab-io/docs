@@ -6,14 +6,7 @@ description: Choose between 4G and mSATA on the mini PCIe slot, and between audi
 
 # Device tree options
 
-**Applies to:** the LCKFB Android 14 and Linux SDKs. **Source:** LCKFB
-wiki, mini PCIe EC20 for
-[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/PCie.html), [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie.html),
-[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie.html); mini PCIe mSATA for
-[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie-mSATA.html),
-[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie-mSATA.html); CAN and audio for
-[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/can.html), [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/can.html),
-[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/can.html).
+**Applies to:** LCKFB Android 14 and Linux SDKs, not Armbian · **Source:** [LCKFB wiki: Android 14 mini PCIe EC20](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/PCie.html), [LCKFB wiki: Buildroot mini PCIe EC20](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie.html), [LCKFB wiki: Debian 12 mini PCIe EC20](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie.html), [LCKFB wiki: Buildroot mini PCIe mSATA](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie-mSATA.html), [LCKFB wiki: Debian 12 mini PCIe mSATA](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie-mSATA.html), [LCKFB wiki: Android 14 CAN and audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/can.html), [LCKFB wiki: Buildroot CAN and audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/can.html), [LCKFB wiki: Debian 12 CAN and audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/can.html)
 
 Some functions of the JLCLab TaishanPi 4M share pins and are chosen in
 `kernel-6.1\arch\arm64\boot\dts\rockchip\tspi-4m-usr.dtsi`, which the

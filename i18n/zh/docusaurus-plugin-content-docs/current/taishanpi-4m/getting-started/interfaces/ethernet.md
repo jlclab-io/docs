@@ -6,8 +6,7 @@ description: LCKFB 镜像上 JLCLab TaishanPi 4M 的两个千兆网口。
 
 # 以太网 {#ethernet}
 
-**适用于：** LCKFB 厂商镜像（Android 14、Buildroot、Debian 12、Ubuntu）。Armbian 上没有公开的测试结果。
-**来源：** LCKFB wiki 网口页面：[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/ethernet.html)、[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/ethernet.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/ethernet.html)、[Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/ethernet.html)。
+**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/ethernet.html)、[LCKFB wiki：Buildroot 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/ethernet.html)、[LCKFB wiki：Debian 12 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/ethernet.html)、[LCKFB wiki：Ubuntu 24 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/ethernet.html)
 
 JLCLab TaishanPi 4M 上边沿有两个千兆网口。两个网口不能连接到同一个 IP 地址。
 

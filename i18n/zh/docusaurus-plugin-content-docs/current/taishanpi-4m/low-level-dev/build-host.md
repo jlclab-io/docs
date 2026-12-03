@@ -6,16 +6,15 @@ description: 为编译 JLCLab TaishanPi 4M 的 LCKFB SDK 搭建 Ubuntu 22.04 虚
 
 # 编译主机 {#build-host}
 
-**适用于：** LCKFB Android 和 Linux SDK。**来源：** LCKFB wiki
-[VMware 搭建 Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/vmware-ubuntu22.html)、[Samba](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/samba-setup.html)。
+**适用于：** LCKFB Android 14 和 Linux SDK，不适用于 Armbian · **来源：** [LCKFB wiki：VMware 搭建 Ubuntu 系统](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/vmware-ubuntu22.html)、[LCKFB wiki：Samba](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/samba-setup.html)
 
 LCKFB 在 Ubuntu 22.04 上编译 JLCLab TaishanPi 4M 的 Android、Debian 和 Buildroot 镜像，Ubuntu 以 VMware 虚拟机的形式跑在 Windows 上。虚拟机不破坏现有的 Windows 环境，方便备份和还原，还可以每个项目用一台。本站所有 SDK 页面都默认使用这样的主机。
 
 ## VMware 里的 Ubuntu 22.04 {#ubuntu-2204-in-vmware}
 
-1. 获取 VMware Workstation Pro：从 [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) 下载（需要注册账号），或从[下载中心](../downloads.md)的 `开发工具/VMwareWorkstation/` 目录下载。LCKFB 推荐 `25H2 for Windows` 版本，其他版本的区别见目录里的 `README.md`。
+1. 获取 VMware Workstation Pro：从 [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) 下载（需要注册账号），或从[下载中心](../downloads.md)开发工具目录下的 `VMwareWorkstation` 目录下载。LCKFB 推荐 `25H2 for Windows` 版本，其他版本的区别见目录里的 `README.md`。
 2. 安装。
-3. 获取 Ubuntu 22.04 桌面版镜像（`64-bit PC (AMD64) desktop image`）：从 [releases.ubuntu.com](https://releases.ubuntu.com/jammy/) 下载，或从下载中心的 `开发工具/Ubuntu22-ISO/` 目录下载。
+3. 获取 Ubuntu 22.04 桌面版镜像（`64-bit PC (AMD64) desktop image`）：从 [releases.ubuntu.com](https://releases.ubuntu.com/jammy/) 下载，或从同一开发工具目录下的 `Ubuntu22-ISO` 目录下载。
 4. 在 VMware 里用这个镜像新建虚拟机（**File** > **New Virtual Machine...**），启动并完成 Ubuntu 安装。
 
 虚拟机的硬件（内存、CPU 核数、网卡）之后可以在 **编辑虚拟机设置** 里修改。各 SDK 需要的最低配置见镜像编译页面。

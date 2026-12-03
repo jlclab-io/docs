@@ -6,10 +6,9 @@ description: 在 LCKFB 镜像上采集 JLCLab TaishanPi 4M 的 HDMI 输入。
 
 # HDMI 输入 {#hdmi-input}
 
-**适用于：** LCKFB 厂商镜像（Android 14、Debian 12、Ubuntu）。Armbian 上没有公开的测试结果。
-**来源：** LCKFB wiki HDMI RX 页面：[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-RX.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-RX.html)、[Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-RX.html)。
+**适用于：** LCKFB Android 14、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 HDMI RX 输入](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-RX.html)、[LCKFB wiki：Debian 12 HDMI RX 输入](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-RX.html)、[LCKFB wiki：Ubuntu 24 HDMI RX 输入](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-RX.html)
 
-JLCLab TaishanPi 4M 上边沿有一个 HDMI 输入口。LCKFB 说明所有镜像都支持 HDMI 输入采集。LCKFB wiki 没有 Buildroot 的 HDMI 输入页面。
+JLCLab TaishanPi 4M 上边沿有一个 HDMI 输入口。LCKFB 说明所有镜像都支持 HDMI 输入采集。
 
 ## Android 14 {#android-14}
 

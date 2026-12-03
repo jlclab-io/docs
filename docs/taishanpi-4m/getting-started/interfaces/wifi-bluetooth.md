@@ -6,9 +6,7 @@ description: Use the RTL8852BE and RTL8852CE Wi-Fi and Bluetooth cards on the JL
 
 # Wi-Fi and Bluetooth
 
-**Applies to:** LCKFB vendor images (Android 14, Buildroot, Debian 12,
-Ubuntu). No public test result on Armbian.
-**Source:** LCKFB wiki, PCIe pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html), [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html), [Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html), [Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html).
+**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html), [LCKFB wiki: Buildroot PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html), [LCKFB wiki: Debian 12 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html), [LCKFB wiki: Ubuntu 24 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html)
 
 The JLCLab TaishanPi 4M has no onboard wireless. LCKFB sells three
 Wi-Fi and Bluetooth cards for it, with antennas
@@ -21,8 +19,8 @@ Wi-Fi and Bluetooth cards for it, with antennas
 | RTL8852BE | mini PCIe | [C56508644](https://www.lcsc.com/product-detail/C56508644.html) |
 
 - An **M.2 E-key** card works with every LCKFB image.
-- A **mini PCIe** card needs a specific image. The mini PCIe slot is shared
-  with the 4G module and mSATA; see
+- A **mini PCIe** card needs an image with the mini PCIe slot in PCIe
+  mode; the slot also takes the 4G module or an mSATA SSD. See
   [4G, mSATA or mini PCIe Wi-Fi](../../low-level-dev/device-tree-options.md#mini-pcie-4g-or-msata).
 
 ![RTL8852BE card in the M.2 E-key slot](/img/taishanpi-4m/wifi-m2-e-key.webp)
@@ -51,8 +49,8 @@ ctrl_interface=/var/run/wpa_supplicant
 ap_scan=1
 update_config=1
 network={
-        ssid="wifi名称"
-        psk="WiFi密码"
+        ssid="your-wifi-name"
+        psk="your-wifi-password"
         key_mgmt=WPA-PSK
 }
 ```
@@ -75,7 +73,7 @@ list) and connect with NetworkManager:
 
 ```bash
 sudo nmcli device wifi list
-sudo nmcli dev wifi connect "WIFI名字" password "WIFI密码" ifname wlan0
+sudo nmcli dev wifi connect "your-wifi-name" password "your-wifi-password" ifname wlan0
 ```
 
 Replace `wlan0` with the interface name the system shows. Check that an

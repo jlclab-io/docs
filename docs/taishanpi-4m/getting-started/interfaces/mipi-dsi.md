@@ -6,9 +6,7 @@ description: The two MIPI DSI screen connectors of the JLCLab TaishanPi 4M and t
 
 # MIPI DSI screens
 
-**Applies to:** LCKFB vendor images (Android 14, Buildroot, Debian 12,
-Ubuntu). No public test result on Armbian.
-**Source:** LCKFB wiki, MIPI pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/mipi.html), [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/mipi-display.html), [Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/mipi-display.html), [Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/mipi-display.html).
+**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 MIPI display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/mipi.html), [LCKFB wiki: Buildroot MIPI display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/mipi-display.html), [LCKFB wiki: Debian 12 MIPI display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/mipi-display.html), [LCKFB wiki: Ubuntu 24 MIPI display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/mipi-display.html)
 
 The JLCLab TaishanPi 4M has two MIPI DSI connectors, one on each side
 (DSI0 and DSI1), each with a touch connector next to it (TP0 and TP1).
@@ -25,8 +23,6 @@ the same screen:
 | 10.1 inch MIPI touch screen | [C41409463](https://www.lcsc.com/product-detail/C41409463.html) | `双10寸MIPI` (dual 10 inch MIPI) |
 | 3.1 inch MIPI touch screen | [C42388916](https://www.lcsc.com/product-detail/C42388916.html) | `双3寸MIPI` (dual 3 inch MIPI) |
 
-The image names start with the system, for example
-`android14-xx+双10寸MIPI+xx.img` or `Buildroot-xx+双3寸MIPI+xx.img`.
 The cables that come with the 3.1 inch screen are too short for this
 board; bring your own MIPI and touch cables.
 

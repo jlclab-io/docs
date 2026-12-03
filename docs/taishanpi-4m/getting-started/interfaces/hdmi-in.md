@@ -6,12 +6,9 @@ description: Capture the HDMI input of the JLCLab TaishanPi 4M on the LCKFB imag
 
 # HDMI input
 
-**Applies to:** LCKFB vendor images (Android 14, Debian 12, Ubuntu).
-No public test result on Armbian.
-**Source:** LCKFB wiki, HDMI RX pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-RX.html), [Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-RX.html), [Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-RX.html).
+**Applies to:** LCKFB Android 14, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 HDMI RX input](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-RX.html), [LCKFB wiki: Debian 12 HDMI RX input](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-RX.html), [LCKFB wiki: Ubuntu 24 HDMI RX input](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-RX.html)
 
 The JLCLab TaishanPi 4M has one HDMI input on the top edge. LCKFB states that all its images support HDMI input capture.
-The LCKFB wiki has no HDMI input page for Buildroot.
 
 ## Android 14
 

@@ -6,9 +6,7 @@ description: Set and read the real-time clock of the JLCLab TaishanPi 4M on the 
 
 # RTC
 
-**Applies to:** LCKFB vendor images (Android 14, Buildroot). No public
-test result on Armbian.
-**Source:** LCKFB wiki, RTC pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/rtc.html) and [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/rtc.html).
+**Applies to:** LCKFB Android 14 and Buildroot images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 RTC](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/rtc.html), [LCKFB wiki: Buildroot RTC](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/rtc.html)
 
 The JLCLab TaishanPi 4M has an RTC battery connector. LCKFB's images
 support the RTC.

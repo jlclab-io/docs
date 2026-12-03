@@ -6,16 +6,14 @@ description: Use an mSATA SSD in the mini PCIe slot of the JLCLab TaishanPi 4M w
 
 # mSATA SSD
 
-**Applies to:** LCKFB vendor images (Android 14, Buildroot, Debian 12,
-Ubuntu). No public test result on Armbian.
-**Source:** LCKFB wiki, PCIe pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html), [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html), [Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html), [Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html).
+**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html), [LCKFB wiki: Buildroot PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html), [LCKFB wiki: Debian 12 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html), [LCKFB wiki: Ubuntu 24 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html)
 
 The mini PCIe slot of the JLCLab TaishanPi 4M is mechanically compatible
 with mSATA and takes an mSATA SSD.
 
 ![mSATA SSD in the mini PCIe slot](/img/taishanpi-4m/msata.webp)
 
-Flash an image whose name contains `mSATA` (or `msata`). The slot is
+Flash an image whose name contains `mSATA`. The slot is
 shared with the 4G module; see
 [device tree options](../../low-level-dev/device-tree-options.md#mini-pcie-4g-or-msata).
 

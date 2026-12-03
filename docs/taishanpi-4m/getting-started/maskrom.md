@@ -6,9 +6,7 @@ description: Put the JLCLab TaishanPi 4M into Rockchip Loader or MaskROM mode fo
 
 # Loader and MaskROM mode
 
-**Applies to:** the board; used by the LCKFB flashing tools. **Source:**
-LCKFB wiki,
-[finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html).
+**Applies to:** any system · **Source:** [LCKFB wiki: finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)
 
 RKDevTool writes images to the JLCLab TaishanPi 4M in Rockchip Loader
 mode. To enter it:

@@ -6,11 +6,9 @@ description: 获取 JLCLab TaishanPi 4M 的 LCKFB Linux SDK，编译 Buildroot �
 
 # Linux SDK {#linux-sdk}
 
-**适用于：** LCKFB Buildroot、Debian 和 Ubuntu 镜像。**来源：** LCKFB wiki，Buildroot
-[SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/sdk-setup.html)、[镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/image-compilation.html)、[内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/kernel-compilation.html)；Debian
-[SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/sdk-setup.html)、[镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/image-compilation.html)、[内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/kernel-compilation.html)。
+**适用于：** LCKFB Linux SDK（Buildroot、Debian 12），不适用于 Armbian · **来源：** [LCKFB wiki：Buildroot SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/sdk-setup.html)、[LCKFB wiki：Buildroot 镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/image-compilation.html)、[LCKFB wiki：Buildroot 内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/kernel-compilation.html)、[LCKFB wiki：Debian 12 SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/sdk-setup.html)、[LCKFB wiki：Debian 12 镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/image-compilation.html)、[LCKFB wiki：Debian 12 内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/kernel-compilation.html)
 
-JLCLab TaishanPi 4M 的 Buildroot、Debian 和 Ubuntu 镜像由同一个 Linux SDK 编译，选择的配置决定编译哪个系统。主机是 Ubuntu 22.04（[编译主机](./build-host.md)）。LCKFB wiki 目前还没有 Ubuntu 的编译页面。
+JLCLab TaishanPi 4M 的 Buildroot、Debian 和 Ubuntu 镜像由同一个 Linux SDK 编译，选择的配置决定编译哪个系统。主机是 Ubuntu 22.04（[编译主机](./build-host.md)）。本页介绍 Buildroot 和 Debian。
 
 ## 主机配置要求 {#host-requirements}
 
@@ -36,17 +34,17 @@ wiki 介绍的是从[下载中心](../downloads.md)下载 SDK 压缩包。文件
    sudo apt install pigz
    ```
 
-2. 校验分卷压缩包，每一行都要显示 `OK`：
+2. 用随附的 `_md5sum.txt` 文件校验分卷压缩包，每一行都要显示 `OK`：
 
    ```bash
-   md5sum -c file_*_md5sum.txt
+   md5sum -c TaishanPi_4_rk3588_linux_sdk_*_md5sum.txt
    ```
 
-3. 合并并解压（LCKFB 的示例是 2026-11-19 的压缩包）：
+3. 合并并解压。把 `<date>` 换成文件名里的日期：
 
    ```bash
-   cat TaishanPi_4_rk3588_linux_sdk_20261119.tar.gz* > TaishanPi_4_rk3588_linux_sdk_20261119.tar.gz
-   tar xf TaishanPi_4_rk3588_linux_sdk_*.tar.gz
+   cat TaishanPi_4_rk3588_linux_sdk_<date>.tar.gz* > TaishanPi_4_rk3588_linux_sdk_<date>.tar.gz
+   tar xf TaishanPi_4_rk3588_linux_sdk_<date>.tar.gz
    ```
 
 4. 安装编译依赖：
@@ -84,7 +82,7 @@ wiki 介绍的是从[下载中心](../downloads.md)下载 SDK 压缩包。文件
 如果 Buildroot 因为网络问题编译失败，LCKFB 单独提供了 `dl` 下载缓存压缩包。校验、解压后移进 SDK：
 
 ```bash
-md5sum -c file_*_md5sum.txt
+md5sum -c TaishanPi_4_rk3588_linux_dl_md5sum.txt
 tar xf TaishanPi_4_rk3588_linux_dl.tar.gz -C ~/
 mv ~/dl ~/TaishanPi-4M-Linux/buildroot/
 ```

@@ -6,14 +6,13 @@ description: 在 LCKFB SDK 的设备树里开关 JLCLab TaishanPi 4M 的 HDMI、
 
 # 显示配置 {#display-configuration}
 
-**适用于：** LCKFB Android 14 和 Linux SDK。**来源：** LCKFB wiki 屏幕配置页面：
-[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html)、[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/display-switch.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/display-switch.html)。
+**适用于：** LCKFB Android 14 和 Linux SDK，不适用于 Armbian · **来源：** [LCKFB wiki：Android 14 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html)、[LCKFB wiki：Buildroot 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/display-switch.html)、[LCKFB wiki：Debian 12 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/display-switch.html)
 
 JLCLab TaishanPi 4M 的各个显示输出在 SDK 的设备树里开关。改完后重新编译内核（[Android](./android-sdk.md#build-only-the-kernel)、[Linux](./linux-sdk.md#build-only-the-kernel)），烧录 `boot.img`。
 
 ## 显示通道 {#display-paths}
 
-RK3588 有四个 Video Port（显示通道）：`vp0` 到 `vp3`。每条通道都可以接 HDMI、eDP、DP 或 MIPI DSI 中的任意一种，但同一时间只能给一个输出用。某个输出需要的通道被占用时，这个输出就没有画面。LCKFB 镜像的默认分配：
+RK3588 有四个 Video Port（显示通道）：`vp0` 到 `vp3`。每条通道同一时间只能给一个输出用。某个输出需要的通道被占用时，这个输出就没有画面。LCKFB 镜像的默认分配：
 
 | 通道 | 默认接口 |
 |---|---|
@@ -45,7 +44,7 @@ RK3588 有四个 Video Port（显示通道）：`vp0` 到 `vp3`。每条通道�
 
 ### HDMI 8K 输出 {#8k-over-hdmi}
 
-8K 需要 `vp0` 和 `vp1` 两条通道一起给一个输出用。LCKFB 的 SDK 里默认 HDMI TX0 输出 8K@60fps，HDMI TX1 输出 8K@30fps。在 HDMI 的 `.dtsi` 文件里把普通的 define 换成 8K 的：
+8K 需要 `vp0` 和 `vp1` 两条通道一起给一个输出用。在 HDMI 的 `.dtsi` 文件里把普通的 define 换成 8K 的：
 
 ```c
 // #define TSPI_HDMI_TX0

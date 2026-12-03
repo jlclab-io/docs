@@ -6,9 +6,7 @@ description: Connect to the JLCLab TaishanPi 4M over ADB from a Windows PC, and 
 
 # ADB
 
-**Applies to:** LCKFB vendor images (Android 14, Buildroot, Debian 12,
-Ubuntu). No public test result on Armbian.
-**Source:** LCKFB wiki, ADB pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/adb.html), [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/adb.html), [Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/adb.html), [Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/adb.html).
+**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/adb.html), [LCKFB wiki: Buildroot ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/adb.html), [LCKFB wiki: Debian 12 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/adb.html), [LCKFB wiki: Ubuntu 24 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/adb.html)
 
 ADB (Android Debug Bridge) is Google's command-line tool for talking to an
 Android device: shell access, file transfer, app install, logs, port
@@ -23,8 +21,8 @@ DP cannot be used at the same time.
 
 1. Get the platform tools, either from
    [developer.android.com](https://developer.android.com/studio/releases/platform-tools)
-   or from the [download center](../../downloads.md), file
-   `开发工具/ADB工具/platform-tools-latest-windows.zip`.
+   or from the `ADB工具` (ADB tools) folder in the development tools
+   folder of the [download center](../../downloads.md).
 2. Unpack it, for example to `C:\adb-tools`.
 3. Add the `platform-tools` folder to the `Path` environment variable:
    **This PC** > **Properties** > **Advanced system settings** >
@@ -47,5 +45,6 @@ adb shell
 ## Mirror the Android screen
 
 [scrcpy](https://github.com/Genymobile/scrcpy) mirrors the Android screen
-over ADB. Get it from GitHub or from LCKFB's Baidu Netdisk share
-(`ADB投屏工具/scrcpy-win64-v3.3.3.zip`), unpack it and run `scrcpy.exe`.
+over ADB. Get it from GitHub or from the `ADB投屏工具` (screen mirroring) folder in
+the development tools folder of the [download center](../../downloads.md),
+unpack it and run `scrcpy.exe`.

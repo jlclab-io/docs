@@ -6,9 +6,7 @@ description: 把 LCKFB 镜像烧进 JLCLab TaishanPi 4M 的 eMMC 并启动。
 
 # TaishanPi 4M 快速上手 {#getting-started-with-the-taishanpi-4m}
 
-**适用于：** LCKFB 厂商镜像（Android 14、Buildroot、Debian 12、Ubuntu）。
-Armbian 上没有公开的测试结果。**来源：** LCKFB wiki
-[成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)。
+**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)
 
 本页带你在 JLCLab TaishanPi 4M 的 eMMC 上跑起 LCKFB 的系统。
 
@@ -23,7 +21,7 @@ Armbian 上没有公开的测试结果。**来源：** LCKFB wiki
 
 ## 步骤 {#steps}
 
-1. 从[下载中心](../downloads.md)下载镜像。镜像在 `系统镜像/` 目录下，每个系统一个子目录。
+1. 从[下载中心](../downloads.md)的系统镜像目录下载镜像，每个系统一个子目录。
 2. 安装 Rockchip USB 驱动，用 RKDevTool 烧录镜像：[安装系统](./install-system.md)。
 3. 把显示器接到任一 HDMI 输出口（[HDMI 输出](./interfaces/hdmi-out.md)），给开发板上电。
 

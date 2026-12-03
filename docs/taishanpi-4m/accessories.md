@@ -20,7 +20,7 @@ as a kit with antennas. The model names are LCSC's.
 Usage: [Wi-Fi and Bluetooth](./getting-started/interfaces/wifi-bluetooth.md).
 
 <Accessory
-  photo="/img/accessories/rtl8852ce-m2-c56508642.webp"
+  photo={require('@site/static/img/accessories/rtl8852ce-m2-c56508642.webp').default}
   alt="RTL8852CE Wi-Fi card, M.2 E-key"
   code="C56508642">
 
@@ -29,7 +29,7 @@ Realtek RTL8852CE, M.2 E-key slot. Works with every LCKFB image.
 </Accessory>
 
 <Accessory
-  photo="/img/accessories/rtl8852be-m2-c56508643.webp"
+  photo={require('@site/static/img/accessories/rtl8852be-m2-c56508643.webp').default}
   alt="RTL8852BE Wi-Fi card, M.2 E-key"
   code="C56508643">
 
@@ -38,7 +38,7 @@ Realtek RTL8852BE, M.2 E-key slot. Works with every LCKFB image.
 </Accessory>
 
 <Accessory
-  photo="/img/accessories/rtl8852be-mini-pcie-c56508644.webp"
+  photo={require('@site/static/img/accessories/rtl8852be-mini-pcie-c56508644.webp').default}
   alt="RTL8852BE Wi-Fi card, mini PCIe"
   code="C56508644">
 
@@ -52,7 +52,7 @@ TODO(source needed): Wi-Fi standard and bands of each card.
 ## 4G module
 
 <Accessory
-  photo="/img/accessories/ec20-module.webp"
+  photo={require('@site/static/img/accessories/ec20-module.webp').default}
   alt="Quectel EC20 4G module, mini PCIe"
   code="C2916192">
 
@@ -67,7 +67,7 @@ LCKFB's images support two MIPI DSI touch screens, one per image
 ([MIPI DSI screens](./getting-started/interfaces/mipi-dsi.md)).
 
 <Accessory
-  photo="/img/accessories/screen-10-1in-c41409463.webp"
+  photo={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default}
   alt="10.1 inch MIPI DSI touch screen"
   code="C41409463">
 
@@ -76,7 +76,7 @@ LCKFB's images support two MIPI DSI touch screens, one per image
 </Accessory>
 
 <Accessory
-  photo="/img/accessories/screen-3-1in-c42388916.webp"
+  photo={require('@site/static/img/accessories/screen-3-1in-c42388916.webp').default}
   alt="3.1 inch MIPI DSI touch screen"
   code="C42388916">
 

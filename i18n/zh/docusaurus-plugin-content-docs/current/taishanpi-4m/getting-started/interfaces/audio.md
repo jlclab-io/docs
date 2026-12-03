@@ -6,8 +6,7 @@ description: LCKFB 镜像上 JLCLab TaishanPi 4M 的耳机口、板载麦克风�
 
 # 音频 {#audio}
 
-**适用于：** LCKFB 厂商镜像（Android 14、Buildroot、Debian 12、Ubuntu）。Armbian 上没有公开的测试结果。
-**来源：** LCKFB wiki 音频页面：[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html)、[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html)、[Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)。
+**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html)、[LCKFB wiki：Buildroot 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html)、[LCKFB wiki：Debian 12 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html)、[LCKFB wiki：Ubuntu 24 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)
 
 JLCLab TaishanPi 4M 上有：
 

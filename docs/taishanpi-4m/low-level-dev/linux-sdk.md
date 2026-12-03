@@ -6,19 +6,12 @@ description: Get the LCKFB Linux SDK of the JLCLab TaishanPi 4M and build Buildr
 
 # Linux SDK
 
-**Applies to:** the LCKFB Buildroot, Debian and Ubuntu images.
-**Source:** LCKFB wiki, Buildroot
-[SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/sdk-setup.html),
-[image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/image-compilation.html),
-[kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/kernel-compilation.html); Debian
-[SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/sdk-setup.html),
-[image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/image-compilation.html),
-[kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/kernel-compilation.html).
+**Applies to:** LCKFB Linux SDK (Buildroot, Debian 12), not Armbian · **Source:** [LCKFB wiki: Buildroot SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/sdk-setup.html), [LCKFB wiki: Buildroot image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/image-compilation.html), [LCKFB wiki: Buildroot kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/kernel-compilation.html), [LCKFB wiki: Debian 12 SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/sdk-setup.html), [LCKFB wiki: Debian 12 image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/image-compilation.html), [LCKFB wiki: Debian 12 kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/kernel-compilation.html)
 
 One Linux SDK builds the Buildroot, Debian and Ubuntu images of the JLCLab
 TaishanPi 4M; the configuration you choose decides which. The host is
-Ubuntu 22.04 ([Build host](./build-host.md)). The LCKFB wiki has no
-Ubuntu build pages yet.
+Ubuntu 22.04 ([Build host](./build-host.md)). This page covers Buildroot
+and Debian.
 
 ## Host requirements
 
@@ -48,17 +41,18 @@ archives may exist.
    sudo apt install pigz
    ```
 
-2. Check the parts of the split archive; every line must say `OK`:
+2. Check the parts of the split archive with the `_md5sum.txt` file that
+   comes with them; every line must say `OK`:
 
    ```bash
-   md5sum -c file_*_md5sum.txt
+   md5sum -c TaishanPi_4_rk3588_linux_sdk_*_md5sum.txt
    ```
 
-3. Join and unpack (LCKFB's example uses the archive of 2026-11-19):
+3. Join and unpack. Replace `<date>` with the date in the file names:
 
    ```bash
-   cat TaishanPi_4_rk3588_linux_sdk_20261119.tar.gz* > TaishanPi_4_rk3588_linux_sdk_20261119.tar.gz
-   tar xf TaishanPi_4_rk3588_linux_sdk_*.tar.gz
+   cat TaishanPi_4_rk3588_linux_sdk_<date>.tar.gz* > TaishanPi_4_rk3588_linux_sdk_<date>.tar.gz
+   tar xf TaishanPi_4_rk3588_linux_sdk_<date>.tar.gz
    ```
 
 4. Install the build dependencies:
@@ -100,7 +94,7 @@ the `dl` download cache as a separate archive. Check it, unpack it and
 move it into the SDK:
 
 ```bash
-md5sum -c file_*_md5sum.txt
+md5sum -c TaishanPi_4_rk3588_linux_dl_md5sum.txt
 tar xf TaishanPi_4_rk3588_linux_dl.tar.gz -C ~/
 mv ~/dl ~/TaishanPi-4M-Linux/buildroot/
 ```

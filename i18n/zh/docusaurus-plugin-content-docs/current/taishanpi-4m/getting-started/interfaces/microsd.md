@@ -6,8 +6,7 @@ description: 在 LCKFB 镜像上把 microSD 卡当作 JLCLab TaishanPi 4M 的存
 
 # microSD 卡 {#microsd-card}
 
-**适用于：** LCKFB 厂商镜像（Android 14、Buildroot、Debian 12、Ubuntu）。Armbian 上没有公开的测试结果。
-**来源：** LCKFB wiki TF 卡页面：[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/tf.html)、[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/tf.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/tf.html)、[Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/tf.html)。
+**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/tf.html)、[LCKFB wiki：Buildroot TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/tf.html)、[LCKFB wiki：Debian 12 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/tf.html)、[LCKFB wiki：Ubuntu 24 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/tf.html)
 
 microSD 卡槽在 JLCLab TaishanPi 4M 背面，LCKFB 的所有镜像都支持。如果要从卡启动系统，见[从 microSD 启动](../boot-from-microsd.md)。
 

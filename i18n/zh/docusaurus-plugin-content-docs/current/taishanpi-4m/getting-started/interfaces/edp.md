@@ -6,8 +6,7 @@ description: LCKFB 镜像上 JLCLab TaishanPi 4M 的 eDP 屏幕接口。
 
 # eDP {#edp}
 
-**适用于：** LCKFB 厂商镜像（Android 14、Buildroot）。Armbian 上没有公开的测试结果。
-**来源：** LCKFB wiki eDP 页面：[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/edp.html)、[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/edp.html)；[Android 14 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html)。
+**适用于：** LCKFB Android 14 和 Buildroot 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 eDP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/edp.html)、[LCKFB wiki：Buildroot eDP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/edp.html)
 
 eDP 屏幕和触摸接口在 JLCLab TaishanPi 4M 背面，microSD 卡槽旁边。
 

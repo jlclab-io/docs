@@ -6,8 +6,7 @@ description: 获取、编译并烧录 JLCLab TaishanPi 4M 的 LCKFB Android 14 S
 
 # Android 14 SDK {#android-14-sdk}
 
-**适用于：** LCKFB Android 14 镜像。**来源：** LCKFB wiki
-[SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/sdk-setup.html)、[镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/image-compilation.html)、[内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/kernel-compilation.html)。
+**适用于：** LCKFB Android 14 SDK，不适用于 Armbian · **来源：** [LCKFB wiki：Android 14 SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/sdk-setup.html)、[LCKFB wiki：Android 14 镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/image-compilation.html)、[LCKFB wiki：Android 14 内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/kernel-compilation.html)
 
 主机是 Ubuntu 22.04（[编译主机](./build-host.md)）。
 
@@ -39,14 +38,14 @@ wiki 介绍的是从[下载中心](../downloads.md)下载 SDK 压缩包。文件
 3. 压缩包分成了多个分卷（aa、ab、ac……）。先校验，每一行都要显示 `OK`，否则重新下载对应的分卷：
 
    ```bash
-   md5sum -c file_*_md5sum.txt
+   md5sum -c TaishanPi_4_rk3588_android14_sdk_*_md5sum.txt
    ```
 
-4. 合并并解压：
+4. 合并并解压。把 `<date>` 换成文件名里的日期：
 
    ```bash
-   cat TaishanPi_4_rk3588_android14_sdk_*.tar.gz* > TaishanPi_4_rk3588_android14_sdk_*.tar.gz
-   tar xf TaishanPi_4_rk3588_android14_sdk_*.tar.gz -C ~/
+   cat TaishanPi_4_rk3588_android14_sdk_<date>.tar.gz* > TaishanPi_4_rk3588_android14_sdk_<date>.tar.gz
+   tar xf TaishanPi_4_rk3588_android14_sdk_<date>.tar.gz -C ~/
    ```
 
    解压后得到 `~/TSPI-4M-Android14`。

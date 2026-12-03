@@ -6,9 +6,7 @@ description: DisplayPort output over the USB-C OTG port of the JLCLab TaishanPi 
 
 # DisplayPort
 
-**Applies to:** LCKFB vendor images (Android 14, Buildroot, Debian 12,
-Ubuntu). No public test result on Armbian.
-**Source:** LCKFB wiki, DP pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/dp.html), [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/dp.html), [Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/dp.html), [Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/dp.html).
+**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 DP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/dp.html), [LCKFB wiki: Buildroot DP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/dp.html), [LCKFB wiki: Debian 12 DP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/dp.html), [LCKFB wiki: Ubuntu 24 DP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/dp.html)
 
 DisplayPort comes out of the USB-C port marked OTG+DP on the side of the
 JLCLab TaishanPi 4M. That port is also the one used for ADB and flashing.

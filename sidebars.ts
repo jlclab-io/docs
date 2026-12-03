@@ -429,6 +429,7 @@ const sidebars: SidebarsConfig = {
             },
           ],
         },
+        'taishanpi-4m/hardware/index',
         'taishanpi-4m/armbian/index',
         {
           type: 'category',
@@ -436,7 +437,6 @@ const sidebars: SidebarsConfig = {
           label: 'Application development',
           items: ['taishanpi-4m/app-development/rkllm'],
         },
-        'taishanpi-4m/hardware/index',
         {
           type: 'category',
           key: '4m-low-level-dev',

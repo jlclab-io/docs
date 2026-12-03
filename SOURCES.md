@@ -77,6 +77,7 @@ Abbreviations used below:
 | W4-RKLLM | LCKFB wiki, 4M RKLLM quick start: https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/ai/rkllm-quick-start.html |
 | W-MEM | LCKFB wiki, series LPDDR and eMMC selection: https://wiki.lckfb.com/zh-hans/tspi-series/lpddr-emmc-explain.html , https://wiki.lckfb.com/zh-hans/tspi-series/lpddr-selection.html , https://wiki.lckfb.com/zh-hans/tspi-series/emmc-selection.html |
 | W4-DL | LCKFB wiki, 4M download center: https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/download-center.html |
+| W4-SHARE | Folder listing of the 4M download center share https://pan.baidu.com/s/1rN2OXfdXVl_FwvmPJ2Dfaw?pwd=LJPI , read 2026-12-03: folders 1 to 6; system images android14, buildroot (also boot/), Debian, Ubuntu24 (gnome, server); SDK archives with dates and `_md5sum.txt` files; RKDevTool, ADB, scrcpy, MobaXterm, VMware, Ubuntu 22.04 ISO; Rockchip documents with `AVL` |
 | W4-IO | LCKFB wiki, 4M I2C-IO page ("to be updated"): https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/expand-io/I2C-IO.html |
 | L-C41409463 | LCSC product page and brief, 10.1 inch screen: https://www.lcsc.com/product-detail/C41409463.html , brief https://datasheet.lcsc.com/datasheet/pdf/a63d5e26ca098c45b94fb66c7411cf3d.pdf?productCode=C41409463 |
 | L-C42388916 | LCSC product page and brief, 3.1 inch screen board: https://www.lcsc.com/product-detail/C42388916.html , brief https://datasheet.lcsc.com/datasheet/pdf/1b324d36072e5a1949cc7cda850c47de.pdf?productCode=C42388916 |
@@ -1577,11 +1578,14 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 | CAN and ADC connectors | W4-POSTER |
 | I2C-IO page "to be updated" | W4-IO |
 | Schematic and PCB on OSHWHub | W4-OSHW |
-| Debug UART: three-pin header on the side, 1500000 baud | W4-Q (buildroot/serial-debug) |
+| Debug UART: 1500000 baud | W4-Q (buildroot/serial-debug) |
+| Debug UART position and silkscreen R, T, G left to right | W4-POSTER, "资源标注图" top view (poster pixels about x 690 to 790, y 2380 to 2450) |
+| Rear item 24: M.2 M-key, PCIe 3.0 x4 (silkscreen "M-Key M.2: PCIE3.0 x4"), 2280 | W4-POSTER bottom view; W4-Q pcie (2280) |
 | REC and MSK buttons | W4-POSTER |
 | Loader mode sequence, MaskROM when REC is held longer, eMMC before microSD | W4-FLASH |
 | CAN1_RX shared with audio output control, AUTO/MAN jumper | W4-SDK (android14/can, buildroot/can, debian/can) |
 | 0+0 variant: LPDDR5 315-ball, eMMC 5.1, vendor list file names and status flags | W-MEM |
+| Vendor lists in the `AVL` folder of the 4M download center | W4-SHARE (the wiki guides point to the 3M download center instead) |
 
 ## docs/taishanpi-4m/getting-started/ (index, install-system, boot-from-microsd, maskrom)
 
@@ -1589,6 +1593,7 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 |---|---|
 | Complete and partition images, driver and tool file names, RKDevTool tabs, Erase All, partition files, RK3566 display bug, Loader sequence | W4-FLASH |
 | eMMC boots before microSD, SDDiskTool steps | W4-FLASH (tf-card-launch) |
+| Left out: `DriverAssitant_v5.14.zip`, `SDDiskTool_v1.78.zip` and the `系统镜像/分区结构文件` .cfg files "from the download center" | W4-SHARE has none of them (TODO on the pages); the wiki's `RKDevTool_v3.32` differs from the share's RKDevTool version, so no tool version is named |
 | 12 V, 5.5 x 2.5 mm, at least 3 A | W4-POSTER |
 
 ## docs/taishanpi-4m/getting-started/interfaces/
@@ -1602,7 +1607,7 @@ Each page links the wiki pages it comes from at the top (W4-Q). Notes:
 | DP and ADB share the OTG port; tested cable | W4-Q dp |
 | eDP from DP1, VP2 only, cable under 10 cm, black borders; 11.6 inch 1366 x 768 30-pin panel | W4-Q edp; W4-SDK android14/display-switch (panel from the shop screenshot on that page) |
 | MIPI image names, screens C41409463 and C42388916, short cables | W4-Q mipi, mipi-display |
-| CSI0 to CSI3 positions, IMX415, OV5695 on CSI0 only, tuning file path | W4-Q camera |
+| CSI0 to CSI3 positions, IMX415, OV5695 on CSI0 only, tuning file path | W4-Q camera; tuning file location from W4-SHARE. Four-camera app: the wiki page names a Baidu link but gives none (TODO) |
 | ES8388 card numbers, recording commands, 10 cm | W4-Q audio |
 | Two Ethernet ports cannot share an IP address | W4-Q android14/ethernet |
 | Wi-Fi cards, M.2 E-key works with every image, mini PCIe needs its own image, commands | W4-Q pcie, W4-SHOP |
@@ -1621,9 +1626,10 @@ Each page links the wiki pages it comes from at the top (W4-Q). Notes:
 | Fact | Source |
 |---|---|
 | VMware and Samba setup | W4-SDK host-setup/vmware-ubuntu22, host-setup/samba-setup |
+| SDK archive names, `<date>` placeholder, `_md5sum.txt` names, `tar` for the wiki's `tat` | W4-SHARE (the wiki's `file_*_md5sum.txt` and fixed dates do not match the files) |
 | Android host minimum, kernel 6.1.99, lunch targets, build.sh options, kernel-only steps (the wiki page ends after the alias) | W4-SDK android14/sdk-setup, image-compilation, kernel-compilation. The Android image page also names rk3576 kernel configs; left out as a conflict |
 | Linux host minimum, kernel 6.1.141, configs, dl cache, build and kernel commands | W4-SDK buildroot/*, debian/* |
-| Display paths, include lines, 8K defines, DSI and eDP | W4-SDK */display-switch. The vp1 and vp2 resolution figures on that page are left out (4096x4320 looks wrong); the DP .dtsi file name differs between two places on the page, so only the include line is given |
+| Display paths, include lines, 8K defines, DSI and eDP | W4-SDK */display-switch. Left out: "each vp can drive HDMI, eDP, DP or DSI" (the same page restricts DSI to vp2/vp3 and eDP to vp2) and "SDK default: HDMI TX0 8K at 60, TX1 8K at 30" (8K needs vp0 and vp1, so both cannot hold at once). The vp1 and vp2 resolution figures on that page are left out (4096x4320 looks wrong); the DP .dtsi file name differs between two places on the page, so only the include line is given |
 | `mSATA_AND_PCIE`, `Audio_AND_CAN_Control` | W4-SDK */PCie, */PCie-mSATA, */can |
 
 ## docs/taishanpi-4m/app-development/rkllm.md
@@ -1636,7 +1642,11 @@ Each page links the wiki pages it comes from at the top (W4-Q). Notes:
 
 | Fact | Source |
 |---|---|
-| Image folders and variants, kernels, logins | W4-DL, W4-Q, W4-SDK |
+| Four systems: Android 14, Buildroot, Debian 12, Ubuntu 24 | W4-SHARE and W4-Q (the overview poster lists only three; the share is current) |
+| Image name parts (双HDMI, DP, eDP, 双10寸MIPI, 双3寸MIPI, EC20, mSATA, CAN) | W4-SHARE |
+| Kernels 6.1.99 (Android) and 6.1.141 (Buildroot, Debian) | W4-SDK image-compilation pages. No Ubuntu kernel or build page: TODO |
+| One Linux SDK for Buildroot, Debian and Ubuntu 24 | W4-SDK buildroot/sdk-setup ("`Buildroot`、`Debian`和`Ubuntu24` 系统的SDK是一体的") |
+| Logins | W4-Q |
 | Download center link, tool file names, extra ADB and scrcpy shares | W4-DL, W4-FLASH, W4-Q adb |
 | FAQ answers | the pages linked from each answer |
 

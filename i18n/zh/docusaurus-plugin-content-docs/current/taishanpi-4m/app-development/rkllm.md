@@ -6,8 +6,7 @@ description: 在 JLCLab TaishanPi 4M 的 NPU 上用 Rockchip RKLLM 运行预转�
 
 # RKLLM 快速上手 {#rkllm-quick-start}
 
-**适用于：** LCKFB Debian 镜像（用户 `lckfb`）。Armbian 上没有公开的测试结果。**来源：** LCKFB wiki
-[RKLLM 快速上手](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/ai/rkllm-quick-start.html)。
+**适用于：** LCKFB Debian 12 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：RKLLM 快速上手](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/ai/rkllm-quick-start.html)
 
 本页在 JLCLab TaishanPi 4M 的 NPU 上运行 Rockchip RKLLM Model Zoo 里的预转换模型：让 Qwen3.5-0.8B 视觉语言模型描述一张图片。
 

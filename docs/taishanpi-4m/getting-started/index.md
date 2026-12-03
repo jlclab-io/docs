@@ -6,9 +6,7 @@ description: Flash an LCKFB image to the eMMC of the JLCLab TaishanPi 4M and boo
 
 # Getting started with the TaishanPi 4M
 
-**Applies to:** LCKFB vendor images (Android 14, Buildroot, Debian 12,
-Ubuntu). No public test result on Armbian. **Source:** LCKFB wiki,
-[finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html).
+**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)
 
 This page takes a JLCLab TaishanPi 4M to a running LCKFB system on its
 eMMC.
@@ -25,8 +23,8 @@ eMMC.
 
 ## Steps
 
-1. Download an image from the [download center](../downloads.md). The
-   images are in the `系统镜像/` folder, one subfolder per system.
+1. Download an image from the system images folder of the
+   [download center](../downloads.md), one subfolder per system.
 2. Install the Rockchip USB driver and flash the image with RKDevTool:
    [Install a system](./install-system.md).
 3. Connect the screen to one of the HDMI outputs

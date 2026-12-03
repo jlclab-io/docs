@@ -6,10 +6,7 @@ description: 在 JLCLab TaishanPi 4M 的 LCKFB SDK 里选择 MINI PCIe 插槽跑
 
 # 设备树选项 {#device-tree-options}
 
-**适用于：** LCKFB Android 14 和 Linux SDK。**来源：** LCKFB wiki，MINI-PCIe EC20：
-[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/PCie.html)、[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie.html)；MINI-PCIe mSATA：
-[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie-mSATA.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie-mSATA.html)；CAN 与音频：
-[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/can.html)、[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/can.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/can.html)。
+**适用于：** LCKFB Android 14 和 Linux SDK，不适用于 Armbian · **来源：** [LCKFB wiki：Android 14 MINI-PCIe EC20 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/PCie.html)、[LCKFB wiki：Buildroot MINI-PCIe EC20 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie.html)、[LCKFB wiki：Debian 12 MINI-PCIe EC20 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie.html)、[LCKFB wiki：Buildroot MINI-PCIe mSATA 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie-mSATA.html)、[LCKFB wiki：Debian 12 MINI-PCIe mSATA 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie-mSATA.html)、[LCKFB wiki：Android 14 can 与音频](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/can.html)、[LCKFB wiki：Buildroot can 与音频](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/can.html)、[LCKFB wiki：Debian 12 can 与音频](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/can.html)
 
 JLCLab TaishanPi 4M 有些功能共用引脚，要在 `kernel-6.1\arch\arm64\boot\dts\rockchip\tspi-4m-usr.dtsi` 里选择，主设备树 `tspi-4m.dts` 会 include 这个文件。
 

@@ -6,11 +6,7 @@ description: Switch the HDMI, DP, MIPI DSI and eDP outputs of the JLCLab Taishan
 
 # Display configuration
 
-**Applies to:** the LCKFB Android 14 and Linux SDKs. **Source:** LCKFB
-wiki, screen configuration for
-[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html),
-[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/display-switch.html) and
-[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/display-switch.html).
+**Applies to:** LCKFB Android 14 and Linux SDKs, not Armbian · **Source:** [LCKFB wiki: Android 14 screen configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html), [LCKFB wiki: Buildroot screen configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/display-switch.html), [LCKFB wiki: Debian 12 screen configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/display-switch.html)
 
 The outputs of the JLCLab TaishanPi 4M are switched on and off in the
 device tree of the SDK. After a change, rebuild the kernel
@@ -19,9 +15,8 @@ device tree of the SDK. After a change, rebuild the kernel
 
 ## Display paths
 
-The RK3588 has four video ports (display paths), `vp0` to `vp3`. Each
-can drive an HDMI, eDP, DP or MIPI DSI output, and a path serves only one
-output at a time. If the path an output needs is taken, that output stays
+The RK3588 has four video ports (display paths), `vp0` to `vp3`. A path
+serves only one output at a time. If the path an output needs is taken, that output stays
 dark. Defaults in LCKFB's images:
 
 | Path | Default output |
@@ -59,8 +54,7 @@ Comment these out to switch HDMI off. The path of each output is set in
 
 ### 8K over HDMI
 
-8K takes both `vp0` and `vp1` for one output. In LCKFB's SDK, HDMI TX0
-outputs 8K at 60 fps and HDMI TX1 8K at 30 fps. In the HDMI `.dtsi` file,
+8K takes both `vp0` and `vp1` for one output. In the HDMI `.dtsi` file,
 switch from the normal define to the 8K one:
 
 ```c

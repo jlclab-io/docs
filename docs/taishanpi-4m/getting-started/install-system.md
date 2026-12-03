@@ -6,10 +6,7 @@ description: Flash an LCKFB image or single partition images to the eMMC of the 
 
 # Install a system
 
-**Applies to:** LCKFB vendor images (Android 14, Buildroot, Debian 12,
-Ubuntu). **Source:** LCKFB wiki,
-[finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html) and
-[partition image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html).
+**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html), [LCKFB wiki: partition image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html)
 
 LCKFB's images for the JLCLab TaishanPi 4M come in two forms:
 
@@ -23,14 +20,15 @@ Both are flashed from Windows with RKDevTool over the USB-C port marked OTG.
 
 ## Install the Rockchip driver
 
-From the [download center](../downloads.md), folder `开发工具`
-(development tools), download `DriverAssitant_v5.14.zip`. Unpack it and
-run `DriverInstall.exe`.
+The LCKFB wiki installs Rockchip's DriverAssistant (`DriverInstall.exe`).
+TODO(source needed): where to get it; the TaishanPi 4M download center
+does not have it.
 
 ## Get RKDevTool
 
-From the same folder, download `RKDevTool_v3.32_for_window.zip` and unpack
-it. It contains `RKDevTool.exe` and a PDF manual for the tool.
+Download the RKDevTool archive from the development tools folder of the
+[download center](../downloads.md) and unpack it. It contains
+`RKDevTool.exe` and a PDF manual for the tool.
 
 RKDevTool has three tabs:
 
@@ -59,12 +57,8 @@ The example below writes only the kernel; other partitions work the same
 way. The partition layout differs between Android and the Linux systems.
 
 1. Load the partition layout: in **Download Image**, right-click the list
-   and import a `.cfg` file. Two sources:
-   - From the download center, folder `系统镜像/分区结构文件`:
-     `TaishanPi-4M-RK3588_Linux.cfg` for Ubuntu, Debian and Buildroot,
-     `TaishanPi-4M-RK3588_Android.cfg` for Android.
-   - From your own SDK build: `rockdev/config.cfg` for the Linux systems,
-     `rockdev/Image-tspi_4m/config.cfg` for Android.
+   and import the `.cfg` file of your SDK build: `rockdev/config.cfg` for
+   the Linux systems, `rockdev/Image-tspi_4m/config.cfg` for Android.
 
    The tool may show RK3566 in the list. LCKFB notes that this is a bug in
    the display and does not matter.

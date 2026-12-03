@@ -9,8 +9,6 @@ import {tspi4mFront, tspi4mRear} from '@site/src/data/callouts';
 
 # TaishanPi 4M 硬件资料 {#taishanpi-4m-hardware}
 
-JLCLab TaishanPi 4M 的硬件细节。
-
 ## 正面和背面 {#front-and-rear-views}
 
 <BoardView id="front" src={require('@site/static/img/hardware/taishanpi-4m-front.webp').default} alt="TaishanPi 4M 正面接口编号图" points={tspi4mFront}>
@@ -47,7 +45,7 @@ JLCLab TaishanPi 4M 的硬件细节。
 |---|---|---|
 | 22 | microSD 卡座 | |
 | 23 | eDP 屏幕接口 | |
-| 24 | M.2 插槽 | |
+| 24 | M.2 M-KEY 插槽 | PCIe 3.0 x4，2280 固态硬盘或算力卡 |
 | 25 | Mini PCIe 插槽 | |
 | 26 | 2 路 CAN 接口 | |
 | 27 | 2 路 ADC 接口 | |
@@ -80,9 +78,7 @@ LCKFB 在立创开源硬件平台公开了原理图和 PCB：
 
 ## 串口调试 {#serial-console}
 
-调试串口是板子侧边的三针排针，波特率 1500000（[串口调试](../getting-started/interfaces/serial-console.md)）。
-
-TODO(source needed)：调试串口的线序。
+调试串口是正面下边沿的三针接口（第 18 项），波特率 1500000。丝印从左到右是 R、T、G（RX、TX、GND）（[串口调试](../getting-started/interfaces/serial-console.md)）。
 
 ## 启动模式与救砖 {#boot-modes-and-recovery}
 
@@ -94,7 +90,7 @@ TODO(source needed)：MSK 键的用法。
 
 ## 0+0 版本的内存和 eMMC {#memory-and-emmc-on-the-00-variant}
 
-0+0 版本不贴 LPDDR 和 eMMC 芯片，由买家自己焊接。TaishanPi 4M 用 315ball 封装的 LPDDR5 芯片和 eMMC 5.1 芯片。LCKFB 建议选用 Rockchip 原厂支持的型号，依据是 Rockchip 的 DDR 和 eMMC 适配表（`Rockchip_DDR_Approved_Vendor_List_ver*.pdf` 和 `Rockchip_EMMC_Approved_Vendor_List_Ver*.pdf`）。适配表可以向渠道商索要；LCKFB 的选型指南指向 TaishanPi 3M 下载中心的 `Rockchip芯片原厂资料/LPDDR&eMMC选型/` 目录。
+0+0 版本不贴 LPDDR 和 eMMC 芯片，由买家自己焊接。TaishanPi 4M 用 315ball 封装的 LPDDR5 芯片和 eMMC 5.1 芯片。LCKFB 建议选用 Rockchip 原厂支持的型号，依据是 Rockchip 的 DDR 和 eMMC 适配表（`Rockchip_DDR_Approved_Vendor_List_ver*.pdf` 和 `Rockchip_EMMC_Approved_Vendor_List_Ver*.pdf`）。适配表可以向渠道商索要，也可以从[下载中心](../downloads.md)瑞芯微原厂资料里的 `AVL` 目录获取。
 
 在适配表的 RK3588 那一列里查找：
 

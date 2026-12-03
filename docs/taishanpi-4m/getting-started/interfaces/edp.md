@@ -6,9 +6,7 @@ description: The eDP screen connector of the JLCLab TaishanPi 4M on the LCKFB im
 
 # eDP
 
-**Applies to:** LCKFB vendor images (Android 14, Buildroot). No public
-test result on Armbian.
-**Source:** LCKFB wiki, eDP pages for [Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/edp.html) and [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/edp.html); [Android 14 display configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html).
+**Applies to:** LCKFB Android 14 and Buildroot images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/edp.html), [LCKFB wiki: Buildroot eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/edp.html)
 
 The eDP screen and touch connector is on the bottom of the JLCLab
 TaishanPi 4M, next to the microSD slot.

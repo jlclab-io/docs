@@ -6,17 +6,25 @@ description: Connect to the debug UART of the JLCLab TaishanPi 4M at 1500000 bau
 
 # Serial console
 
-**Applies to:** LCKFB vendor images (Buildroot, Debian 12, Ubuntu). No
-public test result on Armbian.
-**Source:** LCKFB wiki, debug log pages for [Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/serial-debug.html), [Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/serial-debug.html), [Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/serial-debug.html).
+**Applies to:** any system · **Source:** [LCKFB wiki: Buildroot debug log](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/serial-debug.html), [LCKFB wiki: Debian 12 debug log](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/serial-debug.html), [LCKFB wiki: Ubuntu 24 debug log](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/serial-debug.html), [LCKFB wiki: product overview (board photo with silkscreen)](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/)
 
-The debug UART of the JLCLab TaishanPi 4M is a three-pin header on the side
-of the board. Connect a USB to TTL serial adapter to it. LCKFB sells its
+The debug UART of the JLCLab TaishanPi 4M is a three-pin connector on the
+bottom edge of the top side, between the IR receiver and the LEDs. Connect
+a 3-wire USB to TTL serial adapter to it. LCKFB sells its
 own CH343P adapter
 ([LCKFB project page](https://lckfb.com/project/detail/lckfb-ch343p-usb-to-ttl-type-a?param=baseInfo&collection=e74002cdece14910b270b39aa06807e9)).
 
-TODO(source needed): pin order of the three-pin header. The wiki shows it
-only in a photo.
+## Pin order
+
+The silkscreen next to the connector, in LCKFB's annotated board photo,
+reads R, T, G from left to right, seen from the top side with the
+Ethernet ports at the top:
+
+| Pin (left to right) | Signal | Connect to the adapter |
+|---|---|---|
+| R | RX | TX |
+| T | TX | RX |
+| G | GND | GND |
 
 ## Settings
 
@@ -27,7 +35,8 @@ only in a photo.
 ## MobaXterm
 
 LCKFB uses [MobaXterm](https://mobaxterm.mobatek.net/download-home-edition.html)
-Home Edition on Windows:
+Home Edition on Windows; the installer is also in the `mobaxterm` folder
+of the [download center](../../downloads.md):
 
 1. **Session** > **Serial**.
 2. Choose the COM port of the adapter.

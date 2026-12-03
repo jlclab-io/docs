@@ -6,9 +6,7 @@ description: Set up an Ubuntu 22.04 virtual machine and a Samba share for buildi
 
 # Build host
 
-**Applies to:** the LCKFB Android and Linux SDKs. **Source:** LCKFB wiki,
-[VMware Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/vmware-ubuntu22.html) and
-[Samba](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/samba-setup.html).
+**Applies to:** LCKFB Android 14 and Linux SDKs, not Armbian · **Source:** [LCKFB wiki: VMware Ubuntu setup](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/vmware-ubuntu22.html), [LCKFB wiki: Samba](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/samba-setup.html)
 
 LCKFB builds the Android, Debian and Buildroot images of the JLCLab
 TaishanPi 4M on Ubuntu 22.04, run as a VMware virtual machine on Windows.
@@ -20,14 +18,14 @@ this host.
 
 1. Get VMware Workstation Pro, either from
    [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion)
-   (needs an account) or from the [download center](../downloads.md),
-   folder `开发工具/VMwareWorkstation/`. LCKFB recommends the
+   (needs an account) or from the `VMwareWorkstation` folder in the
+   development tools folder of the [download center](../downloads.md). LCKFB recommends the
    `25H2 for Windows` version; the `README.md` there explains the
    others.
 2. Install it.
 3. Get the Ubuntu 22.04 desktop image (`64-bit PC (AMD64) desktop image`)
    from [releases.ubuntu.com](https://releases.ubuntu.com/jammy/) or from
-   the download center, folder `开发工具/Ubuntu22-ISO/`.
+   the `Ubuntu22-ISO` folder of the same development tools folder.
 4. In VMware, create a new virtual machine (**File** > **New Virtual
    Machine...**) from the image, start it and finish the Ubuntu install.
 

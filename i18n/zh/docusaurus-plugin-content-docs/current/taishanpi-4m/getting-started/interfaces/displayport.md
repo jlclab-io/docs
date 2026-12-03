@@ -6,8 +6,7 @@ description: LCKFB 镜像上通过 JLCLab TaishanPi 4M 的 USB-C OTG 口输出 D
 
 # DisplayPort {#displayport}
 
-**适用于：** LCKFB 厂商镜像（Android 14、Buildroot、Debian 12、Ubuntu）。Armbian 上没有公开的测试结果。
-**来源：** LCKFB wiki DP 页面：[Android 14](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/dp.html)、[Buildroot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/dp.html)、[Debian](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/dp.html)、[Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/dp.html)。
+**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/dp.html)、[LCKFB wiki：Buildroot DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/dp.html)、[LCKFB wiki：Debian 12 DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/dp.html)、[LCKFB wiki：Ubuntu 24 DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/dp.html)
 
 DisplayPort 从 JLCLab TaishanPi 4M 侧边标有 OTG+DP 的 USB-C 口输出。这个口同时也用于 ADB 和烧录。
 
