@@ -45,9 +45,11 @@ JLCLab TaishanPi 3M 某一生产批次的物料清单见[物料清单](./bom.md)
 | 编号 | 接口 | 说明 |
 |---|---|---|
 | 19 | Mini PCIe 插槽 | 4G 模块、PCIe 无线网卡或 mSATA |
-| 20 | MIPI DSI 屏幕接口及两个 MIPI CSI 摄像头接口 | 沿这条板边排列 |
+| 20 | MIPI DSI 屏幕接口 | |
 | 21 | microSD 与 SIM 卡座 | 上层 microSD，下层 SIM |
 | 22 | 触摸屏（TP）接口 | |
+| 23 | MIPI CSI 摄像头接口 | |
+| 24 | MIPI CSI 摄像头接口 | |
 
 </BoardView>
 

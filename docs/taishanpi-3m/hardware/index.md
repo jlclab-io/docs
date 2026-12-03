@@ -46,9 +46,11 @@ The parts list of a production batch of the JLCLab TaishanPi 3M is on
 | No. | Interface | Notes |
 |---|---|---|
 | 19 | Mini PCIe slot | 4G module, PCIe Wi-Fi card or mSATA |
-| 20 | MIPI DSI screen connector and two MIPI CSI camera connectors | Along this edge |
+| 20 | MIPI DSI screen connector | |
 | 21 | microSD and SIM card holder | microSD upper, SIM lower |
 | 22 | Touch panel (TP) connector | |
+| 23 | MIPI CSI camera connector | |
+| 24 | MIPI CSI camera connector | |
 
 </BoardView>
 

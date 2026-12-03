@@ -66,6 +66,13 @@ export function BoardView({
   const [open, setOpen] = useState<number | null>(null);
   const [active, setActive] = useState<number | null>(null);
   const [rowHover, setRowHover] = useState<number | null>(null);
+  const [portrait, setPortrait] = useState<boolean | null>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  // An image already loaded before hydration fires no load event.
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth) setPortrait(el.naturalHeight > el.naturalWidth);
+  }, [src]);
   const entriesRef = useRef<Record<number, Entry>>({});
 
   // Read the table once it is rendered.
@@ -167,11 +174,20 @@ export function BoardView({
   };
 
   return (
-    <div className={styles.view} ref={viewRef}>
+    <div className={styles.viewWrap}>
+    <div
+      className={`${styles.view} ${portrait === true ? styles.viewPortrait : portrait === false ? styles.viewLandscape : ''}`}
+      ref={viewRef}>
       <div className={styles.viewPhoto}>
         <figure className={styles.figure} style={{maxWidth: 520}}>
           <div className={styles.frame} ref={frameRef} onMouseLeave={() => setOpen(active)}>
-            <img src={src} alt={alt} className={styles.img} />
+            <img
+              src={src}
+              alt={alt}
+              className={styles.img}
+              ref={imgRef}
+              onLoad={(ev) => setPortrait(ev.currentTarget.naturalHeight > ev.currentTarget.naturalWidth)}
+            />
             {points.map((p) => {
               const e = entries[p.n];
               const cls =
@@ -214,6 +230,7 @@ export function BoardView({
       <div className={styles.viewTable} ref={tableRef}>
         {children}
       </div>
+    </div>
     </div>
   );
 }

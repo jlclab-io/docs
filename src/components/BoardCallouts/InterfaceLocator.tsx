@@ -82,7 +82,7 @@ export default function InterfaceLocator({
           <span
             key={p.n}
             className={`${styles.marker} ${styles.markerActive}`}
-            style={{left: `${p.x}%`, top: `${p.y}%`, cursor: 'default'}}
+            style={{left: `${p.x}%`, top: `${p.y}%`, cursor: 'default', transform: 'translate(-50%, -50%)'}}
             aria-hidden="true">
             {p.n}
           </span>

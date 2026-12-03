@@ -21,8 +21,6 @@ How the screen is selected differs by system: Android 14 has one image per scree
 
 ## Connect the screen and touch panel {#connect-the-screen-and-touch-panel}
 
-<img className="board-photo" style={{maxWidth: '320px', margin: '0 0 1rem'}} src={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default} alt="10.1 inch MIPI DSI touch screen C41409463" />
-
 Both connectors are on the bottom side of the board: connect the screen ribbon cable to the MIPI connector (`MIPI-DSI`) and the touch panel ribbon cable to the touch connector (`TP`).
 
 ## Android 14 {#android-14}

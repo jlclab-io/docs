@@ -21,8 +21,6 @@ JLCLab TaishanPi 3M 的 LCKFB 厂商镜像支持立创商城的两款 MIPI 触�
 
 ## 连接屏幕和触摸排线 {#connect-the-screen-and-touch-panel}
 
-<img className="board-photo" style={{maxWidth: '320px', margin: '0 0 1rem'}} src={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default} alt="10.1 英寸 MIPI DSI 触摸屏 C41409463" />
-
 两个接口都在开发板背面：将屏幕排线接到 MIPI 接口（`MIPI-DSI`），将触摸屏排线接到触摸接口（`TP`）。
 
 ## Android 14 {#android-14}
