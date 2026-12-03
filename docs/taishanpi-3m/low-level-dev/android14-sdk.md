@@ -112,7 +112,7 @@ Smaller hosts were not tried by LCKFB and may fail with unexplained errors.
 **0. Go to the SDK root:**
 
 ```text
-lckfb@leenixp:~/workspace/build/TaishanPi-3-Android14$ ls
+$ ls
 Android.bp               RKTools    bootable        cts          device      javaenv.sh  libnativehelper  packages          restore_patches.sh  system     tspi-sdk-init.sh
 BUILD                    WORKSPACE  bootstrap.bash  dalvik       external    kernel      mkcombinedroot   pdk               rkbin               test       u-boot
 Copyright_Statement.pdf  art        build           developers   frameworks  kernel-6.1  mkimage.sh       platform_testing  rkst                toolchain  vendor

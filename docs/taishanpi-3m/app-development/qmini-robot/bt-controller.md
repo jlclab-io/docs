@@ -63,15 +63,15 @@ bluetoothctl
 bluetooth> scan on
 # Pair with the gamepad (replace the MAC with the real address)
 # Its name is: Wireless Controller
-# For example: pair A0:5A:5F:5C:67:74
+# For example: pair XX:XX:XX:XX:XX:XX
 bluetooth> pair XX:XX:XX:XX:XX:XX
 
 # Trust the device
-# For example: trust A0:5A:5F:5C:67:74
+# For example: trust XX:XX:XX:XX:XX:XX
 bluetooth> trust XX:XX:XX:XX:XX:XX
 
 # Connect the device
-# For example: connect A0:5A:5F:5C:67:74
+# For example: connect XX:XX:XX:XX:XX:XX
 bluetooth> connect XX:XX:XX:XX:XX:XX
 
 # A steady light on the back of the gamepad means it is connected
@@ -82,7 +82,7 @@ bluetooth> exit
 
 ```text
 ...
-[NEW] Device A0:5A:5F:5C:67:74 Wireless Controller
+[NEW] Device XX:XX:XX:XX:XX:XX Wireless Controller
 ```
 
 After pairing once, the gamepad and the board connect automatically every

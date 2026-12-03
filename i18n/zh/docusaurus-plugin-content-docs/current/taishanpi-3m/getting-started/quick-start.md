@@ -4,7 +4,7 @@ sidebar_label: 快速上手
 description: 在 JLCLab TaishanPi 3M 上运行 Armbian：通过 UEFI 固件从 microSD 卡启动，或装到 eMMC。
 ---
 
-import {BranchKernel, MaskromStatus} from '@site/src/components/Generated';
+import {ArmbianBoardId, BranchKernel, MaskromStatus} from '@site/src/components/Generated';
 
 # TaishanPi 3M 快速上手 {#getting-started-with-the-taishanpi-3m}
 
@@ -40,12 +40,12 @@ TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 mi
 - 一根 USB-C 线，把标有 OTG+DP 的口接到电脑，用来写 eMMC。
 - 一块屏幕（HDMI，或官方 MIPI DSI 屏）和一个 USB 键盘。
 - 第一种方式还需要 microSD 卡和读卡器。
-- 可选：3.3 V USB 转串口模块，用于[串口调试](../hardware/index.md#serial-console)（1500000 波特率，8N1）。
+- 可选：USB 转串口模块，用于[串口调试](../hardware/index.md#serial-console)（1500000 波特率，8N1）。
 
 ## 下载镜像 {#get-the-image}
 
 到 [armbian.com/lckfb-taishanpi-3m](https://www.armbian.com/lckfb-taishanpi-3m/) 下载这块板的
-Armbian。Armbian 里它的板卡 ID 仍是 `lckfb-taishanpi-3m`。有两个内核分支
+Armbian。Armbian 里它的板卡 ID 仍是 <ArmbianBoardId soc="rk3576" />。有两个内核分支
 （[详情](../armbian/index.md)）：
 
 - **vendor**：Rockchip 的内核，<BranchKernel slug="lckfb-taishanpi-3m" branch="vendor" />。MIPI 摄像头只在这个分支能用。

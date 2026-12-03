@@ -332,14 +332,14 @@ For 2B:
 
 ```bash
 python data/make_input_embeds_for_quantize.py \
-    --path /home/lipeng/workspace/Qwen3-VL-2B-Instruct
+    --path /home/user/workspace/Qwen3-VL-2B-Instruct
 ```
 
 For 4B:
 
 ```bash
 python data/make_input_embeds_for_quantize.py \
-    --path /home/lipeng/workspace/Qwen3-VL-4B-Instruct
+    --path /home/user/workspace/Qwen3-VL-4B-Instruct
 ```
 
 ### Export the LLM {#export-the-llm}
@@ -348,7 +348,7 @@ For 2B:
 
 ```bash
 python ./export/export_rkllm.py \
-    --path /home/lipeng/workspace/Qwen3-VL-2B-Instruct \
+    --path /home/user/workspace/Qwen3-VL-2B-Instruct \
     --target-platform rk3576 \
     --num_npu_core 2 \
     --quantized_dtype w8a8 \
@@ -359,7 +359,7 @@ For 4B:
 
 ```bash
 python ./export/export_rkllm.py \
-    --path /home/lipeng/workspace/Qwen3-VL-4B-Instruct \
+    --path /home/user/workspace/Qwen3-VL-4B-Instruct \
     --target-platform rk3576 \
     --num_npu_core 2 \
     --quantized_dtype w8a8 \
@@ -403,7 +403,7 @@ Export the vision part to ONNX (`.onnx`). For 2B:
 
 ```bash
 python export/export_vision.py \
-    --path=/home/lipeng/workspace/Qwen3-VL-2B-Instruct \
+    --path=/home/user/workspace/Qwen3-VL-2B-Instruct \
     --model_name=qwen3-vl \
     --height=448 \
     --width=448
@@ -413,7 +413,7 @@ For 4B:
 
 ```bash
 python export/export_vision.py \
-    --path=/home/lipeng/workspace/Qwen3-VL-4B-Instruct \
+    --path=/home/user/workspace/Qwen3-VL-4B-Instruct \
     --model_name=qwen3-vl \
     --height=448 \
     --width=448

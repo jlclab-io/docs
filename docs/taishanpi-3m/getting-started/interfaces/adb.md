@@ -56,6 +56,6 @@ adb shell
 Scrcpy is a free open source tool that mirrors the Android screen over ADB. Get it in one of two ways:
 
 - Official: download it from [GitHub](https://github.com/Genymobile/scrcpy).
-- Cloud drive: download `开发工具/ADB投屏工具/scrcpy-win64-v3.3.3.zip` (development tools, ADB screen mirroring tool) from the cloud drive (see [Downloads](../../downloads.md)).
+- Cloud drive: download scrcpy for Windows from the `开发工具/ADB投屏工具/` folder (development tools, ADB screen mirroring tool) of the cloud drive (see [Downloads](../../downloads.md)).
 
 Extract the archive and double-click `scrcpy.exe`. A command window opens and runs; when it finishes, the board's screen appears in a window on the PC.

@@ -11,8 +11,8 @@ import {tspi3mFront, tspi3mRear} from '@site/src/data/callouts';
 
 **Applies to:** any system
 
-Hardware details of the JLCLab TaishanPi 3M. The parts list of a
-production batch is on [Bill of materials](./bom.md).
+The parts list of a production batch of the JLCLab TaishanPi 3M is on
+[Bill of materials](./bom.md).
 
 ## Front and rear views
 
@@ -23,7 +23,7 @@ production batch is on [Bill of materials](./bom.md).
 | 1 | 40-pin header | [Pinout](#40-pin-header) |
 | 2 | Gigabit Ethernet (RJ45) | |
 | 3 | 2x USB 2.0 Type-A | |
-| 4 | USB 2.0 Type-A and USB 3.0 Type-A | USB 3.0 is the lower port of the stack |
+| 4 | USB 2.0 Type-A and USB 3.0 Type-A | |
 | 5 | Wi-Fi and Bluetooth antenna connector | |
 | 6 | Wi-Fi and Bluetooth module (AP6256) | |
 | 7 | RESET button | |
@@ -99,7 +99,7 @@ LCKFB publishes the schematic and PCB as an open-source project on OSHWHub:
 
 ## Serial console
 
-The debug UART runs at 1500000 baud, 8N1. Use a 3.3 V USB-serial adapter.
+The debug UART runs at 1500000 baud, 8N1. Use a USB-serial adapter.
 
 The header (number 15 above) has three pins marked `G`, `R` and `T`.
 Connect the adapter's GND to `G`, its TXD to `R` and its RXD to `T`

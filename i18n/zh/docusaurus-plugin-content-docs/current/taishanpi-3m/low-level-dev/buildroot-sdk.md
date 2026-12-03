@@ -117,7 +117,7 @@ LCKFB 没有试过更低的配置，低于此配置可能出现各种莫名其�
 **0. 进入 SDK 根目录：**
 
 ```text
-lipeng@host:~/workspace/linux-build/TaishanPi-3-Linux$ ls
+user@host:~/workspace/linux-build/TaishanPi-3-Linux$ ls
 Copyright_Statement.md  app       buildroot  device  envsetup.sh  hal     kernel-6.1  rkbin       rtos   tspi-sdk-init.sh  yocto
 Makefile                build.sh  debian     docs    external     kernel  prebuilts   rkflash.sh  tools  u-boot
 ```

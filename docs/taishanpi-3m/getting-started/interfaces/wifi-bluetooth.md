@@ -99,8 +99,8 @@ If `wlan0` is there, the Wi-Fi driver is loaded. Connect with `wpa_supplicant`:
    update_config=1
 
    network={
-           ssid="tspi-wifi-test_5G"
-           psk="www.lckfb.com"
+           ssid="your-wifi-name"
+           psk="your-wifi-password"
            key_mgmt=WPA-PSK
    }
    ```

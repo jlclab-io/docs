@@ -16,8 +16,8 @@ JLCLab TaishanPi 3M 的 LCKFB 镜像在 Windows 电脑上用瑞芯微的 RKDevTo
 
 ## 准备电脑 {#prepare-the-computer}
 
-1. 在网盘的 `开发工具` 目录下载 `DriverAssitant_v5.14.zip`，解压后运行 `DriverInstall.exe`，安装瑞芯微 USB 驱动。
-2. 在同一目录下载 `RKDevTool_v3.32_for_window.zip` 并解压。里面有工具本体 `RKDevTool.exe` 和一份中文使用文档（PDF）。
+1. 在 LCKFB 网盘（见[下载](../downloads.md)）的 `开发工具` 目录下载瑞芯微 USB 驱动（DriverAssitant），解压后运行 `DriverInstall.exe`，安装瑞芯微 USB 驱动。
+2. 在同一目录下载 RKDevTool 并解压。里面有工具本体 `RKDevTool.exe` 和一份中文使用文档（PDF）。
 
 RKDevTool 有三个页面：
 

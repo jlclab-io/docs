@@ -4,7 +4,7 @@ sidebar_label: Getting started
 description: Boot Armbian on the JLCLab TaishanPi 3M, from a microSD card through the UEFI firmware or from the eMMC.
 ---
 
-import {BranchKernel, MaskromStatus} from '@site/src/components/Generated';
+import {ArmbianBoardId, BranchKernel, MaskromStatus} from '@site/src/components/Generated';
 
 # Getting started with the TaishanPi 3M
 
@@ -46,14 +46,14 @@ downloaded again from their
   eMMC.
 - A screen (HDMI, or an official MIPI DSI screen) and a USB keyboard.
 - For the first way: a microSD card and a card reader.
-- Optional: a 3.3 V USB-serial adapter for the
+- Optional: a USB-serial adapter for the
   [serial console](../hardware/index.md#serial-console) (1500000 baud, 8N1).
 
 ## Get the image
 
 Download Armbian for the board from
 [armbian.com/lckfb-taishanpi-3m](https://www.armbian.com/lckfb-taishanpi-3m/).
-Armbian still uses the board ID `lckfb-taishanpi-3m`. There are two kernel
+Armbian still uses the board ID <ArmbianBoardId soc="rk3576" />. There are two kernel
 branches ([details](../armbian/index.md)):
 
 - **vendor**: Rockchip's kernel, <BranchKernel slug="lckfb-taishanpi-3m" branch="vendor" />. The MIPI camera works only here.

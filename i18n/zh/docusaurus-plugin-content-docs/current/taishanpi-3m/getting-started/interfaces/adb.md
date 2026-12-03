@@ -56,6 +56,6 @@ adb shell
 Scrcpy 是免费开源的 ADB 投屏工具，有两种获取方式：
 
 - 官方下载：从 [GitHub](https://github.com/Genymobile/scrcpy) 下载。
-- 网盘下载：从网盘（见[下载](../../downloads.md)）下载 `开发工具/ADB投屏工具/scrcpy-win64-v3.3.3.zip`。
+- 网盘下载：从网盘（见[下载](../../downloads.md)）下载 `开发工具/ADB投屏工具/` 目录里的 scrcpy（Windows 版）。
 
 解压后双击运行 `scrcpy.exe`，等待弹出的命令行窗口自动执行完毕，电脑上就会出现开发板的屏幕画面。

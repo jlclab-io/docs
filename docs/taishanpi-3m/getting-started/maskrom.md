@@ -6,7 +6,7 @@ description: How the JLCLab TaishanPi 3M boots, and how to enter MaskROM and loa
 
 # MaskROM and loader mode
 
-**Applies to:** any system
+**Applies to:** any system · **Source:** [LCKFB wiki: flashing a full image](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/finished-image.html) (loader mode)
 
 How the JLCLab TaishanPi 3M boots, and the two USB modes used to write its eMMC.
 

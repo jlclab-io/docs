@@ -15,10 +15,12 @@ November 2026.
 
 ## Tested on hardware {#what-works}
 
-Tested on one board with Debian trixie and GNOME, when Armbian added the
-board:
+Results of one test on one board, made when Armbian added the board in
+November 2026, with a Debian trixie GNOME image on the vendor kernel
+(Linux 6.1) and the edge kernel (Linux 7.3) of that time. Later kernels
+have not been tested here.
 
-| | vendor 6.1 | edge 7.3 |
+| | vendor | edge |
 |---|---|---|
 | Ethernet, Wi-Fi, Bluetooth, USB, eMMC, microSD, RTC | yes | yes |
 | HDMI | yes | yes |

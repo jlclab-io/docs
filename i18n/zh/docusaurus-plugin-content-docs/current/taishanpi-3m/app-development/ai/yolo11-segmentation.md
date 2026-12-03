@@ -114,7 +114,7 @@ pip install ultralytics onnx onnxscript -i https://mirrors.aliyun.com/pypi/simpl
 测试：
 
 ```text
-(Tspi3-YOLO11) lipeng@host:~/workspace$ yolo -v
+(Tspi3-YOLO11) user@host:~/workspace$ yolo -v
 8.3.248
 ```
 
@@ -167,7 +167,7 @@ cd ultralytics_yolo11
 ```diff
 # Train settings -------------------------------------------------------------------------------------------------------
 -model: yolo11n.pt # (str, optional) path to model file, i.e. yolo11n.pt, yolo11n.yaml
-+model: /home/lipeng/workspace/yolo11/yolo11n-seg.pt # (str, optional) path to model file, i.e. yolo11n.pt, yolo11n.yaml
++model: /home/user/workspace/yolo11/yolo11n-seg.pt # (str, optional) path to model file, i.e. yolo11n.pt, yolo11n.yaml
  data: # (str, optional) path to data file, i.e. coco8.yaml
  epochs: 100 # (int) number of epochs to train for
  time: # (float, optional) number of hours to train for, overrides epochs if supplied
@@ -216,7 +216,7 @@ cd rknn_model_zoo/examples/yolov8_seg/python
 ## dtype：[i8, fp] for [rk3562, rk3566, rk3568, rk3576, rk3588, rv1126b]
 ## dtype：[u8, fp] for [rv1109, rv1126, rk1808]
 
-python convert.py /home/lipeng/workspace/yolo11/yolo11n-seg.onnx rk3576 i8
+python convert.py /home/user/workspace/yolo11/yolo11n-seg.onnx rk3576 i8
 ```
 
 - `platform`：可选 `rk3562`、`rk3566`、`rk3568`、`rk3576`、`rk3588`、`rv1126b`、`rv1109`、`rv1126`、`rk1808`。
@@ -283,7 +283,7 @@ sudo chmod +x ./build-linux.sh
 最终生成的 `install/` 目录如下：
 
 ```text
-(base) lipeng@host:~/workspace/yolo11/rknn_model_zoo$ tree install
+(base) user@host:~/workspace/yolo11/rknn_model_zoo$ tree install
 install
 `-- rk3576_linux_aarch64
     `-- rknn_yolov8_seg_demo

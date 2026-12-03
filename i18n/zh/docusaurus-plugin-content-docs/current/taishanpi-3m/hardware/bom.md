@@ -6,7 +6,7 @@ description: LCKFB 公布的 JLCLab TaishanPi 3M 2026-02-09 批次物料清单�
 
 # TaishanPi 3M 物料清单 {#taishanpi-3m-bill-of-materials}
 
-来源：[LCKFB wiki：BOM 成本说明](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/cost-explanation/)、[2026-02-09 批次](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/cost-explanation/bom-20260209.html)
+**适用于：** 任意系统 · **来源：**[LCKFB wiki：BOM 成本说明](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/cost-explanation/)、[2026-02-09 批次](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/cost-explanation/bom-20260209.html)
 
 LCKFB 按生产批次公开 JLCLab TaishanPi 3M 的物料清单和生产成本，因为每批成本都有波动。
 本页列出 2026-02-09 批次的物料。成本数字（PCB、贴片、元器件、包装和合计）见 wiki 原页，本站不展示价格。

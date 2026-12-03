@@ -6,7 +6,7 @@ description: JLCLab TaishanPi 3M 的启动顺序，以及如何进入 MaskROM �
 
 # MaskROM 与 Loader 模式
 
-**适用于：** 任意系统
+**适用于：** 任意系统 · **来源：**[LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/finished-image.html)（Loader 模式）
 
 JLCLab TaishanPi 3M 的启动方式，以及烧写 eMMC 时用到的两种 USB 模式。
 

@@ -21,7 +21,7 @@ names such as `LCKFB-TSPI-...` and in the Armbian board IDs.
 | NPU | 1 TOPS | 6 TOPS | 6 TOPS |
 | RAM options | 1, 2, 4, 8 GB LPDDR4/4X | 2, 4, 8, 16 GB LPDDR5 | 8 GB LPDDR5 |
 | Board size | 70 x 45 mm | 85 x 57 mm | 120 x 85 mm |
-| Power input | USB-C 5 V 3 A | USB-C 5 V 3 A | DC jack 12 V, at least 3 A |
+| Power input | USB-C 5 V 3 A | USB-C 5 V (official adapter 5 V 3 A) | DC jack 12 V, at least 3 A |
 | Armbian board ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
 | Armbian kernels | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
 | UEFI firmware | no | [yes](./taishanpi-3m/other-systems/uefi.md) | no |
@@ -38,7 +38,7 @@ based distribution for Arm boards, and on the TaishanPi 3M also UEFI
 firmware. LCKFB's own Android, Buildroot and Debian images and their SDKs
 are documented on the [LCKFB wiki](https://wiki.lckfb.com/en/).
 
-Armbian still lists both boards under their old IDs, `lckfb-taishanpi` and
-`lckfb-taishanpi-3m`. The display names were changed to "TaishanPi 1M" and
+Armbian still lists both boards under their old IDs, <ArmbianBoardId soc="rk3566" /> and
+<ArmbianBoardId soc="rk3576" />. The display names were changed to "TaishanPi 1M" and
 "TaishanPi 3M" with vendor JLCLab, without changing the IDs, so existing
 images and upgrades keep working.

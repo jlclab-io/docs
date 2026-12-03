@@ -114,7 +114,7 @@ pip install ultralytics -i https://mirrors.aliyun.com/pypi/simple
 Check the installation:
 
 ```text
-(Tspi3-YOLOv8) lipeng@host:~/workspace$ yolo -v
+(Tspi3-YOLOv8) user@host:~/workspace$ yolo -v
 8.3.248
 ```
 
@@ -165,7 +165,7 @@ cd ultralytics_yolov8
 In `ultralytics_yolov8/ultralytics/cfg/default.yaml`, set `model` to the **absolute path** of the `.pt` file you downloaded (use your own path):
 
 ```diff
-(base) lipeng@host:~/workspace/yolov8/ultralytics_yolov8$ git diff
+(base) user@host:~/workspace/yolov8/ultralytics_yolov8$ git diff
 diff --git a/ultralytics/cfg/default.yaml b/ultralytics/cfg/default.yaml
 index 8a77a7a8..7074c27c 100644
 --- a/ultralytics/cfg/default.yaml
@@ -175,7 +175,7 @@ index 8a77a7a8..7074c27c 100644
 
  # Train settings -------------------------------------------------------------------------------------------------------
 -model: yolov8n.pt # (str, optional) path to model file, i.e. yolov8n.pt, yolov8n.yaml
-+model: /home/lipeng/workspace/yolov8/yolov8n-seg.pt # (str, optional) path to model file, i.e. yolov8n.pt, yolov8n.yaml
++model: /home/user/workspace/yolov8/yolov8n-seg.pt # (str, optional) path to model file, i.e. yolov8n.pt, yolov8n.yaml
  data: # (str, optional) path to data file, i.e. coco8.yaml
  epochs: 100 # (int) number of epochs to train for
  time: # (float, optional) number of hours to train for, overrides epochs if supplied
@@ -224,7 +224,7 @@ Run `rknn_model_zoo/examples/yolov8_seg/python/convert.py` to convert the model:
 ## dtype: [i8, fp] for [rk3562, rk3566, rk3568, rk3576, rk3588, rv1126b]
 ## dtype: [u8, fp] for [rv1109, rv1126, rk1808]
 
-python convert.py /home/lipeng/workspace/yolov8/yolov8n-seg.onnx rk3576 i8
+python convert.py /home/user/workspace/yolov8/yolov8n-seg.onnx rk3576 i8
 ```
 
 - `platform`: one of `rk3562`, `rk3566`, `rk3568`, `rk3576`, `rk3588`, `rv1126b`, `rv1109`, `rv1126`, `rk1808`.
@@ -291,7 +291,7 @@ The `-d` demo name must match the folder name under `rknn_model_zoo/examples`; i
 The result in `install/`:
 
 ```text
-(base) lipeng@host:~/workspace/yolov8/rknn_model_zoo$ tree install/
+(base) user@host:~/workspace/yolov8/rknn_model_zoo$ tree install/
 install/
 `-- rk3576_linux_aarch64
     `-- rknn_yolov8_seg_demo

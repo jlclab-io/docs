@@ -11,7 +11,7 @@ import {tspi3mFront, tspi3mRear} from '@site/src/data/callouts';
 
 **适用于：** 任意系统
 
-JLCLab TaishanPi 3M 的硬件细节。某一生产批次的物料清单见[物料清单](./bom.md)。
+JLCLab TaishanPi 3M 某一生产批次的物料清单见[物料清单](./bom.md)。
 
 ## 正面和背面 {#front-and-rear-views}
 
@@ -22,7 +22,7 @@ JLCLab TaishanPi 3M 的硬件细节。某一生产批次的物料清单见[物�
 | 1 | 40-pin 排针 | [引脚定义](#40-pin-header) |
 | 2 | 千兆以太网口（RJ45） | |
 | 3 | 2 个 USB 2.0 Type-A | |
-| 4 | USB 2.0 Type-A 和 USB 3.0 Type-A | 叠层下方为 USB 3.0 |
+| 4 | USB 2.0 Type-A 和 USB 3.0 Type-A | |
 | 5 | Wi-Fi 和蓝牙天线座 | |
 | 6 | Wi-Fi 和蓝牙模块（AP6256） | |
 | 7 | RESET 复位键 | |
@@ -96,7 +96,7 @@ LCKFB 在立创开源硬件平台（OSHWHub）上开源了原理图和 PCB：
 
 ## 串口调试 {#serial-console}
 
-调试串口参数为 1500000 波特率、8N1。请使用 3.3 V 电平的 USB 转串口模块。
+调试串口参数为 1500000 波特率、8N1，用 USB 转串口模块连接。
 
 排针（上图 15 号）有三个针脚，分别标 `G`、`R`、`T`。串口模块的 GND 接 `G`，TXD 接 `R`，RXD 接 `T`
 （见[调试串口](../getting-started/interfaces/debug-serial.md)）。

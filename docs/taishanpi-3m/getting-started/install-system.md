@@ -19,12 +19,11 @@ To write Armbian or the UEFI firmware instead, use
 
 ## Prepare the computer {#prepare-the-computer}
 
-1. From the development tools folder of the cloud drive
-  , download `DriverAssitant_v5.14.zip`, unpack it and run
-   `DriverInstall.exe` to install the Rockchip USB driver.
-2. From the same folder, download `RKDevTool_v3.32_for_window.zip` and
-   unpack it. It contains `RKDevTool.exe`, the tool itself, and a PDF
-   manual for it (in Chinese).
+1. Download the Rockchip USB driver (DriverAssitant) from the development
+   tools folder of LCKFB's cloud drive ([Downloads](../downloads.md)),
+   unpack it and run `DriverInstall.exe`.
+2. From the same folder, download RKDevTool and unpack it. It contains
+   `RKDevTool.exe`, the tool itself, and a PDF manual for it (in Chinese).
 
 RKDevTool has three tabs:
 
@@ -51,8 +50,8 @@ instead; images can usually be written from MaskROM mode as well
 A full image is one `.img` file, such as `update.img`, that holds the whole
 system. It is large, but writing it is one step. There are two sources:
 
-- The ready-to-use images in the system images folder of the cloud drive
- .
+- The ready-to-use images in the system images folder of LCKFB's cloud
+  drive ([Downloads](../downloads.md)).
 - The `update.img` produced by building the vendor SDK
   ([Low-level development](../low-level-dev/buildroot-sdk.md)).
 

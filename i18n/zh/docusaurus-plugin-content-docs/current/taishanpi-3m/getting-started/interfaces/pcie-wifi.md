@@ -77,8 +77,8 @@ sudo nmcli dev wifi connect "WIFI名字" password "WIFI密码" ifname wlan0
    update_config=1
 
    network={
-           ssid="tspi-wifi-test_5G"
-           psk="www.lckfb.com"
+           ssid="your-wifi-name"
+           psk="your-wifi-password"
            key_mgmt=WPA-PSK
    }
    ```

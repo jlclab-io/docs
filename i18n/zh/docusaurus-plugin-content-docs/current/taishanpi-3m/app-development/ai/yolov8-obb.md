@@ -110,7 +110,7 @@ pip install ultralytics onnxscript tqdm numpy opencv-python torch torchvision pi
 测试：
 
 ```text
-(Tspi3-YOLOv8) lipeng@host:~/workspace$ yolo -v
+(Tspi3-YOLOv8) user@host:~/workspace$ yolo -v
 8.3.250
 ```
 
@@ -161,7 +161,7 @@ cd ultralytics_yolov8
 把 `ultralytics_yolov8/ultralytics/cfg/default.yaml` 中的 `model` 改为刚下载的 `.pt` 文件的**绝对路径**（按自己的路径填写）：
 
 ```diff
-(Tspi3-YOLOv8) lipeng@host:~/workspace/yolov8/ultralytics_yolov8$ git diff
+(Tspi3-YOLOv8) user@host:~/workspace/yolov8/ultralytics_yolov8$ git diff
 diff --git a/ultralytics/cfg/default.yaml b/ultralytics/cfg/default.yaml
 index 8a77a7a8..0f658837 100644
 --- a/ultralytics/cfg/default.yaml
@@ -171,7 +171,7 @@ index 8a77a7a8..0f658837 100644
 
  # Train settings -------------------------------------------------------------------------------------------------------
 -model: yolov8n.pt # (str, optional) path to model file, i.e. yolov8n.pt, yolov8n.yaml
-+model: /home/lipeng/workspace/yolov8/yolov8n-obb.pt # (str, optional) path to model file, i.e. yolov8n.pt, yolov8n.yaml
++model: /home/user/workspace/yolov8/yolov8n-obb.pt # (str, optional) path to model file, i.e. yolov8n.pt, yolov8n.yaml
  data: # (str, optional) path to data file, i.e. coco8.yaml
  epochs: 100 # (int) number of epochs to train for
  time: # (float, optional) number of hours to train for, overrides epochs if supplied
@@ -218,7 +218,7 @@ cd rknn_model_zoo/examples/yolov8_obb/python
 # 语法：python convert.py <onnx_model> <TARGET_PLATFORM> <dtype> <output_rknn_path>
 ## platform：[rk3562, rk3566, rk3568, rk3576, rk3588, rv1126b, rv1109, rv1126, rk1808]
 
-python convert.py /home/lipeng/workspace/yolov8/yolov8n-obb.onnx rk3576
+python convert.py /home/user/workspace/yolov8/yolov8n-obb.onnx rk3576
 ```
 
 - `platform`：可选 `rk3562`、`rk3566`、`rk3568`、`rk3576`、`rk3588`、`rv1126b`、`rv1109`、`rv1126`、`rk1808`。
@@ -284,7 +284,7 @@ sudo chmod +x ./build-linux.sh
 最终生成的 `install/` 目录如下：
 
 ```text
-(base) lipeng@host:~/workspace/yolov8/rknn_model_zoo$ tree install/
+(base) user@host:~/workspace/yolov8/rknn_model_zoo$ tree install/
 install/
 `-- rk3576_linux_aarch64
     `-- rknn_yolov8_obb_demo

@@ -58,15 +58,15 @@ bluetoothctl
 bluetooth> scan on
 # 与手柄配对（将 MAC 替换为实际地址）
 # 名字为:Wireless Controller
-# 例如：pair A0:5A:5F:5C:67:74
+# 例如：pair XX:XX:XX:XX:XX:XX
 bluetooth> pair XX:XX:XX:XX:XX:XX
 
 # 信任设备
-# 例如：trust A0:5A:5F:5C:67:74
+# 例如：trust XX:XX:XX:XX:XX:XX
 bluetooth> trust XX:XX:XX:XX:XX:XX
 
 # 连接设备
-# 例如：connect A0:5A:5F:5C:67:74
+# 例如：connect XX:XX:XX:XX:XX:XX
 bluetooth> connect XX:XX:XX:XX:XX:XX
 
 # 手柄后面灯常亮即是连接成功
@@ -77,7 +77,7 @@ bluetooth> exit
 
 ```text
 ...
-[NEW] Device A0:5A:5F:5C:67:74 Wireless Controller
+[NEW] Device XX:XX:XX:XX:XX:XX Wireless Controller
 ```
 
 配对一次之后，只要不删除配对信息，每次双方开机都会自动连接。

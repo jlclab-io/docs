@@ -20,7 +20,7 @@ JLCLab 推出了三款 TaishanPi 开发板。LCKFB（立创开发板）是此前
 | NPU | 1 TOPS | 6 TOPS | 6 TOPS |
 | 内存 | 1、2、4、8 GB LPDDR4/4X | 2、4、8、16 GB LPDDR5 | 8 GB LPDDR5 |
 | 板子尺寸 | 70 x 45 mm | 85 x 57 mm | 120 x 85 mm |
-| 供电 | USB-C 5 V 3 A | USB-C 5 V 3 A | DC 12 V，至少 3 A |
+| 供电 | USB-C 5 V 3 A | USB-C 5 V（官方适配器 5 V 3 A） | DC 12 V，至少 3 A |
 | Armbian 板卡 ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
 | Armbian 内核 | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
 | UEFI 固件 | 无 | [有](./taishanpi-3m/other-systems/uefi.md) | 无 |
@@ -35,5 +35,5 @@ JLCLab 推出了三款 TaishanPi 开发板。LCKFB（立创开发板）是此前
 的发行版），TaishanPi 3M 另外介绍 UEFI 固件。LCKFB 官方的 Android、Buildroot、Debian
 镜像和 SDK 请看[立创开发板 wiki](https://wiki.lckfb.com/)。
 
-Armbian 里两块板子仍沿用原来的 ID：`lckfb-taishanpi` 和 `lckfb-taishanpi-3m`。显示名称已改为
+Armbian 里两块板子仍沿用原来的 ID：<ArmbianBoardId soc="rk3566" /> 和 <ArmbianBoardId soc="rk3576" />。显示名称已改为
 "TaishanPi 1M" 和 "TaishanPi 3M"，厂商改为 JLCLab，ID 没变，所以已有的镜像和升级不受影响。

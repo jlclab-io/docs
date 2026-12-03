@@ -6,16 +6,16 @@ description: The four vendor systems LCKFB publishes for the TaishanPi 3M (Andro
 
 # LCKFB vendor images
 
-Source: [LCKFB wiki: System usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/), [LCKFB wiki: Android 14 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/), [LCKFB wiki: Ubuntu 24 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/), [LCKFB wiki: Debian 12 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/), [LCKFB wiki: Buildroot usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/)
+**Applies to:** LCKFB Android 14, Ubuntu 24, Debian 12 and Buildroot images · **Source:** [LCKFB wiki: System usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/), [LCKFB wiki: Android 14 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/), [LCKFB wiki: Ubuntu 24 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/), [LCKFB wiki: Debian 12 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/), [LCKFB wiki: Buildroot usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/)
 
-LCKFB publishes four systems for the JLCLab TaishanPi 3M. The board ships with **Android 14** installed; connect power and the debug serial cable to use it. The other systems are installed by flashing their image (see [Installing a system](../getting-started/install-system.md#full-image)). Before powering up, read [Power supply](../getting-started/power-supply.md).
+LCKFB publishes four systems for the JLCLab TaishanPi 3M. The board ships with **Android 14** installed. The other systems are installed by flashing their image (see [Installing a system](../getting-started/install-system.md#full-image)). Before powering up, read [Power supply](../getting-started/power-supply.md).
 
 ## The four systems {#the-four-systems}
 
 | System | What it is | LCKFB suggests it for |
 |---|---|---|
 | Android 14 | Factory system, Android app ecosystem | graphical interfaces, multimedia, human-machine interfaces, touch |
-| Ubuntu 24 (24.04) | Current Ubuntu LTS with a desktop | development and daily desktop use, beginners |
+| Ubuntu 24 (24.04) | Ubuntu LTS release with a desktop | development and daily desktop use, beginners |
 | Debian 12 | Stable Linux distribution with a large software ecosystem | beginners, servers and long-running use |
 | Buildroot | Minimal embedded Linux, fast boot | resource-limited, cost-sensitive embedded products |
 

@@ -14,9 +14,10 @@ import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/compo
 
 ## 硬件实测 {#what-works}
 
-Armbian 加入这块板时，在一块板上用 Debian trixie 和 GNOME 测试的结果：
+以下是 2026 年 11 月 Armbian 加入这块板时，在一块板上做的一次测试的结果：Debian trixie GNOME 镜像，
+当时的 vendor 内核（Linux 6.1）和 edge 内核（Linux 7.3）。之后的内核没有在这里测试过。
 
-| | vendor 6.1 | edge 7.3 |
+| | vendor | edge |
 |---|---|---|
 | 以太网、Wi-Fi、蓝牙、USB、eMMC、microSD、RTC | 可用 | 可用 |
 | HDMI | 可用 | 可用 |
