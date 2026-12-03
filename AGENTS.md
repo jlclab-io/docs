@@ -82,7 +82,8 @@ organization on GitHub.
    Chinese, board and product names in English, `TODO(source needed)` kept
    as is.
 7. **Images:** real photos, interface diagrams or pinouts without Chinese
-   captions. No posters, no staged product shots, no screenshots of any
+   captions. The board's own silkscreen (Chinese included) and a
+   watermark on a board photo are fine. No posters, no staged product shots, no screenshots of any
    kind (UI or terminal); give terminal output as a text code block when
    the wiki shows it legibly. Never publish an image that shows a key,
    token, password or personal data. Convert to WebP. Record the source
