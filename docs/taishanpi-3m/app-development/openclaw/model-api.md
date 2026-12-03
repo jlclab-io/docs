@@ -53,8 +53,6 @@ With the **up and down arrow keys**, select `Local` and press Enter:
 └
 ```
 
-![openclaw configure asking where the gateway runs](/img/taishanpi-3m/app-development/openclaw-configure-gateway.webp)
-
 Select `Model` and press Enter:
 
 ```text

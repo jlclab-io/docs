@@ -576,7 +576,6 @@ Images
 | static/img/taishanpi-3m/app-development/openclaw-onboarding-complete.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_223227.png |
 | static/img/taishanpi-3m/app-development/openclaw-gateway-lan-config.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_223524.png |
 | static/img/taishanpi-3m/app-development/openclaw-dashboard-url.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_223736.png |
-| static/img/taishanpi-3m/app-development/openclaw-configure-gateway.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/openclaw/openclaw-model-api/openclaw-model-api_20260224_141848.png |
 | static/img/taishanpi-3m/app-development/openclaw-feishu-pairing-approve.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/openclaw/openclaw-feishu-channel/openclaw-feishu-channel_20260224_152317.png |
 
 ## docs/taishanpi-3m/app-development/ai/index.md

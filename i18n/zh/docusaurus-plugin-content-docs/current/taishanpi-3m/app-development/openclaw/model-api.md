@@ -53,8 +53,6 @@ openclaw configure
 └
 ```
 
-![openclaw configure 询问网关运行位置](/img/taishanpi-3m/app-development/openclaw-configure-gateway.webp)
-
 选择 `Model`，回车：
 
 ```text
