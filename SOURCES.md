@@ -1931,15 +1931,13 @@ marker is placed where that connector is on the clean photo.
 | 3M | front, 18 markers | Armbian board image `board-images/lckfb-taishanpi-3m.png`, https://github.com/armbian/armbian.github.io/blob/main/board-images/lckfb-taishanpi-3m.png (added in https://github.com/armbian/armbian.github.io/commit/0690ac18fd63b02cd823c1b2c87c0ac3c24cf414, armbian/armbian.github.io#556) | W3-POSTER, "资源标注" top view |
 | 3M | rear, 4 markers | LCSC C54110287 photo https://assets.lcsc.com/images/lcsc/900x900/20260828_LCSC-boards-LCKFB-TSPI3M-RK3576-4G-64G_C54110287_back.jpg (cropped) | W3-POSTER, "资源标注" bottom view; microSD upper / SIM lower: W3-TF |
 | 1M | front, 14 markers | Armbian board image `board-images/lckfb-taishanpi.png`, https://github.com/armbian/armbian.github.io/blob/main/board-images/lckfb-taishanpi.png (last changed in https://github.com/armbian/armbian.github.io/commit/ecb36126cc2d8b593d89d70e4c50da69cbe9ab85) | W1-POSTER, English "resource annotation diagram", left (top) view |
-| 1M | rear, 6 markers | LCSC C54110288 photo https://assets.lcsc.com/images/lcsc/900x900/20260227_LCSC-boards-LCKFB-TSPI-RK3566-2G-16G-International-Edition_C54110288_back.jpg (cropped) | W1-POSTER, right (bottom) view; "EXP" silkscreen |
+| 1M | rear, 6 markers | LCKFB wiki Buildroot manual, rear render https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_094418.png (cropped to the board; the battery-wire annotation on the RTC and GND pads removed by mirroring the clean half of each pad) | labels printed on the render: MICRO SD, DSI, TP, CSI, EXP and the pad names |
 | 1M | front marker 17 (RGB LED) | same photo | LCKFB wiki Buildroot manual, LED photo with arrow https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_062023.png |
-| 1M | rear markers 18 to 20 (DSI, TP, CSI) and the pad list of marker 15 | same photo | LCKFB wiki Buildroot manual, labelled rear render https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_094418.png (order DSI, TP, CSI, EXP along the edge; pad labels GND, +12V, RTC, MICP, SPKP, SPKN, +5V, RX, TX); "DSI" and "EXP" silkscreen in the photo |
 | 4M | front, 21 markers | https://wiki.lckfb.com/storage/images/zh-hans/tspi-series/index/index_20261129_173522.png (cropped) | W4-POSTER, "资源标注图" top view |
 | 4M | rear, 8 markers | https://wiki.lckfb.com/storage/images/zh-hans/tspi-4-rk3588/quick/buildroot/tf/tf_20261113_192824.png (cropped to the board, leaving out the inserted-card graphic) | W4-POSTER, "资源标注图" bottom view |
 
 Left out for lack of a clear identification on the photo: the 3M PWRON
-pads, LEDs on the 1M (RGB, 3V3), the 1M rear FPC connectors (MIPI DSI, TP,
-MIPI CSI), the 1M MaskROM contacts (described in text instead), chips that
+pads, the 1M 3V3 LED, the 1M MaskROM contacts (described in text instead), chips that
 are not interfaces, and the 4M heatsink mounting holes. The 4M rear M.2
 slot is labelled without a key type.
 
@@ -1968,7 +1966,7 @@ the TaishanPi boards, with the board each model name names:
 |---|---|---|---|
 | C54110287 | LCKFB-TSPI3M-RK3576-4G-64G | 3M | 3M index, where to buy; rear photo |
 | C55160086 | LCKFB-TSPI3M-COOLING-FAN-KIT | 3M | 3M accessories, where to buy |
-| C54110288 | LCKFB-TSPI-RK3566-2G-16G-INT | 1M | 1M index, where to buy; rear photo |
+| C54110288 | LCKFB-TSPI-RK3566-2G-16G-INT | 1M | 1M index, where to buy |
 | C19273641 | LCKFB-TSPI-RK3566-2G-16G | 1M | 1M where to buy |
 | C51484386 | LCKFB-TSPI-RK3566-0G-0G-WIFI(NC) | 1M | 1M where to buy |
 | C41409463 | LCKFB-TSPI-10.1inch-MIPI-TP | 1M (TSPI); 3M per Armbian | accessories of both |

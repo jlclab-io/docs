@@ -48,7 +48,7 @@ import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 
 </BoardView>
 
-背面照片是以 LCKFB-TSPI-RK3566-2G-16G-INT 型号销售的板子。MaskROM 触点在 micro HDMI 接口附近。
+背面图是 LCKFB 提供的板子渲染图。MaskROM 触点在 micro HDMI 接口附近。
 
 ## 尺寸 {#dimensions}
 

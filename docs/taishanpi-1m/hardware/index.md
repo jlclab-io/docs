@@ -48,7 +48,7 @@ import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 
 </BoardView>
 
-The rear photo is of the board sold as LCKFB-TSPI-RK3566-2G-16G-INT.
+The rear view is LCKFB's render of the board.
 The MaskROM contact points are near the micro HDMI port.
 
 ## Dimensions
