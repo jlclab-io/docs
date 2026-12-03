@@ -4,9 +4,13 @@ sidebar_label: MIPI DSI screen
 description: Connect and enable the two supported MIPI DSI touch screens on the TaishanPi 3M under the LCKFB vendor images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # MIPI DSI screens
 
 **Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display.html), [LCKFB wiki: Ubuntu 24 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-display.html), [LCKFB wiki: Debian 12 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-display.html), [LCKFB wiki: Buildroot MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-display.html)
+
+<InterfaceLocator board="3m" side="rear" n={[20, 22]} label="MIPI DSI and touch panel" />
 
 The LCKFB vendor images for the JLCLab TaishanPi 3M support two MIPI touch screens sold by LCSC:
 
@@ -17,9 +21,9 @@ How the screen is selected differs by system: Android 14 has one image per scree
 
 ## Connect the screen and touch panel {#connect-the-screen-and-touch-panel}
 
-Both connectors are on the bottom side of the board: connect the screen ribbon cable to the MIPI connector (`MIPI-DSI`) and the touch panel ribbon cable to the touch connector (`TP`).
+<img className="board-photo" style={{maxWidth: '320px', margin: '0 0 1rem'}} src={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default} alt="10.1 inch MIPI DSI touch screen C41409463" />
 
-![TaishanPi 3M bottom view with the MIPI DSI and TP connectors marked](/img/taishanpi-3m/interfaces/dsi-tp-location.webp)
+Both connectors are on the bottom side of the board: connect the screen ribbon cable to the MIPI connector (`MIPI-DSI`) and the touch panel ribbon cable to the touch connector (`TP`).
 
 ## Android 14 {#android-14}
 

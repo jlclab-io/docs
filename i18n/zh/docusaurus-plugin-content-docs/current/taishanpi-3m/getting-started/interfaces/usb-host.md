@@ -4,13 +4,15 @@ sidebar_label: USB HOST
 description: 在 LCKFB 厂商镜像下通过 TaishanPi 3M 的 USB-A 接口连接鼠标、键盘和 U 盘。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # USB HOST 接口
 
 **适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host.html)、[LCKFB wiki：Ubuntu24 USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/usb-host.html)、[LCKFB wiki：Debian12 USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/usb-host.html)、[LCKFB wiki：Buildroot USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/usb-host.html)
 
-JLCLab TaishanPi 3M 有四个 USB-A HOST 接口：三个 USB 2.0，一个 USB 3.0（蓝色的是 3.0），用于连接鼠标、键盘、U 盘等外设。
+<InterfaceLocator board="3m" side="front" n={[3, 4]} label="USB-A" />
 
-![TaishanPi 3M 正面，标出四个 USB-A 接口](/img/taishanpi-3m/interfaces/ifb-usb-ports.webp)
+JLCLab TaishanPi 3M 有四个 USB-A HOST 接口：三个 USB 2.0，一个 USB 3.0（蓝色的是 3.0），用于连接鼠标、键盘、U 盘等外设。
 
 ## 选择镜像 {#choose-an-image}
 

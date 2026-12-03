@@ -4,13 +4,15 @@ sidebar_label: HDMI
 description: Connect an HDMI monitor to the TaishanPi 3M under the LCKFB vendor images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # HDMI display
 
 **Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/hdmi-display.html), [LCKFB wiki: Ubuntu 24 HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/hdmi-display.html), [LCKFB wiki: Debian 12 HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/hdmi-display.html), [LCKFB wiki: Buildroot HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/hdmi-display.html)
 
-The HDMI port of the JLCLab TaishanPi 3M is on the side of the board.
+<InterfaceLocator board="3m" side="front" n={14} label="HDMI" />
 
-![TaishanPi 3M top view with the HDMI port marked](/img/taishanpi-3m/interfaces/hdmi-location.webp)
+The HDMI port of the JLCLab TaishanPi 3M is on the side of the board.
 
 ## Choose an image {#choose-an-image}
 

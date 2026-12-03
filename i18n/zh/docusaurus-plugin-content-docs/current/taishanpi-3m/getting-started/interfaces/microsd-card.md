@@ -4,9 +4,13 @@ sidebar_label: TF 卡
 description: 在 LCKFB 厂商镜像下把 microSD（TF）卡用作 TaishanPi 3M 的扩展存储。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # TF 卡作为存储
 
 **适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/tf-card.html)、[LCKFB wiki：Ubuntu24 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/tf-card.html)、[LCKFB wiki：Debian12 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/tf-card.html)、[LCKFB wiki：Buildroot TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/tf-card.html)
+
+<InterfaceLocator board="3m" side="rear" n={21} label="microSD 与 SIM 卡座" />
 
 本页介绍系统从 JLCLab TaishanPi 3M 的 eMMC 运行时，把 microSD（TF）卡用作扩展存储。从 TF 卡启动系统见“安装系统”中的 [microSD 卡](../install-system.md#microsd-card)。
 
@@ -24,6 +28,8 @@ description: 在 LCKFB 厂商镜像下把 microSD（TF）卡用作 TaishanPi 3M 
 按照[成品镜像烧录](../install-system.md#full-image)烧录镜像。
 
 ## 插入 TF 卡 {#insert-the-card}
+
+![microSD 卡插入背面卡座的上层](/img/taishanpi-3m/interfaces/microsd-insert.webp)
 
 卡座位于板子背面，TF 卡和 SIM 卡共用：TF 卡在上层，SIM 卡在下层。
 

@@ -4,13 +4,15 @@ sidebar_label: HDMI
 description: 在 LCKFB 厂商镜像下为 TaishanPi 3M 连接 HDMI 显示器。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # HDMI 显示
 
 **适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 系统 HDMI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/hdmi-display.html)、[LCKFB wiki：Ubuntu24 系统 HDMI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/hdmi-display.html)、[LCKFB wiki：Debian12 系统 HDMI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/hdmi-display.html)、[LCKFB wiki：Buildroot 系统 HDMI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/hdmi-display.html)
 
-JLCLab TaishanPi 3M 的 HDMI 接口位于开发板侧边。
+<InterfaceLocator board="3m" side="front" n={14} label="HDMI" />
 
-![TaishanPi 3M 正面，标出 HDMI 接口](/img/taishanpi-3m/interfaces/hdmi-location.webp)
+JLCLab TaishanPi 3M 的 HDMI 接口位于开发板侧边。
 
 ## 选择镜像 {#choose-an-image}
 

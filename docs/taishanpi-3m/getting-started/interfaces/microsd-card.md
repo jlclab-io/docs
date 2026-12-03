@@ -4,9 +4,13 @@ sidebar_label: microSD card
 description: Use a microSD (TF) card as extra storage on the TaishanPi 3M under the LCKFB vendor images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # microSD card as storage
 
 **Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/tf-card.html), [LCKFB wiki: Ubuntu 24 TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/tf-card.html), [LCKFB wiki: Debian 12 TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/tf-card.html), [LCKFB wiki: Buildroot TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/tf-card.html)
+
+<InterfaceLocator board="3m" side="rear" n={21} label="microSD and SIM holder" />
 
 This page covers a microSD card (the wiki calls it a TF card) as extra storage while the system runs from the eMMC of the JLCLab TaishanPi 3M. For starting a system from a card, see [microSD card](../install-system.md#microsd-card) in Installing a system.
 
@@ -24,6 +28,8 @@ Almost every vendor image supports the microSD card, so any image works. Downloa
 Flash the image as described in [Full image](../install-system.md#full-image).
 
 ## Insert the card {#insert-the-card}
+
+![microSD card going into the upper slot of the card holder on the bottom side](/img/taishanpi-3m/interfaces/microsd-insert.webp)
 
 The card holder is on the underside of the board and holds both cards: the microSD card goes in the upper position, the SIM card in the lower one.
 

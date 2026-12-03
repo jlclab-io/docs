@@ -4,9 +4,13 @@ sidebar_label: 调试串口
 description: 将 USB 转 TTL 模块接到 TaishanPi 3M 的调试串口，并用 MobaXterm 打开串口终端。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # 调试串口
 
 **适用于：** 任意系统 · **来源：**[LCKFB wiki：Android14 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/serial-debug.html)、[LCKFB wiki：Ubuntu24 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/serial-debug.html)、[LCKFB wiki：Debian12 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/serial-debug.html)、[LCKFB wiki：Buildroot 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/serial-debug.html)
+
+<InterfaceLocator board="3m" side="front" n={15} label="调试串口" />
 
 JLCLab TaishanPi 3M 的调试串口位于开发板侧边，是三个排针（[硬件资料](../../hardware/index.md#front-and-rear-views)中的编号 15），丝印为 `G`、`R`、`T`。波特率为 1500000，另见[串口调试](../../hardware/index.md#serial-console)。
 

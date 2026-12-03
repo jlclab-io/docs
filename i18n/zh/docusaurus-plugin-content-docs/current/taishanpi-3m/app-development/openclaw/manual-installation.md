@@ -98,7 +98,7 @@ Requested version: latest
 Finally unpacked. Now point me at your problems.
 ```
 
-安装完成后会进入新手引导界面：
+安装完成后会进入新手引导界面。
 
 ## 基础配置 {#basic-configuration}
 

@@ -4,9 +4,13 @@ sidebar_label: MIPI DSI 屏幕
 description: 在 LCKFB 厂商镜像下为 TaishanPi 3M 连接并启用两款支持的 MIPI DSI 触摸屏。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # MIPI DSI 屏幕
 
 **适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display.html)、[LCKFB wiki：Ubuntu24 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-display.html)、[LCKFB wiki：Debian12 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-display.html)、[LCKFB wiki：Buildroot 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-display.html)
+
+<InterfaceLocator board="3m" side="rear" n={[20, 22]} label="MIPI DSI 和触摸屏接口" />
 
 JLCLab TaishanPi 3M 的 LCKFB 厂商镜像支持立创商城的两款 MIPI 触摸屏：
 
@@ -17,9 +21,9 @@ JLCLab TaishanPi 3M 的 LCKFB 厂商镜像支持立创商城的两款 MIPI 触�
 
 ## 连接屏幕和触摸排线 {#connect-the-screen-and-touch-panel}
 
-两个接口都在开发板背面：将屏幕排线接到 MIPI 接口（`MIPI-DSI`），将触摸屏排线接到触摸接口（`TP`）。
+<img className="board-photo" style={{maxWidth: '320px', margin: '0 0 1rem'}} src={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default} alt="10.1 英寸 MIPI DSI 触摸屏 C41409463" />
 
-![TaishanPi 3M 背面，标出 MIPI DSI 和 TP 接口](/img/taishanpi-3m/interfaces/dsi-tp-location.webp)
+两个接口都在开发板背面：将屏幕排线接到 MIPI 接口（`MIPI-DSI`），将触摸屏排线接到触摸接口（`TP`）。
 
 ## Android 14 {#android-14}
 

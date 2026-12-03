@@ -4,9 +4,13 @@ sidebar_label: Debug serial
 description: Wire a USB-to-TTL adapter to the debug UART of the TaishanPi 3M and open the serial console with MobaXterm.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Debug serial console
 
 **Applies to:** any system · **Source:** [LCKFB wiki: Android 14 serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/serial-debug.html), [LCKFB wiki: Ubuntu 24 serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/serial-debug.html), [LCKFB wiki: Debian 12 serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/serial-debug.html), [LCKFB wiki: Buildroot serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/serial-debug.html)
+
+<InterfaceLocator board="3m" side="front" n={15} label="Debug UART" />
 
 The JLCLab TaishanPi 3M has a three-pin debug UART header on the side of the board (number 15 on [Hardware](../../hardware/index.md#front-and-rear-views)). The pins are marked `G`, `R` and `T`. The console runs at 1500000 baud; see also [Serial console](../../hardware/index.md#serial-console).
 

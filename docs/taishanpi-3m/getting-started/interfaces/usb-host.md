@@ -4,13 +4,15 @@ sidebar_label: USB host
 description: Use the USB-A host ports of the TaishanPi 3M for mice, keyboards and USB drives under the LCKFB vendor images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # USB host ports
 
 **Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host.html), [LCKFB wiki: Ubuntu 24 USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/usb-host.html), [LCKFB wiki: Debian 12 USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/usb-host.html), [LCKFB wiki: Buildroot USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/usb-host.html)
 
-The JLCLab TaishanPi 3M has four USB-A host ports: three USB 2.0 and one USB 3.0 (the blue one). They take mice, keyboards, USB drives and other peripherals.
+<InterfaceLocator board="3m" side="front" n={[3, 4]} label="USB-A" />
 
-![TaishanPi 3M top view with the four USB-A ports marked](/img/taishanpi-3m/interfaces/ifb-usb-ports.webp)
+The JLCLab TaishanPi 3M has four USB-A host ports: three USB 2.0 and one USB 3.0 (the blue one). They take mice, keyboards, USB drives and other peripherals.
 
 ## Choose an image {#choose-an-image}
 

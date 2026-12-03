@@ -4,9 +4,13 @@ sidebar_label: Audio
 description: Record and play back with the headphone jack and the onboard microphone of the TaishanPi 3M under the LCKFB vendor images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Audio
 
 **Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/audio.html), [LCKFB wiki: Ubuntu 24 audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/audio.html), [LCKFB wiki: Debian 12 audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/audio.html), [LCKFB wiki: Buildroot audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/audio.html)
+
+<InterfaceLocator board="3m" side="front" n={[8, 10]} label="Microphone and 3.5 mm jack" />
 
 The JLCLab TaishanPi 3M has two audio interfaces:
 

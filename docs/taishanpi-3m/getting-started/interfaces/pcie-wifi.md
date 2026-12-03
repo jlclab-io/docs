@@ -4,9 +4,13 @@ sidebar_label: PCIe Wi-Fi
 description: Use an RTL8852BE PCIe Wi-Fi card in the mini PCIe slot of the TaishanPi 3M under the LCKFB vendor images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # PCIe Wi-Fi card
 
 **Applies to:** LCKFB Debian 12, Ubuntu 24 and Buildroot images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Ubuntu 24 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html), [LCKFB wiki: Debian 12 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html), [LCKFB wiki: Buildroot PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html)
+
+<InterfaceLocator board="3m" side="rear" n={19} label="Mini PCIe slot" />
 
 A PCIe Wi-Fi card can go in the mini PCIe slot on the underside of the JLCLab TaishanPi 3M, in place of a 4G module or mSATA disk. The wiki uses a Realtek RTL8852BE card; see [Wi-Fi cards](../../accessories.md#wi-fi-cards) in Accessories.
 
@@ -25,6 +29,8 @@ Use an image with the card model in its name. Download it from the cloud drive (
 | Buildroot | `系统镜像/Buildroot/` | `TaishanPi-3M-RK3576_Buildroot_RTL8852BE.img` |
 
 ## Fit the card {#fit-the-card}
+
+<img className="board-photo" style={{maxWidth: '320px', margin: '0 0 1rem'}} src={require('@site/static/img/accessories/rtl8852be-mini-pcie-c56508644.webp').default} alt="RTL8852BE Wi-Fi card in mini PCIe format" />
 
 Insert the card, on its extension board, into the mini PCIe slot, fix it with the screw and connect the antennas. Then flash the image as described in [Full image](../install-system.md#full-image).
 

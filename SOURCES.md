@@ -345,10 +345,6 @@ All under static/img/taishanpi-3m/interfaces/. The first five were cropped to re
 
 | Image | Source URL |
 |---|---|
-| hdmi-location.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/hdmi-display/hdmi-display_20260104_154520.png |
-| dp-location.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display/dp-display_20260104_154625.png |
-| dsi-tp-location.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display/mipi-display_20251127_140442.png |
-| csi-camera-locations.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-camera/mipi-camera_20260104_161445.png |
 | debug-uart-wiring.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/serial-debug/serial-debug_20260104_160650.png (cropped to the board side; the adapter photo carried Chinese print) |
 
 ## docs/taishanpi-3m/getting-started/interfaces/ethernet.md
@@ -405,8 +401,6 @@ All under static/img/taishanpi-3m/interfaces/. The first five were cropped to re
 
 | Image | Source URL |
 |---|---|
-| static/img/taishanpi-3m/interfaces/ifb-ethernet-port.webp (cropped to remove the Chinese label) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet/ethernet-internet_20260104_161011.png |
-| static/img/taishanpi-3m/interfaces/ifb-usb-ports.webp (cropped to remove the Chinese label) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host/usb-host_20260104_161128.png |
 
 W = https://wiki.lckfb.com/zh-hans/tspi-3-rk3576
 
@@ -657,6 +651,20 @@ Images
 - Camera connector names: the wiki photo labels appear to differ from the names on hardware/index.md; the camera page does not name the connectors.
 - Android SDK folder name for method 1, the Android kernel defconfig list, the DP wording on display-switch (Buildroot/Debian/Ubuntu SDK pages): see the per-page notes above.
 - Qt demo refresh rate and field list; OpenCode version output; the face detection "basic" row; the Feishu webhook step list; the YOLO `imgenc`/`llm` folder text; the YOLOv8 pose platform list; the Qmini torque formula and gamepad image mapping.
+## docs/taishanpi-3m/getting-started/interfaces/: locators and photos
+
+Each interface page opens with `InterfaceLocator`, which shows the Hardware page photo (sources under "Hardware pages: front and rear views") with that page's markers; marker numbers are the Hardware page table rows. The wiki's per-page location photos are replaced by it.
+
+| Image | Source |
+|---|---|
+| static/img/taishanpi-3m/interfaces/ec20-fit.webp (cropped, Chinese labels covered and re-annotated in English: Screw, Insert, Antenna) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ec20-4g-internet/ec20-4g-internet_20251201_170753.png |
+| static/img/taishanpi-3m/interfaces/sim-insert.webp (cropped, Chinese labels and note covered and re-annotated in English) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ec20-4g-internet/ec20-4g-internet_20251128_114338.png |
+| static/img/taishanpi-3m/interfaces/microsd-insert.webp (cropped, Chinese label re-annotated in English; the card photo, which carried a watermark, is replaced by a drawn card) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/tf-card/tf-card_20251128_102826.png |
+| static/img/taishanpi-3m/interfaces/msata-fit.webp (cropped to the board; the SSD photo, marked by the wiki as taken from the internet, is cut off; Chinese labels re-annotated in English) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata/msata_20251127_200630.png |
+| static/img/accessories/rtl8852be-mini-pcie-c56508644.webp and screen-10-1in-c41409463.webp, reused on the PCIe Wi-Fi and MIPI DSI pages | as under "Accessory photos" |
+
+Not used: the wiki's PCIe Wi-Fi fitting photo (card photo marked as taken from the internet, Chinese labels), the antenna photo (watermark), shop screenshots of the DP cable and the camera.
+
 ## docs/taishanpi-1m/index.md
 
 | Fact | Source |

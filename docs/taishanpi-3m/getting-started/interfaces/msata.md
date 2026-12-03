@@ -4,9 +4,13 @@ sidebar_label: mSATA SSD
 description: Use an mSATA SSD in the mini PCIe slot of the TaishanPi 3M under the LCKFB vendor images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # mSATA SSD
 
 **Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html), [LCKFB wiki: Ubuntu 24 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html), [LCKFB wiki: Debian 12 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html), [LCKFB wiki: Buildroot mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
+
+<InterfaceLocator board="3m" side="rear" n={19} label="Mini PCIe slot" />
 
 mSATA is a small form of the SATA interface, used in laptops and embedded devices. The mini PCIe slot of the JLCLab TaishanPi 3M is physically compatible with mSATA, so an mSATA SSD fits in it and adds storage.
 
@@ -24,6 +28,8 @@ Use an image with `msata` in its name. Download it from the cloud drive (see [Do
 Flash the image as described in [Full image](../install-system.md#full-image).
 
 ## Fit the SSD {#fit-the-ssd}
+
+![The mini PCIe slot that takes the mSATA SSD, and the fixing screw](/img/taishanpi-3m/interfaces/msata-fit.webp)
 
 Insert the mSATA SSD into the mini PCIe slot on the underside of the board and fix it with the screw.
 

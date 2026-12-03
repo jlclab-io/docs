@@ -4,9 +4,13 @@ sidebar_label: Ethernet
 description: Connect the TaishanPi 3M to a wired network under the LCKFB vendor images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Ethernet
 
 **Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html), [LCKFB wiki: Ubuntu 24 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html), [LCKFB wiki: Debian 12 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html), [LCKFB wiki: Buildroot Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html)
+
+<InterfaceLocator board="3m" side="front" n={2} label="Ethernet" />
 
 The JLCLab TaishanPi 3M has one RJ45 Ethernet port. The vendor images get an IP address automatically.
 
@@ -24,8 +28,6 @@ Almost every vendor image supports Ethernet, so any image works. Download it fro
 Flash the image as described in [Full image](../install-system.md#full-image).
 
 ## Connect the cable {#connect-the-cable}
-
-![TaishanPi 3M top view with the Ethernet port marked](/img/taishanpi-3m/interfaces/ifb-ethernet-port.webp)
 
 Connect a LAN port of the router to the Ethernet port of the TaishanPi 3M. After a short wait the system gets an IP address and is online.
 

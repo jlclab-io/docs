@@ -4,13 +4,15 @@ sidebar_label: DisplayPort
 description: 在 LCKFB 厂商镜像下通过 TaishanPi 3M 的 USB-C OTG 接口连接 DP 显示器。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # DisplayPort 显示
 
 **适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display.html)、[LCKFB wiki：Ubuntu24 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/dp-display.html)、[LCKFB wiki：Debian12 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/dp-display.html)、[LCKFB wiki：Buildroot 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/dp-display.html)
 
-JLCLab TaishanPi 3M 的 DP 接口与 OTG Type-C 接口（`OTG+DP`）是同一个，位于开发板侧边。
+<InterfaceLocator board="3m" side="front" n={13} label="USB-C OTG+DP" />
 
-![TaishanPi 3M 正面，标出 USB-C OTG 兼 DP 接口](/img/taishanpi-3m/interfaces/dp-location.webp)
+JLCLab TaishanPi 3M 的 DP 接口与 OTG Type-C 接口（`OTG+DP`）是同一个，位于开发板侧边。
 
 :::note
 ADB 和 DP 共用这个接口，只能二选一。见 [ADB](./adb.md)。

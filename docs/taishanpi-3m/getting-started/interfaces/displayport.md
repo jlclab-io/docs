@@ -4,13 +4,15 @@ sidebar_label: DisplayPort
 description: Connect a DisplayPort monitor to the USB-C OTG port of the TaishanPi 3M under the LCKFB vendor images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # DisplayPort display
 
 **Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display.html), [LCKFB wiki: Ubuntu 24 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/dp-display.html), [LCKFB wiki: Debian 12 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/dp-display.html), [LCKFB wiki: Buildroot DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/dp-display.html)
 
-The DisplayPort output of the JLCLab TaishanPi 3M is the USB-C OTG port (`OTG+DP`) on the side of the board.
+<InterfaceLocator board="3m" side="front" n={13} label="USB-C OTG+DP" />
 
-![TaishanPi 3M top view with the USB-C OTG and DisplayPort port marked](/img/taishanpi-3m/interfaces/dp-location.webp)
+The DisplayPort output of the JLCLab TaishanPi 3M is the USB-C OTG port (`OTG+DP`) on the side of the board.
 
 :::note
 ADB and DisplayPort share this port: use one or the other. See [ADB](./adb.md).

@@ -98,7 +98,7 @@ Requested version: latest
 Finally unpacked. Now point me at your problems.
 ```
 
-After the installation the onboarding starts:
+After the installation the onboarding starts.
 
 ## Basic configuration {#basic-configuration}
 

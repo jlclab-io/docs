@@ -4,9 +4,13 @@ sidebar_label: mSATA 固态硬盘
 description: 在 LCKFB 厂商镜像下使用插在 TaishanPi 3M Mini PCIe 接口上的 mSATA 固态硬盘。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # mSATA 固态硬盘
 
 **适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html)、[LCKFB wiki：Ubuntu24 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html)、[LCKFB wiki：Debian12 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html)、[LCKFB wiki：Buildroot mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
+
+<InterfaceLocator board="3m" side="rear" n={19} label="Mini PCIe 插槽" />
 
 mSATA 是小型化的 SATA 接口，常用于笔记本电脑和嵌入式设备。JLCLab TaishanPi 3M 的 Mini PCIe 接口与 mSATA 物理兼容，可以插入 mSATA 固态硬盘扩展存储。
 
@@ -24,6 +28,8 @@ mSATA 是小型化的 SATA 接口，常用于笔记本电脑和嵌入式设备�
 按照[成品镜像烧录](../install-system.md#full-image)烧录镜像。
 
 ## 安装硬盘 {#fit-the-ssd}
+
+![安装 mSATA 固态硬盘的 mini PCIe 插槽和固定螺丝](/img/taishanpi-3m/interfaces/msata-fit.webp)
 
 把 mSATA 固态硬盘插入板子背面的 Mini PCIe 接口，并用螺丝固定。
 
