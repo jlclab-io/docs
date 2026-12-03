@@ -40,6 +40,16 @@ organization on GitHub.
   `key` with the board prefix (for example `3m-getting-started`) so the
   translation keys stay unique. The board overview links Install a
   system, the 40-pin pinout and the debug serial port near the top.
+- `src/components/BoardCallouts/`: `BoardView`, the numbered board photos
+  of the Hardware pages (marker positions in `src/data/callouts.ts`), and
+  `InterfaceLocator`, the "where it is" figure at the top of each
+  interface page: `<InterfaceLocator board="3m" side="front" n={14}
+  label="HDMI" />` (`board` is `1m`, `3m` or `4m`, `side` is `front` or
+  `rear`, `n` is one marker number or an array, `label` is optional). It
+  shows the Hardware page photo with only those markers and links to
+  `hardware/#front-N`. Import it with `import {InterfaceLocator} from
+  '@site/src/components/BoardCallouts';`; its zh strings are the
+  `interfaceLocator.*` keys in `i18n/zh/code.json`.
 
 ## Rules
 

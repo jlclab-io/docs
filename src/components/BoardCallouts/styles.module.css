@@ -145,3 +145,15 @@
     border-width: 1.5px;
   }
 }
+
+/* InterfaceLocator: the board photo with only the markers of one page. */
+.locator {
+  margin: 0 0 1.25rem;
+}
+
+.locatorCaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ifm-color-emphasis-800);
+}

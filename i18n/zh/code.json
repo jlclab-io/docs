@@ -405,5 +405,25 @@
   },
   "home.strip.issue": {
     "message": "反馈本站内容问题"
+  },
+  "interfaceLocator.top": {
+    "message": "正面",
+    "description": "Board side: front"
+  },
+  "interfaceLocator.bottom": {
+    "message": "背面",
+    "description": "Board side: rear"
+  },
+  "interfaceLocator.alt": {
+    "message": "{board} {side}，标出 {numbers} 号接口",
+    "description": "Alt text of the interface locator photo"
+  },
+  "interfaceLocator.caption": {
+    "message": "{side}第 {numbers} 号。",
+    "description": "Interface locator caption"
+  },
+  "interfaceLocator.link": {
+    "message": "在硬件信息页查看全部接口",
+    "description": "Link to the hardware page"
   }
 }

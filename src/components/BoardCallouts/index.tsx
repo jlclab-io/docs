@@ -9,6 +9,8 @@
 import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import styles from './styles.module.css';
 
+export {default as InterfaceLocator} from './InterfaceLocator';
+
 type Point = {n: number; x: number; y: number};
 type Entry = {name: string; note: string; row: HTMLTableRowElement};
 
