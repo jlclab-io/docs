@@ -4,9 +4,13 @@ sidebar_label: MIPI DSI
 description: 给 JLCLab TaishanPi 1M 接 MIPI DSI 屏，并在 LCKFB Buildroot 和 Android 镜像上使用。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # MIPI DSI {#mipi-dsi}
 
 **适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="rear" n={[18, 19]} label="MIPI DSI 和触摸" />
 
 MIPI DSI 接口在 JLCLab TaishanPi 1M 背面：31 针、0.3 mm 间距、下接 FPC 座。这种 31 针定义在行业里比较通用。引脚定义见[开源硬件工程](../../hardware/open-source-hardware.md)。
 

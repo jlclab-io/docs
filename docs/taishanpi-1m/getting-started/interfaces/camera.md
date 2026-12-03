@@ -4,9 +4,13 @@ sidebar_label: Camera
 description: Connect a MIPI CSI camera such as the OV5695 to the JLCLab TaishanPi 1M and use it on the LCKFB Buildroot and Android images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Camera {#camera}
 
 **Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="rear" n={20} label="MIPI CSI" />
 
 The MIPI CSI camera connector is on the back of the JLCLab TaishanPi 1M. The power circuits are on the board, and the 30-pin layout follows the definition most camera makers use, so cameras with the same pin order can be used without an expansion board. Other cameras need the right cable pin order and a matching driver.
 

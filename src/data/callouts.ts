@@ -46,12 +46,16 @@ export const tspi1mFront: Point[] = [
   {n: 11, x: 29, y: 93},
   {n: 12, x: 51, y: 93},
   {n: 13, x: 74, y: 93},
+  {n: 17, x: 30.3, y: 85.1},
 ];
 
 export const tspi1mRear: Point[] = [
   {n: 14, x: 22, y: 22},
   {n: 15, x: 60, y: 22},
   {n: 16, x: 55, y: 82},
+  {n: 18, x: 12.9, y: 41.5},
+  {n: 19, x: 21.8, y: 49.8},
+  {n: 20, x: 34.6, y: 63.8},
 ];
 
 export const tspi4mFront: Point[] = [

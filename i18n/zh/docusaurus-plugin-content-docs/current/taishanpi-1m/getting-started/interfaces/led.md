@@ -4,9 +4,13 @@ sidebar_label: RGB 灯
 description: 在 LCKFB Buildroot 和 Android 镜像上通过 sysfs 控制 JLCLab TaishanPi 1M 的 RGB 灯。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # RGB 灯 {#rgb-led}
 
 **适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="front" n={17} label="RGB 三色灯" />
 
 JLCLab TaishanPi 1M 右下方有一颗 [RGB 三色灯](https://item.szlcsc.com/347869.html)，上电一会儿后开始闪烁，表示系统已正常运行。每种颜色是一个 LED 节点：`rgb-led-b`（蓝）、`rgb-led-g`（绿）、`rgb-led-r`（红）。
 

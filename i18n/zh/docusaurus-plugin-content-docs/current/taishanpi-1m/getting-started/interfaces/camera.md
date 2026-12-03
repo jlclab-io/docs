@@ -4,9 +4,13 @@ sidebar_label: 摄像头
 description: 给 JLCLab TaishanPi 1M 接 OV5695 等 MIPI CSI 摄像头，并在 LCKFB Buildroot 和 Android 镜像上使用。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # 摄像头 {#camera}
 
 **适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="rear" n={20} label="MIPI CSI" />
 
 JLCLab TaishanPi 1M 背面有一个 MIPI CSI 摄像头接口。供电电路已集成在板上，30 针定义参考了大多数厂商的定义，线序相同的摄像头可以直接适配，不必绑定扩展板。其他摄像头需注意排线线序并适配驱动。
 

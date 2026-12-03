@@ -4,9 +4,13 @@ sidebar_label: RTC
 description: Add a coin cell to the RTC pads of the JLCLab TaishanPi 1M and set the RK809 real-time clock on the LCKFB Buildroot and Android images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # RTC {#rtc}
 
 **Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="rear" n={15} label="RTC pads" />
 
 The RTC built into the RK809 is brought out on 2.54 mm pads on the back of the JLCLab TaishanPi 1M. There is no coin cell holder. To use the RTC, solder a coin cell with enough charge (about 3 V on a multimeter) to the pads: the black (negative) wire to GND, the red (positive) wire to RTC. Battery used by LCKFB: [LCSC part](https://item.szlcsc.com/5782992.html).
 
