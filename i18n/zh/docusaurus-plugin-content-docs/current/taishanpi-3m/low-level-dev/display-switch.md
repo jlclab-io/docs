@@ -6,7 +6,7 @@ description: 在 LCKFB Linux SDK 中修改设备树，开启或关闭 TaishanPi 
 
 # 开关显示输出
 
-**适用于：** LCKFB 厂商 SDK（Debian 12、Ubuntu 24、Buildroot）。不适用于 Armbian（修改的是厂商 SDK 内核）。来源：[LCKFB wiki：Debian12开关屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/display-switch.html)、[LCKFB wiki：Ubuntu24开关屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/display-switch.html)、[LCKFB wiki：Buildroot开关屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/display-switch.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Debian12开关屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/display-switch.html)、[LCKFB wiki：Ubuntu24开关屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/display-switch.html)、[LCKFB wiki：Buildroot开关屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/display-switch.html)
 
 本文介绍如何通过修改 SDK 中的文件，开启或关闭 JLCLab TaishanPi 3M 的显示输出。Debian 12、Ubuntu 24 和 Buildroot 的步骤相同，只有编译内核的页面不同。
 

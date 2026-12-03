@@ -6,7 +6,7 @@ description: Several USB cameras, resolution switching, a script template and fi
 
 # OpenCV advanced tips and troubleshooting {#opencv-advanced-tips-and-troubleshooting}
 
-**Applies to:** LCKFB vendor images (Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: Advanced tips and troubleshooting](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-and-faq.html)
+**Applies to:** LCKFB Ubuntu 24 image, not tested on Armbian · **Source:** [LCKFB wiki: Advanced tips and troubleshooting](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-and-faq.html)
 
 This page covers several cameras, resolution switching and the common errors when using OpenCV on the JLCLab TaishanPi 3M.
 

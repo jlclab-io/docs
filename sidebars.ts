@@ -42,6 +42,15 @@ const sidebars: SidebarsConfig = {
             },
           ],
         },
+        {
+          type: 'category',
+          key: '3m-hardware',
+          label: 'Hardware information',
+          items: [
+            'taishanpi-3m/hardware/index',
+            'taishanpi-3m/hardware/bom',
+          ],
+        },
         'taishanpi-3m/armbian/index',
         {
           type: 'category',
@@ -140,15 +149,6 @@ const sidebars: SidebarsConfig = {
                 'taishanpi-3m/app-development/qmini-robot/robot-operation',
               ],
             },
-          ],
-        },
-        {
-          type: 'category',
-          key: '3m-hardware',
-          label: 'Hardware information',
-          items: [
-            'taishanpi-3m/hardware/index',
-            'taishanpi-3m/hardware/bom',
           ],
         },
         {

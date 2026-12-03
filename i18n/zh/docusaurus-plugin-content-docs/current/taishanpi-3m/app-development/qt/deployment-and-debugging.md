@@ -6,7 +6,7 @@ description: 在 JLCLab TaishanPi 3M 的 Buildroot 镜像上配置 eglfs，通�
 
 # Qt 应用部署与调试 {#deploying-and-debugging-qt-applications}
 
-**适用于：** LCKFB 厂商镜像（Buildroot）。未在 Armbian 上公开测试。来源：[LCKFB wiki：部署运行调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/deployment-and-debugging.html)
+**适用于：** LCKFB Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：部署运行调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/deployment-and-debugging.html)
 
 :::note
 本章以 JLCLab TaishanPi 3M 的 Buildroot 系统为主（`root@` 用户、`eglfs` 后端）。示例中板子 IP 为 `192.168.1.100`，Ubuntu 虚拟机 IP 为 `192.168.1.200`，请替换为实际值。

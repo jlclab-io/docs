@@ -6,7 +6,7 @@ description: Enable Qt5 in the LCKFB Buildroot SDK for the JLCLab TaishanPi 3M, 
 
 # Qt build environment on Buildroot
 
-**Applies to:** LCKFB vendor images (Buildroot). Not tested on Armbian. Source: [LCKFB wiki: Qt build environment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-environment.html)
+**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Qt build environment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-environment.html)
 
 ## Overview
 

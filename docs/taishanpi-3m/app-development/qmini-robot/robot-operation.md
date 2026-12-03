@@ -6,7 +6,7 @@ description: Power-on sequence, zero calibration pose and Bluetooth gamepad cont
 
 # Qmini robot operation
 
-**Applies to:** LCKFB vendor image (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: Robot operation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-operation.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Robot operation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-operation.html)
 
 This page describes how to start and drive the [Qmini robot](index.md) once
 the JLCLab TaishanPi 3M runs the control program at boot (see

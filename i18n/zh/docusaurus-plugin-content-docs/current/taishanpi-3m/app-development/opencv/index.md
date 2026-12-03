@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上用 Python 和 OpenCV 进行 USB 摄像头开�
 
 # 使用 USB 摄像头进行 OpenCV 开发 {#opencv-with-a-usb-camera}
 
-**适用于：** LCKFB 厂商镜像（Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：OpenCV 开发指南](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/)
+**适用于：** LCKFB Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：OpenCV 开发指南](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/)
 
 本系列在 JLCLab TaishanPi 3M 上使用 **Python + OpenCV** 进行 USB 摄像头开发，从环境搭建到硬件加速逐步展开。建议按顺序阅读，每章都有完整可运行的代码。
 

@@ -6,7 +6,7 @@ description: Live face detection on a USB camera with the OpenCV Haar cascade cl
 
 # Face detection with OpenCV {#face-detection-with-opencv}
 
-**Applies to:** LCKFB vendor images (Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: Face detection](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/application-facial-recognition.html)
+**Applies to:** LCKFB Ubuntu 24 image, not tested on Armbian · **Source:** [LCKFB wiki: Face detection](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/application-facial-recognition.html)
 
 This page uses the Haar cascade classifiers built into OpenCV for live face detection on a USB camera on the JLCLab TaishanPi 3M, and tunes the performance.
 

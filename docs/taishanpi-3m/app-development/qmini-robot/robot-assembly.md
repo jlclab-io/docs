@@ -6,7 +6,7 @@ description: Assembly notes, motor and step-down module wiring to the TaishanPi 
 
 # Qmini robot assembly
 
-**Applies to:** LCKFB vendor image (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: Robot assembly](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-assembly.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Robot assembly](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-assembly.html)
 
 This page covers the assembly of the [Qmini robot](index.md) with a JLCLab
 TaishanPi 3M as its controller.

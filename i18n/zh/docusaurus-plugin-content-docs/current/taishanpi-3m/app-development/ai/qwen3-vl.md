@@ -6,7 +6,7 @@ description: 在 x86 PC 上用 RKNN-Toolkit2 和 RKLLM-Toolkit 转换 Qwen3-VL-2
 
 # Qwen3-VL 2B 与 4B 部署 {#qwen3-vl}
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：Qwen3-VL-2B全流程部署](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-2b-deploy.html)，[LCKFB wiki：Qwen3-VL-4B全流程部署](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-4b-deploy.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：Qwen3-VL-2B全流程部署](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-2b-deploy.html)，[LCKFB wiki：Qwen3-VL-4B全流程部署](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-4b-deploy.html)
 
 Qwen3-VL 是阿里巴巴 Qwen 团队于 2025 年 9 月 24 日发布的多模态视觉语言模型，2B 和 4B 是该系列中经过蒸馏或轻量化设计的小参数版本。本页在 x86 PC 上转换其中任意一个，并在 JLCLab TaishanPi 3M 的 NPU 上运行。两种规模的步骤相同，命令不同的地方分别给出。想先体验预转换好的模型，见 [RKLLM 快速上手](rkllm-quick-start.md)。NPU 及其他运行时的介绍见[使用 NPU](../npu.md)。
 

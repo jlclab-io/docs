@@ -6,15 +6,13 @@ description: Connect to Wi-Fi and pair Bluetooth devices with the onboard AP6256
 
 # Wi-Fi and Bluetooth (AP6256)
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). On Armbian, see the [Armbian test results](../../armbian/index.md#what-works). Source: [LCKFB wiki: Android 14 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ap6256-wifibt.html), [LCKFB wiki: Ubuntu 24 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ap6256-wifibt.html), [LCKFB wiki: Debian 12 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ap6256-wifibt.html), [LCKFB wiki: Buildroot AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ap6256-wifibt.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ap6256-wifibt.html), [LCKFB wiki: Ubuntu 24 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ap6256-wifibt.html), [LCKFB wiki: Debian 12 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ap6256-wifibt.html), [LCKFB wiki: Buildroot AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ap6256-wifibt.html)
 
 The JLCLab TaishanPi 3M has an onboard AP6256 module, which provides both Wi-Fi and Bluetooth.
 
 ## Fit the antenna {#fit-the-antenna}
 
 The box contains one antenna. Wi-Fi and Bluetooth need it. Connect it to the antenna connector marked `ANT` next to the AP6256 module:
-
-![The antenna and its connector on the TaishanPi 3M](/img/taishanpi-3m/interfaces/ifb-wifi-antenna.webp)
 
 ## Choose an image {#choose-an-image}
 
@@ -52,10 +50,10 @@ sudo nmcli device wifi list
 Connect, with the network name and password filled in:
 
 ```bash
-sudo nmcli dev wifi connect "WIFI名字" password "WIFI密码" ifname wlan0
+sudo nmcli dev wifi connect "your-wifi-name" password "your-wifi-password" ifname wlan0
 ```
 
-`WIFI名字` is the network name and `WIFI密码` the password. Test the connection with `ping`.
+`your-wifi-name` is the network name and `your-wifi-password` the password. Test the connection with `ping`.
 
 ### Bluetooth {#bluetooth-ubuntu-debian}
 
@@ -72,11 +70,11 @@ sudo bluetoothctl
 scan on
 ```
 
-Pair and connect a device, with its MAC address in place of `蓝牙设备MAC地址` (Bluetooth device MAC address):
+Pair and connect a device, with its MAC address in place of `device-mac`:
 
 ```bash
-pair 蓝牙设备MAC地址
-connect 蓝牙设备MAC地址
+pair device-mac
+connect device-mac
 ```
 
 Type `exit` to leave `bluetoothctl`.
@@ -149,12 +147,12 @@ power on
 scan on
 ```
 
-In `bluetoothctl`, pair, trust and connect a device, with its MAC address in place of `蓝牙设备MAC地址` (Bluetooth device MAC address):
+In `bluetoothctl`, pair, trust and connect a device, with its MAC address in place of `device-mac`:
 
 ```bash
-pair 蓝牙设备MAC地址
-trust 蓝牙设备MAC地址
-connect 蓝牙设备MAC地址
+pair device-mac
+trust device-mac
+connect device-mac
 ```
 
 Type `exit` to leave `bluetoothctl`.

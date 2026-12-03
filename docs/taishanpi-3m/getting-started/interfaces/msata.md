@@ -6,7 +6,7 @@ description: Use an mSATA SSD in the mini PCIe slot of the TaishanPi 3M under th
 
 # mSATA SSD
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). Not tested on Armbian ([Armbian test results](../../armbian/index.md#what-works)). Source: [LCKFB wiki: Android 14 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html), [LCKFB wiki: Ubuntu 24 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html), [LCKFB wiki: Debian 12 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html), [LCKFB wiki: Buildroot mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html), [LCKFB wiki: Ubuntu 24 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html), [LCKFB wiki: Debian 12 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html), [LCKFB wiki: Buildroot mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
 
 mSATA is a small form of the SATA interface, used in laptops and embedded devices. The mini PCIe slot of the JLCLab TaishanPi 3M is physically compatible with mSATA, so an mSATA SSD fits in it and adds storage.
 
@@ -58,9 +58,20 @@ sudo mkdir -p /media/lckfb/mSATA
 sudo mount /dev/sda2 /media/lckfb/mSATA
 ```
 
-The files are now under the mount point:
+The files are now under the mount point. The whole session on the LCKFB image:
 
-![lsblk output on Ubuntu 24 with the mSATA SSD as sda, then the mount commands](/img/taishanpi-3m/interfaces/ifb-msata-ubuntu24-lsblk.webp)
+```text
+lckfb@localhost:~$ lsblk
+NAME         MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda            8:0    0 238.5G  0 disk
+├─sda1         8:1    0    16M  0 part
+└─sda2         8:2    0 238.5G  0 part
+mmcblk0      179:0    0  57.8G  0 disk
+...
+lckfb@localhost:~$ sudo mkdir -p /media/lckfb/mSATA
+lckfb@localhost:~$ sudo mount /dev/sda2 /media/lckfb/mSATA
+lckfb@localhost:~$ ls -la /media/lckfb/mSATA/
+```
 
 ## Debian 12 {#debian-12}
 
@@ -92,7 +103,13 @@ Check the mount:
 df -h
 ```
 
-![df output on Buildroot with the SSD mounted on /mnt/msata](/img/taishanpi-3m/interfaces/ifb-msata-buildroot-df.webp)
+```text
+root@rk3576-buildroot:/# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        57G  782M   53G   2% /
+...
+/dev/sda1       120G  768K  120G   1% /mnt/msata
+```
 
 :::warning
 Unmount the partition before removing the SSD:

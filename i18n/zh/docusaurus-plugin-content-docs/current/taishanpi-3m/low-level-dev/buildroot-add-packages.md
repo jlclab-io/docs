@@ -6,7 +6,7 @@ description: 在 LCKFB Linux SDK 中通过 menuconfig 勾选已有的 Buildroot 
 
 # Buildroot 添加软件包
 
-**适用于：** LCKFB 厂商 SDK（Buildroot）。不适用于 Armbian（Armbian 有自己的构建系统）。来源：[LCKFB wiki：Buildroot添加软件包](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/package-addition.html)
+**适用于：** LCKFB Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Buildroot添加软件包](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/package-addition.html)
 
 本文介绍如何在 menuconfig 中勾选已有的软件包，把它集成到 JLCLab TaishanPi 3M 的 Buildroot 镜像中。需要先准备好 SDK（见 [Buildroot SDK](./buildroot-sdk.md)）。
 

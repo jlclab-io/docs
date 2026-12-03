@@ -9,6 +9,8 @@ import {tspi3mFront, tspi3mRear} from '@site/src/data/callouts';
 
 # TaishanPi 3M 硬件资料 {#taishanpi-3m-hardware}
 
+**适用于：** 任意系统
+
 JLCLab TaishanPi 3M 的硬件细节。某一生产批次的物料清单见[物料清单](./bom.md)。
 
 ## 正面和背面 {#front-and-rear-views}
@@ -32,7 +34,7 @@ JLCLab TaishanPi 3M 的硬件细节。某一生产批次的物料清单见[物�
 | 13 | USB-C OTG 和 DisplayPort（OTG+DP） | 烧录、DisplayPort |
 | 14 | HDMI | |
 | 15 | 调试串口排针 | [串口调试](#serial-console) |
-| 16 | MIPI CSI1 摄像头接口 | |
+| 16 | MIPI CSI 摄像头接口 | |
 | 17 | 风扇接口 | 5 V |
 | 18 | RTC 电池接口 | |
 
@@ -43,7 +45,7 @@ JLCLab TaishanPi 3M 的硬件细节。某一生产批次的物料清单见[物�
 | 编号 | 接口 | 说明 |
 |---|---|---|
 | 19 | Mini PCIe 插槽 | 4G 模块、PCIe 无线网卡或 mSATA |
-| 20 | MIPI DSI 屏幕接口及 MIPI CSI2、CSI3 摄像头接口 | 沿这条板边排列 |
+| 20 | MIPI DSI 屏幕接口及两个 MIPI CSI 摄像头接口 | 沿这条板边排列 |
 | 21 | microSD 与 SIM 卡座 | 上层 microSD，下层 SIM |
 | 22 | 触摸屏（TP）接口 | |
 

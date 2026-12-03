@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上用 OpenCV 打开 USB 摄像头，全屏显示�
 
 # 用 OpenCV 进行基础图像采集 {#basic-video-capture-with-opencv}
 
-**适用于：** LCKFB 厂商镜像（Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：基础图像采集](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/base-video-capture.html)
+**适用于：** LCKFB Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：基础图像采集](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/base-video-capture.html)
 
 本文在 JLCLab TaishanPi 3M 上用 Python + OpenCV 打开 USB 摄像头，实现实时画面全屏显示、FPS 叠加和按键截图。
 

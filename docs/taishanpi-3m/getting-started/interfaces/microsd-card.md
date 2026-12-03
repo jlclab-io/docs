@@ -6,7 +6,7 @@ description: Use a microSD (TF) card as extra storage on the TaishanPi 3M under 
 
 # microSD card as storage
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). On Armbian, see the [Armbian test results](../../armbian/index.md#what-works). Source: [LCKFB wiki: Android 14 TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/tf-card.html), [LCKFB wiki: Ubuntu 24 TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/tf-card.html), [LCKFB wiki: Debian 12 TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/tf-card.html), [LCKFB wiki: Buildroot TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/tf-card.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/tf-card.html), [LCKFB wiki: Ubuntu 24 TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/tf-card.html), [LCKFB wiki: Debian 12 TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/tf-card.html), [LCKFB wiki: Buildroot TF card](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/tf-card.html)
 
 This page covers a microSD card (the wiki calls it a TF card) as extra storage while the system runs from the eMMC of the JLCLab TaishanPi 3M. For starting a system from a card, see [microSD card](../install-system.md#microsd-card) in Installing a system.
 
@@ -54,7 +54,13 @@ sudo mount /dev/<card-device> /media/lckfb/TFCard
 
 The card is mounted on `/mnt/sdcard` after the system starts:
 
-![df output on Buildroot with the card mounted on /mnt/sdcard](/img/taishanpi-3m/interfaces/ifb-microsd-buildroot-df.webp)
+```text
+root@rk3576-buildroot:/# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        57G  782M   53G   2% /
+...
+/dev/mmcblk1p1  3.8G  864K  3.8G   1% /mnt/sdcard
+```
 
 List its files:
 

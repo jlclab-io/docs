@@ -6,7 +6,7 @@ description: Get the LCKFB Linux SDK for the TaishanPi 3M, build the Buildroot u
 
 # Buildroot SDK
 
-**Applies to:** LCKFB vendor SDK (Buildroot). Not applicable to Armbian (Armbian has its own build system). Source: [LCKFB wiki: Buildroot system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/sdk-setup.html), [LCKFB wiki: Buildroot image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation.html), [LCKFB wiki: Buildroot kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/kernel-compilation.html)
+**Applies to:** LCKFB Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Buildroot system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/sdk-setup.html), [LCKFB wiki: Buildroot image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation.html), [LCKFB wiki: Buildroot kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/kernel-compilation.html)
 
 How to get the Linux SDK for the JLCLab TaishanPi 3M, build a complete Buildroot image, and rebuild only the kernel.
 
@@ -130,7 +130,18 @@ Makefile                build.sh  debian     docs    external     kernel  prebui
 
 The menu lists the configurations; enter the number of one. Buildroot is `2. tspi_3m_rk3576_buildroot_defconfig`.
 
-![The build.sh lunch menu with option 2, tspi_3m_rk3576_buildroot_defconfig, entered](/img/taishanpi-3m/low-level-dev/buildroot-lunch-menu.webp)
+```text
+$ ./build.sh lunch
+...
+Pick a defconfig:
+
+1. rockchip_defconfig
+2. tspi_3m_rk3576_buildroot_defconfig
+3. tspi_3m_rk3576_debian_bookworm_desktop_defconfig
+4. tspi_3m_rk3576_ubuntu_noble_gnome_defconfig
+5. tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig
+Which would you like? [1]: 2
+```
 
 This writes the settings of `tspi_3m_rk3576_buildroot_defconfig` to `output/.config` for the build. `./build.sh help` lists the other commands.
 

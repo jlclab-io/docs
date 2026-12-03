@@ -6,7 +6,7 @@ description: Connect OpenClaw on the TaishanPi 3M to a large language model API,
 
 # OpenClaw model API configuration {#openclaw-model-api-configuration}
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: OpenClaw model API configuration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-model-api.html)
+**Applies to:** LCKFB Debian 12 and Ubuntu 24 images, not tested on Armbian · **Source:** [LCKFB wiki: OpenClaw model API configuration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-model-api.html)
 
 OpenClaw sends the messages it receives to a large language model through a model API. This page connects OpenClaw on the JLCLab TaishanPi 3M to a model provider. It assumes OpenClaw is installed as in [Manual installation](./manual-installation.md).
 
@@ -105,10 +105,10 @@ The model API is now configured and OpenClaw can use the MiniMax model.
 
 ### Test the model {#test-the-model}
 
-Open the Chat page of the OpenClaw web UI (see [Open the web UI](./manual-installation.md#open-the-web-ui)) and send a message. The wiki's test message asks which model it is and what it can do:
+Open the Chat page of the OpenClaw web UI (see [Open the web UI](./manual-installation.md#open-the-web-ui)) and send a message, for example:
 
 ```text
-Hi，你什么模型？你能干什么？
+Hi, which model are you? What can you do?
 ```
 
 Next: [Feishu channel configuration](./feishu-channel.md).

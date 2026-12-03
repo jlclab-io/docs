@@ -6,7 +6,7 @@ description: Enable the RTL8852BE PCIe Wi-Fi module on the TaishanPi 3M by editi
 
 # Enable a PCIe Wi-Fi module
 
-**Applies to:** LCKFB vendor SDK (Debian 12, Ubuntu 24, Buildroot). Not applicable to Armbian (this changes the vendor SDK build). Source: [LCKFB wiki: Debian 12 enable PCIe-WiFi module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/pcie-wifi-enable.html), [LCKFB wiki: Ubuntu 24 enable PCIe-WiFi module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/pcie-wifi-enable.html), [LCKFB wiki: Buildroot enable PCIe-WiFi module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/pcie-wifi-enable.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24 and Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Debian 12 enable PCIe-WiFi module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/pcie-wifi-enable.html), [LCKFB wiki: Ubuntu 24 enable PCIe-WiFi module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/pcie-wifi-enable.html), [LCKFB wiki: Buildroot enable PCIe-WiFi module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/pcie-wifi-enable.html)
 
 How to enable a PCIe Wi-Fi module on the JLCLab TaishanPi 3M by changing files in the SDK, with the `RTL8852BE` module as the example. The steps are the same for Debian 12, Ubuntu 24 and Buildroot except for the configuration file name.
 

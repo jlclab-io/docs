@@ -6,7 +6,7 @@ description: 将 USB 转 TTL 模块接到 TaishanPi 3M 的调试串口，并用 
 
 # 调试串口
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。未在 Armbian 上公开测试。来源：[LCKFB wiki：Android14 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/serial-debug.html)、[LCKFB wiki：Ubuntu24 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/serial-debug.html)、[LCKFB wiki：Debian12 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/serial-debug.html)、[LCKFB wiki：Buildroot 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/serial-debug.html)
+**适用于：** 任意系统 · **来源：**[LCKFB wiki：Android14 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/serial-debug.html)、[LCKFB wiki：Ubuntu24 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/serial-debug.html)、[LCKFB wiki：Debian12 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/serial-debug.html)、[LCKFB wiki：Buildroot 系统串口调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/serial-debug.html)
 
 JLCLab TaishanPi 3M 的调试串口位于开发板侧边，是三个排针（[硬件资料](../../hardware/index.md#front-and-rear-views)中的编号 15），丝印为 `G`、`R`、`T`。波特率为 1500000，另见[串口调试](../../hardware/index.md#serial-console)。
 
@@ -51,4 +51,13 @@ LCKFB 使用自家的 CH343P 模块：[立创开发板 CH343P USB 转 TTL](https
 
 打开串口，终端直接进入 root shell：
 
-![串口终端中的 Buildroot root shell](/img/taishanpi-3m/interfaces/buildroot-serial-shell.webp)
+```text
+root@rk3576-buildroot:/# ls
+bin               etc      linuxrc     oem   root  sys     userdata
+busybox.fragment  info     lost+found  opt   run   system  usr
+data              lib      media       proc  sbin  tmp     var
+dev               lib64    mnt         rockchip-test  sdcard  udisk  vendor
+root@rk3576-buildroot:/# pwd
+/
+```
+

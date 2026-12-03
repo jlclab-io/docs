@@ -6,7 +6,7 @@ description: 确认 TaishanPi 3M 识别了 USB 摄像头，找到视频节点，
 
 # USB 摄像头识别与验证 {#usb-camera-detection-and-check}
 
-**适用于：** LCKFB 厂商镜像（Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：USB摄像头识别与验证](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/usb-camera-verification.html)
+**适用于：** LCKFB Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：USB摄像头识别与验证](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/usb-camera-verification.html)
 
 本文确认 JLCLab TaishanPi 3M 已正确识别 USB 摄像头，找到正确的设备节点，并用命令行工具快速预览。
 

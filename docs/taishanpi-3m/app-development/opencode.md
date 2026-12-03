@@ -6,7 +6,7 @@ description: Install the OpenCode AI coding agent on the LCKFB Debian 12 image o
 
 # Installing OpenCode on the TaishanPi 3M {#installing-opencode-on-the-taishanpi-3m}
 
-**Applies to:** LCKFB vendor images (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: OpenCode](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/), [LCKFB wiki: OpenCode installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/opencode-install.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: OpenCode](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/), [LCKFB wiki: OpenCode installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/opencode-install.html)
 
 [OpenCode](https://opencode.ai/zh) is an open source AI coding agent that works in the terminal. The LCKFB wiki installs it on the Debian 12 image of the JLCLab TaishanPi 3M.
 
@@ -56,10 +56,10 @@ Type `exit` to leave the interactive interface.
 
 ## Test {#test}
 
-The test uses one of the free models built into `opencode`. Type this in the `opencode` interface (the wiki's prompt, Chinese for "Introduce yourself"):
+The test uses one of the free models built into `opencode`. Type a prompt in the `opencode` interface, for example:
 
 ```text
-介绍一下你自己
+Introduce yourself
 ```
 
 ## Further use {#further-use}

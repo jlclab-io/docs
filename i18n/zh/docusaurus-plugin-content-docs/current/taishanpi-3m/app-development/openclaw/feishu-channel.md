@@ -6,7 +6,7 @@ description: 创建飞书机器人应用并接入 TaishanPi 3M 上的 OpenClaw�
 
 # OpenClaw 飞书通道配置 {#openclaw-feishu-channel-configuration}
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：OpenClaw飞书通道配置](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-feishu-channel.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：OpenClaw飞书通道配置](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-feishu-channel.html)
 
 飞书通道把 OpenClaw 接入飞书平台。在飞书中给机器人发送消息，消息会到达 JLCLab TaishanPi 3M 上的 OpenClaw，OpenClaw 执行相应操作后在飞书中回复。本文假定已经安装好 OpenClaw（[手动安装](./manual-installation.md)）并配置了模型（[模型 API 配置](./model-api.md)）。
 
@@ -250,8 +250,6 @@ openclaw configure
 ```bash
 openclaw pairing approve feishu <pairing-code>
 ```
-
-![终端中运行 openclaw pairing approve feishu 并显示 Approved feishu sender](/img/taishanpi-3m/app-development/openclaw-feishu-pairing-approve.webp)
 
 ## 飞书测试 {#test-in-feishu}
 

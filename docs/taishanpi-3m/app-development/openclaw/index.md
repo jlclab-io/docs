@@ -6,7 +6,7 @@ description: What the LCKFB wiki provides for running the OpenClaw AI assistant 
 
 # OpenClaw on the TaishanPi 3M {#openclaw-on-the-taishanpi-3m}
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: OpenClaw](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/), [LCKFB wiki: OpenClaw documentation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-docs.html)
+**Applies to:** LCKFB Debian 12 and Ubuntu 24 images, not tested on Armbian · **Source:** [LCKFB wiki: OpenClaw](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/), [LCKFB wiki: OpenClaw documentation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-docs.html)
 
 OpenClaw is an open source personal AI assistant framework. A message sent to it through a chat platform is analyzed by a large language model, OpenClaw carries out the matching action and replies on the same platform. It can run shell commands, read and write local files and run scripts on the machine it runs on, here the JLCLab TaishanPi 3M.
 

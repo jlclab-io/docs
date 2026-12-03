@@ -6,7 +6,7 @@ description: 获取 TaishanPi 3M 的 LCKFB Linux SDK，编译 Ubuntu 24 的 upda
 
 # Ubuntu 24 SDK
 
-**适用于：** LCKFB 厂商 SDK（Ubuntu 24）。不适用于 Armbian（Armbian 有自己的构建系统）。来源：[LCKFB wiki：Ubuntu24系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/sdk-setup.html)、[LCKFB wiki：Ubuntu24镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/image-compilation.html)、[LCKFB wiki：Ubuntu24编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/kernel-compilation.html)
+**适用于：** LCKFB Ubuntu 24 SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Ubuntu24系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/sdk-setup.html)、[LCKFB wiki：Ubuntu24镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/image-compilation.html)、[LCKFB wiki：Ubuntu24编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/kernel-compilation.html)
 
 本文介绍如何获取 JLCLab TaishanPi 3M 的 Linux SDK、编译完整的 Ubuntu 24 镜像，以及单独编译内核。
 
@@ -135,7 +135,18 @@ Makefile                build.sh  debian     docs    external     kernel  prebui
 
 Ubuntu 24 默认为 `5. tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig`。第一次编译可以输入 `5` 后回车，用默认的 Ubuntu 24 桌面配置测试。
 
-![build.sh lunch 菜单，已输入选项 5，即 tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig](/img/taishanpi-3m/low-level-dev/ubuntu24-lunch-menu.webp)
+```text
+$ ./build.sh lunch
+...
+Pick a defconfig:
+
+1. rockchip_defconfig
+2. tspi_3m_rk3576_buildroot_defconfig
+3. tspi_3m_rk3576_debian_bookworm_desktop_defconfig
+4. tspi_3m_rk3576_ubuntu_noble_gnome_defconfig
+5. tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig
+Which would you like? [1]: 5
+```
 
 此命令读取 `TaishanPi-3-Linux/device/rockchip/.chips/rk3576/` 下的所有配置文件，并把所选配置写入 `/TaishanPi-3-Linux/output/.config`，供后续编译使用。
 

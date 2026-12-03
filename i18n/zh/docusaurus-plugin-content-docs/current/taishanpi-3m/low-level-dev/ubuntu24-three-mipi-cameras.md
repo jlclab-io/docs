@@ -6,7 +6,7 @@ description: 在 LCKFB Linux SDK 中修改 IMX415 模式和 CMA 大小，让 Ubu
 
 # Ubuntu 24 三路 MIPI 摄像头同时采集
 
-**适用于：** LCKFB 厂商 SDK（Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：三摄MIPI同时采集](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/tri-mipi-camera.html)
+**适用于：** LCKFB Ubuntu 24 SDK，未在 Armbian 上测试 · **来源：**[LCKFB wiki：三摄MIPI同时采集](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/tri-mipi-camera.html)
 
 本文介绍如何在 JLCLab TaishanPi 3M 的 Ubuntu 24 系统中启用三路 `IMX415` MIPI 摄像头，实现三路同时采集和 HDMI 三画面预览。单路摄像头的使用见 [MIPI CSI 摄像头](../getting-started/interfaces/mipi-csi-camera.md)。
 

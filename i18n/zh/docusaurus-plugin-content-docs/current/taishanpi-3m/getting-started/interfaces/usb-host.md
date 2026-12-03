@@ -6,7 +6,7 @@ description: 在 LCKFB 厂商镜像下通过 TaishanPi 3M 的 USB-A 接口连接
 
 # USB HOST 接口
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。Armbian 见 [Armbian 实测结果](../../armbian/index.md#what-works)。来源：[LCKFB wiki：Android14 USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host.html)、[LCKFB wiki：Ubuntu24 USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/usb-host.html)、[LCKFB wiki：Debian12 USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/usb-host.html)、[LCKFB wiki：Buildroot USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/usb-host.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host.html)、[LCKFB wiki：Ubuntu24 USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/usb-host.html)、[LCKFB wiki：Debian12 USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/usb-host.html)、[LCKFB wiki：Buildroot USB-HOST 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/usb-host.html)
 
 JLCLab TaishanPi 3M 有四个 USB-A HOST 接口：三个 USB 2.0，一个 USB 3.0（蓝色的是 3.0），用于连接鼠标、键盘、U 盘等外设。
 
@@ -39,7 +39,13 @@ df -h
 
 U 盘挂载在 `/mnt/udisk`：
 
-![Buildroot 下的 df 输出，U 盘挂载在 /mnt/udisk](/img/taishanpi-3m/interfaces/ifb-usb-buildroot-df.webp)
+```text
+root@rk3576-buildroot:/# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        57G  781M   53G   2% /
+...
+/dev/sda1        30G   61M   30G   1% /mnt/udisk
+```
 
 查看其中的文件：
 

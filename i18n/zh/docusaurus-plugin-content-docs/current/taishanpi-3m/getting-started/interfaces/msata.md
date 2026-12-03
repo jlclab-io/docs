@@ -6,7 +6,7 @@ description: 在 LCKFB 厂商镜像下使用插在 TaishanPi 3M Mini PCIe 接口
 
 # mSATA 固态硬盘
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。未在 Armbian 上公开测试（[Armbian 实测结果](../../armbian/index.md#what-works)）。来源：[LCKFB wiki：Android14 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html)、[LCKFB wiki：Ubuntu24 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html)、[LCKFB wiki：Debian12 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html)、[LCKFB wiki：Buildroot mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html)、[LCKFB wiki：Ubuntu24 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html)、[LCKFB wiki：Debian12 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html)、[LCKFB wiki：Buildroot mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
 
 mSATA 是小型化的 SATA 接口，常用于笔记本电脑和嵌入式设备。JLCLab TaishanPi 3M 的 Mini PCIe 接口与 mSATA 物理兼容，可以插入 mSATA 固态硬盘扩展存储。
 
@@ -58,9 +58,20 @@ sudo mkdir -p /media/lckfb/mSATA
 sudo mount /dev/sda2 /media/lckfb/mSATA
 ```
 
-进入挂载目录即可访问其中的文件：
+进入挂载目录即可访问其中的文件。在 LCKFB 镜像上的完整操作过程：
 
-![Ubuntu 24 下的 lsblk 输出，mSATA 固态硬盘为 sda，以及挂载命令](/img/taishanpi-3m/interfaces/ifb-msata-ubuntu24-lsblk.webp)
+```text
+lckfb@localhost:~$ lsblk
+NAME         MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda            8:0    0 238.5G  0 disk
+├─sda1         8:1    0    16M  0 part
+└─sda2         8:2    0 238.5G  0 part
+mmcblk0      179:0    0  57.8G  0 disk
+...
+lckfb@localhost:~$ sudo mkdir -p /media/lckfb/mSATA
+lckfb@localhost:~$ sudo mount /dev/sda2 /media/lckfb/mSATA
+lckfb@localhost:~$ ls -la /media/lckfb/mSATA/
+```
 
 ## Debian 12 {#debian-12}
 
@@ -92,7 +103,13 @@ mount /dev/sda1 /mnt/msata
 df -h
 ```
 
-![Buildroot 下的 df 输出，固态硬盘挂载在 /mnt/msata](/img/taishanpi-3m/interfaces/ifb-msata-buildroot-df.webp)
+```text
+root@rk3576-buildroot:/# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        57G  782M   53G   2% /
+...
+/dev/sda1       120G  768K  120G   1% /mnt/msata
+```
 
 :::warning
 使用完毕后，先卸载分区再拔出固态硬盘：

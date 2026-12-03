@@ -6,7 +6,7 @@ description: Enable or disable the HDMI, DP and MIPI DSI outputs of the TaishanP
 
 # Turn display outputs on and off
 
-**Applies to:** LCKFB vendor SDK (Debian 12, Ubuntu 24, Buildroot). Not applicable to Armbian (this changes the vendor SDK kernel). Source: [LCKFB wiki: Debian 12 display switch](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/display-switch.html), [LCKFB wiki: Ubuntu 24 display switch](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/display-switch.html), [LCKFB wiki: Buildroot display switch](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/display-switch.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24 and Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Debian 12 display switch](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/display-switch.html), [LCKFB wiki: Ubuntu 24 display switch](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/display-switch.html), [LCKFB wiki: Buildroot display switch](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/display-switch.html)
 
 How to turn the display outputs of the JLCLab TaishanPi 3M on or off by changing files in the SDK. The steps are the same for Debian 12, Ubuntu 24 and Buildroot; only the kernel build page differs.
 

@@ -6,7 +6,7 @@ description: Connect the TaishanPi 3M to a wired network under the LCKFB vendor 
 
 # Ethernet
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). On Armbian, see the [Armbian test results](../../armbian/index.md#what-works). Source: [LCKFB wiki: Android 14 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html), [LCKFB wiki: Ubuntu 24 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html), [LCKFB wiki: Debian 12 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html), [LCKFB wiki: Buildroot Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html), [LCKFB wiki: Ubuntu 24 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html), [LCKFB wiki: Debian 12 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html), [LCKFB wiki: Buildroot Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html)
 
 The JLCLab TaishanPi 3M has one RJ45 Ethernet port. The vendor images get an IP address automatically.
 

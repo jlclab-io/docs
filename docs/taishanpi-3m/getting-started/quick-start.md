@@ -8,6 +8,8 @@ import {BranchKernel, MaskromStatus} from '@site/src/components/Generated';
 
 # Getting started with the TaishanPi 3M
 
+**Applies to:** Armbian; for the LCKFB images see [Install a vendor image](./install-system.md)
+
 This page takes a new JLCLab TaishanPi 3M to a running Armbian system.
 
 ## How the board boots

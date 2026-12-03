@@ -6,7 +6,7 @@ description: LCKFB 的教程：在 TaishanPi 3M 的 RK3576 NPU 上运行 Qwen3-V
 
 # TaishanPi 3M 上的 AI 模型 {#ai-models}
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：LCKFB wiki 的 AI 教程，各页面分别注明。
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**LCKFB wiki 的 AI 教程，各页面分别注明。
 
 这些教程使用 Rockchip 的 RKNN 和 RKLLM 工具链，在 JLCLab TaishanPi 3M 的 RK3576 NPU 上运行模型。模型在运行 Ubuntu 22.04 的 x86 PC 上转换，demo 也在 PC 上交叉编译，再通过 ADB 传到开发板。各内核下 NPU 的驱动方式、社区运行时 charsiu 以及 Rockchip 运行时的总体介绍，见[使用 NPU](../npu.md)。
 

@@ -6,7 +6,7 @@ description: Get the LCKFB Linux SDK for the TaishanPi 3M, build the Ubuntu 24 u
 
 # Ubuntu 24 SDK
 
-**Applies to:** LCKFB vendor SDK (Ubuntu 24). Not applicable to Armbian (Armbian has its own build system). Source: [LCKFB wiki: Ubuntu 24 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/sdk-setup.html), [LCKFB wiki: Ubuntu 24 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/image-compilation.html), [LCKFB wiki: Ubuntu 24 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/kernel-compilation.html)
+**Applies to:** LCKFB Ubuntu 24 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Ubuntu 24 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/sdk-setup.html), [LCKFB wiki: Ubuntu 24 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/image-compilation.html), [LCKFB wiki: Ubuntu 24 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/kernel-compilation.html)
 
 How to get the Linux SDK for the JLCLab TaishanPi 3M, build a complete Ubuntu 24 image, and rebuild only the kernel.
 
@@ -135,7 +135,18 @@ The menu offers five configurations; enter the number of one. Two of them are Ub
 
 The Ubuntu 24 default is `5. tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig`. For a first build, enter `5` and press Enter to test the default Ubuntu 24 desktop configuration.
 
-![The build.sh lunch menu with option 5, tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig, entered](/img/taishanpi-3m/low-level-dev/ubuntu24-lunch-menu.webp)
+```text
+$ ./build.sh lunch
+...
+Pick a defconfig:
+
+1. rockchip_defconfig
+2. tspi_3m_rk3576_buildroot_defconfig
+3. tspi_3m_rk3576_debian_bookworm_desktop_defconfig
+4. tspi_3m_rk3576_ubuntu_noble_gnome_defconfig
+5. tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig
+Which would you like? [1]: 5
+```
 
 The command reads every configuration file in `TaishanPi-3-Linux/device/rockchip/.chips/rk3576/` and writes the selected one to `/TaishanPi-3-Linux/output/.config` for the build.
 

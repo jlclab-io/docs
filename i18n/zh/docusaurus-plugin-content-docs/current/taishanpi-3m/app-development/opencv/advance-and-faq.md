@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上使用多个 USB 摄像头、切换分辨率、
 
 # OpenCV 进阶技巧与问题排查 {#opencv-advanced-tips-and-troubleshooting}
 
-**适用于：** LCKFB 厂商镜像（Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：进阶技巧与问题排查](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-and-faq.html)
+**适用于：** LCKFB Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：进阶技巧与问题排查](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-and-faq.html)
 
 本文介绍在 JLCLab TaishanPi 3M 上使用 OpenCV 时的多摄像头管理、分辨率切换等进阶技巧，以及常见报错的排查方法。
 

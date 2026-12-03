@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 的 USB 摄像头实时画面上应用灰度、高
 
 # 用 OpenCV 进行图像处理入门 {#basic-image-processing-with-opencv}
 
-**适用于：** LCKFB 厂商镜像（Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：图像处理入门](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/base-image-processing.html)
+**适用于：** LCKFB Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：图像处理入门](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/base-image-processing.html)
 
 本文在 JLCLab TaishanPi 3M 的摄像头实时画面上应用基础图像处理算法：灰度转换、高斯模糊、边缘检测、颜色空间转换，并把多种效果同时显示在屏幕上。
 

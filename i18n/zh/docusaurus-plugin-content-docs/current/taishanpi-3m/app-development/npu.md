@@ -8,6 +8,8 @@ import {BranchKernel, CharsiuSpeed, LatestRelease} from '@site/src/components/Ge
 
 # 在 TaishanPi 3M 上使用 NPU {#using-the-npu-on-the-taishanpi-3m}
 
+**适用于：** Armbian（vendor 和 edge 内核）；LCKFB 镜像见 [AI 模型](./ai/index.md)
+
 JLCLab TaishanPi 3M 的 RK3576 NPU 在两种 Armbian 内核上走不同的软件栈：
 
 | 内核 | 软件栈 | 安装什么 |
@@ -85,10 +87,7 @@ TODO(source needed)：Armbian 的 TaishanPi 3M vendor 镜像是否加载 RKNPU �
 3. **运行示例。** rknn-toolkit2 有 `rknpu2/examples/rknn_mobilenet_demo`（在 PC 上用 aarch64
    交叉编译器编译，再拷到板子上）；rknn-llm 有 `examples/rkllm_api_demo`。
 
-LCKFB wiki 上有这套软件栈的 RK3576 教程：
-[AI 专区](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/)、
-[RKLLM 快速上手](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html)。
-这些教程针对 LCKFB 自己的镜像。
+LCKFB wiki 上有这套软件栈的 RK3576 教程，已迁移到本站的 [AI 模型](./ai/index.md)（例如 [RKLLM 快速上手](./ai/rkllm-quick-start.md)）。这些教程针对 LCKFB 自己的镜像。
 
 ## Windows {#windows}
 

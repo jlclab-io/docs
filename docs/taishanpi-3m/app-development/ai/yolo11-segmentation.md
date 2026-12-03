@@ -6,7 +6,7 @@ description: Convert a yolo11n-seg model to RKNN on an x86 PC and run Rockchip's
 
 # YOLO11 instance segmentation {#yolo11-segmentation}
 
-**Applies to:** LCKFB vendor images (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: YOLO11 segmentation model](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/segmentation-model.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: YOLO11 segmentation model](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/segmentation-model.html)
 
 This page converts the Ultralytics `yolo11n-seg.pt` weights into an RKNN model on an x86 PC, builds the matching C++ demo from Rockchip's [rknn_model_zoo](https://github.com/airockchip/rknn_model_zoo), and runs it on the NPU of the JLCLab TaishanPi 3M. The task is instance segmentation (a mask for each detected object). Background on the NPU and the other runtimes: [Using the NPU](../npu.md).
 

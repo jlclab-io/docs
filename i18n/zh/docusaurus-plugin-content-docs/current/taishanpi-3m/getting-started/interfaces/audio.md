@@ -6,7 +6,7 @@ description: 在 LCKFB 厂商镜像下用 TaishanPi 3M 的耳机接口和板载�
 
 # 音频
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。Armbian 见 [Armbian 实测结果](../../armbian/index.md#what-works)。来源：[LCKFB wiki：Android14 系统音频功能使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/audio.html)、[LCKFB wiki：Ubuntu24 系统音频功能使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/audio.html)、[LCKFB wiki：Debian12 系统音频功能使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/audio.html)、[LCKFB wiki：Buildroot 系统音频功能使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/audio.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 系统音频功能使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/audio.html)、[LCKFB wiki：Ubuntu24 系统音频功能使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/audio.html)、[LCKFB wiki：Debian12 系统音频功能使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/audio.html)、[LCKFB wiki：Buildroot 系统音频功能使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/audio.html)
 
 JLCLab TaishanPi 3M 有两个音频接口：
 

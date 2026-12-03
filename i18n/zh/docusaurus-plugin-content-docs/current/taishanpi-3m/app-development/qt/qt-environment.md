@@ -6,7 +6,7 @@ description: 在 JLCLab TaishanPi 3M 的 LCKFB Buildroot SDK 中启用并编译 
 
 # Buildroot Qt 编译环境 {#qt-build-environment-on-buildroot}
 
-**适用于：** LCKFB 厂商镜像（Buildroot）。未在 Armbian 上公开测试。来源：[LCKFB wiki：Qt 编译环境](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-environment.html)
+**适用于：** LCKFB Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：Qt 编译环境](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-environment.html)
 
 ## 概述 {#overview}
 

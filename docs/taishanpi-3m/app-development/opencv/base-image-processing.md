@@ -6,7 +6,7 @@ description: Apply grayscale, Gaussian blur, Canny edge detection and HSV conver
 
 # Basic image processing with OpenCV {#basic-image-processing-with-opencv}
 
-**Applies to:** LCKFB vendor images (Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: Introduction to image processing](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/base-image-processing.html)
+**Applies to:** LCKFB Ubuntu 24 image, not tested on Armbian · **Source:** [LCKFB wiki: Introduction to image processing](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/base-image-processing.html)
 
 This page applies basic image processing to the live camera picture on the JLCLab TaishanPi 3M: grayscale conversion, Gaussian blur, edge detection and color space conversion, with several results on the screen at once.
 

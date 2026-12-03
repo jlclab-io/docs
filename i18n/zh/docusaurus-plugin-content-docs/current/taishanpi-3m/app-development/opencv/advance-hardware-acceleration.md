@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上用 GStreamer 和 MPP 硬件 H.264 编码器录
 
 # 用 MPP 进行硬件加速视频编码 {#hardware-accelerated-video-encoding-with-mpp}
 
-**适用于：** LCKFB 厂商镜像（Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：硬件加速进阶](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-hardware-acceleration.html)
+**适用于：** LCKFB Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：硬件加速进阶](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-hardware-acceleration.html)
 
 在 JLCLab TaishanPi 3M 上，可以把视频编码交给 RK3576 的 VPU 硬件，CPU 腾出来跑人脸检测、边缘检测、目标追踪等算法，实时处理就不会卡。
 

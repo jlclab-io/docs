@@ -6,7 +6,7 @@ description: 在 LCKFB 厂商镜像下为 TaishanPi 3M 连接并启用两款支�
 
 # MIPI DSI 屏幕
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。Armbian 见 [Armbian 实测结果](../../armbian/index.md#what-works)。来源：[LCKFB wiki：Android14 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display.html)、[LCKFB wiki：Ubuntu24 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-display.html)、[LCKFB wiki：Debian12 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-display.html)、[LCKFB wiki：Buildroot 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-display.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display.html)、[LCKFB wiki：Ubuntu24 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-display.html)、[LCKFB wiki：Debian12 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-display.html)、[LCKFB wiki：Buildroot 系统 MIPI 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-display.html)
 
 JLCLab TaishanPi 3M 的 LCKFB 厂商镜像支持立创商城的两款 MIPI 触摸屏：
 

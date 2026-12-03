@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上创建 Python 虚拟环境，并在其中安装
 
 # OpenCV 环境搭建 {#opencv-environment-setup}
 
-**适用于：** LCKFB 厂商镜像（Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：环境搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/environment-setup.html)
+**适用于：** LCKFB Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：环境搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/environment-setup.html)
 
 本文在 JLCLab TaishanPi 3M 上搭建 Python + OpenCV 开发环境，完成后会得到一个可以运行 OpenCV 程序的虚拟环境。
 

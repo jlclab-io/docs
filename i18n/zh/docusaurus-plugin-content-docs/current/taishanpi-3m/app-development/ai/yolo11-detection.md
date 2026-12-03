@@ -6,7 +6,7 @@ description: 在 x86 PC 上把 yolo11n 模型转换为 RKNN，并在 TaishanPi 3
 
 # YOLO11 目标检测 {#yolo11-detection}
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：YOLO11-检测模型](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/detection-model.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：YOLO11-检测模型](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/detection-model.html)
 
 本页在 x86 PC 上把 Ultralytics 的 `yolo11n.pt` 权重转换为 RKNN 模型，用 Rockchip [rknn_model_zoo](https://github.com/airockchip/rknn_model_zoo) 中对应的 C++ 演示程序编译，并在 JLCLab TaishanPi 3M 的 NPU 上运行。任务类型为目标检测（输出检测框和类别）。NPU 及其他运行时的介绍见[使用 NPU](../npu.md)。
 

@@ -6,7 +6,7 @@ description: Record USB camera video with OpenCV VideoWriter on the TaishanPi 3M
 
 # Video recording and playback with OpenCV {#video-recording-and-playback-with-opencv}
 
-**Applies to:** LCKFB vendor images (Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: Video recording and playback](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/recording-playback.html)
+**Applies to:** LCKFB Ubuntu 24 image, not tested on Armbian · **Source:** [LCKFB wiki: Video recording and playback](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/recording-playback.html)
 
 This page records camera video with OpenCV `VideoWriter` on the JLCLab TaishanPi 3M, explains the codec choice and plays the file back.
 

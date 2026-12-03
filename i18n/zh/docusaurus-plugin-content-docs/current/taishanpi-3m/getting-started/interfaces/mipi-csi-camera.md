@@ -6,7 +6,7 @@ description: 在 LCKFB 厂商镜像下为 TaishanPi 3M 连接 IMX415 MIPI 摄像
 
 # MIPI CSI 摄像头
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。Armbian 见 [Armbian 实测结果](../../armbian/index.md#what-works)。来源：[LCKFB wiki：Android14 系统 MIPI 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-camera.html)、[LCKFB wiki：Ubuntu24 系统 MIPI 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-camera.html)、[LCKFB wiki：Debian12 系统 MIPI 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html)、[LCKFB wiki：Buildroot 系统 MIPI 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-camera.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 系统 MIPI 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-camera.html)、[LCKFB wiki：Ubuntu24 系统 MIPI 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-camera.html)、[LCKFB wiki：Debian12 系统 MIPI 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html)、[LCKFB wiki：Buildroot 系统 MIPI 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-camera.html)
 
 JLCLab TaishanPi 3M 有三个 MIPI 摄像头接口：正面一个，背面两个。LCKFB 测试使用的是 IMX415 摄像头模块（见[摄像头](../../accessories.md#cameras)）。
 

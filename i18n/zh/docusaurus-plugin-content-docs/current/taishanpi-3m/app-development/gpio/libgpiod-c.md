@@ -6,7 +6,7 @@ description: 用 C 语言和 libgpiod 操作 JLCLab TaishanPi 3M 40Pin 排针上
 
 # libgpiod C 编程 {#libgpiod-in-c}
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：libgpiod C 编程](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-c.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：libgpiod C 编程](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-c.html)
 
 本文用 libgpiod v1 API 给出操作 JLCLab TaishanPi 3M 40Pin 排针 GPIO 的 C 语言示例。引脚编号和命令行工具见[使用 libgpiod 操作 GPIO](index.md)。
 
@@ -14,7 +14,7 @@ description: 用 C 语言和 libgpiod 操作 JLCLab TaishanPi 3M 40Pin 排针上
 
 | 条件 | 说明 |
 |---|---|
-| 系统 | Debian 12 或 Ubuntu 24 |
+| 系统 | Debian 12 |
 | 开发库 | `sudo apt install libgpiod-dev` |
 | 演示引脚 | Pin 31（GPIO2_B0 = gpiochip2 line 8），见 [40Pin 排针](../../hardware/index.md#40-pin-header) |
 

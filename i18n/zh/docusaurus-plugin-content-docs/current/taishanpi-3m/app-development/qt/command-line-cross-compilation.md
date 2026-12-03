@@ -6,7 +6,7 @@ description: 使用 Buildroot 工具链，在命令行通过 CMake 或 qmake 为
 
 # Qt 命令行交叉编译 {#command-line-cross-compilation-for-qt}
 
-**适用于：** LCKFB 厂商镜像（Buildroot）。未在 Armbian 上公开测试。来源：[LCKFB wiki：命令行交叉编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/command-line-cross-compilation.html)
+**适用于：** LCKFB Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：命令行交叉编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/command-line-cross-compilation.html)
 
 命令行编译适合 CI/CD 流水线或无桌面的服务器环境，与 Qt Creator 使用相同的工具链和 sysroot。本章针对 JLCLab TaishanPi 3M 覆盖三个场景：用 g++ 验证工具链、CMake 交叉编译、qmake 交叉编译。
 

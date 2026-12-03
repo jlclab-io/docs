@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 的 LCKFB Debian 12 镜像上安装 1Panel 服务�
 
 # 在 TaishanPi 3M 上安装 1Panel {#installing-1panel-on-the-taishanpi-3m}
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：1Panel](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/)、[LCKFB wiki：1Panel 安装](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/one-panel-install.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：1Panel](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/)、[LCKFB wiki：1Panel 安装](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/one-panel-install.html)
 
 [1Panel](https://1panel.cn/) 是一个开源的 Linux 服务器运维管理面板，提供 Web 管理界面。LCKFB wiki 在 JLCLab TaishanPi 3M 的 Debian 12 镜像上安装它。
 
@@ -55,35 +55,15 @@ sudo su -
 bash -c "$(curl -sSL https://resource.fit2cloud.com/1panel/package/v2/quick_start.sh)"
 ```
 
-安装过程：
+脚本会依次提问，wiki 的回答如下：
 
-```text
-# 直接回车默认位置即可
-设置 1Panel 安装目录 (默认为 /opt):
-
-# 输入y同意安装
-检测到未安装 Docker，是否安装 [y/n]: y
-
-# 输入y同意配置docker镜像加速
-是否要配置镜像加速 [y/n]: y
-
-# 直接回车默认即可
-设置 1Panel 端口 (默认是 18061):
-[1Panel 2026-03-02 10:19:32 install Log]: 您设置的端口是:  18061
-
-# 直接回车默认即可
-设置 1Panel 安全入口 (默认是 961053b89f):
-[1Panel 2026-03-02 10:19:33 install Log]: 您设置的面板安全入口是 961053b89f
-
-# 直接回车默认即可
-设置 1Panel 面板用户 (默认是 3eaa3a767d):
-[1Panel 2026-03-02 10:19:35 install Log]: 您设置的面板用户是 3eaa3a767d
-
-# 输入面板密码，建议设置一个比较复杂的密码，如果想随机就直接回车即可，安装完成之后会显示默认的密码
-[1Panel 2026-03-02 10:19:35 install Log]: 设置 1Panel 面板密码，设置后按回车键继续 (默认是 d4c63a5336):
-
-[1Panel 2026-03-02 10:20:12 install Log]: 正在配置 1Panel 服务
-```
+1. 安装目录：直接回车，使用默认的 `/opt`。
+2. 未安装 Docker，是否安装：`y`。
+3. 是否配置 Docker 镜像加速：`y`。
+4. 面板端口：直接回车使用默认值。
+5. 面板安全入口：直接回车使用默认值。
+6. 面板用户：直接回车使用默认值。
+7. 面板密码：建议设置一个较复杂的密码，直接回车则随机生成。
 
 安装完成后，脚本会提示安装成功，并显示访问 1Panel 的地址和默认的账号密码。
 
@@ -95,7 +75,7 @@ bash -c "$(curl -sSL https://resource.fit2cloud.com/1panel/package/v2/quick_star
 sudo 1panel user-info
 ```
 
-每次安装的访问地址都不同。wiki 的示例中访问地址为 `http://$LOCAL_IP:18061/961053b89f`。
+每次安装的访问地址都不同。
 
 - 将 `$LOCAL_IP` 替换为开发板的局域网 IP 地址（用 `ifconfig` 查看），在浏览器中打开即可进入 1Panel 登录页面。
 - 登录时输入 `sudo 1panel user-info` 显示的账号和密码。

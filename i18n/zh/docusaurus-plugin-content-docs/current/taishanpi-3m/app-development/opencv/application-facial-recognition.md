@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上用 OpenCV Haar 级联分类器对 USB 摄像�
 
 # 用 OpenCV 进行人脸检测 {#face-detection-with-opencv}
 
-**适用于：** LCKFB 厂商镜像（Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：实战：人脸检测](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/application-facial-recognition.html)
+**适用于：** LCKFB Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：实战：人脸检测](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/application-facial-recognition.html)
 
 本文在 JLCLab TaishanPi 3M 上使用 OpenCV 内置的 Haar 级联分类器，对 USB 摄像头画面做实时人脸检测与框选，并进行性能调优。
 

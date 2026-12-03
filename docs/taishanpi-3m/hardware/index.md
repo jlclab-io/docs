@@ -9,6 +9,8 @@ import {tspi3mFront, tspi3mRear} from '@site/src/data/callouts';
 
 # TaishanPi 3M hardware
 
+**Applies to:** any system
+
 Hardware details of the JLCLab TaishanPi 3M. The parts list of a
 production batch is on [Bill of materials](./bom.md).
 
@@ -33,7 +35,7 @@ production batch is on [Bill of materials](./bom.md).
 | 13 | USB-C OTG and DisplayPort (OTG+DP) | Flashing, DisplayPort |
 | 14 | HDMI | |
 | 15 | Debug UART header | [Serial console](#serial-console) |
-| 16 | MIPI CSI1 camera connector | |
+| 16 | MIPI CSI camera connector | |
 | 17 | Fan connector | 5 V |
 | 18 | RTC battery connector | |
 
@@ -44,7 +46,7 @@ production batch is on [Bill of materials](./bom.md).
 | No. | Interface | Notes |
 |---|---|---|
 | 19 | Mini PCIe slot | 4G module, PCIe Wi-Fi card or mSATA |
-| 20 | MIPI DSI screen connector and MIPI CSI2, CSI3 camera connectors | Along this edge |
+| 20 | MIPI DSI screen connector and two MIPI CSI camera connectors | Along this edge |
 | 21 | microSD and SIM card holder | microSD upper, SIM lower |
 | 22 | Touch panel (TP) connector | |
 

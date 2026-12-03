@@ -6,7 +6,7 @@ description: Set up a Qt-Creator 19.0.0 Kit with the Buildroot cross compiler, d
 
 # Qt-Creator integration
 
-**Applies to:** LCKFB vendor images (Buildroot). Not tested on Armbian. Source: [LCKFB wiki: Qt-Creator integration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-creator-integration.html)
+**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Qt-Creator integration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-creator-integration.html)
 
 ## Overview
 

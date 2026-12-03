@@ -350,7 +350,6 @@ All under static/img/taishanpi-3m/interfaces/. The first five were cropped to re
 | dsi-tp-location.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display/mipi-display_20251127_140442.png |
 | csi-camera-locations.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-camera/mipi-camera_20260104_161445.png |
 | debug-uart-wiring.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/serial-debug/serial-debug_20260104_160650.png (cropped to the board side; the adapter photo carried Chinese print) |
-| buildroot-serial-shell.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/serial-debug/serial-debug_20251202_141042.png |
 
 ## docs/taishanpi-3m/getting-started/interfaces/ethernet.md
 
@@ -408,14 +407,6 @@ All under static/img/taishanpi-3m/interfaces/. The first five were cropped to re
 |---|---|
 | static/img/taishanpi-3m/interfaces/ifb-ethernet-port.webp (cropped to remove the Chinese label) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet/ethernet-internet_20260104_161011.png |
 | static/img/taishanpi-3m/interfaces/ifb-usb-ports.webp (cropped to remove the Chinese label) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host/usb-host_20260104_161128.png |
-| static/img/taishanpi-3m/interfaces/ifb-usb-buildroot-df.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/usb-host/usb-host_20251202_142140.png |
-| static/img/taishanpi-3m/interfaces/ifb-wifi-antenna.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ap6256-wifibt/ap6256-wifibt_20260403_165814.png |
-| static/img/taishanpi-3m/interfaces/ifb-ec20-debian12-ifconfig.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ec20-4g-internet/ec20-4g-internet_20251201_174520.png |
-| static/img/taishanpi-3m/interfaces/ifb-ec20-buildroot-ifconfig.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ec20-4g-internet/ec20-4g-internet_20251202_161553.png |
-| static/img/taishanpi-3m/interfaces/ifb-pcie-wifi-driver.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi/pcie-wifi_20251201_182536.png |
-| static/img/taishanpi-3m/interfaces/ifb-msata-buildroot-df.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata/msata_20251202_154928.png |
-| static/img/taishanpi-3m/interfaces/ifb-msata-ubuntu24-lsblk.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata/msata_20260401_171858.png |
-| static/img/taishanpi-3m/interfaces/ifb-microsd-buildroot-df.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/tf-card/tf-card_20251202_155258.png |
 
 W = https://wiki.lckfb.com/zh-hans/tspi-3-rk3576
 
@@ -484,10 +475,6 @@ W = https://wiki.lckfb.com/zh-hans/tspi-3-rk3576
 
 | Image | Source URL |
 |---|---|
-| static/img/taishanpi-3m/low-level-dev/debian12-lunch-menu.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation/image-compilation_20260330_163938.png |
-| static/img/taishanpi-3m/low-level-dev/ubuntu24-lunch-menu.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/image-compilation/image-compilation_20260402_094944.png |
-| static/img/taishanpi-3m/low-level-dev/buildroot-lunch-menu.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation/image-compilation_20260330_235737.png |
-| static/img/taishanpi-3m/low-level-dev/android14-build-output.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/system-development-compilation/android14/image-compilation/image-compilation_20251124_160506.png |
 
 ## docs/taishanpi-3m/app-development/qt/ (index.md, environment-setup.md, qt-environment.md, communication-channels.md, demo-project.md, qt-creator-integration.md, command-line-cross-compilation.md, deployment-and-debugging.md, app-integration.md, qt-modules-reference.md)
 
@@ -511,7 +498,7 @@ One site page per wiki page, same order as the wiki's Buildroot route.
 
 | Fact | Source |
 |---|---|
-| sysfs vs libgpiod table, numbering formula, default GPIO pins with gpiochip/line, `tspi-3m-rk3576-40pin.dtsi` note, packages, Buildroot menu path, gpiodetect/gpioinfo/gpioget/gpioset/gpiomon examples | [LCKFB wiki: GPIO and libgpiod guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod.html) |
+| sysfs vs libgpiod table, numbering formula, default GPIO pins with gpiochip/line, `tspi-3m-rk3576-40pin.dtsi` note, packages, Buildroot menu path, gpiodetect/gpioinfo/gpioget/gpioset/gpiomon examples | [LCKFB wiki: GPIO and libgpiod guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/) |
 | Pin names (pins 7, 11, 13, 15, 16, 18, 22, 29, 31, 36, 37, 38, 40) | Cross-checked against the site's hardware/index.md#40-pin-header table (LCKFB pin definition sheet); all 13 match |
 | 3.3 V logic level warning | Same as hardware/index.md#40-pin-header (already sourced there) |
 | C API flow, request functions, examples, cross compilation (apt and SDK toolchain), troubleshooting | [LCKFB wiki: libgpiod C programming](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-c.html) |
@@ -573,11 +560,6 @@ Images
 
 | Image | Source URL |
 |---|---|
-| static/img/taishanpi-3m/app-development/openclaw-onboarding-security.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_222744.png |
-| static/img/taishanpi-3m/app-development/openclaw-onboarding-complete.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_223227.png |
-| static/img/taishanpi-3m/app-development/openclaw-gateway-lan-config.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_223524.png |
-| static/img/taishanpi-3m/app-development/openclaw-dashboard-url.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation/openclaw-manual-installation_20260330_223736.png |
-| static/img/taishanpi-3m/app-development/openclaw-feishu-pairing-approve.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/ai/openclaw/openclaw-feishu-channel/openclaw-feishu-channel_20260224_152317.png |
 
 ## docs/taishanpi-3m/app-development/ai/index.md
 
@@ -652,18 +634,19 @@ Images
 
 | Image | Source URL |
 |---|---|
-| static/img/taishanpi-3m/projects/qmini-parts.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/index/index_20260325_113859.png |
 | static/img/taishanpi-3m/projects/qmini-motor-ids.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change/motor-id-change_20260325_120122.png (credited on the wiki to https://docs.tonylabs.com/robotics/qmini) |
 | static/img/taishanpi-3m/projects/qmini-motor-powered.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change/motor-id-change_20260325_120355.png |
 | static/img/taishanpi-3m/projects/qmini-motor-debug-wiring.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change/motor-id-change_20260325_120431.png |
-| static/img/taishanpi-3m/projects/qmini-build-output.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup/environment-setup_20260326_151907.png |
-| static/img/taishanpi-3m/projects/qmini-bluetoothctl-scan.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/bt-controller/bt-controller_20260325_141008.png |
 | static/img/taishanpi-3m/projects/qmini-zero-pose.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug/hardware-debug_20260325_121833.png (cropped to remove a Chinese copyright line; same image as robot-operation_20260325_143005.png) |
-| static/img/taishanpi-3m/projects/qmini-zeroed-q-output.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug/hardware-debug_20260325_122011.png |
 | static/img/taishanpi-3m/projects/qmini-standing.webp | https://wiki.lckfb.com/storage/images/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-operation/robot-operation_20260325_145611.gif (frame 240 as a still) |
 
 ## TaishanPi 3M: facts left out (sources disagree or unclear)
 
+- Camera connector numbering: hardware/index.md numbered the connectors from W3-POSTER ("资源标注": CSI1 on the top side, CSI2 and CSI3 on the bottom); the silkscreen in the wiki's camera and serial photos (https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/*/mipi-camera.html, serial-debug.html) reads CSI0 on the top side and CSI1, CSI3 on the bottom. Both pages now give no numbers.
+- GPIO on Ubuntu 24: the wiki lists "Debian12 or Ubuntu24" as the system but writes the examples for the system's libgpiod v1; Ubuntu 24.04 ships libgpiod 2.x and the wiki does not say the examples were run there. The GPIO pages name only Debian 12.
+- 1Panel: the installer transcript (Chinese prompts with the example's default user, password and security entrance) is replaced by a list of the answers; the example's address with its security entrance is dropped.
+- OpenClaw: the example dashboard token is replaced by `<token>`; all terminal screenshots (one showed an API key) are removed.
+- Terminal screenshots (lunch menus, build output, df, lsblk, ifconfig, readlink, bluetoothctl, Qmini build) are given as text code blocks transcribed from the wiki screenshots, with user names, home paths, MAC and global IPv6 addresses left out.
 - TF card boot ({W}/img-download/tf-card-launch.html): the wiki erases the eMMC and boots a card written with SDDiskTool. Left out: the BootROM never boots from microSD (see getting-started/quick-start.md); install-system.md states only that.
 - microSD mount device on Ubuntu 24: the wiki text mounts `/dev/sda1`, its screenshot `/dev/mmcblk1`. The page uses a placeholder and `lsblk`.
 - Camera connector names: the wiki photo labels appear to differ from the names on hardware/index.md; the camera page does not name the connectors.
@@ -1993,7 +1976,7 @@ C42388918/C42388919 (no board named).
 | RKNN-Toolkit2 lists RK3576 and RK3566/RK3568 | https://github.com/airockchip/rknn-toolkit2 (README, v2.5.0) |
 | `dmesg \| grep -i rknpu`; `librknnrt.so` path and copy to `/usr/lib`; `rknn_mobilenet_demo`, cross compile | https://github.com/airockchip/rknn-toolkit2/blob/master/doc/EN/01_RKNN2_SDK_QuickStart_V2.5.0.pdf and the repository tree `rknpu2/` |
 | RKLLM lists RK3576, not RK3566; `librkllmrt.so` path; `examples/rkllm_api_demo` | https://github.com/airockchip/rknn-llm (README, v1.3.1, repository tree) |
-| LCKFB AI guides for RK3576 | https://wiki.lckfb.com/en/tspi-3-rk3576/ai/ , https://wiki.lckfb.com/en/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html |
+| LCKFB AI guides for RK3576 (now migrated to app-development/ai/) | https://wiki.lckfb.com/en/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html |
 | Windows NPU driver | https://github.com/gahingwoo/woa-rk3576-npu (README) |
 
 C-README: https://github.com/gahingwoo/charsiu/blob/main/README.md (release v0.2.0).

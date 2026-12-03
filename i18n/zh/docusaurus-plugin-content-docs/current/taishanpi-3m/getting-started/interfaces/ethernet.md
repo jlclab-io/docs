@@ -6,7 +6,7 @@ description: 在 LCKFB 厂商镜像下将 TaishanPi 3M 接入有线网络。
 
 # 以太网
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。Armbian 见 [Armbian 实测结果](../../armbian/index.md#what-works)。来源：[LCKFB wiki：Android14 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html)、[LCKFB wiki：Ubuntu24 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html)、[LCKFB wiki：Debian12 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html)、[LCKFB wiki：Buildroot 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html)、[LCKFB wiki：Ubuntu24 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html)、[LCKFB wiki：Debian12 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html)、[LCKFB wiki：Buildroot 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html)
 
 JLCLab TaishanPi 3M 有一个 RJ45 以太网口。厂商镜像会自动获取 IP 地址。
 

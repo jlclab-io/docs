@@ -6,7 +6,7 @@ description: 在 LCKFB Buildroot SDK 中把 TaishanPi 3M 的 AP6256 Wi-Fi 模块
 
 # Buildroot Wi-Fi 热点（AP 模式）
 
-**适用于：** LCKFB 厂商 SDK（Buildroot）。不适用于 Armbian（修改的是厂商 SDK 的编译配置）。来源：[LCKFB wiki：Buildroot启用WiFi AP模式（AP6256）](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/wifi-ap-enable.html)
+**适用于：** LCKFB Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Buildroot启用WiFi AP模式（AP6256）](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/wifi-ap-enable.html)
 
 本文介绍如何在 Buildroot 系统中把 JLCLab TaishanPi 3M 的 `AP6256` Wi-Fi 模块配置为 AP 模式（热点）：开机自动启动热点，通过 `DHCP` 分配 `IP`，并可选开启 `NAT` 上网转发。
 

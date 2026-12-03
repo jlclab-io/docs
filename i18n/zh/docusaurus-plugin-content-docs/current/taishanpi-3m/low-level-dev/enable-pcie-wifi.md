@@ -6,7 +6,7 @@ description: 在 LCKFB Linux SDK 中修改设备树和系统配置文件，启�
 
 # 启用 PCIe Wi-Fi 模块
 
-**适用于：** LCKFB 厂商 SDK（Debian 12、Ubuntu 24、Buildroot）。不适用于 Armbian（修改的是厂商 SDK 的编译配置）。来源：[LCKFB wiki：Debian12启用PCIe-WiFi模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/pcie-wifi-enable.html)、[LCKFB wiki：Ubuntu24启用PCIe-WiFi模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/pcie-wifi-enable.html)、[LCKFB wiki：Buildroot启用PCIe-WiFi模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/pcie-wifi-enable.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Debian12启用PCIe-WiFi模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/pcie-wifi-enable.html)、[LCKFB wiki：Ubuntu24启用PCIe-WiFi模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/pcie-wifi-enable.html)、[LCKFB wiki：Buildroot启用PCIe-WiFi模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/pcie-wifi-enable.html)
 
 本文以 `RTL8852BE` 模块为例，介绍如何修改 SDK 中的文件，启用 JLCLab TaishanPi 3M 的 PCIe Wi-Fi 模块。Debian 12、Ubuntu 24 和 Buildroot 除配置文件名外步骤相同。
 

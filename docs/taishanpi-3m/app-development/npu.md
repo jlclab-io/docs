@@ -8,6 +8,8 @@ import {BranchKernel, CharsiuSpeed, LatestRelease} from '@site/src/components/Ge
 
 # Using the NPU on the TaishanPi 3M
 
+**Applies to:** Armbian (vendor and edge kernels); for the LCKFB images see [AI models](./ai/index.md)
+
 The RK3576 NPU of the JLCLab TaishanPi 3M is used through a different
 software stack on each Armbian kernel:
 
@@ -98,10 +100,10 @@ loads the RKNPU driver ([test status](../armbian/index.md#what-works)).
    (built on a PC with an aarch64 cross compiler, then copied to the board);
    rknn-llm has `examples/rkllm_api_demo`.
 
-LCKFB's wiki has RK3576 guides for this stack:
-[AI section](https://wiki.lckfb.com/en/tspi-3-rk3576/ai/) and
-[RKLLM quick start](https://wiki.lckfb.com/en/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html).
-They target LCKFB's own images.
+LCKFB's wiki has RK3576 guides for this stack, migrated to this site as
+[AI models](./ai/index.md) (for example the
+[RKLLM quick start](./ai/rkllm-quick-start.md)). They target LCKFB's own
+images.
 
 ## Windows
 

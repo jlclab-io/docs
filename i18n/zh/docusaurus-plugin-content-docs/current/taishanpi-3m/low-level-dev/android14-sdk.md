@@ -6,7 +6,7 @@ description: 获取 TaishanPi 3M 的 LCKFB Android 14 SDK，编译完整的 upda
 
 # Android 14 SDK
 
-**适用于：** LCKFB 厂商 SDK（Android 14）。不适用于 Armbian（Armbian 有自己的构建系统）。来源：[LCKFB wiki：Android14系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/sdk-setup.html)、[LCKFB wiki：Android14镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/image-compilation.html)、[LCKFB wiki：Android14编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/kernel-compilation.html)
+**适用于：** LCKFB Android 14 SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Android14系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/sdk-setup.html)、[LCKFB wiki：Android14镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/image-compilation.html)、[LCKFB wiki：Android14编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/kernel-compilation.html)
 
 本文介绍如何获取 JLCLab TaishanPi 3M 的 Android 14 SDK、编译完整镜像，以及单独编译内核。
 
@@ -169,7 +169,14 @@ lunch tspi_3m-userdebug
 
 生成的 `update.img` 位于 `rockdev/` 目录下，按[成品镜像烧录](../getting-started/install-system.md#full-image)中的方法烧录即可。
 
-![Android 14 编译结束时的终端输出，列出 rockdev/Image-tspi_3m/update.img](/img/taishanpi-3m/low-level-dev/android14-build-output.webp)
+```text
+...
+Making update.img  OK.
+Make update image ok!
+...
+$ ls -l rockdev/Image-tspi_3m/update.img
+-rw-r--r-- 1 lckfb lckfb 2048946819 Nov 24 15:59 rockdev/Image-tspi_3m/update.img
+```
 
 ## 编译内核 {#build-the-kernel}
 

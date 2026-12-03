@@ -6,7 +6,7 @@ description: 用 RKDevTool 把 LCKFB 厂商镜像（Android 14、Ubuntu 24、Deb
 
 # 安装 LCKFB 厂商镜像 {#install-an-lckfb-vendor-image}
 
-**适用于：** LCKFB 厂商镜像（Android 14、Ubuntu 24、Debian 12、Buildroot）。Armbian 见[快速上手](./quick-start.md)。来源：[LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/finished-image.html)、[LCKFB wiki：分散镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/distributed-image.html)
+**适用于：** LCKFB Android 14、Ubuntu 24、Debian 12、Buildroot 镜像；Armbian 见[快速上手](./quick-start.md) · **来源：**[LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/finished-image.html)、[LCKFB wiki：分散镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/distributed-image.html)
 
 JLCLab TaishanPi 3M 的 LCKFB 镜像在 Windows 电脑上用瑞芯微的 RKDevTool 写入 eMMC，
 走板上标有 OTG+DP 的 USB-C 口。镜像和工具都在 LCKFB 的网盘里（见[下载](../downloads.md)）。

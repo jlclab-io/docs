@@ -6,7 +6,7 @@ description: Install ADB on a Windows PC and open a shell on the TaishanPi 3M ov
 
 # ADB
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). Not tested on Armbian. Source: [LCKFB wiki: Android 14 ADB](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/adb-usage.html), [LCKFB wiki: Ubuntu 24 ADB](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/adb-usage.html), [LCKFB wiki: Debian 12 ADB](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/adb-usage.html), [LCKFB wiki: Buildroot ADB](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/adb-usage.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images, not tested on Armbian · **Source:** [LCKFB wiki: Android 14 ADB](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/adb-usage.html), [LCKFB wiki: Ubuntu 24 ADB](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/adb-usage.html), [LCKFB wiki: Debian 12 ADB](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/adb-usage.html), [LCKFB wiki: Buildroot ADB](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/adb-usage.html)
 
 ADB (Android Debug Bridge) is Google's command-line tool for talking to and debugging Android devices, part of the Android SDK. It lists and manages connected devices, installs and removes apps, copies files, runs shell commands, takes screenshots and screen recordings, forwards ports and reboots the device.
 

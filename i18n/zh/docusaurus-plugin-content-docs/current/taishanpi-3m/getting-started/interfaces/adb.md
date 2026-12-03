@@ -6,7 +6,7 @@ description: 在 Windows 电脑上安装 ADB，并在 LCKFB 厂商镜像下通�
 
 # ADB
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。未在 Armbian 上公开测试。来源：[LCKFB wiki：Android14 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/adb-usage.html)、[LCKFB wiki：Ubuntu24 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/adb-usage.html)、[LCKFB wiki：Debian12 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/adb-usage.html)、[LCKFB wiki：Buildroot 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/adb-usage.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：Android14 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/adb-usage.html)、[LCKFB wiki：Ubuntu24 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/adb-usage.html)、[LCKFB wiki：Debian12 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/adb-usage.html)、[LCKFB wiki：Buildroot 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/adb-usage.html)
 
 ADB（Android Debug Bridge）是 Google 开发的命令行工具，属于 Android SDK，用于与 Android 设备通信和调试。它可以列出和管理已连接的设备、安装和卸载应用、传输文件、执行 shell 命令、截图和录屏、端口转发，以及重启设备。
 

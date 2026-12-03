@@ -6,7 +6,7 @@ description: Get the tspi-sysmonitor Qt5 example used throughout the Qt 5.15 gui
 
 # Qt demo project tspi-sysmonitor
 
-**Applies to:** LCKFB vendor images (Buildroot). Not tested on Armbian. Source: [LCKFB wiki: Demo project](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/demo-project.html)
+**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Demo project](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/demo-project.html)
 
 The Qt 5.15 guide for the JLCLab TaishanPi 3M uses **tspi-sysmonitor**, a
 system information monitor panel, as the example project throughout. The

@@ -6,7 +6,7 @@ description: Start the Qmini control program at boot on the TaishanPi 3M with a 
 
 # Qmini auto start
 
-**Applies to:** LCKFB vendor image (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: Auto start](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/auto-start.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Auto start](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/auto-start.html)
 
 This page makes the control program of the [Qmini robot](index.md) and its
 dependencies start automatically on the JLCLab TaishanPi 3M, so that nothing

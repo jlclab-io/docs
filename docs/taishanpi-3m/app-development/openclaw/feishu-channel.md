@@ -6,7 +6,7 @@ description: Create a Feishu bot app and connect it to OpenClaw on the TaishanPi
 
 # OpenClaw Feishu channel configuration {#openclaw-feishu-channel-configuration}
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: OpenClaw Feishu channel configuration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-feishu-channel.html)
+**Applies to:** LCKFB Debian 12 and Ubuntu 24 images, not tested on Armbian · **Source:** [LCKFB wiki: OpenClaw Feishu channel configuration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-feishu-channel.html)
 
 The Feishu channel connects OpenClaw to the Feishu chat platform. A message sent to the bot in Feishu reaches OpenClaw on the JLCLab TaishanPi 3M, OpenClaw carries out the request and replies in Feishu. This page assumes OpenClaw is installed ([Manual installation](./manual-installation.md)) and has a model ([Model API configuration](./model-api.md)).
 
@@ -22,11 +22,11 @@ The Feishu developer console is in Chinese. The steps below translate the menu n
 
 ## Add a bot {#add-a-bot}
 
-Select Add app capability (`添加应用能力`), Add by capability (`按能力添加`), Bot (`机器人`), Add (`添加`).
+Select Add app capability, Add by capability, Bot, Add.
 
 ## Grant permissions {#grant-permissions}
 
-On the permission management page, click Batch import/export permissions (`批量导入/导出权限`), choose Import permissions (`导入权限`), paste the list below into the text box and click Import permissions (`导入权限`):
+On the permission management page, click Batch import/export permissions, choose Import permissions, paste the list below into the text box and click Import permissions:
 
 ```json
 {
@@ -70,7 +70,7 @@ Fill in any values, save and publish.
 
 ## Add the channel to OpenClaw {#add-the-channel-to-openclaw}
 
-On the bot's Credentials and basic info page (`凭证与基础信息`), copy the app credentials (`应用凭证`, the App ID and App Secret); they are needed below.
+On the bot's Credentials and basic info page, copy the app credentials (the App ID and App Secret); they are needed below.
 
 Open the OpenClaw configuration:
 
@@ -226,9 +226,9 @@ Finally select `Continue` and press Enter:
 
 ## Configure the event subscription {#configure-the-event-subscription}
 
-On the Event subscription page (`事件订阅`) of the Feishu app:
+On the Event subscription page of the Feishu app:
 
-1. Choose Receive events through a long connection (`使用长连接接收事件`, WebSocket mode).
+1. Choose Receive events through a long connection (WebSocket mode).
 2. Add the event `im.message.receive_v1` (receive messages).
 
 :::warning
@@ -237,13 +237,13 @@ If the OpenClaw gateway is not running or the channel has not been added, saving
 
 ## Publish a new version {#publish-a-new-version}
 
-On the Version management and release page (`版本管理与发布`):
+On the Version management and release page:
 
-1. Choose Create version (`创建版本`).
+1. Choose Create version.
 2. Fill in the version number and the description.
-3. Scroll to the bottom, click Save (`保存`) and confirm the release.
+3. Scroll to the bottom, click Save and confirm the release.
 
-Feishu then shows a notification; click Open app (`打开应用`) to open the chat with the bot.
+Feishu then shows a notification; click Open app to open the chat with the bot.
 
 ## Pairing {#pairing}
 
@@ -253,12 +253,10 @@ In the chat, send any message. The bot replies with a pairing code and the comma
 openclaw pairing approve feishu <pairing-code>
 ```
 
-![Terminal running openclaw pairing approve feishu and the Approved feishu sender result](/img/taishanpi-3m/app-development/openclaw-feishu-pairing-approve.webp)
-
 ## Test in Feishu {#test-in-feishu}
 
-Send the bot a message in the chat. The wiki's test message asks who it is, which model it uses and what the name of the device it runs on is:
+Send the bot a message in the chat, for example:
 
 ```text
-你是谁？用的什么模型？检查下当前运行的设备名字是什么？
+Who are you? Which model do you use? What is the name of the device you run on?
 ```

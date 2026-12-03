@@ -6,7 +6,7 @@ description: Build the open-source Unitree Qmini biped robot with the JLCLab Tai
 
 # Unitree Qmini robot on the TaishanPi 3M
 
-**Applies to:** LCKFB vendor image (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: Unitree Qmini robot, project overview](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Unitree Qmini robot, project overview](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/)
 
 Unitree Qmini is a fully open-source, low-cost biped robot. Its mechanical
 parts can be made entirely by 3D printing, and it is assembled in a modular
@@ -15,8 +15,6 @@ way from standard parts. It is aimed at hobbyists, teachers and researchers.
 LCKFB rebuilt the robot with a JLCLab TaishanPi 3M as the main controller.
 These pages follow that build, from the software environment on the
 TaishanPi 3M to walking the robot with a Bluetooth gamepad.
-
-![Qmini parts laid out before assembly](/img/taishanpi-3m/projects/qmini-parts.webp)
 
 ## Open-source resources
 

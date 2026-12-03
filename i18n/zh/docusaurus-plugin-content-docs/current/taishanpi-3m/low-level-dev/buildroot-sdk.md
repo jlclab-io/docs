@@ -6,7 +6,7 @@ description: 获取 TaishanPi 3M 的 LCKFB Linux SDK，编译 Buildroot 的 upda
 
 # Buildroot SDK
 
-**适用于：** LCKFB 厂商 SDK（Buildroot）。不适用于 Armbian（Armbian 有自己的构建系统）。来源：[LCKFB wiki：Buildroot系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/sdk-setup.html)、[LCKFB wiki：Buildroot镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation.html)、[LCKFB wiki：Buildroot编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/kernel-compilation.html)
+**适用于：** LCKFB Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Buildroot系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/sdk-setup.html)、[LCKFB wiki：Buildroot镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation.html)、[LCKFB wiki：Buildroot编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/kernel-compilation.html)
 
 本文介绍如何获取 JLCLab TaishanPi 3M 的 Linux SDK、编译完整的 Buildroot 镜像，以及单独编译内核。
 
@@ -130,7 +130,18 @@ Makefile                build.sh  debian     docs    external     kernel  prebui
 
 菜单中列出各个配置，输入对应的数字即可。Buildroot 为 `2. tspi_3m_rk3576_buildroot_defconfig`。
 
-![build.sh lunch 菜单，已输入选项 2，即 tspi_3m_rk3576_buildroot_defconfig](/img/taishanpi-3m/low-level-dev/buildroot-lunch-menu.webp)
+```text
+$ ./build.sh lunch
+...
+Pick a defconfig:
+
+1. rockchip_defconfig
+2. tspi_3m_rk3576_buildroot_defconfig
+3. tspi_3m_rk3576_debian_bookworm_desktop_defconfig
+4. tspi_3m_rk3576_ubuntu_noble_gnome_defconfig
+5. tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig
+Which would you like? [1]: 2
+```
 
 此命令把 `tspi_3m_rk3576_buildroot_defconfig` 的配置写入 `output/.config`，用于编译。`./build.sh help` 可以查看其他命令参数。
 

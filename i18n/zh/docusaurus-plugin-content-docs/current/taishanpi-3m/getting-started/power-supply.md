@@ -6,7 +6,7 @@ description: JLCLab TaishanPi 3M 的供电方式、官方 5 V / 3 A 电源适配
 
 # TaishanPi 3M 供电 {#taishanpi-3m-power-supply}
 
-**适用于：** 板子本身，与系统无关。来源：[LCKFB wiki：5V 3A 电源适配器](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/development-kit/pa5v3A-tc.html)
+**适用于：** 任意系统 · **来源：**[LCKFB wiki：5V 3A 电源适配器](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/development-kit/pa5v3A-tc.html)
 
 JLCLab TaishanPi 3M 通过标有 PWR 的 USB-C 口输入 5 V。LCKFB 为它提供一款一体式 USB-C 线的 5 V / 3 A 电源适配器
 （见[配件](../accessories.md#power-and-cooling)）。

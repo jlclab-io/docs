@@ -6,7 +6,7 @@ description: Check that the TaishanPi 3M detects a USB camera, find its video no
 
 # USB camera detection and check {#usb-camera-detection-and-check}
 
-**Applies to:** LCKFB vendor images (Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: USB camera detection and verification](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/usb-camera-verification.html)
+**Applies to:** LCKFB Ubuntu 24 image, not tested on Armbian · **Source:** [LCKFB wiki: USB camera detection and verification](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/usb-camera-verification.html)
 
 This page checks that the JLCLab TaishanPi 3M has detected the USB camera, finds the right device node and previews the camera from the command line.
 

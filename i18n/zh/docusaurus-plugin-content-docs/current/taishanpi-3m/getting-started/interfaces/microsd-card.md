@@ -6,7 +6,7 @@ description: 在 LCKFB 厂商镜像下把 microSD（TF）卡用作 TaishanPi 3M 
 
 # TF 卡作为存储
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。Armbian 见 [Armbian 实测结果](../../armbian/index.md#what-works)。来源：[LCKFB wiki：Android14 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/tf-card.html)、[LCKFB wiki：Ubuntu24 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/tf-card.html)、[LCKFB wiki：Debian12 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/tf-card.html)、[LCKFB wiki：Buildroot TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/tf-card.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/tf-card.html)、[LCKFB wiki：Ubuntu24 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/tf-card.html)、[LCKFB wiki：Debian12 TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/tf-card.html)、[LCKFB wiki：Buildroot TF 卡使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/tf-card.html)
 
 本页介绍系统从 JLCLab TaishanPi 3M 的 eMMC 运行时，把 microSD（TF）卡用作扩展存储。从 TF 卡启动系统见“安装系统”中的 [microSD 卡](../install-system.md#microsd-card)。
 
@@ -54,7 +54,13 @@ sudo mount /dev/<card-device> /media/lckfb/TFCard
 
 系统启动后 TF 卡挂载在 `/mnt/sdcard`：
 
-![Buildroot 下的 df 输出，TF 卡挂载在 /mnt/sdcard](/img/taishanpi-3m/interfaces/ifb-microsd-buildroot-df.webp)
+```text
+root@rk3576-buildroot:/# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        57G  782M   53G   2% /
+...
+/dev/mmcblk1p1  3.8G  864K  3.8G   1% /mnt/sdcard
+```
 
 查看其中的文件：
 

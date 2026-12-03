@@ -35,7 +35,7 @@ total cost of the batch.
 |---|---|---|---|---|
 | PSUR1610DNV07 | JG-SEMI | DFN1610-2L | U101 | 1 |
 | MC5D1GM32DQ315B64T (LPDDR5) | ROCFOUR | FBGA-315_12.4x15 | U10 | 1 |
-| SKMC51KL1A064 (eMMC 5.1) | 闪晶微电子 | BGA-153 (11.5x13) | U14 | 1 |
+| SKMC51KL1A064 (eMMC 5.1) | TODO(source needed): English brand name | BGA-153 (11.5x13) | U14 | 1 |
 | RK3576 | Rockchip | FCCSP-698L (16.1x17.2) | U1 | 1 |
 | RK806S-5 | Rockchip | QFN-68_L7.0-W7.0-P0.35 | U2 | 1 |
 | SGM2590D | SGMICRO | SOT-23-5_L2.9-W1.6-P0.95 | U102 | 1 |

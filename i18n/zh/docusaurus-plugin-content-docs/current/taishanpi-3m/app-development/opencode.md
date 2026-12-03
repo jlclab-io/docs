@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 的 LCKFB Debian 12 镜像上安装 OpenCode AI �
 
 # 在 TaishanPi 3M 上安装 OpenCode {#installing-opencode-on-the-taishanpi-3m}
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：OpenCode](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/)、[LCKFB wiki：OpenCode 安装](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/opencode-install.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：OpenCode](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/)、[LCKFB wiki：OpenCode 安装](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/opencode/opencode-install.html)
 
 [OpenCode](https://opencode.ai/zh) 是一个开源的 AI 编程代理，可以在终端中使用。LCKFB wiki 在 JLCLab TaishanPi 3M 的 Debian 12 镜像上安装它。
 

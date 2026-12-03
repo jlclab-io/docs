@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上通过启动脚本、日志轮转和两个 syst
 
 # Qmini 程序自启动
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：程序自启动](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/auto-start.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：程序自启动](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/auto-start.html)
 
 本页让 [Qmini 机器人](index.md)的控制程序及其依赖在 JLCLab TaishanPi 3M 上开机自动启动，不必每次上电后手动运行。
 

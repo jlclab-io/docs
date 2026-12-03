@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 的 LCKFB Debian 12 镜像上安装 Docker Engine�
 
 # 在 TaishanPi 3M 上安装 Docker {#installing-docker-on-the-taishanpi-3m}
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：Docker](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/)、[LCKFB wiki：Docker 安装](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/docker-install.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：Docker](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/)、[LCKFB wiki：Docker 安装](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/docker-install.html)
 
 [Docker](https://www.docker.com/) 是一个容器化平台，可以把应用程序及其依赖打包到容器中，在任何支持 Docker 的环境里运行。LCKFB wiki 列出 JLCLab TaishanPi 3M 的 Debian 12 和 Ubuntu 24 镜像可以用来安装 Docker 运行环境。下面的安装步骤基于 Debian 12。
 

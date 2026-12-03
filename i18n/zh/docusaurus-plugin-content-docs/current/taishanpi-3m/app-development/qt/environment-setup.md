@@ -6,7 +6,7 @@ description: 安装 JLCLab TaishanPi 3M Qt 交叉编译所需的主机依赖包�
 
 # Qt 开发环境搭建 {#qt-development-environment-setup}
 
-**适用于：** LCKFB 厂商镜像（Buildroot）。未在 Armbian 上公开测试。来源：[LCKFB wiki：环境搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/environment-setup.html)
+**适用于：** LCKFB Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：环境搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/environment-setup.html)
 
 本文介绍为 JLCLab TaishanPi 3M 进行 Qt 开发时，开发机（Ubuntu 虚拟机）所需的依赖包和 SDK 目录结构。工具链配置和 SDK 编译见 [Qt 编译环境](qt-environment.md)。
 

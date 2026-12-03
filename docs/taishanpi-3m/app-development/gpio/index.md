@@ -6,7 +6,7 @@ description: Find the gpiochip and line numbers of the 40-pin header GPIOs on th
 
 # GPIO with libgpiod
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot). Not tested on Armbian. Source: [LCKFB wiki: GPIO and libgpiod guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod.html)
+**Applies to:** LCKFB Debian 12 and Buildroot images, not tested on Armbian · **Source:** [LCKFB wiki: GPIO and libgpiod guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/)
 
 libgpiod is the Linux user space library for GPIO, built on the kernel's
 GPIO character device interface (`/dev/gpiochipN`). This page shows how the
@@ -93,7 +93,7 @@ The header signals are 3.3 V. Do not connect 5 V signals to the GPIO pins.
 
 ## Install
 
-On Debian 12 and Ubuntu 24, run on the board:
+On Debian 12, run on the board:
 
 ```bash
 sudo apt update

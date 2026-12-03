@@ -6,7 +6,7 @@ description: Convert the Qwen3-VL-2B or Qwen3-VL-4B vision language model with R
 
 # Qwen3-VL 2B and 4B deployment {#qwen3-vl}
 
-**Applies to:** LCKFB vendor images (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: Qwen3-VL-2B full deployment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-2b-deploy.html), [LCKFB wiki: Qwen3-VL-4B full deployment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-4b-deploy.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Qwen3-VL-2B full deployment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-2b-deploy.html), [LCKFB wiki: Qwen3-VL-4B full deployment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-4b-deploy.html)
 
 Qwen3-VL is a multimodal vision language model released by Alibaba's Qwen team on 24 September 2025. The 2B and 4B models are the small, lightweight members of the family. This page converts either one on an x86 PC and runs it on the NPU of the JLCLab TaishanPi 3M. The steps are the same for both sizes; where a command differs, both versions are given. To try a pre-converted model first, see [RKLLM quick start](rkllm-quick-start.md). Background on the NPU and the other runtimes: [Using the NPU](../npu.md).
 

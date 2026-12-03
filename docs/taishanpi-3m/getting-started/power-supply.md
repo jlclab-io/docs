@@ -6,7 +6,7 @@ description: How to power the JLCLab TaishanPi 3M, the official 5 V / 3 A adapte
 
 # TaishanPi 3M power supply
 
-**Applies to:** the board, any system. Source: [LCKFB wiki: 5 V 3 A power adapter](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/development-kit/pa5v3A-tc.html)
+**Applies to:** any system · **Source:** [LCKFB wiki: 5 V 3 A power adapter](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/development-kit/pa5v3A-tc.html)
 
 The JLCLab TaishanPi 3M takes 5 V on the USB-C port marked PWR. LCKFB
 sells a 5 V / 3 A adapter for it with a fixed USB-C cable

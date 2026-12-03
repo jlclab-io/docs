@@ -6,7 +6,7 @@ description: Configure eglfs on the JLCLab TaishanPi 3M Buildroot image, deploy 
 
 # Deploying and debugging Qt applications
 
-**Applies to:** LCKFB vendor images (Buildroot). Not tested on Armbian. Source: [LCKFB wiki: Deployment and debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/deployment-and-debugging.html)
+**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Deployment and debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/deployment-and-debugging.html)
 
 :::note
 This page is written for the Buildroot system on the JLCLab TaishanPi 3M

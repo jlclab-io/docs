@@ -6,7 +6,7 @@ description: 在 x86 PC 上把 yolov8n-obb 模型转换为 RKNN，并在 Taishan
 
 # YOLOv8 旋转框检测（OBB） {#yolov8-obb}
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：YOLOv8-OBB模型](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/obb-model.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：YOLOv8-OBB模型](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/obb-model.html)
 
 本页在 x86 PC 上把 Ultralytics 的 `yolov8n-obb.pt` 权重转换为 RKNN 模型，用 Rockchip [rknn_model_zoo](https://github.com/airockchip/rknn_model_zoo) 中对应的 C++ 演示程序编译，并在 JLCLab TaishanPi 3M 的 NPU 上运行。任务类型为旋转框（OBB）检测，检测框可以带角度。NPU 及其他运行时的介绍见[使用 NPU](../npu.md)。
 

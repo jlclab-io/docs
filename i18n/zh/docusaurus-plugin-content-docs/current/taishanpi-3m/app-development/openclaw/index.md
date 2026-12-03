@@ -6,7 +6,7 @@ description: LCKFB wiki 为在 TaishanPi 3M 上运行 OpenClaw AI 助手框架�
 
 # 在 TaishanPi 3M 上使用 OpenClaw {#openclaw-on-the-taishanpi-3m}
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：OpenClaw](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/)、[LCKFB wiki：OpenClaw 官方文档](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-docs.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：OpenClaw](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/)、[LCKFB wiki：OpenClaw 官方文档](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-docs.html)
 
 OpenClaw 是一个开源的个人 AI 助手框架。通过聊天平台给 OpenClaw 发送一条消息，它会调用大模型分析意图，执行相应的操作，并通过同一平台反馈结果。它可以在所运行的机器上（这里是 JLCLab TaishanPi 3M）执行 Shell 命令、读写本地文件和运行脚本。
 

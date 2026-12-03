@@ -6,7 +6,7 @@ description: Package a Qt application as a Buildroot package in the LCKFB SDK fo
 
 # Building a Qt application into Buildroot
 
-**Applies to:** LCKFB vendor images (Buildroot). Not tested on Armbian. Source: [LCKFB wiki: Building the app into Buildroot](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/app-integration.html)
+**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Building the app into Buildroot](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/app-integration.html)
 
 ## Overview
 

@@ -8,6 +8,8 @@ import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSetti
 
 # TaishanPi 3M 的 UEFI 固件 {#uefi-firmware-on-the-taishanpi-3m}
 
+**适用于：** edk2-rk3576 UEFI 固件，以及由它启动的 Armbian 和 Windows on Arm
+
 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) 是面向 RK3576 板子的社区 UEFI 固件
 （EDK2 / TianoCore），支持 JLCLab TaishanPi 3M。装上之后，板子像 PC 一样启动系统：
 Linux 走 GRUB 或内核的 EFI stub，也能启动 Windows 11 on Arm。

@@ -6,7 +6,7 @@ description: Set the serial ports of the RS-485 adapter and the N100 IMU, grant 
 
 # Qmini hardware debugging
 
-**Applies to:** LCKFB vendor image (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: Hardware debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Hardware debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
 
 This page adapts `RoboTamerSdk4Qmini` to the hardware of the
 [Qmini robot](index.md) on the JLCLab TaishanPi 3M.
@@ -183,8 +183,6 @@ index bf9ecdc..2966f0c 100644
    ```text
    q: -0.00480433  0.00978649  0.00518107  0.00503349  0.00371964  0.00483339 -0.00739716 -0.00747706  0.00818987   0.0111182
    ```
-
-   ![run_interface output with q values close to zero after calibration](/img/taishanpi-3m/projects/qmini-zeroed-q-output.webp)
 
 10. Zeroing is complete. Always power on in the fixed zero calibration pose
     shown above.

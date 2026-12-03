@@ -8,6 +8,8 @@ import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSetti
 
 # UEFI firmware on the TaishanPi 3M
 
+**Applies to:** the edk2-rk3576 UEFI firmware, with Armbian and Windows on Arm started from it
+
 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) is a community
 UEFI firmware (EDK2 / TianoCore) for RK3576 boards, the JLCLab TaishanPi 3M
 among them. With it the board boots operating systems the way a PC does:

@@ -6,7 +6,7 @@ description: Use the USB-A host ports of the TaishanPi 3M for mice, keyboards an
 
 # USB host ports
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). On Armbian, see the [Armbian test results](../../armbian/index.md#what-works). Source: [LCKFB wiki: Android 14 USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host.html), [LCKFB wiki: Ubuntu 24 USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/usb-host.html), [LCKFB wiki: Debian 12 USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/usb-host.html), [LCKFB wiki: Buildroot USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/usb-host.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/usb-host.html), [LCKFB wiki: Ubuntu 24 USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/usb-host.html), [LCKFB wiki: Debian 12 USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/usb-host.html), [LCKFB wiki: Buildroot USB host](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/usb-host.html)
 
 The JLCLab TaishanPi 3M has four USB-A host ports: three USB 2.0 and one USB 3.0 (the blue one). They take mice, keyboards, USB drives and other peripherals.
 
@@ -39,7 +39,13 @@ df -h
 
 The drive is mounted on `/mnt/udisk`:
 
-![df output on Buildroot with a USB drive mounted on /mnt/udisk](/img/taishanpi-3m/interfaces/ifb-usb-buildroot-df.webp)
+```text
+root@rk3576-buildroot:/# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        57G  781M   53G   2% /
+...
+/dev/sda1        30G   61M   30G   1% /mnt/udisk
+```
 
 List its files:
 

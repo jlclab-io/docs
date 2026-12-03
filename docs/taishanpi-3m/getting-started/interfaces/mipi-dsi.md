@@ -6,7 +6,7 @@ description: Connect and enable the two supported MIPI DSI touch screens on the 
 
 # MIPI DSI screens
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). On Armbian, see the [Armbian test results](../../armbian/index.md#what-works). Source: [LCKFB wiki: Android 14 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display.html), [LCKFB wiki: Ubuntu 24 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-display.html), [LCKFB wiki: Debian 12 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-display.html), [LCKFB wiki: Buildroot MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-display.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display.html), [LCKFB wiki: Ubuntu 24 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-display.html), [LCKFB wiki: Debian 12 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-display.html), [LCKFB wiki: Buildroot MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-display.html)
 
 The LCKFB vendor images for the JLCLab TaishanPi 3M support two MIPI touch screens sold by LCSC:
 

@@ -6,7 +6,7 @@ description: Connect an IMX415 MIPI camera to the TaishanPi 3M and show its pict
 
 # MIPI CSI cameras
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). On Armbian, see the [Armbian test results](../../armbian/index.md#what-works). Source: [LCKFB wiki: Android 14 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-camera.html), [LCKFB wiki: Ubuntu 24 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-camera.html), [LCKFB wiki: Debian 12 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html), [LCKFB wiki: Buildroot MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-camera.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-camera.html), [LCKFB wiki: Ubuntu 24 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-camera.html), [LCKFB wiki: Debian 12 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html), [LCKFB wiki: Buildroot MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-camera.html)
 
 The JLCLab TaishanPi 3M has three MIPI camera connectors: one on the top side and two on the bottom side. LCKFB tested with an IMX415 camera module (see [Cameras](../../accessories.md#cameras)).
 

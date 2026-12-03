@@ -6,7 +6,7 @@ description: Install the 1Panel web server management panel on the LCKFB Debian 
 
 # Installing 1Panel on the TaishanPi 3M {#installing-1panel-on-the-taishanpi-3m}
 
-**Applies to:** LCKFB vendor images (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: 1Panel](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/), [LCKFB wiki: 1Panel installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/one-panel-install.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: 1Panel](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/), [LCKFB wiki: 1Panel installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/one-panel-install.html)
 
 [1Panel](https://1panel.cn/) is an open source Linux server management panel with a web interface. The LCKFB wiki installs it on the Debian 12 image of the JLCLab TaishanPi 3M.
 
@@ -55,35 +55,15 @@ As `root`, run the 1Panel install script, which downloads and installs 1Panel:
 bash -c "$(curl -sSL https://resource.fit2cloud.com/1panel/package/v2/quick_start.sh)"
 ```
 
-The script asks several questions; it prints them in Chinese. The wiki's answers, with the prompts translated in the comments:
+The script asks several questions (in Chinese). The wiki answers them as follows:
 
-```text
-# Installation directory: press Enter for the default (/opt)
-设置 1Panel 安装目录 (默认为 /opt):
-
-# Docker not installed, install it? Answer y
-检测到未安装 Docker，是否安装 [y/n]: y
-
-# Configure a registry mirror for Docker? Answer y
-是否要配置镜像加速 [y/n]: y
-
-# Panel port: press Enter for the default
-设置 1Panel 端口 (默认是 18061):
-[1Panel 2026-03-02 10:19:32 install Log]: 您设置的端口是:  18061
-
-# Panel security entrance: press Enter for the default
-设置 1Panel 安全入口 (默认是 961053b89f):
-[1Panel 2026-03-02 10:19:33 install Log]: 您设置的面板安全入口是 961053b89f
-
-# Panel user: press Enter for the default
-设置 1Panel 面板用户 (默认是 3eaa3a767d):
-[1Panel 2026-03-02 10:19:35 install Log]: 您设置的面板用户是 3eaa3a767d
-
-# Panel password: set a strong password, or press Enter for a random one (shown after the installation)
-[1Panel 2026-03-02 10:19:35 install Log]: 设置 1Panel 面板密码，设置后按回车键继续 (默认是 d4c63a5336):
-
-[1Panel 2026-03-02 10:20:12 install Log]: 正在配置 1Panel 服务
-```
+1. Installation directory: press Enter for the default, `/opt`.
+2. Docker is not installed, install it: `y`.
+3. Configure a registry mirror for Docker: `y`.
+4. Panel port: press Enter for the default.
+5. Panel security entrance: press Enter for the default.
+6. Panel user: press Enter for the default.
+7. Panel password: set a strong password, or press Enter for a random one.
 
 When the installation finishes, the script reports success and shows the panel address and the default account and password.
 
@@ -95,7 +75,7 @@ The address and the account are shown at the end of the installation. If they we
 sudo 1panel user-info
 ```
 
-The address is different on every installation. In the wiki's example it is `http://$LOCAL_IP:18061/961053b89f`.
+The address is different on every installation.
 
 - Replace `$LOCAL_IP` with the LAN IP address of the board (shown by `ifconfig`) and open the address in a browser to reach the 1Panel login page.
 - Log in with the account and password shown by `sudo 1panel user-info`.

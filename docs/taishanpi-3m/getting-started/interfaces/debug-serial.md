@@ -6,7 +6,7 @@ description: Wire a USB-to-TTL adapter to the debug UART of the TaishanPi 3M and
 
 # Debug serial console
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). Not tested on Armbian. Source: [LCKFB wiki: Android 14 serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/serial-debug.html), [LCKFB wiki: Ubuntu 24 serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/serial-debug.html), [LCKFB wiki: Debian 12 serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/serial-debug.html), [LCKFB wiki: Buildroot serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/serial-debug.html)
+**Applies to:** any system · **Source:** [LCKFB wiki: Android 14 serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/serial-debug.html), [LCKFB wiki: Ubuntu 24 serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/serial-debug.html), [LCKFB wiki: Debian 12 serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/serial-debug.html), [LCKFB wiki: Buildroot serial debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/serial-debug.html)
 
 The JLCLab TaishanPi 3M has a three-pin debug UART header on the side of the board (number 15 on [Hardware](../../hardware/index.md#front-and-rear-views)). The pins are marked `G`, `R` and `T`. The console runs at 1500000 baud; see also [Serial console](../../hardware/index.md#serial-console).
 
@@ -51,4 +51,13 @@ Password: `lckfb`
 
 Open the port. The console gives a root shell:
 
-![Buildroot root shell on the serial console](/img/taishanpi-3m/interfaces/buildroot-serial-shell.webp)
+```text
+root@rk3576-buildroot:/# ls
+bin               etc      linuxrc     oem   root  sys     userdata
+busybox.fragment  info     lost+found  opt   run   system  usr
+data              lib      media       proc  sbin  tmp     var
+dev               lib64    mnt         rockchip-test  sdcard  udisk  vendor
+root@rk3576-buildroot:/# pwd
+/
+```
+

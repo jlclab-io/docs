@@ -6,7 +6,7 @@ description: 在 LCKFB 厂商镜像下通过 TaishanPi 3M 的 USB-C OTG 接口�
 
 # DisplayPort 显示
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。Armbian 见 [Armbian 实测结果](../../armbian/index.md#what-works)。来源：[LCKFB wiki：Android14 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display.html)、[LCKFB wiki：Ubuntu24 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/dp-display.html)、[LCKFB wiki：Debian12 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/dp-display.html)、[LCKFB wiki：Buildroot 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/dp-display.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display.html)、[LCKFB wiki：Ubuntu24 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/dp-display.html)、[LCKFB wiki：Debian12 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/dp-display.html)、[LCKFB wiki：Buildroot 系统 DP 屏幕显示](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/dp-display.html)
 
 JLCLab TaishanPi 3M 的 DP 接口与 OTG Type-C 接口（`OTG+DP`）是同一个，位于开发板侧边。
 

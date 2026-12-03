@@ -6,7 +6,7 @@ description: 将 TaishanPi 3M 上的 OpenClaw 接入大模型 API，以 MiniMax 
 
 # OpenClaw 模型 API 配置 {#openclaw-model-api-configuration}
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：OpenClaw模型API配置](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-model-api.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：OpenClaw模型API配置](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-model-api.html)
 
 OpenClaw 通过模型 API 把收到的消息交给大模型处理。本文将 JLCLab TaishanPi 3M 上的 OpenClaw 接入一个模型提供商，前提是已按[手动安装](./manual-installation.md)装好 OpenClaw。
 

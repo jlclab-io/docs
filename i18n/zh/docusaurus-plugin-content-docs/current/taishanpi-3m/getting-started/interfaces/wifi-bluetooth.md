@@ -6,15 +6,13 @@ description: 在 LCKFB 厂商镜像下使用 TaishanPi 3M 板载 AP6256 模块�
 
 # Wi-Fi 和蓝牙（AP6256）
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot、Android 14）。Armbian 见 [Armbian 实测结果](../../armbian/index.md#what-works)。来源：[LCKFB wiki：Android14 AP6256 WiFi-BT](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ap6256-wifibt.html)、[LCKFB wiki：Ubuntu24 AP6256 WiFi-BT](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ap6256-wifibt.html)、[LCKFB wiki：Debian12 AP6256 WiFi-BT](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ap6256-wifibt.html)、[LCKFB wiki：Buildroot AP6256 WiFi-BT](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ap6256-wifibt.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 AP6256 WiFi-BT](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ap6256-wifibt.html)、[LCKFB wiki：Ubuntu24 AP6256 WiFi-BT](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ap6256-wifibt.html)、[LCKFB wiki：Debian12 AP6256 WiFi-BT](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ap6256-wifibt.html)、[LCKFB wiki：Buildroot AP6256 WiFi-BT](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ap6256-wifibt.html)
 
 JLCLab TaishanPi 3M 板载 AP6256 模块，同时提供 Wi-Fi 和蓝牙。
 
 ## 安装天线 {#fit-the-antenna}
 
 包装盒内附带一根天线，使用 Wi-Fi 和蓝牙都需要它。把天线接到 AP6256 模块旁标有 `ANT` 的天线座上：
-
-![天线及其在 TaishanPi 3M 上的接口](/img/taishanpi-3m/interfaces/ifb-wifi-antenna.webp)
 
 ## 选择镜像 {#choose-an-image}
 

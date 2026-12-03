@@ -6,7 +6,7 @@ description: 获取 TaishanPi 3M 的 LCKFB Linux SDK，编译 Debian 12 的 upda
 
 # Debian 12 SDK
 
-**适用于：** LCKFB 厂商 SDK（Debian 12）。不适用于 Armbian（Armbian 有自己的构建系统）。来源：[LCKFB wiki：Debian12系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/sdk-setup.html)、[LCKFB wiki：Debian12镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation.html)、[LCKFB wiki：Debian12编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/kernel-compilation.html)
+**适用于：** LCKFB Debian 12 SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Debian12系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/sdk-setup.html)、[LCKFB wiki：Debian12镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation.html)、[LCKFB wiki：Debian12编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/kernel-compilation.html)
 
 本文介绍如何获取 JLCLab TaishanPi 3M 的 Linux SDK、编译完整的 Debian 12 镜像，以及单独编译内核。
 
@@ -130,7 +130,18 @@ Makefile                build.sh  debian     docs    external     kernel  prebui
 
 菜单中有 5 个配置可选，输入对应的数字即可。Debian 12 桌面配置为 `3. tspi_3m_rk3576_debian_bookworm_desktop_defconfig`。第一次编译可以输入 `3` 后回车，用默认的 Debian 12 桌面配置测试。
 
-![build.sh lunch 菜单，选项 3 为 tspi_3m_rk3576_debian_bookworm_desktop_defconfig](/img/taishanpi-3m/low-level-dev/debian12-lunch-menu.webp)
+```text
+$ ./build.sh lunch
+...
+Pick a defconfig:
+
+1. rockchip_defconfig
+2. tspi_3m_rk3576_buildroot_defconfig
+3. tspi_3m_rk3576_debian_bookworm_desktop_defconfig
+4. tspi_3m_rk3576_ubuntu_noble_gnome_defconfig
+5. tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig
+Which would you like? [1]: 3
+```
 
 此命令读取 `TaishanPi-3-Linux/device/rockchip/.chips/rk3576/` 下的所有配置文件，并把所选配置写入 `/TaishanPi-3-Linux/output/.config`，供后续编译使用。
 

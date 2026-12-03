@@ -6,7 +6,7 @@ description: Set up SSH, SCP and NFS between the Ubuntu development VM and the J
 
 # Communication channels for Qt development
 
-**Applies to:** LCKFB vendor images (Buildroot). Not tested on Armbian. Source: [LCKFB wiki: Communication channels](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/communication-channels.html)
+**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Communication channels](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/communication-channels.html)
 
 This page covers the connections used while iterating on a Qt application
 for the JLCLab TaishanPi 3M. It is not a general guide to connecting the

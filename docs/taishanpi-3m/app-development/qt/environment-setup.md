@@ -6,7 +6,7 @@ description: Install the host packages needed for Qt cross compilation for the J
 
 # Qt development environment setup
 
-**Applies to:** LCKFB vendor images (Buildroot). Not tested on Armbian. Source: [LCKFB wiki: Environment setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/environment-setup.html)
+**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Environment setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/environment-setup.html)
 
 This page covers the packages the development host (an Ubuntu virtual
 machine) needs for Qt development for the JLCLab TaishanPi 3M, and the SDK

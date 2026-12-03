@@ -6,7 +6,7 @@ description: 在 VMware 中搭建 Ubuntu 22.04 虚拟机，并通过 Samba 与 W
 
 # 编译主机搭建
 
-**适用于：** LCKFB 厂商 SDK（Android 14、Debian 12、Ubuntu 24、Buildroot）。不适用于 Armbian（Armbian 有自己的构建系统）。来源：[LCKFB wiki：VMware搭建Ubuntu22系统](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/host-setup/vmware-ubuntu22.html)、[LCKFB wiki：Samba搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/host-setup/samba-setup.html)
+**适用于：** LCKFB Android 14、Debian 12、Ubuntu 24、Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：VMware搭建Ubuntu22系统](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/host-setup/vmware-ubuntu22.html)、[LCKFB wiki：Samba搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/host-setup/samba-setup.html)
 
 编译 JLCLab TaishanPi 3M 的 Android、Debian 和 Buildroot 等系统镜像，需要一台稳定的 Linux 主机。本节所有 SDK 页面都默认在这里搭建的 Ubuntu 22.04 虚拟机中操作。相比直接在物理机上安装 Linux，在 Windows 上用 VMware 运行 Ubuntu 有几个好处：
 

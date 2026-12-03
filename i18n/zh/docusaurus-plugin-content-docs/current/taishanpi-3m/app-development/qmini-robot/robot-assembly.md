@@ -6,7 +6,7 @@ description: 装配注意事项、电机和降压模块到 TaishanPi 3M 的接�
 
 # Qmini 机器人装配
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：机器人装配](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-assembly.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：机器人装配](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-assembly.html)
 
 本页介绍以 JLCLab TaishanPi 3M 为主控的 [Qmini 机器人](index.md)的装配。
 

@@ -6,7 +6,7 @@ description: Install OpenClaw with its install script on the LCKFB Ubuntu 24 ima
 
 # Installing OpenClaw manually {#installing-openclaw-manually}
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24; the wiki's example uses Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: OpenClaw manual installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation.html)
+**Applies to:** LCKFB Debian 12 and Ubuntu 24 images (the example uses Ubuntu 24), not tested on Armbian · **Source:** [LCKFB wiki: OpenClaw manual installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation.html)
 
 This page installs OpenClaw on the JLCLab TaishanPi 3M with the official install script, goes through the onboarding and makes the web UI reachable from the LAN.
 
@@ -99,8 +99,6 @@ Finally unpacked. Now point me at your problems.
 ```
 
 After the installation the onboarding starts:
-
-![OpenClaw onboarding security warning in the terminal](/img/taishanpi-3m/app-development/openclaw-onboarding-security.webp)
 
 ## Basic configuration {#basic-configuration}
 
@@ -236,8 +234,6 @@ Select `Do this later` to skip opening a chat with the bot for now.
 
 ### Finish {#finish}
 
-![OpenClaw onboarding complete message in the terminal](/img/taishanpi-3m/app-development/openclaw-onboarding-complete.webp)
-
 ## After the installation {#after-the-installation}
 
 Load the environment variables once so that the `openclaw` command is found:
@@ -263,8 +259,6 @@ openclaw config set gateway.controlUi.dangerouslyAllowHostHeaderOriginFallback t
 openclaw gateway restart
 ```
 
-![Terminal output of the openclaw config set and gateway restart commands](/img/taishanpi-3m/app-development/openclaw-gateway-lan-config.webp)
-
 Show the web UI address (`Dashboard URL`):
 
 ```bash
@@ -282,12 +276,10 @@ The address is usually `http://<board IP address>:18789/#token=<token>`. Open it
 
 ```text
 # Address before the change:
-http://127.0.0.1:18789/#token=65e93827a9dc220819dca1324ef14fe4616ba3e94aa68d7c
+http://127.0.0.1:18789/#token=<token>
 
 # Address after the change:
-http://192.168.137.60:18789/#token=65e93827a9dc220819dca1324ef14fe4616ba3e94aa68d7c
+http://192.168.137.60:18789/#token=<token>
 ```
-
-![Terminal output of openclaw dashboard and ifconfig, with the IP address to use](/img/taishanpi-3m/app-development/openclaw-dashboard-url.webp)
 
 Next: [Model API configuration](./model-api.md).

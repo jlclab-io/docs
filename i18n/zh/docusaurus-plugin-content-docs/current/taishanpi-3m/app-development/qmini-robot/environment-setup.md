@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上安装依赖，并编译 unitree_sdk2、电机 
 
 # Qmini 环境搭建
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：泰山派环境搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：泰山派环境搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup.html)
 
 本页把 JLCLab TaishanPi 3M 准备成 [Qmini 机器人](index.md)的主控。所有命令都在 TaishanPi 3M 上以 `lckfb` 用户执行。
 
@@ -192,7 +192,21 @@ mkdir -p ~/RoboTamerSdk4Qmini/build && cd ~/RoboTamerSdk4Qmini/build
 cmake -DPLATFORM=arm64 .. && make -j2
 ```
 
-![构建输出，bin 目录中生成 run_interface](/img/taishanpi-3m/projects/qmini-build-output.webp)
+```text
+[100%] Linking CXX executable /home/lckfb/RoboTamerSdk4Qmini/bin/run_interface
+[100%] Built target run_interface
+lckfb@localhost:~/RoboTamerSdk4Qmini/build$ ls -la ~/RoboTamerSdk4Qmini/bin/
+...
+-rw-rw-r-- 1 lckfb lckfb     1018 Mar 26 15:13 config.yaml
+-rw-rw-r-- 1 lckfb lckfb  4537107 Mar 26 15:13 general.txt
+-rw-rw-r-- 1 lckfb lckfb      167 Mar 26 15:13 imu_interface.py
+-rw-rw-r-- 1 lckfb lckfb     8540 Mar 26 15:13 imu_receiver.py
+-rw-rw-r-- 1 lckfb lckfb     4765 Mar 26 15:13 joystick.py
+-rw-rw-r-- 1 lckfb lckfb   805015 Mar 26 15:13 policy.onnx
+-rw-rw-r-- 1 lckfb lckfb 12120278 Mar 26 15:13 rl.txt
+-rwxrwxr-x 1 lckfb lckfb 17552152 Mar 26 15:15 run_interface
+-rw-rw-r-- 1 lckfb lckfb 22737432 Mar 26 15:13 test_interface
+```
 
 构建完成后，会在 `~/RoboTamerSdk4Qmini/bin/` 目录中生成可执行文件 `run_interface`，后续页面都会用到它。
 

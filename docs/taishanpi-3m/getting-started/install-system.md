@@ -6,7 +6,7 @@ description: Write an LCKFB vendor image (Android 14, Ubuntu 24, Debian 12, Buil
 
 # Install an LCKFB vendor image
 
-**Applies to:** LCKFB vendor images (Android 14, Ubuntu 24, Debian 12, Buildroot). For Armbian, see [Quick start](./quick-start.md). Source: [LCKFB wiki: flashing a full image](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/finished-image.html), [LCKFB wiki: flashing partition images](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/distributed-image.html)
+**Applies to:** LCKFB Android 14, Ubuntu 24, Debian 12 and Buildroot images; for Armbian see [Quick start](./quick-start.md) · **Source:** [LCKFB wiki: flashing a full image](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/finished-image.html), [LCKFB wiki: flashing partition images](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/img-download/distributed-image.html)
 
 LCKFB's images for the JLCLab TaishanPi 3M are written to the eMMC from a
 Windows computer with Rockchip's RKDevTool, over the USB-C port marked
@@ -20,18 +20,17 @@ To write Armbian or the UEFI firmware instead, use
 ## Prepare the computer {#prepare-the-computer}
 
 1. From the development tools folder of the cloud drive
-   (`开发工具`), download `DriverAssitant_v5.14.zip`, unpack it and run
+  , download `DriverAssitant_v5.14.zip`, unpack it and run
    `DriverInstall.exe` to install the Rockchip USB driver.
 2. From the same folder, download `RKDevTool_v3.32_for_window.zip` and
    unpack it. It contains `RKDevTool.exe`, the tool itself, and a PDF
    manual for it (in Chinese).
 
-RKDevTool has three tabs (the wiki shows the Chinese interface; its names
-are given in brackets):
+RKDevTool has three tabs:
 
-- **Download Image** (下载镜像): writes partition images.
-- **Upgrade Firmware** (升级固件): writes a full image.
-- **Advanced Function** (高级功能): erasing the storage, unpacking `.img` files and
+- **Download Image**: writes partition images.
+- **Upgrade Firmware**: writes a full image.
+- **Advanced Function**: erasing the storage, unpacking `.img` files and
   other functions described in the manual.
 
 ## Enter loader mode {#enter-loader-mode}
@@ -53,18 +52,18 @@ A full image is one `.img` file, such as `update.img`, that holds the whole
 system. It is large, but writing it is one step. There are two sources:
 
 - The ready-to-use images in the system images folder of the cloud drive
-  (`系统镜像`).
+ .
 - The `update.img` produced by building the vendor SDK
   ([Low-level development](../low-level-dev/buildroot-sdk.md)).
 
 To write it:
 
 1. Enter [loader mode](#enter-loader-mode).
-2. Recommended: on **Advanced Function**, click **Erase All** (擦除所有) and wait for
+2. Recommended: on **Advanced Function**, click **Erase All** and wait for
    it to finish. This is not required, but LCKFB recommends it so that the
    new image is written cleanly.
-3. On **Upgrade Firmware**, click **Firmware** (固件) and select the `.img` file.
-4. Click **Upgrade** (升级) and wait until the write is complete.
+3. On **Upgrade Firmware**, click **Firmware** and select the `.img` file.
+4. Click **Upgrade** and wait until the write is complete.
 
 :::warning
 Erasing the eMMC also removes any boot loader on it, such as the
@@ -82,7 +81,7 @@ written. The partitions differ between systems; the steps are the same.
 
 1. Load the partition table. Either:
    - download the `*.cfg` file for the system from the partition files
-     folder of the cloud drive (`系统镜像/分区结构文件`):
+     folder of the cloud drive:
      `TaishanPi-3M-RK3576_Linux.cfg` for Ubuntu, Debian and Buildroot,
      `TaishanPi-3M-RK3576_Android.cfg` for Android; or
    - use the file the SDK build produces: `rockdev/config.cfg` for

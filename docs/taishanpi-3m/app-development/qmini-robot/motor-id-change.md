@@ -6,7 +6,7 @@ description: Give each Unitree 8010 motor of the Qmini robot its ID with the Uni
 
 # Qmini motor ID setup
 
-**Applies to:** LCKFB vendor image (Debian 12); the ID tool runs on a Windows PC. Not tested on Armbian. Source: [LCKFB wiki: Motor ID setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change.html)
+**Applies to:** LCKFB Debian 12 image; the ID tool runs on a Windows PC, not tested on Armbian · **Source:** [LCKFB wiki: Motor ID setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change.html)
 
 The motors of the [Qmini robot](index.md) are split into several chains.
 The motors in a chain are connected in series over RS-485. For the program to
@@ -71,7 +71,7 @@ select the serial port of the **USB to RS-485 module** and connect.
 
 ### Start debugging
 
-Click **Start debugging** (`开始调试`). The tool connects to the motor. When
+Click **Start debugging**. The tool connects to the motor. When
 the connection works, the **send frequency** value keeps changing.
 
 ### Motor control
@@ -97,26 +97,25 @@ click connect, enter the **motor ID** (here 0; use the actual ID), enter
 outputs a torque of **0.08 Nm** and the rotor keeps accelerating. Enter a
 **rotor torque of 0 Nm** and the motor slows down and stops.
 
-Then click **Enable auto guidance** (`开启自动引导`) and **Restore motor
-mode** (`恢复电机模式`). The motor light changes to a **slow blink** and the
+Then click **Enable auto guidance** and **Restore motor
+mode**. The motor light changes to a **slow blink** and the
 motor can be used normally.
 
 ### Query the motor ID
 
-If the ID of the motor is unknown, click **Query ID** (`查询ID`). It can take a
+If the ID of the motor is unknown, click **Query ID**. It can take a
 few attempts.
 
 :::warning
 After querying the ID, the motor cannot be debugged directly. Click
-**Enable auto guidance** (`开启自动引导`) and then **Restore motor mode**
-(`恢复电机模式`). The motor light changes to a **slow blink** and the motor
+**Enable auto guidance** and then **Restore motor mode**. The motor light changes to a **slow blink** and the motor
 can be used normally.
 :::
 
 ## Change the motor ID
 
 For example, to set the ID to `5`, enter `5` in the input field and click
-**Change ID** (`修改ID`). Wait for the result message.
+**Change ID**. Wait for the result message.
 
 :::warning
 Always query the ID before changing it.

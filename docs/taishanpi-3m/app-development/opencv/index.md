@@ -6,7 +6,7 @@ description: Python and OpenCV development with a USB camera on the TaishanPi 3M
 
 # OpenCV with a USB camera {#opencv-with-a-usb-camera}
 
-**Applies to:** LCKFB vendor images (Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: OpenCV development guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/)
+**Applies to:** LCKFB Ubuntu 24 image, not tested on Armbian · **Source:** [LCKFB wiki: OpenCV development guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/)
 
 This series uses **Python and OpenCV** with a USB camera on the JLCLab TaishanPi 3M. It starts with the environment setup and ends with hardware-accelerated encoding. Read the chapters in order; each one has complete, runnable code.
 

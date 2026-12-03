@@ -6,7 +6,7 @@ description: Convert a yolov8n model to RKNN on an x86 PC and run Rockchip's rkn
 
 # YOLOv8 object detection {#yolov8-detection}
 
-**Applies to:** LCKFB vendor images (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: YOLOv8 detection model](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/detection-model.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: YOLOv8 detection model](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/detection-model.html)
 
 This page converts the Ultralytics `yolov8n.pt` weights into an RKNN model on an x86 PC, builds the matching C++ demo from Rockchip's [rknn_model_zoo](https://github.com/airockchip/rknn_model_zoo), and runs it on the NPU of the JLCLab TaishanPi 3M. The task is object detection (boxes and class labels). Background on the NPU and the other runtimes: [Using the NPU](../npu.md).
 

@@ -6,7 +6,7 @@ description: Change the IMX415 mode and the CMA size in the LCKFB Linux SDK so t
 
 # Three MIPI cameras at once on Ubuntu 24
 
-**Applies to:** LCKFB vendor SDK (Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: Three MIPI cameras capturing at once](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/tri-mipi-camera.html)
+**Applies to:** LCKFB Ubuntu 24 SDK, not tested on Armbian · **Source:** [LCKFB wiki: Three MIPI cameras capturing at once](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/tri-mipi-camera.html)
 
 How to enable three `IMX415` MIPI cameras on Ubuntu 24 on the JLCLab TaishanPi 3M, capture from all three at the same time, and preview the three views on HDMI. For a single camera see [MIPI CSI camera](../getting-started/interfaces/mipi-csi-camera.md).
 

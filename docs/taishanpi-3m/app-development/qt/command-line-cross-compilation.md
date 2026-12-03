@@ -6,7 +6,7 @@ description: Cross compile Qt applications for the JLCLab TaishanPi 3M from the 
 
 # Command-line cross compilation for Qt
 
-**Applies to:** LCKFB vendor images (Buildroot). Not tested on Armbian. Source: [LCKFB wiki: Command-line cross compilation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/command-line-cross-compilation.html)
+**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Command-line cross compilation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/command-line-cross-compilation.html)
 
 Command-line builds suit CI/CD pipelines and servers without a desktop, and
 use the same toolchain and sysroot as Qt Creator. This page covers three

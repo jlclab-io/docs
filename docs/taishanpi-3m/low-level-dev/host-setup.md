@@ -6,7 +6,7 @@ description: Set up an Ubuntu 22.04 virtual machine in VMware and share its file
 
 # Build host setup
 
-**Applies to:** LCKFB vendor SDK (Android 14, Debian 12, Ubuntu 24, Buildroot). Not applicable to Armbian (Armbian has its own build system). Source: [LCKFB wiki: Set up Ubuntu 22 in VMware](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/host-setup/vmware-ubuntu22.html), [LCKFB wiki: Samba setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/host-setup/samba-setup.html)
+**Applies to:** LCKFB Android 14, Debian 12, Ubuntu 24 and Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Set up Ubuntu 22 in VMware](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/host-setup/vmware-ubuntu22.html), [LCKFB wiki: Samba setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/host-setup/samba-setup.html)
 
 Building the Android, Debian and Buildroot images for the JLCLab TaishanPi 3M needs a stable Linux host. All SDK pages in this section assume the Ubuntu 22.04 virtual machine described here. Running Ubuntu in VMware on Windows instead of on bare metal:
 

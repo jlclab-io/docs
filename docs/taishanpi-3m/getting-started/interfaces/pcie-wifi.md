@@ -6,7 +6,7 @@ description: Use an RTL8852BE PCIe Wi-Fi card in the mini PCIe slot of the Taish
 
 # PCIe Wi-Fi card
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot). Not tested on Armbian ([Armbian test results](../../armbian/index.md#what-works)). Source: [LCKFB wiki: Ubuntu 24 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html), [LCKFB wiki: Debian 12 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html), [LCKFB wiki: Buildroot PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24 and Buildroot images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Ubuntu 24 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html), [LCKFB wiki: Debian 12 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html), [LCKFB wiki: Buildroot PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html)
 
 A PCIe Wi-Fi card can go in the mini PCIe slot on the underside of the JLCLab TaishanPi 3M, in place of a 4G module or mSATA disk. The wiki uses a Realtek RTL8852BE card; see [Wi-Fi cards](../../accessories.md#wi-fi-cards) in Accessories.
 
@@ -44,7 +44,10 @@ readlink -f /sys/class/net/wlan0/device/driver
 
 The output names the `rtl8852be` PCI driver:
 
-![readlink output showing the rtl8852be driver for wlan0](/img/taishanpi-3m/interfaces/ifb-pcie-wifi-driver.webp)
+```text
+lckfb@linaro-alip:~$ readlink -f /sys/class/net/wlan0/device/driver
+/sys/bus/pci/drivers/rtl8852be
+```
 
 ## Ubuntu 24 and Debian 12 {#ubuntu-24-and-debian-12}
 
@@ -54,10 +57,10 @@ If `wlan0` exists, the Wi-Fi driver is loaded. Scan for networks (press `q` to l
 sudo nmcli device wifi list
 ```
 
-Connect, with the network name in place of `WIFI名字` and the password in place of `WIFI密码`:
+Connect, with the network name in place of `your-wifi-name` and the password in place of `your-wifi-password`:
 
 ```bash
-sudo nmcli dev wifi connect "WIFI名字" password "WIFI密码" ifname wlan0
+sudo nmcli dev wifi connect "your-wifi-name" password "your-wifi-password" ifname wlan0
 ```
 
 Test the connection with `ping`.

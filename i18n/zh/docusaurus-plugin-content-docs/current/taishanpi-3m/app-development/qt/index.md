@@ -6,7 +6,7 @@ description: JLCLab TaishanPi 3M 上基于 LCKFB Buildroot 镜像的 Qt 5.15 应
 
 # 在 Buildroot 上开发 Qt 5.15 应用 {#qt-515-development-on-buildroot}
 
-**适用于：** LCKFB 厂商镜像（Buildroot）。未在 Armbian 上公开测试。来源：[LCKFB wiki：Qt 5.15 开发指南](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/)
+**适用于：** LCKFB Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：Qt 5.15 开发指南](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/)
 
 本指南介绍在 JLCLab TaishanPi 3M 的 LCKFB Buildroot 镜像上进行 **Qt 5.15 嵌入式应用开发**。编译系统镜像和底层驱动开发请参考底层开发相关文档。
 

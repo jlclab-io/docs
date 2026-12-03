@@ -6,7 +6,7 @@ description: Connect a DisplayPort monitor to the USB-C OTG port of the TaishanP
 
 # DisplayPort display
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). On Armbian, see the [Armbian test results](../../armbian/index.md#what-works). Source: [LCKFB wiki: Android 14 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display.html), [LCKFB wiki: Ubuntu 24 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/dp-display.html), [LCKFB wiki: Debian 12 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/dp-display.html), [LCKFB wiki: Buildroot DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/dp-display.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display.html), [LCKFB wiki: Ubuntu 24 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/dp-display.html), [LCKFB wiki: Debian 12 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/dp-display.html), [LCKFB wiki: Buildroot DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/dp-display.html)
 
 The DisplayPort output of the JLCLab TaishanPi 3M is the USB-C OTG port (`OTG+DP`) on the side of the board.
 
@@ -19,7 +19,7 @@ ADB and DisplayPort share this port: use one or the other. See [ADB](./adb.md).
 ## What you need {#what-you-need}
 
 - A monitor with a DisplayPort input.
-- A USB-C to DisplayPort cable. LCKFB tested with a UGREEN cable, "DP1.4双向【8K/60Hz-合金编织款】-1.5米" (DP 1.4, bidirectional, 8K at 60 Hz, braided, 1.5 m). LCKFB names it only as the cable it used, not as a recommendation.
+- A USB-C to DisplayPort cable. LCKFB tested with a UGREEN DP 1.4 bidirectional cable (8K at 60 Hz, braided, 1.5 m). LCKFB names it only as the cable it used, not as a recommendation.
 
 ## Choose an image {#choose-an-image}
 

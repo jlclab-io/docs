@@ -6,7 +6,7 @@ description: 用 RKLLM 多模态 demo，在 TaishanPi 3M 的 NPU 上运行 Rockc
 
 # RKLLM 快速上手 {#rkllm-quick-start}
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：RKLLM快速上手](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：RKLLM快速上手](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html)
 
 本页直接使用 Rockchip 官方模型库（Model Zoo）中预转换好的模型，在 JLCLab TaishanPi 3M 上运行，不需要自己转换就能体验 RKLLM 多模态 demo。如需自己转换模型，见 [Qwen3-VL 2B 与 4B 部署](qwen3-vl.md)。NPU 及其他运行时的介绍见[使用 NPU](../npu.md)。
 

@@ -6,7 +6,7 @@ description: Drive the 40-pin header GPIOs of the JLCLab TaishanPi 3M from C wit
 
 # libgpiod in C
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: libgpiod C programming](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-c.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: libgpiod C programming](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-c.html)
 
 C examples for the GPIOs on the 40-pin header of the JLCLab TaishanPi 3M,
 using the libgpiod v1 API. For the numbering of the pins and the command-line
@@ -16,7 +16,7 @@ tools, see [GPIO with libgpiod](index.md).
 
 | Item | Details |
 |---|---|
-| System | Debian 12 or Ubuntu 24 |
+| System | Debian 12 |
 | Development library | `sudo apt install libgpiod-dev` |
 | Demo pin | Pin 31 (GPIO2_B0 = gpiochip2 line 8), see the [40-pin header](../../hardware/index.md#40-pin-header) |
 

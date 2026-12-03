@@ -6,7 +6,7 @@ description: Get the LCKFB Android 14 SDK for the TaishanPi 3M, build the full u
 
 # Android 14 SDK
 
-**Applies to:** LCKFB vendor SDK (Android 14). Not applicable to Armbian (Armbian has its own build system). Source: [LCKFB wiki: Android 14 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/sdk-setup.html), [LCKFB wiki: Android 14 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/image-compilation.html), [LCKFB wiki: Android 14 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/kernel-compilation.html)
+**Applies to:** LCKFB Android 14 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Android 14 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/sdk-setup.html), [LCKFB wiki: Android 14 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/image-compilation.html), [LCKFB wiki: Android 14 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/kernel-compilation.html)
 
 How to get the Android 14 SDK for the JLCLab TaishanPi 3M, build a complete image, and rebuild only the kernel.
 
@@ -169,7 +169,14 @@ Other options:
 
 The `update.img` image is under `rockdev/`. Flash it as described in [Full image](../getting-started/install-system.md#full-image).
 
-![Terminal output at the end of the Android 14 build, listing rockdev/Image-tspi_3m/update.img](/img/taishanpi-3m/low-level-dev/android14-build-output.webp)
+```text
+...
+Making update.img  OK.
+Make update image ok!
+...
+$ ls -l rockdev/Image-tspi_3m/update.img
+-rw-r--r-- 1 lckfb lckfb 2048946819 Nov 24 15:59 rockdev/Image-tspi_3m/update.img
+```
 
 ## Build the kernel {#build-the-kernel}
 

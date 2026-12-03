@@ -6,7 +6,7 @@ description: Qmini 机器人的上电流程、零位标定姿势和蓝牙手柄�
 
 # Qmini 机器人操作
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：机器人操作](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-operation.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：机器人操作](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/robot-operation.html)
 
 本页介绍在 JLCLab TaishanPi 3M 已经开机自动运行控制程序（见[程序自启动](auto-start.md)）之后，如何启动和操作 [Qmini 机器人](index.md)。
 

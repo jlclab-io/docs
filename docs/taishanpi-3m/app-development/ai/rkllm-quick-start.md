@@ -6,7 +6,7 @@ description: Run a pre-converted Qwen3-VL-2B model from Rockchip's model zoo on 
 
 # RKLLM quick start {#rkllm-quick-start}
 
-**Applies to:** LCKFB vendor images (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: RKLLM quick start](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: RKLLM quick start](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html)
 
 This page runs a pre-converted model from Rockchip's model zoo on the JLCLab TaishanPi 3M, to try the RKLLM multimodal demo without converting anything. To convert a model yourself, see [Qwen3-VL 2B and 4B deployment](qwen3-vl.md). Background on the NPU and the other runtimes: [Using the NPU](../npu.md).
 

@@ -6,7 +6,7 @@ description: Record USB camera video on the TaishanPi 3M with GStreamer and the 
 
 # Hardware-accelerated video encoding with MPP {#hardware-accelerated-video-encoding-with-mpp}
 
-**Applies to:** LCKFB vendor images (Ubuntu 24). Not tested on Armbian. Source: [LCKFB wiki: Hardware acceleration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-hardware-acceleration.html)
+**Applies to:** LCKFB Ubuntu 24 image, not tested on Armbian · **Source:** [LCKFB wiki: Hardware acceleration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/opencv/advance-hardware-acceleration.html)
 
 On the JLCLab TaishanPi 3M, video encoding can run on the RK3576 VPU instead of the CPU. The CPU then stays free for algorithms such as face detection, edge detection and object tracking, and real-time processing does not stutter.
 

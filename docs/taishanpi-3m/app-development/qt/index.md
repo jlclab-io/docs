@@ -6,7 +6,7 @@ description: Overview of the Qt 5.15 application development guide for the LCKFB
 
 # Qt 5.15 development on Buildroot
 
-**Applies to:** LCKFB vendor images (Buildroot). Not tested on Armbian. Source: [LCKFB wiki: Qt 5.15 development guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/)
+**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Qt 5.15 development guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/)
 
 This guide covers embedded Qt 5.15 application development for the JLCLab
 TaishanPi 3M on the LCKFB Buildroot image. Building the system image itself

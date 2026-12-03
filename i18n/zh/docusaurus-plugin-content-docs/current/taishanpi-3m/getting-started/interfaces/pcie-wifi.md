@@ -6,7 +6,7 @@ description: 在 LCKFB 厂商镜像下使用插在 TaishanPi 3M Mini PCIe 接口
 
 # PCIe Wi-Fi 网卡
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24、Buildroot）。未在 Armbian 上公开测试（[Armbian 实测结果](../../armbian/index.md#what-works)）。来源：[LCKFB wiki：Ubuntu24 PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html)、[LCKFB wiki：Debian12 PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html)、[LCKFB wiki：Buildroot PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Ubuntu24 PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html)、[LCKFB wiki：Debian12 PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html)、[LCKFB wiki：Buildroot PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html)
 
 JLCLab TaishanPi 3M 背面的 Mini PCIe 接口可以插 PCIe Wi-Fi 网卡，代替 4G 模块或 mSATA 硬盘。wiki 使用的是 Realtek RTL8852BE 网卡，见配件页的 [Wi-Fi 网卡](../../accessories.md#wi-fi-cards)。
 
@@ -44,7 +44,10 @@ readlink -f /sys/class/net/wlan0/device/driver
 
 输出中是 `rtl8852be` PCI 驱动：
 
-![readlink 输出，wlan0 使用 rtl8852be 驱动](/img/taishanpi-3m/interfaces/ifb-pcie-wifi-driver.webp)
+```text
+lckfb@linaro-alip:~$ readlink -f /sys/class/net/wlan0/device/driver
+/sys/bus/pci/drivers/rtl8852be
+```
 
 ## Ubuntu 24 和 Debian 12 {#ubuntu-24-and-debian-12}
 

@@ -6,7 +6,7 @@ description: Record and play back with the headphone jack and the onboard microp
 
 # Audio
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). On Armbian, see the [Armbian test results](../../armbian/index.md#what-works). Source: [LCKFB wiki: Android 14 audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/audio.html), [LCKFB wiki: Ubuntu 24 audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/audio.html), [LCKFB wiki: Debian 12 audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/audio.html), [LCKFB wiki: Buildroot audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/audio.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/audio.html), [LCKFB wiki: Ubuntu 24 audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/audio.html), [LCKFB wiki: Debian 12 audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/audio.html), [LCKFB wiki: Buildroot audio](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/audio.html)
 
 The JLCLab TaishanPi 3M has two audio interfaces:
 
@@ -30,7 +30,7 @@ Flash the image as described in [Full image](../install-system.md#full-image).
 
 ## Android 14 {#android-14}
 
-Android has a sound recorder app (`录音机`) installed by default.
+Android has a sound recorder app installed by default.
 
 ### Headset {#android-headset}
 

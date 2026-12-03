@@ -6,6 +6,8 @@ description: JLCLab TaishanPi 3M 的启动顺序，以及如何进入 MaskROM �
 
 # MaskROM 与 Loader 模式
 
+**适用于：** 任意系统
+
 JLCLab TaishanPi 3M 的启动方式，以及烧写 eMMC 时用到的两种 USB 模式。
 
 ## 启动顺序 {#boot-order}

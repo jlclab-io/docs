@@ -6,7 +6,7 @@ description: Use ovtree, the TUI and CLI tool on the TaishanPi 3M vendor images,
 
 # ovtree device tree overlay manager
 
-**Applies to:** LCKFB vendor images (Ubuntu, Debian, Buildroot). Not tested on Armbian. Source: [LCKFB wiki: System tools](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/), [LCKFB wiki: ovtree, device tree overlay manager](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/ovtree.html)
+**Applies to:** LCKFB Ubuntu, Debian and Buildroot images, not tested on Armbian · **Source:** [LCKFB wiki: System tools](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/), [LCKFB wiki: ovtree, device tree overlay manager](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/ovtree.html)
 
 `ovtree` is a TUI and CLI tool for managing device tree overlays at runtime on the JLCLab TaishanPi 3M. It is written in Go with [Bubble Tea](https://github.com/charmbracelet/bubbletea) and ships as a single static binary with no runtime dependencies.
 
@@ -87,4 +87,4 @@ sudo ovtree disable-all                   # disable all
 1. Copy the new `.dtbo` file to `/boot/overlays/`.
 2. Add a section for it to `overlays.ini`, in one of two ways:
    - Edit `overlays.ini` directly and add a section in the format above. After saving, the new overlay shows up in the TUI.
-   - In TUI mode, choose the entry for adding a new overlay (`添加新插件` in the Chinese interface). It opens `overlays.ini`; add a section in the format above. After saving, the new overlay shows up in the TUI.
+   - In TUI mode, choose the entry for adding a new overlay. It opens `overlays.ini`; add a section in the format above. After saving, the new overlay shows up in the TUI.

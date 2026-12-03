@@ -6,7 +6,7 @@ description: Get the LCKFB Linux SDK for the TaishanPi 3M, build the Debian 12 u
 
 # Debian 12 SDK
 
-**Applies to:** LCKFB vendor SDK (Debian 12). Not applicable to Armbian (Armbian has its own build system). Source: [LCKFB wiki: Debian 12 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/sdk-setup.html), [LCKFB wiki: Debian 12 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation.html), [LCKFB wiki: Debian 12 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/kernel-compilation.html)
+**Applies to:** LCKFB Debian 12 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Debian 12 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/sdk-setup.html), [LCKFB wiki: Debian 12 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation.html), [LCKFB wiki: Debian 12 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/kernel-compilation.html)
 
 How to get the Linux SDK for the JLCLab TaishanPi 3M, build a complete Debian 12 image, and rebuild only the kernel.
 
@@ -130,7 +130,18 @@ Makefile                build.sh  debian     docs    external     kernel  prebui
 
 The menu offers five configurations; enter the number of one. The Debian 12 desktop configuration is `3. tspi_3m_rk3576_debian_bookworm_desktop_defconfig`. For a first build, enter `3` and press Enter to test the default Debian 12 desktop configuration.
 
-![The build.sh lunch menu with tspi_3m_rk3576_debian_bookworm_desktop_defconfig selected as option 3](/img/taishanpi-3m/low-level-dev/debian12-lunch-menu.webp)
+```text
+$ ./build.sh lunch
+...
+Pick a defconfig:
+
+1. rockchip_defconfig
+2. tspi_3m_rk3576_buildroot_defconfig
+3. tspi_3m_rk3576_debian_bookworm_desktop_defconfig
+4. tspi_3m_rk3576_ubuntu_noble_gnome_defconfig
+5. tspi_3m_rk3576_ubuntu_noble_xubuntu_defconfig
+Which would you like? [1]: 3
+```
 
 The command reads every configuration file in `TaishanPi-3-Linux/device/rockchip/.chips/rk3576/` and writes the selected one to `/TaishanPi-3-Linux/output/.config` for the build.
 

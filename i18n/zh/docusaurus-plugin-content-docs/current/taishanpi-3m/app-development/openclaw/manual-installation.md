@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 的 LCKFB Ubuntu 24 镜像上用安装脚本安装
 
 # 手动安装 OpenClaw {#installing-openclaw-manually}
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24；wiki 示例使用 Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：OpenClaw手动安装教程](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24 镜像（示例使用 Ubuntu 24），未在 Armbian 上测试 · **来源：**[LCKFB wiki：OpenClaw手动安装教程](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation.html)
 
 本文在 JLCLab TaishanPi 3M 上用官方安装脚本安装 OpenClaw，完成新手引导，并让局域网可以访问 Web 界面。
 
@@ -99,8 +99,6 @@ Finally unpacked. Now point me at your problems.
 ```
 
 安装完成后会进入新手引导界面：
-
-![终端中的 OpenClaw 新手引导安全提示](/img/taishanpi-3m/app-development/openclaw-onboarding-security.webp)
 
 ## 基础配置 {#basic-configuration}
 
@@ -236,8 +234,6 @@ Finally unpacked. Now point me at your problems.
 
 ### 完成安装 {#finish}
 
-![终端中的 OpenClaw 新手引导完成信息](/img/taishanpi-3m/app-development/openclaw-onboarding-complete.webp)
-
 ## 后续配置 {#after-the-installation}
 
 首次需要运行 `source ~/.bashrc` 加载环境变量，才能使用 `openclaw` 命令：
@@ -263,8 +259,6 @@ openclaw config set gateway.controlUi.dangerouslyAllowHostHeaderOriginFallback t
 openclaw gateway restart
 ```
 
-![openclaw config set 与 gateway restart 命令的终端输出](/img/taishanpi-3m/app-development/openclaw-gateway-lan-config.webp)
-
 查看 Web 界面访问地址（`Dashboard URL`）：
 
 ```bash
@@ -282,12 +276,10 @@ openclaw dashboard --no-open
 
 ```text
 # 替换之前的地址：
-http://127.0.0.1:18789/#token=65e93827a9dc220819dca1324ef14fe4616ba3e94aa68d7c
+http://127.0.0.1:18789/#token=<token>
 
 # 替换之后的地址：
-http://192.168.137.60:18789/#token=65e93827a9dc220819dca1324ef14fe4616ba3e94aa68d7c
+http://192.168.137.60:18789/#token=<token>
 ```
-
-![openclaw dashboard 与 ifconfig 的终端输出，标出了要使用的 IP 地址](/img/taishanpi-3m/app-development/openclaw-dashboard-url.webp)
 
 下一步：[模型 API 配置](./model-api.md)。

@@ -6,6 +6,8 @@ description: How the JLCLab TaishanPi 3M boots, and how to enter MaskROM and loa
 
 # MaskROM and loader mode
 
+**Applies to:** any system
+
 How the JLCLab TaishanPi 3M boots, and the two USB modes used to write its eMMC.
 
 ## Boot order

@@ -6,7 +6,7 @@ description: 在 Ubuntu 开发虚拟机与 JLCLab TaishanPi 3M 之间搭建 SSH�
 
 # Qt 开发的通信通道 {#communication-channels-for-qt-development}
 
-**适用于：** LCKFB 厂商镜像（Buildroot）。未在 Armbian 上公开测试。来源：[LCKFB wiki：通信通道](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/communication-channels.html)
+**适用于：** LCKFB Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：通信通道](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/communication-channels.html)
 
 本文聚焦 JLCLab TaishanPi 3M 上 Qt 开发迭代场景下的通信通道配置，不是通用的板子连接教程。
 

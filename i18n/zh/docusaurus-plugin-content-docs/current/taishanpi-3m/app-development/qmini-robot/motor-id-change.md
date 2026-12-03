@@ -6,7 +6,7 @@ description: 在电机接入 RS-485 链路之前，用 Unitree 电机调试助�
 
 # Qmini 电机 ID 设定
 
-**适用于：** LCKFB 厂商镜像（Debian 12）；ID 设定工具在 Windows 电脑上运行。未在 Armbian 上公开测试。来源：[LCKFB wiki：电机ID设定](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change.html)
+**适用于：** LCKFB Debian 12 镜像；ID 设定工具在 Windows 电脑上运行，未在 Armbian 上测试 · **来源：**[LCKFB wiki：电机ID设定](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change.html)
 
 [Qmini 机器人](index.md)的电机分为几条链路，同一链路中的电机通过 RS-485 串联。程序要控制某一个电机，就需要为链路中的每个电机设定不同的 ID。电机出厂 ID 都是 0，ID 全部相同时程序无法分辨应该驱动哪个电机。
 

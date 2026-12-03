@@ -6,7 +6,7 @@ description: 在 x86 PC 上把 yolov8n-seg 模型转换为 RKNN，并在 Taishan
 
 # YOLOv8 实例分割 {#yolov8-segmentation}
 
-**适用于：** LCKFB 厂商镜像（Debian 12）。未在 Armbian 上公开测试。来源：[LCKFB wiki：YOLOv8-分割模型](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/segmentation-model.html)
+**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：YOLOv8-分割模型](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/segmentation-model.html)
 
 本页在 x86 PC 上把 Ultralytics 的 `yolov8n-seg.pt` 权重转换为 RKNN 模型，用 Rockchip [rknn_model_zoo](https://github.com/airockchip/rknn_model_zoo) 中对应的 C++ 演示程序编译，并在 JLCLab TaishanPi 3M 的 NPU 上运行。任务类型为实例分割（为每个检测到的目标输出掩码）。NPU 及其他运行时的介绍见[使用 NPU](../npu.md)。
 

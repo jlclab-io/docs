@@ -6,7 +6,7 @@ description: Install the dependencies and build unitree_sdk2, the actuator SDK, 
 
 # Qmini environment setup
 
-**Applies to:** LCKFB vendor image (Debian 12). Not tested on Armbian. Source: [LCKFB wiki: Environment setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup.html)
+**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Environment setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup.html)
 
 This page prepares the JLCLab TaishanPi 3M as the controller of the
 [Qmini robot](index.md). All commands run on the TaishanPi 3M as the user
@@ -198,7 +198,21 @@ mkdir -p ~/RoboTamerSdk4Qmini/build && cd ~/RoboTamerSdk4Qmini/build
 cmake -DPLATFORM=arm64 .. && make -j2
 ```
 
-![Build output ending with run_interface in the bin directory](/img/taishanpi-3m/projects/qmini-build-output.webp)
+```text
+[100%] Linking CXX executable /home/lckfb/RoboTamerSdk4Qmini/bin/run_interface
+[100%] Built target run_interface
+lckfb@localhost:~/RoboTamerSdk4Qmini/build$ ls -la ~/RoboTamerSdk4Qmini/bin/
+...
+-rw-rw-r-- 1 lckfb lckfb     1018 Mar 26 15:13 config.yaml
+-rw-rw-r-- 1 lckfb lckfb  4537107 Mar 26 15:13 general.txt
+-rw-rw-r-- 1 lckfb lckfb      167 Mar 26 15:13 imu_interface.py
+-rw-rw-r-- 1 lckfb lckfb     8540 Mar 26 15:13 imu_receiver.py
+-rw-rw-r-- 1 lckfb lckfb     4765 Mar 26 15:13 joystick.py
+-rw-rw-r-- 1 lckfb lckfb   805015 Mar 26 15:13 policy.onnx
+-rw-rw-r-- 1 lckfb lckfb 12120278 Mar 26 15:13 rl.txt
+-rwxrwxr-x 1 lckfb lckfb 17552152 Mar 26 15:15 run_interface
+-rw-rw-r-- 1 lckfb lckfb 22737432 Mar 26 15:13 test_interface
+```
 
 The build creates the executable `run_interface` in
 `~/RoboTamerSdk4Qmini/bin/`. The following pages use it.

@@ -6,7 +6,7 @@ description: Connect an HDMI monitor to the TaishanPi 3M under the LCKFB vendor 
 
 # HDMI display
 
-**Applies to:** LCKFB vendor images (Debian 12, Ubuntu 24, Buildroot, Android 14). On Armbian, see the [Armbian test results](../../armbian/index.md#what-works). Source: [LCKFB wiki: Android 14 HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/hdmi-display.html), [LCKFB wiki: Ubuntu 24 HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/hdmi-display.html), [LCKFB wiki: Debian 12 HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/hdmi-display.html), [LCKFB wiki: Buildroot HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/hdmi-display.html)
+**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/hdmi-display.html), [LCKFB wiki: Ubuntu 24 HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/hdmi-display.html), [LCKFB wiki: Debian 12 HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/hdmi-display.html), [LCKFB wiki: Buildroot HDMI display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/hdmi-display.html)
 
 The HDMI port of the JLCLab TaishanPi 3M is on the side of the board.
 

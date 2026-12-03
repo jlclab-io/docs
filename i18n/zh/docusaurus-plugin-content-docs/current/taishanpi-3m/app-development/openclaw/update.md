@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上备份并通过安装脚本或 npm 更新 OpenC
 
 # 更新 OpenClaw {#updating-openclaw}
 
-**适用于：** LCKFB 厂商镜像（Debian 12、Ubuntu 24）。未在 Armbian 上公开测试。来源：[LCKFB wiki：OpenClaw更新](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-update.html)
+**适用于：** LCKFB Debian 12、Ubuntu 24 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：OpenClaw更新](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-update.html)
 
 OpenClaw 更新频繁。本文更新 JLCLab TaishanPi 3M 上按[手动安装](./manual-installation.md)安装的 OpenClaw。
 
