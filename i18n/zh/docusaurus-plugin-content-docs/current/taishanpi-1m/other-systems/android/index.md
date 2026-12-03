@@ -180,7 +180,7 @@ rk3566_tspi:/ # cat /sys/class/thermal/thermal_zone0/temp
 ### 屏参文件 {#parameter-file}
 
 ```
-# wucaicheng update screen parameters versions 0.1
+# update screen parameters versions 0.1
 #【0:DSI】 1:eDP ;2:HDMI; 3:HDMI+EDP; 4:HDMI+DSI
 panel-type = 0;
 # panel info

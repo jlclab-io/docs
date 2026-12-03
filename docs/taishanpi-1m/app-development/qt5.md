@@ -357,7 +357,7 @@ Use the qmake built by Buildroot, in the Linux SDK at `/buildroot/output/rockchi
 Copy the project to any folder on the build host and delete its **.user** file. In the project folder (the path below is the wiki author's; use your own):
 
 ```
-sudo /home/lipeng/share/TaiShanPai/linuxSDK/buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin/qmake ClockTop.pro
+sudo /home/user/share/TaiShanPai/linuxSDK/buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin/qmake ClockTop.pro
 ```
 
 This creates a `Makefile`. Build and make the result executable:

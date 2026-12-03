@@ -31,7 +31,7 @@ JLCLab TaishanPi 1M 板载 Wi-Fi 蓝牙二合一模块，默认是 [AP6212](http
 
 ```
 root@RK356X:/# ifconfig
-eth0      Link encap:Ethernet  HWaddr 26:72:9E:FE:24:65
+eth0      Link encap:Ethernet  HWaddr XX:XX:XX:XX:XX:XX
           UP BROADCAST MULTICAST  MTU:1500  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0
           TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
@@ -46,7 +46,7 @@ lo        Link encap:Local Loopback
           TX packets:1072 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000
           RX bytes:64768 (63.2 KiB)  TX bytes:64768 (63.2 KiB)
-wlan0     Link encap:Ethernet  HWaddr 70:F7:54:CB:3E:31
+wlan0     Link encap:Ethernet  HWaddr XX:XX:XX:XX:XX:XX
           inet addr:169.254.248.50  Bcast:169.254.255.255  Mask:255.255.0.0
           inet6 addr: fe80::299e:7ced:b6d0:505f/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
@@ -104,12 +104,7 @@ OK
 ```
 root@RK356X:/# wpa_cli -i wlan0 -p /var/run/wpa_supplicant scan_results
 bssid / frequency / signal level / flags / ssid
-94:14:57:0b:f0:9a       2437    -79     [WPA-EAP-CCMP][WPA2-EAP-CCMP][ESS]     Jlc-STAFF
-94:14:57:13:f0:9a       2437    -78     [WPA-PSK-CCMP][WPA2-PSK-CCMP][ESS]     Jlc_Devices
-94:14:57:03:f0:9a       2437    -77     [WPA-PSK-CCMP][WPA2-PSK-CCMP][ESS]     jlc_office
-94:14:57:23:f0:9a       2437    -80     [ESS]   Jlc-Visitor
-94:14:57:2b:f0:9a       2437    -76     [ESS]   Jlc-Mobile device
-42:bf:1d:03:71:48       2412    -45     [WPA2-PSK-CCMP][ESS]    wucaicheng
+XX:XX:XX:XX:XX:XX       2437    -76     [WPA2-PSK-CCMP][ESS]    <ssid>
 root@RK356X:/#
 ```
 

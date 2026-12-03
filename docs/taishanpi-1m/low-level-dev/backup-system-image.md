@@ -48,11 +48,7 @@ Check that SSH is running:
 ps -e|grep ssh
 ```
 
-Both `sshd` and `ssh-agent` should be listed. Without `sshd`, the server is not running or not installed. If `ssh-agent` is missing although installed, start it and check again:
-
-```
-eval ssh-agent
-```
+`sshd` should be listed. Without it, the server is not running or not installed.
 
 Allow root login over SSH. Open the configuration:
 
@@ -169,7 +165,7 @@ sudo e2fsck -p -f rootfs.img
 
 1. In RKDevTool, open the Advanced Function (高级功能) tab and load the original image, here `ubuntu20.04_hdmi_20240220_RNDIS_update.img`.
 2. Click Unpack (解包) and wait. The tool reports Android firmware; it always does, ignore it.
-3. The unpacked parts are in RKDevTool's folder, for example `/RKDevTool_Release_v2.92/Output/Android/Image`.
+3. The unpacked parts are in RKDevTool's folder, for example `Output/Android/Image`.
 
 At this point you can already flash `rootfs.img` (made above) together with this `parameter.txt`.
 

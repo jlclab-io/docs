@@ -77,11 +77,11 @@ Create a directory and a Dockerfile in it:
 
 ```
 # Create the directory
-root@filex-virtual-machine:/home/LCKFB_RK3566# mkdir docker_lckfb_android_sdk/
+root@host:/home/LCKFB_RK3566# mkdir docker_lckfb_android_sdk/
 # Enter it
-root@filex-virtual-machine:/home/LCKFB_RK3566# cd docker_lckfb_android_sdk/
+root@host:/home/LCKFB_RK3566# cd docker_lckfb_android_sdk/
 # Write the Dockerfile
-root@filex-virtual-machine:/home/LCKFB_RK3566/docker_lckfb_android_sdk# vim dockerfile
+root@host:/home/LCKFB_RK3566/docker_lckfb_android_sdk# vim dockerfile
 ```
 
 Dockerfile content:
@@ -156,7 +156,7 @@ docker run --rm -it lckfb_android11_sdk_cmp bash
 List the images:
 
 ```
-root@filex-virtual-machine:/home/EX_DISK_4T_20230726/lckfb_tspi/android11/docker# docker images
+root@host:/home/user/lckfb_tspi/android11/docker# docker images
 REPOSITORY TAG IMAGE ID CREATED SIZE
 tsp_android11_cmp_img latest 998f0ecd6d5d About a minute ago 1.93GB
 lckfb_android11_sdk_cmp latest d8e470a39b2b About a minute ago 1.93GB
@@ -165,11 +165,11 @@ lckfb_android11_sdk_cmp latest d8e470a39b2b About a minute ago 1.93GB
 ## Create a container
 
 ```
-docker run --privileged --mount type=bind,source=/home/wucaicheng/gw_work/EX_DISK_A,target=/home/lckfb --name="lckfb_android11_sdk" -h lckfb -it lckfb_android11_sdk_cmp
+docker run --privileged --mount type=bind,source=/home/user/gw_work/EX_DISK_A,target=/home/lckfb --name="lckfb_android11_sdk" -h lckfb -it lckfb_android11_sdk_cmp
 ```
 
 - `--privileged`: the container can access all host devices.
-- `--mount type=bind,source=...,target=/home/lckfb`: mounts a host directory (here `/home/wucaicheng/gw_work/EX_DISK_A`; use your own SDK directory) at `/home/lckfb` in the container.
+- `--mount type=bind,source=...,target=/home/lckfb`: mounts a host directory (here `/home/user/gw_work/EX_DISK_A`; use your own SDK directory) at `/home/lckfb` in the container.
 - `--name="lckfb_android11_sdk"`: the container name used by later commands.
 - `-h lckfb`: the container host name.
 - `-it`: interactive terminal.

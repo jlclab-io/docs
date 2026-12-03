@@ -56,7 +56,7 @@ The best reference is the [ADB documentation](https://android.googlesource.com/p
 
 ```
 
-C:\Users\win>adb help
+C:\Users\user>adb help
 Android Debug Bridge version 1.0.41
 Version 34.0.1-9680074
 Installed as D:\platform-tools\adb.exe
@@ -214,7 +214,7 @@ adb devices
 Mostly needed when several boards are connected at once. The wiki shows two boards:
 
 ```
-C:\Users\win>adb devices
+C:\Users\user>adb devices
 List of devices attached
 4d70015485fe537b        device
 4d70015485fe537b        device
@@ -256,7 +256,7 @@ adb install
 Pass the path of the APK on the PC:
 
 ```
-C:\Users\win>adb install C:\Users\win\Downloads\chrome.apk
+C:\Users\user>adb install C:\Users\user\Downloads\chrome.apk
 Performing Streamed Install
 Success
 ```
@@ -264,7 +264,7 @@ Success
 The Chrome icon appears in Android. To check from the command line, list the packages and filter for `chrome` (leave out `| grep chrome` to see all):
 
 ```
-C:\Users\win>adb shell pm list packages | grep chrome
+C:\Users\user>adb shell pm list packages | grep chrome
 package:com.android.chrome
 ```
 
@@ -277,7 +277,7 @@ adb uninstall
 List the packages and find the one to remove:
 
 ```
-C:\Users\win>adb shell pm list packages
+C:\Users\user>adb shell pm list packages
 package:com.android.cts.priv.ctsshim
 package:com.android.keychain
 package:com.android.chrome
@@ -287,7 +287,7 @@ Uninstall it by package name:
 
 ```
 
-C:\Users\win>adb uninstall com.android.chrome
+C:\Users\user>adb uninstall com.android.chrome
 Success
 ```
 
@@ -301,9 +301,9 @@ Android mounts its system partitions read-only by default to protect the system.
 
 ```
 
-C:\Users\win>adb root
+C:\Users\user>adb root
 restarting adbd as root
-C:\Users\win>adb remount
+C:\Users\user>adb remount
 Using overlayfs for /system
 Using overlayfs for /vendor
 Using overlayfs for /odm
@@ -316,9 +316,9 @@ remount succeeded
 `adb push <file on the PC> <folder on the board>`:
 
 ```
-C:\Users\win>adb push C:\Users\win\Downloads\chrome.apk /data
-C:\Users\win\Downloads\chrome.apk: 1 file pushed, 0 skipped. 48.3 MB/s (236058891 bytesin4.661s)
-C:\Users\win>adb shell
+C:\Users\user>adb push C:\Users\user\Downloads\chrome.apk /data
+C:\Users\user\Downloads\chrome.apk: 1 file pushed, 0 skipped. 48.3 MB/s (236058891 bytesin4.661s)
+C:\Users\user>adb shell
 rk3566_tspi:/# ls /data/c
 cache/      chrome.apk
 ```
@@ -336,11 +336,11 @@ adb pull
 ```
 rk3566_tspi:/data# echo "tispi" > pulldemo.txt
 rk3566_tspi:/data# exit
-C:\Users\win>adb pull /data/pulldemo.txt C:\Users\win\Downloads
+C:\Users\user>adb pull /data/pulldemo.txt C:\Users\user\Downloads
 /data/pulldemo.txt: 1 file pulled, 0 skipped. 0.0 MB/s (6 bytesin0.002s)
 ```
 
-The transfer line means it worked; the file is in `C:\Users\win\Downloads`.
+The transfer line means it worked; the file is in `C:\Users\user\Downloads`.
 
 ### Read logs {#read-logs}
 

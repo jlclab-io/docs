@@ -179,7 +179,7 @@ module_exit(my_ts_exit);
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("My touch driver");
-MODULE_AUTHOR("wucaicheng@qq.com");
+MODULE_AUTHOR("user@example.com");
 ```
 
 Add a Makefile in `my_touch/`:
@@ -388,7 +388,7 @@ module_exit(my_ts_exit);     // my_ts_exit on unload
  */
 MODULE_LICENSE("GPL");       // GNU General Public License
 MODULE_DESCRIPTION("My touch driver");  // description
-MODULE_AUTHOR("wucaicheng@qq.com");    // author
+MODULE_AUTHOR("user@example.com");    // author
 ```
 
 `my_touch_ts_probe` runs once `"my,touch"` matches a device tree node. After the driver is loaded, the kernel log shows these functions being called.

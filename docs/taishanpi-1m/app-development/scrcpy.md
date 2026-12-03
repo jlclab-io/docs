@@ -24,7 +24,7 @@ Requirements:
 
 ## Download {#download}
 
-Releases for all platforms are on the [scrcpy releases page](https://github.com/Genymobile/scrcpy/releases). The LCKFB cloud drive ([Downloads](../downloads.md)) has the Windows 64-bit build: `第07章.【立创·泰山派】开发工具` -> `scrcpy-win64-v2.3.1.zip`. Unpack it; the folder contains `scrcpy.exe`, `adb.exe` and their libraries.
+Releases for all platforms are on the [scrcpy releases page](https://github.com/Genymobile/scrcpy/releases). The LCKFB cloud drive ([Downloads](../downloads.md)) has the Windows 64-bit build: `第07章.【立创·泰山派】开发工具` (the scrcpy Windows 64-bit archive). Unpack it; the folder contains `scrcpy.exe`, `adb.exe` and their libraries.
 
 ## Connect the board {#connect-the-board}
 
@@ -43,7 +43,7 @@ Console output:
 ```
 INFO: ADB device found:
 INFO:     -->   (usb)      ea16b3d63aceed1a            device  rk3566_tspi
-C:\Users\jlc\Desktop\scrcpy-win64-v2.3.1\scrcpy-server: 1 file pushed, 0 skipped. 66.0 MB/s (66007 bytes in 0.001s)
+C:\Users\user\Desktop\scrcpy\scrcpy-server: 1 file pushed, 0 skipped. 66.0 MB/s (66007 bytes in 0.001s)
 [server] INFO: Device: [rockchip] rockchip rk3566_tspi (Android 11)
 INFO: Renderer: direct3d
 INFO: Texture: 1080x1920

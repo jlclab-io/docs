@@ -181,7 +181,7 @@ gedit autoConfig.sh
 PREFIX="./ffmpeg_rk_build"
 
 # x264安装目录的绝对路径
-X264_BUILD_DIR="/home/lipeng/share/TaiShanPai/x264/x264build"
+X264_BUILD_DIR="/home/user/share/TaiShanPai/x264/x264build"
 
 # x264安装目录中include目录绝对路径
 X264_INCLUDE_DIR="$X264_BUILD_DIR/include"

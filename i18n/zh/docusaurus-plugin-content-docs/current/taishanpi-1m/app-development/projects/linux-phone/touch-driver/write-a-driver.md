@@ -180,7 +180,7 @@ module_exit(my_ts_exit);
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("My touch driver");
-MODULE_AUTHOR("wucaicheng@qq.com");
+MODULE_AUTHOR("user@example.com");
 ```
 
 在 `my_touch/` 下新建 Makefile：
@@ -391,7 +391,7 @@ module_exit(my_ts_exit);     // 模块退出时调用my_ts_exit函数
  */
 MODULE_LICENSE("GPL");       // 模块使用GNU通用公共许可证
 MODULE_DESCRIPTION("My touch driver");  // 模块描述
-MODULE_AUTHOR("wucaicheng@qq.com");    // 模块作者
+MODULE_AUTHOR("user@example.com");    // 模块作者
 ```
 
 `"my,touch"` 与设备树节点匹配成功后执行 `my_touch_ts_probe`。加载驱动后，内核日志中可以看到这些函数被调用。

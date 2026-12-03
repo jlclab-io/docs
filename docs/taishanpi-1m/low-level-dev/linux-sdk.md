@@ -332,8 +332,8 @@ sudo apt-get install qemu-user-static
 Download `ubuntu-base-18.04.5-base-arm64.tar.gz` from [cdimage.ubuntu.com](http://cdimage.ubuntu.com/ubuntu-base/releases/18.04/release/) and unpack it into a temporary directory:
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ mkdir temp
-filex@filex-virtual-machine:~/ubuntu18_4$ tar -xpf ubuntu-base-18.04.5-base-arm64.tar.gz -C temp/
+user@host:~/ubuntu18_4$ mkdir temp
+user@host:~/ubuntu18_4$ tar -xpf ubuntu-base-18.04.5-base-arm64.tar.gz -C temp/
 ```
 
 ### Enter the root file system
@@ -341,17 +341,17 @@ filex@filex-virtual-machine:~/ubuntu18_4$ tar -xpf ubuntu-base-18.04.5-base-arm6
 Copy the network configuration and the emulator:
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ cp -b /etc/resolv.conf temp/etc/resolv.conf
+user@host:~/ubuntu18_4$ cp -b /etc/resolv.conf temp/etc/resolv.conf
 ```
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ cp /usr/bin/qemu-aarch64-static temp/usr/bin/
+user@host:~/ubuntu18_4$ cp /usr/bin/qemu-aarch64-static temp/usr/bin/
 ```
 
 Create a mount script:
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ vim rootfs-mount.sh
+user@host:~/ubuntu18_4$ vim rootfs-mount.sh
 ```
 
 ```bash
@@ -395,11 +395,11 @@ fi
 ```
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ sudo chmod +x rootfs-mount.sh
+user@host:~/ubuntu18_4$ sudo chmod +x rootfs-mount.sh
 ```
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ sudo bash rootfs-mount.sh -m temp
+user@host:~/ubuntu18_4$ sudo bash rootfs-mount.sh -m temp
 ```
 
 With 18.04.5 this mount step is required; without it `apt-get update` fails like this:
@@ -423,16 +423,16 @@ Aborted (core dumped)
 Inside the chroot (the arm64 Ubuntu now runs under emulation on the build host):
 
 ```
-root@filex-virtual-machine:/# apt-get update
+root@host:/# apt-get update
 ```
 
 ```
-root@filex-virtual-machine:/# apt upgrade
+root@host:/# apt upgrade
 ```
 
 ```
-root@filex-virtual-machine:/# apt install vim
-root@filex-virtual-machine:/# apt install git
+root@host:/# apt install vim
+root@host:/# apt install git
 ```
 
 ```
@@ -464,7 +464,7 @@ The wiki recommends installing everything from `# Recommended` on; `language-pac
 Optional desktop:
 
 ```
-root@filex-virtual-machine:/# apt-get install xubuntu-desktop
+root@host:/# apt-get install xubuntu-desktop
 ```
 
 ### Configure the network
@@ -493,21 +493,21 @@ nameserver 114.114.114.114
 ### Add users
 
 ```
-root@filex-virtual-machine:/# useradd -s '/bin/bash' -m -G adm,sudo lckfb
+root@host:/# useradd -s '/bin/bash' -m -G adm,sudo lckfb
 ```
 
 ```
-root@filex-virtual-machine:/# passwd root
+root@host:/# passwd root
 ```
 
 Leave the chroot and unmount:
 
 ```
-root@filex-virtual-machine:/# exit
+root@host:/# exit
 ```
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ sudo bash rootfs-mount.sh -u temp
+user@host:~/ubuntu18_4$ sudo bash rootfs-mount.sh -u temp
 ```
 
 ### Create the image
@@ -515,7 +515,7 @@ filex@filex-virtual-machine:~/ubuntu18_4$ sudo bash rootfs-mount.sh -u temp
 Check the size of `temp`:
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ sudo du -h --max-depth=1
+user@host:~/ubuntu18_4$ sudo du -h --max-depth=1
 3.5G ./temp
 4.0K ./rootfs
 3.5G .

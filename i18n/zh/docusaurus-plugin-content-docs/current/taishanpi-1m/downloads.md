@@ -54,10 +54,10 @@ JLCLab TaishanPi 1M 的 Armbian 镜像在
 | DriverAssitant | Rockchip USB 驱动 |
 | `USB转串口驱动-CH340.zip` | CH340 串口驱动 |
 | SDDiskTool | 制作 microSD 启动卡和升级卡 |
-| `scrcpy-win64-v2.3.1.zip` | Android 投屏（见 [scrcpy](./app-development/scrcpy.md)） |
+| scrcpy for Windows | Android 投屏（见 [scrcpy](./app-development/scrcpy.md)） |
 | RKDevTool | 镜像烧录工具 |
 | ADB platform tools | 见 [ADB](./app-development/adb.md) |
-| `MobaXterm_Portable_v20.3.zip` | 终端软件（见[调试串口](./getting-started/interfaces/debug-uart.md)） |
+| MobaXterm | 终端软件（见[调试串口](./getting-started/interfaces/debug-uart.md)） |
 
 ## 其他文件 {#other-files}
 

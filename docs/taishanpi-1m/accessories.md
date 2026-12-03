@@ -133,8 +133,8 @@ Copy `tspi-rk3566-dsi-v10.dtsi` to `android\kernel\arch\arm64\boot\dts\rockchip`
 in the Android SDK (back up the original), then:
 
 ```bash
-zf@zf-VirtualBox:~/tspi/android$ cd kernel
-zf@zf-VirtualBox:~/tspi/android/kernel$ make ARCH=arm64 BOOT_IMG=../rockdev/Image-rk3566_tspi/boot.img tspi-rk3566-user-v10.img -j18
+user@host:~/tspi/android$ cd kernel
+user@host:~/tspi/android/kernel$ make ARCH=arm64 BOOT_IMG=../rockdev/Image-rk3566_tspi/boot.img tspi-rk3566-user-v10.img -j18
 ```
 
 The new image is `android\kernel\boot.img`.

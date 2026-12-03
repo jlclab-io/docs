@@ -69,7 +69,7 @@ Unpacking into the current folder (not recommended):
 ./extract_sdk.sh
 ```
 
-Unpacking into a given directory (for example `./extract_sdk.sh /home/liguoyi/Desktop`):
+Unpacking into a given directory (for example `./extract_sdk.sh /home/user/Desktop`):
 
 ```
 ./extract_sdk.sh <target-directory>
@@ -223,14 +223,14 @@ The build can stop because `sources.buildroot.net` no longer serves `make-4.3.ta
 
 ```
 2026-04-02T15:47:58 >>> host-make 4.3 Downloading
-2026-04-02T15:47:58 wget --passive-ftp -nd -t 3 --no-check-certificate -O '/home/liguoyi/tspi-1m-linux-sdk/rk3566_rk3568_linux6.1_release/buildroot/output/rockchip_rk3566_taishanpi_1m_v10/rockchip_rk3566/build/.make-4.3.tar.lz.LnaaQP/output' 'https://sources.buildroot.net/make/make-4.3.tar.lz'
+2026-04-02T15:47:58 wget --passive-ftp -nd -t 3 --no-check-certificate -O '/home/user/tspi-1m-linux-sdk/rk3566_rk3568_linux6.1_release/buildroot/output/rockchip_rk3566_taishanpi_1m_v10/rockchip_rk3566/build/.make-4.3.tar.lz.LnaaQP/output' 'https://sources.buildroot.net/make/make-4.3.tar.lz'
 2026-04-02T15:47:58 --2026-04-02 15:47:58--  https://sources.buildroot.net/make/make-4.3.tar.lz
 2026-04-02T15:47:58 Resolving sources.buildroot.net (sources.buildroot.net)... 172.67.72.56, 104.26.0.37, 104.26.1.37, ...
 2026-04-02T15:47:58 Connecting to sources.buildroot.net (sources.buildroot.net)|172.67.72.56|:443... connected.
 2026-04-02T15:47:59 HTTP request sent, awaiting response... 404 Not Found
 2026-04-02T15:47:59 2026-04-02 15:47:59 ERROR 404: Not Found.
 2026-04-02T15:47:59
-2026-04-02T15:47:59 wget --passive-ftp -nd -t 3 --no-check-certificate -O '/home/liguoyi/tspi-1m-linux-sdk/rk3566_rk3568_linux6.1_release/buildroot/output/rockchip_rk3566_taishanpi_1m_v10/rockchip_rk3566/build/.make-4.3.tar.lz.yZ5XA6/output' 'https://sources.buildroot.net/make-4.3.tar.lz'
+2026-04-02T15:47:59 wget --passive-ftp -nd -t 3 --no-check-certificate -O '/home/user/tspi-1m-linux-sdk/rk3566_rk3568_linux6.1_release/buildroot/output/rockchip_rk3566_taishanpi_1m_v10/rockchip_rk3566/build/.make-4.3.tar.lz.yZ5XA6/output' 'https://sources.buildroot.net/make-4.3.tar.lz'
 2026-04-02T15:47:59 --2026-04-02 15:47:59--  https://sources.buildroot.net/make-4.3.tar.lz
 2026-04-02T15:47:59 Resolving sources.buildroot.net (sources.buildroot.net)... 104.26.0.37, 104.26.1.37, 172.67.72.56, ...
 2026-04-02T15:47:59 Connecting to sources.buildroot.net (sources.buildroot.net)|104.26.0.37|:443... connected.

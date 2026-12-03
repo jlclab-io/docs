@@ -357,7 +357,7 @@ sudo find * -name "*qt*"
 把项目复制到编译主机任意目录，删除 **.user** 文件。在项目目录下执行（下面是 wiki 作者的路径，换成自己的）：
 
 ```
-sudo /home/lipeng/share/TaiShanPai/linuxSDK/buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin/qmake ClockTop.pro
+sudo /home/user/share/TaiShanPai/linuxSDK/buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin/qmake ClockTop.pro
 ```
 
 生成 `Makefile`。编译并给生成的程序加权限：

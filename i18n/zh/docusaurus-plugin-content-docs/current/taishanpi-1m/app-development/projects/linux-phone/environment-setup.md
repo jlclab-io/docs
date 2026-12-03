@@ -92,11 +92,11 @@ sudo ps -e | grep ssh
 查看 IP 地址：
 
 ```
-root@wucaicheng-virtual-machine:/home/wucaicheng# ifconfig
+root@host:/home/user# ifconfig
 ens33: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 192.168.20.129  netmask 255.255.255.0  broadcast 192.168.20.255
         inet6 fe80::dfc7:1050:ebe5:632c  prefixlen 64  scopeid 0x20<link>
-        ether 00:0c:29:e6:57:8a  txqueuelen 1000  (Ethernet)
+        ether XX:XX:XX:XX:XX:XX  txqueuelen 1000  (Ethernet)
         RX packets 21658081  bytes 32767560390 (32.7 GB)
         RX errors 21125  dropped 21141  overruns 0  frame 0
         TX packets 1771567  bytes 102577817 (102.5 MB)
@@ -147,12 +147,12 @@ sudo vi /etc/samba/smb.conf
 [EX_DISK_A]
    comment = share folder
    browseable = yes
-   path = /home/wucaicheng/tspi
-   valid users = wucaicheng, wucaicheng
-   write list = wucaicheng, wucaicheng
+   path = /home/user/tspi
+   valid users = user, user
+   write list = user, user
    inherit owner = yes
    browsable = yes
-   admin users = wucaicheng, wucaicheng
+   admin users = user, user
    public = yes
    writable = yes
    create mask = 0755
@@ -161,13 +161,13 @@ sudo vi /etc/samba/smb.conf
 ```
 
 :::warning
-`wucaicheng` 是 wiki 作者的用户名，`/home/wucaicheng/tspi` 是作者的目录，两者都要换成你自己的。
+把 `user` 和 `/home/user/tspi` 换成自己的用户名和目录。
 :::
 
 为该用户设置 Samba 访问密码（同样换成你自己的用户名）：
 
 ```
-sudo smbpasswd -a wucaicheng
+sudo smbpasswd -a user
 ```
 
 重启 Samba：

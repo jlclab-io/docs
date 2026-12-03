@@ -135,7 +135,7 @@ Content of `autoConfig.sh`, again without progress messages and error checks. Se
 PREFIX="./ffmpeg_rk_build"
 
 # Absolute path of the x264 install directory
-X264_BUILD_DIR="/home/lipeng/share/TaiShanPai/x264/x264build"
+X264_BUILD_DIR="/home/user/share/TaiShanPai/x264/x264build"
 
 X264_INCLUDE_DIR="$X264_BUILD_DIR/include"
 X264_LIB_DIR="$X264_BUILD_DIR/lib"

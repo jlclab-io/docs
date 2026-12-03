@@ -22,7 +22,7 @@ LCKFB 通过百度网盘分享镜像：文件夹【机器鸭】系统镜像，[h
 | Type-C 数据线 | 需支持数据传输 | 电脑与 TaishanPi 1M 之间传输数据，纯充电线不可用 |
 | 驱动安装程序 | DriverAssitant | 安装 Rockchip 驱动 |
 | RK 烧录软件 | RKDevTool | 烧录固件到 eMMC |
-| TF 烧录软件 | SDDiskTool_v1.69 | 烧录固件到 TF 卡 |
+| TF 烧录软件 | SDDiskTool | 烧录固件到 TF 卡 |
 | MicroDuck 镜像 | 见 [下载](#download) | 待烧录的系统镜像 |
 
 其他操作系统理论上也可以使用，但未经充分测试。以下步骤均基于 Windows 10 电脑。

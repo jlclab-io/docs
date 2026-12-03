@@ -67,7 +67,7 @@ Unpacking into the current folder (not recommended):
 ./extract_sdk.sh
 ```
 
-Unpacking into a given directory (for example `./extract_sdk.sh /home/liguoyi/Desktop`):
+Unpacking into a given directory (for example `./extract_sdk.sh /home/user/Desktop`):
 
 ```
 ./extract_sdk.sh <target-directory>
@@ -193,7 +193,7 @@ sudo apt-get update && sudo apt-get install -y git python make openjdk-8-jdk git
 The SDK root:
 
 ```
-liguoyi@wucaicheng-X99:~/EX_DISK_2T/tspi-1m-android13-sdk/rk3566_tspi_1m_android13_sdk$ ls
+user@host:~/EX_DISK_2T/tspi-1m-android13-sdk/rk3566_tspi_1m_android13_sdk$ ls
 Android.bp  bootable        BUILD     dalvik       device      hardware    kernel-5.10      mkcombinedroot  packages          prebuilts           RKDocs   sdk     toolchain  vendor
 art         bootstrap.bash  build.sh  developers   external    javaenv.sh  libcore          mkimage_ab.sh   pdk               restore_patches.sh  rkst     system  tools      WORKSPACE
 bionic      build           cts       development  frameworks  kernel      libnativehelper  mkimage.sh      platform_testing  rkbin               RKTools  test    u-boot
@@ -232,7 +232,7 @@ lunch rk3566_tspi_1m-userdebug
 Other options: `-C` build the kernel with Clang, `-o` build an OTA package, `-v` build Android as `user` or `userdebug`, `-d` kernel device tree name, `-V` build version, `-S` spl-new.
 
 ```
-liguoyi@wucaicheng-X99:~/EX_DISK_2T/tspi-1m-android13-sdk/rk3566_tspi_1m_android13_sdk$ ./build.sh --help
+user@host:~/EX_DISK_2T/tspi-1m-android13-sdk/rk3566_tspi_1m_android13_sdk$ ./build.sh --help
 ./build.sh: illegal option -- -
 USAGE: [-U] [-CK] [-A] [-p] [-o] [-u] [-v VERSION_NAME]
 No ARGS means use default build option

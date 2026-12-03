@@ -332,8 +332,8 @@ sudo apt-get install qemu-user-static
 从 [cdimage.ubuntu.com](http://cdimage.ubuntu.com/ubuntu-base/releases/18.04/release/) 下载 `ubuntu-base-18.04.5-base-arm64.tar.gz`，解压到临时目录：
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ mkdir temp
-filex@filex-virtual-machine:~/ubuntu18_4$ tar -xpf ubuntu-base-18.04.5-base-arm64.tar.gz -C temp/
+user@host:~/ubuntu18_4$ mkdir temp
+user@host:~/ubuntu18_4$ tar -xpf ubuntu-base-18.04.5-base-arm64.tar.gz -C temp/
 ```
 
 ### 进入根文件系统 {#enter-the-root-file-system}
@@ -341,17 +341,17 @@ filex@filex-virtual-machine:~/ubuntu18_4$ tar -xpf ubuntu-base-18.04.5-base-arm6
 拷贝网络配置和模拟器：
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ cp -b /etc/resolv.conf temp/etc/resolv.conf
+user@host:~/ubuntu18_4$ cp -b /etc/resolv.conf temp/etc/resolv.conf
 ```
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ cp /usr/bin/qemu-aarch64-static temp/usr/bin/
+user@host:~/ubuntu18_4$ cp /usr/bin/qemu-aarch64-static temp/usr/bin/
 ```
 
 创建挂载脚本：
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ vim rootfs-mount.sh
+user@host:~/ubuntu18_4$ vim rootfs-mount.sh
 ```
 
 ```bash
@@ -395,11 +395,11 @@ fi
 ```
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ sudo chmod +x rootfs-mount.sh
+user@host:~/ubuntu18_4$ sudo chmod +x rootfs-mount.sh
 ```
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ sudo bash rootfs-mount.sh -m temp
+user@host:~/ubuntu18_4$ sudo bash rootfs-mount.sh -m temp
 ```
 
 18.04.5 必须这样挂载，否则 `apt-get update` 会如下报错：
@@ -423,16 +423,16 @@ Aborted (core dumped)
 在 chroot 中执行（此时 arm64 的 Ubuntu 在编译主机上以模拟方式运行）：
 
 ```
-root@filex-virtual-machine:/# apt-get update
+root@host:/# apt-get update
 ```
 
 ```
-root@filex-virtual-machine:/# apt upgrade
+root@host:/# apt upgrade
 ```
 
 ```
-root@filex-virtual-machine:/# apt install vim
-root@filex-virtual-machine:/# apt install git
+root@host:/# apt install vim
+root@host:/# apt install git
 ```
 
 ```
@@ -464,7 +464,7 @@ wiki 建议 `# 下面建议必须装` 之后的软件包都安装；`language-pa
 可选桌面：
 
 ```
-root@filex-virtual-machine:/# apt-get install xubuntu-desktop
+root@host:/# apt-get install xubuntu-desktop
 ```
 
 ### 配置网络 {#configure-the-network}
@@ -493,21 +493,21 @@ nameserver 114.114.114.114
 ### 添加用户 {#add-users}
 
 ```
-root@filex-virtual-machine:/# useradd -s '/bin/bash' -m -G adm,sudo lckfb
+root@host:/# useradd -s '/bin/bash' -m -G adm,sudo lckfb
 ```
 
 ```
-root@filex-virtual-machine:/# passwd root
+root@host:/# passwd root
 ```
 
 退出 chroot 并卸载：
 
 ```
-root@filex-virtual-machine:/# exit
+root@host:/# exit
 ```
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ sudo bash rootfs-mount.sh -u temp
+user@host:~/ubuntu18_4$ sudo bash rootfs-mount.sh -u temp
 ```
 
 ### 制作镜像 {#create-the-image}
@@ -515,7 +515,7 @@ filex@filex-virtual-machine:~/ubuntu18_4$ sudo bash rootfs-mount.sh -u temp
 查看 `temp` 的大小：
 
 ```
-filex@filex-virtual-machine:~/ubuntu18_4$ sudo du -h --max-depth=1
+user@host:~/ubuntu18_4$ sudo du -h --max-depth=1
 3.5G ./temp
 4.0K ./rootfs
 3.5G .

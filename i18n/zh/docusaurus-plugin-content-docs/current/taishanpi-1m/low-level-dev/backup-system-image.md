@@ -48,11 +48,7 @@ sudo apt-get install openssh-server
 ps -e|grep ssh
 ```
 
-应同时看到 `sshd` 和 `ssh-agent`。缺少 `sshd` 说明 SSH 服务没有启动或没有安装。如果已安装但缺少 `ssh-agent`，启动它后再检查：
-
-```
-eval ssh-agent
-```
+应能看到 `sshd`。没有的话说明 SSH 服务没有启动或没有安装。
 
 允许 root 通过 SSH 登录。打开配置文件：
 
@@ -169,7 +165,7 @@ sudo e2fsck -p -f rootfs.img
 
 1. 在 RKDevTool 中打开“高级功能”页，导入原始镜像，这里是 `ubuntu20.04_hdmi_20240220_RNDIS_update.img`。
 2. 点击“解包”并等待完成。工具会显示 Android 固件，它总是这样显示，不用管。
-3. 解出的文件在 RKDevTool 的目录中，例如 `/RKDevTool_Release_v2.92/Output/Android/Image`。
+3. 解出的文件在 RKDevTool 的目录中，例如 `Output/Android/Image`。
 
 到这一步，已经可以把上面做好的 `rootfs.img` 和这个 `parameter.txt` 一起烧录。
 

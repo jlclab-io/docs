@@ -77,11 +77,11 @@ Docker version 24.0.2, build cb74dfc
 
 ```
 # 创建目录
-root@filex-virtual-machine:/home/LCKFB_RK3566# mkdir docker_lckfb_android_sdk/
+root@host:/home/LCKFB_RK3566# mkdir docker_lckfb_android_sdk/
 # 进入目录
-root@filex-virtual-machine:/home/LCKFB_RK3566# cd docker_lckfb_android_sdk/
+root@host:/home/LCKFB_RK3566# cd docker_lckfb_android_sdk/
 # 编写 Dockerfile 文件
-root@filex-virtual-machine:/home/LCKFB_RK3566/docker_lckfb_android_sdk# vim dockerfile
+root@host:/home/LCKFB_RK3566/docker_lckfb_android_sdk# vim dockerfile
 ```
 
 Dockerfile 内容：
@@ -156,7 +156,7 @@ docker run --rm -it lckfb_android11_sdk_cmp bash
 查看镜像：
 
 ```
-root@filex-virtual-machine:/home/EX_DISK_4T_20230726/lckfb_tspi/android11/docker# docker images
+root@host:/home/user/lckfb_tspi/android11/docker# docker images
 REPOSITORY TAG IMAGE ID CREATED SIZE
 tsp_android11_cmp_img latest 998f0ecd6d5d About a minute ago 1.93GB
 lckfb_android11_sdk_cmp latest d8e470a39b2b About a minute ago 1.93GB
@@ -165,11 +165,11 @@ lckfb_android11_sdk_cmp latest d8e470a39b2b About a minute ago 1.93GB
 ## 创建容器 {#create-a-container}
 
 ```
-docker run --privileged --mount type=bind,source=/home/wucaicheng/gw_work/EX_DISK_A,target=/home/lckfb --name="lckfb_android11_sdk" -h lckfb -it lckfb_android11_sdk_cmp
+docker run --privileged --mount type=bind,source=/home/user/gw_work/EX_DISK_A,target=/home/lckfb --name="lckfb_android11_sdk" -h lckfb -it lckfb_android11_sdk_cmp
 ```
 
 - `--privileged`：容器可以访问主机的所有设备。
-- `--mount type=bind,source=...,target=/home/lckfb`：把主机目录（这里是 `/home/wucaicheng/gw_work/EX_DISK_A`，换成你自己的 SDK 目录）挂载到容器内的 `/home/lckfb`。
+- `--mount type=bind,source=...,target=/home/lckfb`：把主机目录（这里是 `/home/user/gw_work/EX_DISK_A`，换成你自己的 SDK 目录）挂载到容器内的 `/home/lckfb`。
 - `--name="lckfb_android11_sdk"`：容器名称，后续命令用它引用容器。
 - `-h lckfb`：容器主机名。
 - `-it`：交互式终端。

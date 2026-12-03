@@ -346,7 +346,7 @@ module_exit(my_ts_exit);
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("My touch driver");
-MODULE_AUTHOR("wucaicheng@qq.com");
+MODULE_AUTHOR("user@example.com");
 ```
 
 补丁：网盘路径 `百度网盘（立创·泰山派开发板资料）`->`第09章.【立创·泰山派】项目案例`->`【智能小手机】项目资料`->`6.触摸驱动`->`代码补丁`->`my_touch_gt9271.zip`（见[下载](../../../../downloads.md)）。

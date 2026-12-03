@@ -42,17 +42,7 @@ description: 在 LCKFB Linux SDK 的 Buildroot 配置中启用 Qt5，并编译 Q
    make menuconfig
    ```
 
-   ```
-
-   在Target packages
-   ->Graphic libraries and applications (graphic/text)
-   ->QT5
-
-   在QT5中添加所需的模块，一般gui module 、GIF support、JPEG support、PNG supoort 必选
-   另外推荐将fontconfig support也选上
-   ```
-
-   即在 Target packages -> Graphic libraries and applications (graphic/text) -> Qt5 中启用需要的模块；gui module、GIF support、JPEG support、PNG support 一般必选，建议也选上 fontconfig support。
+   在 Target packages -> Graphic libraries and applications (graphic/text) -> Qt5 中启用需要的模块；gui module、GIF support、JPEG support、PNG support 一般必选，建议也选上 fontconfig support。
 
 6. 保存配置：
 
@@ -72,7 +62,7 @@ description: 在 LCKFB Linux SDK 的 Buildroot 配置中启用 Qt5，并编译 Q
 
 ### 查找 qmake {#find-qmake}
 
-编译完成后，qmake 位于 **buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin**。编译 Qt 程序要用这里的 qmake。前面加上 SDK 所在位置，例如 **/home/cc/tspi/linux/buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin**。
+编译完成后，qmake 位于 **buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin**。编译 Qt 程序要用这里的 qmake。前面加上 SDK 所在位置，例如 **/home/user/tspi/linux/buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin**。
 
 ### 编译示例程序 {#build-an-example}
 

@@ -22,7 +22,7 @@ LCKFB shares the image on Baidu Netdisk: folder 【机器鸭】系统镜像, [ht
 | USB Type-C cable | Must carry data | Connects the PC and the TaishanPi 1M; a charge-only cable does not work |
 | Driver installer | DriverAssitant | Installs the Rockchip USB driver |
 | Rockchip flashing tool | RKDevTool | Flashes the image to the eMMC |
-| TF card tool | SDDiskTool_v1.69 | Writes the image to a TF card |
+| TF card tool | SDDiskTool | Writes the image to a TF card |
 | MicroDuck image | See [Download](#download) | The image to flash |
 
 Other operating systems may work but are not fully tested; the steps below assume a Windows 10 PC.

@@ -16,7 +16,6 @@ LCKFB 把 JLCLab TaishanPi 1M 和几款配套设计作为开源硬件发布。�
 | 开发板 | [oshwhub 工程](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-tai-shan-pai-kai-fa-ban)；英文站：[oshwlab.com/lckfb-team/taishanpi](https://oshwlab.com/lckfb-team/taishanpi) |
 | 电源小板（PD 诱骗） | 网盘文件夹 `立创·泰山派开发板电源PD诱骗小板` |
 | 音频小板 | 网盘文件夹 `立创·泰山派开发板音频小板` |
-| 3D 打印外壳 | [嘉立创 3D 打印模型库](https://www.jlc-3dp.cn/model/modelDetail/e22557f18edc401f96d20f7f80d57520.html)，可直接下单 |
 | CNC 外壳 A 版 | 网盘文件夹 `立创·泰山派开发板CNC外壳A版` |
 | 39Pin HUB 2.0 以太网扩展板 | 网盘文件夹 `立创·泰山派开发板39Pin_Hub2.0_以太网扩展板`（见[配件](../accessories.md#4g-hub-20-expansion-board)） |
 
@@ -25,7 +24,7 @@ LCKFB 把 JLCLab TaishanPi 1M 和几款配套设计作为开源硬件发布。�
 ## 打开工程文件 {#opening-the-project-files}
 
 LCKFB 的工程都是嘉立创 EDA 专业版文件（`.epro`）。专业版能打开标准版工程，标准版打不开专业版工程。
-LCKFB 用的是在线编辑器 [pro.lceda.cn](https://pro.lceda.cn/)，版本 V2.1.44。
+LCKFB 用的是在线编辑器 [pro.lceda.cn](https://pro.lceda.cn/)。
 
 1. 在编辑器网站登录或注册账号，点"在线使用"。
 2. 用导入专业版文件的功能，选择 `.epro` 文件。

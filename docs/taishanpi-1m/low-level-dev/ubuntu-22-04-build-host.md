@@ -42,9 +42,9 @@ Install the Android environment first; the Linux SDK commands then work as given
 - Switching branches with repo in the Android SDK can fail like this:
 
   ```
-  peter@peter-Redmi-G-2022:~/tspi/android$ repo forall -c "git checkout lckfb-tspi-v1.0.0"
+  user@host:~/tspi/android$ repo forall -c "git checkout lckfb-tspi-v1.0.0"
   ...
-    File "/home/peter/tspi/android/.repo/repo/subcmds/help.py", line 19, in <module>
+    File "/home/user/tspi/android/.repo/repo/subcmds/help.py", line 19, in <module>
       from formatter import AbstractFormatter, DumbWriter
   ModuleNotFoundError: No module named 'formatter'
   ```

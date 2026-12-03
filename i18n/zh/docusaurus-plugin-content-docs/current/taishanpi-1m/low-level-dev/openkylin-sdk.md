@@ -19,7 +19,7 @@ LCKFB 在厂商网盘（见[下载](../downloads.md)）提供了一个编译好�
 - 编译出的系统登录账号 `openkylin`，密码 `openkylin`。
 
 ```
-lipeng@lipeng:~$ cat /etc/os-release
+user@host:~$ cat /etc/os-release
 PRETTY_NAME="Ubuntu 22.04.5 LTS"
 NAME="Ubuntu"
 VERSION_ID="22.04"

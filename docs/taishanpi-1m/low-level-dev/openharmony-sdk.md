@@ -33,10 +33,10 @@ These commands fetch exactly the released sources. Other revisions make the patc
 # Unpack the patch
 tar zxvf OpenHarmony-v4.0-Release-xxxx.tar.gz
 # Copy it over OpenHarmony-v4.0-Release
-cp -arfP OpenHarmony-v4.0-Release-xxx/* /home/test/OpenHarmony-v4.0-Release/
+cp -arfP OpenHarmony-v4.0-Release-xxx/* /home/user/OpenHarmony-v4.0-Release/
 ```
 
-`/home/test/OpenHarmony-v4.0-Release` is the OpenHarmony directory on the wiki author's host; use your own.
+`/home/user/OpenHarmony-v4.0-Release` is the OpenHarmony directory on the wiki author's host; use your own.
 
 ## Build host
 

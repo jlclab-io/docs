@@ -11,7 +11,6 @@ import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 
 **适用于：** 任何系统 · **来源：** [LCKFB wiki：IO 分配表](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/io-allocation-table.html)
 
-JLCLab TaishanPi 1M 的硬件细节。
 
 ## 正面和背面 {#front-and-rear-views}
 

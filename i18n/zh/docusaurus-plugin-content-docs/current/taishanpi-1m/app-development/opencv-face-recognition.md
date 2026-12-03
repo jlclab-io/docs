@@ -23,7 +23,7 @@ description: 为 TaishanPi 1M 的 Buildroot 镜像交叉编译带 opencv_contrib
 
 在 CMake GUI 中设置源码目录和二进制目录（生成 `Makefile` 的位置），然后设置：
 
-1. **Add Entry**：`NAME=CMAKE_AR`，`Type=FILEPATH`，`Value= /home/book/Release/buildroot/output/rockchip_rk3566/host/bin/aarch64-buildroot-linux-gnu-ar`。Value 要按自己的机器查找。使用 TaishanPi 的 Buildroot SDK 时，它在 Buildroot 输出的 `host` 目录下，该目录存放主机工具和交叉编译器。其他系统要找到对应的交叉编译器。
+1. **Add Entry**：`NAME=CMAKE_AR`，`Type=FILEPATH`，`Value= /home/user/Release/buildroot/output/rockchip_rk3566/host/bin/aarch64-buildroot-linux-gnu-ar`。Value 要按自己的机器查找。使用 TaishanPi 的 Buildroot SDK 时，它在 Buildroot 输出的 `host` 目录下，该目录存放主机工具和交叉编译器。其他系统要找到对应的交叉编译器。
 2. **Configure**：选择 OpenCV 源码 `platforms/linux` 中自带的工具链文件（wiki 中为 aarch64）。
 3. **CMAKE_INSTALL_PREFIX**：编译后 OpenCV 库的安装位置，记下来。
 4. **WITH_GTK_2_X**：选中。
@@ -37,15 +37,15 @@ description: 为 TaishanPi 1M 的 Buildroot 镜像交叉编译带 opencv_contrib
 
 wiki 的项目是 Qt 程序（见 [TaishanPi 1M 上的 Qt5](./qt5.md)，用 Buildroot 更方便）。qmake 在同一个 Buildroot 路径下：
 
-`/home/book/Release/buildroot/output/rockchip_rk3566/host/bin/qmake`
+`/home/user/Release/buildroot/output/rockchip_rk3566/host/bin/qmake`
 
 用 `sudo {qmake_path} ./*.pro` 生成 Makefile。在 `.pro` 文件中添加 OpenCV 路径，按自己的路径修改：
 
 ```
-LIBS += -L/home/book/for_arm/opencv4-arm/lib -lopencv_world \
+LIBS += -L/home/user/for_arm/opencv4-arm/lib -lopencv_world \
 
-INCLUDEPATH += /home/book/for_arm/opencv4-arm/include/opencv4
-INCLUDEPATH += /home/book/for_arm/opencv4-arm/include/opencv4/opencv2
+INCLUDEPATH += /home/user/for_arm/opencv4-arm/include/opencv4
+INCLUDEPATH += /home/user/for_arm/opencv4-arm/include/opencv4/opencv2
 ```
 
 不使用 world 库时，要自己逐个链接需要的 OpenCV 库。

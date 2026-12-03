@@ -115,8 +115,8 @@ S002 版本（RGB 接口，需 SPI 初始化，带触摸）；项目用的是引
 目录下（注意备份），然后执行：
 
 ```bash
-zf@zf-VirtualBox:~/tspi/android$ cd kernel
-zf@zf-VirtualBox:~/tspi/android/kernel$ make ARCH=arm64 BOOT_IMG=../rockdev/Image-rk3566_tspi/boot.img tspi-rk3566-user-v10.img -j18
+user@host:~/tspi/android$ cd kernel
+user@host:~/tspi/android/kernel$ make ARCH=arm64 BOOT_IMG=../rockdev/Image-rk3566_tspi/boot.img tspi-rk3566-user-v10.img -j18
 ```
 
 生成的镜像是 `android\kernel\boot.img`。

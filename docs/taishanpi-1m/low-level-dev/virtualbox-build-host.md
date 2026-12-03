@@ -12,7 +12,7 @@ This page sets up an Ubuntu 18.04 virtual machine in VirtualBox for building the
 
 ## Install VirtualBox
 
-1. Download the installer for your host system from [virtualbox.org/wiki/Downloads](https://www.virtualbox.org/wiki/Downloads). The wiki uses the Windows build, `VirtualBox-7.0.14-161095-Win.exe`.
+1. Download the installer for your host system from [virtualbox.org/wiki/Downloads](https://www.virtualbox.org/wiki/Downloads).
 2. Run it, accept the license, choose the install location, answer "Yes" to the two prompts that follow, click Install and then Finish. VirtualBox starts afterwards (or start it from the Start menu).
 
 ## Create the virtual machine

@@ -19,7 +19,7 @@ This page builds openKylin 2.0 for the JLCLab TaishanPi 1M. The wiki page is ver
 - Login of the built system: user `openkylin`, password `openkylin`.
 
 ```
-lipeng@lipeng:~$ cat /etc/os-release
+user@host:~$ cat /etc/os-release
 PRETTY_NAME="Ubuntu 22.04.5 LTS"
 NAME="Ubuntu"
 VERSION_ID="22.04"

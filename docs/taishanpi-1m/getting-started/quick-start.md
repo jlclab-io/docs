@@ -8,13 +8,16 @@ import {ArmbianBoardId, ArmbianKernels} from '@site/src/components/Generated';
 
 # Getting started with the TaishanPi 1M
 
-**Applies to:** Armbian, on the variant without eMMC (1 GB RAM + 0 GB)
+**Applies to:** Armbian, on the 1+0 variant (no eMMC)
 
-This page takes a JLCLab TaishanPi 1M without eMMC to a running Armbian
-system from a microSD card. For the variants with eMMC (for example
-2 GB RAM + 16 GB eMMC), LCKFB documents writing its own images to the eMMC with RKDevTool
-([install a system](./install-system.md)). TODO(source needed): booting
-Armbian on a variant with eMMC.
+This page takes a JLCLab TaishanPi 1M without eMMC (the wiki's "1+0")
+to a running Armbian system from a microSD card.
+
+:::note Variants with eMMC
+No Armbian getting-started path is documented yet for the variants with
+eMMC (for example "2+16"). For those, write the LCKFB image as in
+[install a system](./install-system.md).
+:::
 
 ## What you need
 

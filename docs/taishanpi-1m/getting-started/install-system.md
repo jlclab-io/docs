@@ -95,7 +95,7 @@ images over USB after a self-built image was written.
 
 ## macOS
 
-Tool: `upgrade_tool_v2.3_mac.zip`, in the same download center folder.
+Tool: the macOS `upgrade_tool` archive, in the same download center folder.
 
 1. Unpack it anywhere.
 2. Open `upgrade_tool` once with Control held, so that macOS does not block
@@ -103,7 +103,7 @@ Tool: `upgrade_tool_v2.3_mac.zip`, in the same download center folder.
 3. In Terminal:
 
    ```bash
-   cd upgrade_tool_v2.3_mac
+   cd <unpacked upgrade_tool folder>
    chmod +x upgrade_tool
    ```
 
@@ -114,5 +114,5 @@ The board must be in Loader or MaskROM mode.
 
 ## Linux
 
-Tool: `Linux_Upgrade_Tool_v1.65.zip`, in the same download center folder.
+Tool: the Linux upgrade tool archive (`Linux_Upgrade_Tool`), in the same download center folder.
 The wiki gives no further steps for it.

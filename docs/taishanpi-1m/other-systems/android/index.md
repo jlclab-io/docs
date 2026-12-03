@@ -179,7 +179,7 @@ Reference files: cloud drive `第04章.【立创·泰山派】参考资料` -> `
 ### Parameter file {#parameter-file}
 
 ```
-# wucaicheng update screen parameters versions 0.1
+# update screen parameters versions 0.1
 #【0:DSI】 1:eDP ;2:HDMI; 3:HDMI+EDP; 4:HDMI+DSI
 panel-type = 0;
 # panel info

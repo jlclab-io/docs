@@ -62,7 +62,7 @@ For permission errors during the full build, see the author's [post on fixing pe
 
 ### Find qmake {#find-qmake}
 
-After the build, qmake is in **buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin**. Use this qmake for Qt programs. Prefix the SDK location, for example **/home/cc/tspi/linux/buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin**.
+After the build, qmake is in **buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin**. Use this qmake for Qt programs. Prefix the SDK location, for example **/home/user/tspi/linux/buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin**.
 
 ### Build an example {#build-an-example}
 

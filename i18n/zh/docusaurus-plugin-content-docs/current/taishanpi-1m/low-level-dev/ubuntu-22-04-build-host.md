@@ -42,9 +42,9 @@ sudo apt install -y git python2.7 make openjdk-8-jdk git-core gnupg flex bison g
 - Android SDK 中用 repo 切换分支时可能出现以下错误：
 
   ```
-  peter@peter-Redmi-G-2022:~/tspi/android$ repo forall -c "git checkout lckfb-tspi-v1.0.0"
+  user@host:~/tspi/android$ repo forall -c "git checkout lckfb-tspi-v1.0.0"
   ...
-    File "/home/peter/tspi/android/.repo/repo/subcmds/help.py", line 19, in <module>
+    File "/home/user/tspi/android/.repo/repo/subcmds/help.py", line 19, in <module>
       from formatter import AbstractFormatter, DumbWriter
   ModuleNotFoundError: No module named 'formatter'
   ```

@@ -56,7 +56,7 @@ ADB 是为 Android 开发的，但 JLCLab TaishanPi 1M 的 LCKFB Buildroot、Deb
 
 ```
 
-C:\Users\win>adb help
+C:\Users\user>adb help
 Android Debug Bridge version 1.0.41
 Version 34.0.1-9680074
 Installed as D:\platform-tools\adb.exe
@@ -214,7 +214,7 @@ adb devices
 一般在同时连接多块板子时才用到。wiki 中连接了两块板子：
 
 ```
-C:\Users\win>adb devices
+C:\Users\user>adb devices
 List of devices attached
 4d70015485fe537b        device
 4d70015485fe537b        device
@@ -256,7 +256,7 @@ adb install
 后面跟电脑上 APK 的路径：
 
 ```
-C:\Users\win>adb install C:\Users\win\Downloads\chrome.apk
+C:\Users\user>adb install C:\Users\user\Downloads\chrome.apk
 Performing Streamed Install
 Success
 ```
@@ -264,7 +264,7 @@ Success
 Android 中出现 Chrome 图标。也可以用命令确认：列出所有包并过滤 `chrome`（去掉 `| grep chrome` 即列出全部）：
 
 ```
-C:\Users\win>adb shell pm list packages | grep chrome
+C:\Users\user>adb shell pm list packages | grep chrome
 package:com.android.chrome
 ```
 
@@ -277,7 +277,7 @@ adb uninstall
 先列出所有包，找到要卸载的应用：
 
 ```
-C:\Users\win>adb shell pm list packages
+C:\Users\user>adb shell pm list packages
 package:com.android.cts.priv.ctsshim
 package:com.android.keychain
 package:com.android.chrome
@@ -287,7 +287,7 @@ package:com.android.chrome
 
 ```
 
-C:\Users\win>adb uninstall com.android.chrome
+C:\Users\user>adb uninstall com.android.chrome
 Success
 ```
 
@@ -301,9 +301,9 @@ Android 默认以只读方式挂载系统分区以保护系统。向这些分区
 
 ```
 
-C:\Users\win>adb root
+C:\Users\user>adb root
 restarting adbd as root
-C:\Users\win>adb remount
+C:\Users\user>adb remount
 Using overlayfs for /system
 Using overlayfs for /vendor
 Using overlayfs for /odm
@@ -316,9 +316,9 @@ remount succeeded
 `adb push 电脑上的文件 板子上的目录`：
 
 ```
-C:\Users\win>adb push C:\Users\win\Downloads\chrome.apk /data
-C:\Users\win\Downloads\chrome.apk: 1 file pushed, 0 skipped. 48.3 MB/s (236058891 bytesin4.661s)
-C:\Users\win>adb shell
+C:\Users\user>adb push C:\Users\user\Downloads\chrome.apk /data
+C:\Users\user\Downloads\chrome.apk: 1 file pushed, 0 skipped. 48.3 MB/s (236058891 bytesin4.661s)
+C:\Users\user>adb shell
 rk3566_tspi:/# ls /data/c
 cache/      chrome.apk
 ```
@@ -336,11 +336,11 @@ adb pull
 ```
 rk3566_tspi:/data# echo "tispi" > pulldemo.txt
 rk3566_tspi:/data# exit
-C:\Users\win>adb pull /data/pulldemo.txt C:\Users\win\Downloads
+C:\Users\user>adb pull /data/pulldemo.txt C:\Users\user\Downloads
 /data/pulldemo.txt: 1 file pulled, 0 skipped. 0.0 MB/s (6 bytesin0.002s)
 ```
 
-显示传输速率等信息即表示成功，文件在 `C:\Users\win\Downloads` 中。
+显示传输速率等信息即表示成功，文件在 `C:\Users\user\Downloads` 中。
 
 ### 查看日志 {#read-logs}
 

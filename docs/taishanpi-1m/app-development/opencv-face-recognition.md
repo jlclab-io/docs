@@ -23,7 +23,7 @@ Build in the virtual machine with the CMake GUI. Install and check it:
 
 In the CMake GUI, set the source directory and the build directory (where the `Makefile` is generated). Then set:
 
-1. **Add Entry**: `NAME=CMAKE_AR`, `Type=FILEPATH`, `Value= /home/book/Release/buildroot/output/rockchip_rk3566/host/bin/aarch64-buildroot-linux-gnu-ar`. Find the value on your own machine. With the TaishanPi Buildroot SDK it is in the `host` directory of the Buildroot output, which holds the host tools and the cross compiler. With another system, use its matching cross compiler.
+1. **Add Entry**: `NAME=CMAKE_AR`, `Type=FILEPATH`, `Value= /home/user/Release/buildroot/output/rockchip_rk3566/host/bin/aarch64-buildroot-linux-gnu-ar`. Find the value on your own machine. With the TaishanPi Buildroot SDK it is in the `host` directory of the Buildroot output, which holds the host tools and the cross compiler. With another system, use its matching cross compiler.
 2. **Configure**: choose the toolchain file that OpenCV ships in `platforms/linux` of the source (aarch64 in the wiki).
 3. **CMAKE_INSTALL_PREFIX**: where the compiled library is installed. Note it.
 4. **WITH_GTK_2_X**: enable.
@@ -37,15 +37,15 @@ In the CMake GUI, set the source directory and the build directory (where the `M
 
 The wiki's project is a Qt application (see [Qt5 on the TaishanPi 1M](./qt5.md); with Buildroot it is simpler). Its qmake is in the same Buildroot path:
 
-`/home/book/Release/buildroot/output/rockchip_rk3566/host/bin/qmake`
+`/home/user/Release/buildroot/output/rockchip_rk3566/host/bin/qmake`
 
 Generate the Makefile with `sudo {qmake_path} ./*.pro`. Add the OpenCV paths to the `.pro` file, adjusted to your paths:
 
 ```
-LIBS += -L/home/book/for_arm/opencv4-arm/lib -lopencv_world \
+LIBS += -L/home/user/for_arm/opencv4-arm/lib -lopencv_world \
 
-INCLUDEPATH += /home/book/for_arm/opencv4-arm/include/opencv4
-INCLUDEPATH += /home/book/for_arm/opencv4-arm/include/opencv4/opencv2
+INCLUDEPATH += /home/user/for_arm/opencv4-arm/include/opencv4
+INCLUDEPATH += /home/user/for_arm/opencv4-arm/include/opencv4/opencv2
 ```
 
 Without the world library, each needed OpenCV library must be linked separately.

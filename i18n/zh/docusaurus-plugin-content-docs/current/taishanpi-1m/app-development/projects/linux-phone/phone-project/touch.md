@@ -86,7 +86,7 @@ module_exit(my_ts_exit);
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("My touch driver");
-MODULE_AUTHOR("wucaicheng@qq.com");
+MODULE_AUTHOR("user@example.com");
 ```
 
 ## 驱动中的结构体 {#driver-data-structure}

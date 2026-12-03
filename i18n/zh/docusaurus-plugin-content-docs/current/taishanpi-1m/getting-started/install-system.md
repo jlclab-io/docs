@@ -74,14 +74,14 @@ LCKFB 的常见问题里也推荐用这张卡救回烧了自己编译的镜像�
 
 ## macOS {#macos}
 
-工具：下载中心同一文件夹里的 `upgrade_tool_v2.3_mac.zip`。
+工具：下载中心同一文件夹里的 macOS 版 `upgrade_tool` 压缩包。
 
 1. 解压到任意目录。
 2. 按住 Control 打开一次 `upgrade_tool`，防止 macOS 拦截这个未签名的程序。
 3. 在终端里执行：
 
    ```bash
-   cd upgrade_tool_v2.3_mac
+   cd <unpacked upgrade_tool folder>
    chmod +x upgrade_tool
    ```
 
@@ -91,4 +91,4 @@ LCKFB 的常见问题里也推荐用这张卡救回烧了自己编译的镜像�
 
 ## Linux {#linux}
 
-工具：下载中心同一文件夹里的 `Linux_Upgrade_Tool_v1.65.zip`。wiki 没有给出具体步骤。
+工具：下载中心同一文件夹里的 Linux 版升级工具压缩包（`Linux_Upgrade_Tool`）。wiki 没有给出具体步骤。

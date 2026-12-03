@@ -29,10 +29,7 @@ NPU：在 vendor 内核上通过 Rockchip 的 RKNPU 驱动可用；vendor 设备
 
 ## 硬件实测 {#test-status}
 
-这块板的启动测试记录在 Armbian 的 pull request
-[#6767](https://github.com/armbian/build/pull/6767)、
-[#8428](https://github.com/armbian/build/pull/8428) 和
-[#11066](https://github.com/armbian/build/pull/11066) 里。
+镜像和支持情况见 Armbian 的[这块板的下载页](https://www.armbian.com/lckfb-taishanpi/)。
 
 Armbian 的 U-Boot 把 NPU 供电（RK809 BUCK4）提高到 900 mV。停在 0.5 V 时，vendor 内核给 NPU 上电会崩溃。
 

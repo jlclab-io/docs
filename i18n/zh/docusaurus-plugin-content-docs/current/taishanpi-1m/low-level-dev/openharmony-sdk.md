@@ -33,10 +33,10 @@ repo forall -c 'git lfs pull'
 # 解压安装包
 tar zxvf OpenHarmony-v4.0-Release-xxxx.tar.gz
 # 将补丁拷贝到OpenHarmony-v4.0-Release
-cp -arfP OpenHarmony-v4.0-Release-xxx/* /home/test/OpenHarmony-v4.0-Release/
+cp -arfP OpenHarmony-v4.0-Release-xxx/* /home/user/OpenHarmony-v4.0-Release/
 ```
 
-`/home/test/OpenHarmony-v4.0-Release` 是 wiki 作者主机上的 OpenHarmony 主目录，请改成你自己的路径。
+`/home/user/OpenHarmony-v4.0-Release` 是 wiki 作者主机上的 OpenHarmony 主目录，请改成你自己的路径。
 
 ## 编译主机 {#build-host}
 

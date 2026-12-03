@@ -24,7 +24,7 @@ wiki 列出的特点：
 
 ## 下载 {#download}
 
-各平台版本见 [scrcpy 发行页](https://github.com/Genymobile/scrcpy/releases)。LCKFB 网盘（[资料下载](../downloads.md)）提供 Windows 64 位版：`第07章.【立创·泰山派】开发工具` -> `scrcpy-win64-v2.3.1.zip`。解压后目录中有 `scrcpy.exe`、`adb.exe` 及其依赖库。
+各平台版本见 [scrcpy 发行页](https://github.com/Genymobile/scrcpy/releases)。LCKFB 网盘（[资料下载](../downloads.md)）提供 Windows 64 位版：`第07章.【立创·泰山派】开发工具` 文件夹里的 scrcpy Windows 64 位压缩包。解压后目录中有 `scrcpy.exe`、`adb.exe` 及其依赖库。
 
 ## 连接板子 {#connect-the-board}
 
@@ -43,7 +43,7 @@ wiki 列出的特点：
 ```
 INFO: ADB device found:
 INFO:     -->   (usb)      ea16b3d63aceed1a            device  rk3566_tspi
-C:\Users\jlc\Desktop\scrcpy-win64-v2.3.1\scrcpy-server: 1 file pushed, 0 skipped. 66.0 MB/s (66007 bytes in 0.001s)
+C:\Users\user\Desktop\scrcpy\scrcpy-server: 1 file pushed, 0 skipped. 66.0 MB/s (66007 bytes in 0.001s)
 [server] INFO: Device: [rockchip] rockchip rk3566_tspi (Android 11)
 INFO: Renderer: direct3d
 INFO: Texture: 1080x1920

@@ -58,10 +58,10 @@ folder holds more):
 | DriverAssitant | Rockchip USB driver |
 | `USB转串口驱动-CH340.zip` | CH340 USB-serial driver |
 | SDDiskTool | makes microSD boot and update cards |
-| `scrcpy-win64-v2.3.1.zip` | screen mirroring for Android ([scrcpy](./app-development/scrcpy.md)) |
+| scrcpy for Windows | screen mirroring for Android ([scrcpy](./app-development/scrcpy.md)) |
 | RKDevTool | image flashing tool |
 | ADB platform tools | [ADB](./app-development/adb.md) |
-| `MobaXterm_Portable_v20.3.zip` | terminal ([debug UART](./getting-started/interfaces/debug-uart.md)) |
+| MobaXterm | terminal ([debug UART](./getting-started/interfaces/debug-uart.md)) |
 
 ## Other files
 

@@ -12,7 +12,7 @@ description: 在 Windows 上用 VirtualBox 搭建 Ubuntu 18.04 虚拟机，用�
 
 ## 安装 VirtualBox {#install-virtualbox}
 
-1. 从 [virtualbox.org/wiki/Downloads](https://www.virtualbox.org/wiki/Downloads) 下载对应主机系统的安装包。wiki 使用 Windows 版 `VirtualBox-7.0.14-161095-Win.exe`。
+1. 从 [virtualbox.org/wiki/Downloads](https://www.virtualbox.org/wiki/Downloads) 下载对应主机系统的安装包。
 2. 运行安装包，接受许可，选择安装位置，之后两个提示都选“是”，点击安装，再点击完成。VirtualBox 会自动启动（也可以从开始菜单启动）。
 
 ## 创建虚拟机 {#create-the-virtual-machine}

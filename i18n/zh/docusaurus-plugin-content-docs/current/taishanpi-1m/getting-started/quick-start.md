@@ -8,11 +8,13 @@ import {ArmbianBoardId, ArmbianKernels} from '@site/src/components/Generated';
 
 # TaishanPi 1M 快速上手 {#getting-started-with-the-taishanpi-1m}
 
-**适用于：** Armbian，不带 eMMC 的版本（1 GB 内存 + 0 GB）
+**适用于：** Armbian，1+0 版本（不带 eMMC）
 
-本页带你在不带 eMMC 的 JLCLab TaishanPi 1M 上，从 microSD 卡跑起 Armbian。对于带 eMMC 的版本
-（例如 2 GB 内存 + 16 GB eMMC），LCKFB 的资料说明了如何用 RKDevTool
-把它自己的镜像写进 eMMC（见[安装系统](./install-system.md)）。TODO(source needed)：带 eMMC 的版本如何启动 Armbian。
+本页带你在不带 eMMC 的 JLCLab TaishanPi 1M（wiki 里的"1+0"）上，从 microSD 卡跑起 Armbian。
+
+:::note 带 eMMC 的版本
+带 eMMC 的版本（例如"2+16"）目前还没有文档说明如何上手 Armbian。这些版本请按[安装系统](./install-system.md)烧录 LCKFB 镜像。
+:::
 
 ## 准备 {#what-you-need}
 

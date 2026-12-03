@@ -704,7 +704,7 @@ Images
 | Fact | Source |
 |---|---|
 | ID, kernels, U-Boot v2025.04, defconfig, DTB, empty maintainer | A-CSC1 |
-| Boot tests are in PRs #6767, #8428, #11066 (linked, not tabulated) | A-6767, A-8428, A-11066 |
+| Boot tests (cited here only, not on the page; the page links the Armbian download page) | A-6767, A-8428, A-11066 |
 | NPU supply 900 mV fix | A-11066 |
 
 ## docs/taishanpi-1m/faq.md and where-to-buy.md
@@ -748,7 +748,7 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 
 | Fact | Source |
 |---|---|
-| Projects, folders, 3D case link, EasyEDA Pro steps and version | W1-OSHW-ZH |
+| Projects, folders, EasyEDA Pro steps | W1-OSHW-ZH |
 | Locked project, filter, Save As | W1-FAQ |
 
 ## TaishanPi 1M: facts left out (sources disagree)
@@ -763,6 +763,10 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 | getting-started/quick-start.md | "3.3 V" for the USB-serial adapter | no source |
 | armbian/index.md | "since June 2024" and the hand-written test table | hand-written status (rule 9); replaced by links to the PRs |
 | getting-started/interfaces/debug-uart.md | SSH steps (vendor Ubuntu image) and SSH to a build VM | not about the debug UART; the page applies to any system. Armbian SSH: system-usage/ssh |
+| all 1M pages | Personal data in wiki output and code | user names, host names, home paths, Windows user folders, SSIDs, BSSIDs, MAC addresses and module author e-mails are replaced with `user@host`, `/home/user`, `<ssid>`, `XX:XX:XX:XX:XX:XX`, `user@example.com` (AGENTS.md rule 8) |
+| all 1M pages | Tool versions (scrcpy, MobaXterm, upgrade_tool, Linux_Upgrade_Tool, SDDiskTool, RKDevTool, VirtualBox installer, EasyEDA Pro) | rule 8: tools are named without versions |
+| hardware/open-source-hardware.md | 3D-printed case link on jlc-3dp.cn | the model page returns 404 |
+| low-level-dev/backup-system-image.md | `eval ssh-agent` step | unrelated to the backup |
 | downloads.md | ADB package file name | W1-DL lists `platform-tools_r33.0.3-linux.zip`; the ADB page https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html names `platform-tools_r33.0.3-windows.zip` |
 | faq.md | Ubuntu version of the mksquashfs.h answer | W1-FAQ's question says Ubuntu 22.04, its answer says Ubuntu 22.10 |
 

@@ -18,7 +18,6 @@ hardware. The files in the cloud drive are in the
 | The board | [oshwhub.com project](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-tai-shan-pai-kai-fa-ban); English: [oshwlab.com/lckfb-team/taishanpi](https://oshwlab.com/lckfb-team/taishanpi) |
 | Power board (USB PD trigger) | cloud drive, folder `立创·泰山派开发板电源PD诱骗小板` |
 | Audio board | cloud drive, folder `立创·泰山派开发板音频小板` |
-| 3D-printed case | [JLC 3D printing model library](https://www.jlc-3dp.cn/model/modelDetail/e22557f18edc401f96d20f7f80d57520.html), can be ordered from there |
 | CNC case, version A | cloud drive, folder `立创·泰山派开发板CNC外壳A版` |
 | 39-pin HUB 2.0 Ethernet expansion board | cloud drive, folder `立创·泰山派开发板39Pin_Hub2.0_以太网扩展板` ([accessories](../accessories.md#4g-hub-20-expansion-board)) |
 
@@ -29,8 +28,7 @@ More LCKFB projects:
 
 LCKFB's projects are EasyEDA Pro files (`.epro`). EasyEDA Pro opens
 Standard projects, but EasyEDA Standard cannot open Pro projects. LCKFB
-used the online editor at [pro.lceda.cn](https://pro.lceda.cn/), version
-2.1.44.
+used the online editor at [pro.lceda.cn](https://pro.lceda.cn/).
 
 1. Log in to, or register, an account on the editor's site and choose to
    use it online.

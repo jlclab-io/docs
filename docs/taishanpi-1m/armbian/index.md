@@ -33,10 +33,8 @@ RK3566.
 
 ## Tested on hardware {#test-status}
 
-Boot tests of this board are reported in Armbian's pull requests
-[#6767](https://github.com/armbian/build/pull/6767),
-[#8428](https://github.com/armbian/build/pull/8428) and
-[#11066](https://github.com/armbian/build/pull/11066).
+Images and their status are on Armbian's
+[download page for this board](https://www.armbian.com/lckfb-taishanpi/).
 
 Armbian's U-Boot raises the NPU supply (RK809 BUCK4) to 900 mV. Left at
 0.5 V, the vendor kernel panicked when it powered the NPU.
