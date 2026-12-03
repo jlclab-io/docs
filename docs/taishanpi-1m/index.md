@@ -29,7 +29,7 @@ Board".
 />
 
 Start here (the Armbian quick start covers the 1+0 variant without eMMC;
-for variants with eMMC no Armbian path is documented yet, use the LCKFB
+for variants with eMMC no Armbian path is documented, use the LCKFB
 image): [install a system](./getting-started/install-system.md),
 [40-pin pinout](./hardware/index.md#40-pin-header),
 [debug serial port](./getting-started/interfaces/debug-uart.md),

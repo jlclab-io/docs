@@ -40,7 +40,7 @@ import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 | 编号 | 接口 | 说明 |
 |---|---|---|
 | 14 | microSD 卡座 | |
-| 15 | 外接调试触点 | 2.54 mm 焊盘：GND、+12V、RTC、MICP、SPKP、SPKN、+5V、RX、TX；见 [RTC](../getting-started/interfaces/rtc.md) |
+| 15 | 外接调试触点 | 2.54 mm 焊盘，按丝印顺序：GND、+12V、RTC、GND、MICP、GND、SPKP、SPKN、+5V、RX、TX、GND；见 [RTC](../getting-started/interfaces/rtc.md) |
 | 16 | 39-pin 扩展接口 | 通过扩展板引出 USB 2.0/3.0、以太网、SATA 等 |
 | 18 | MIPI DSI 屏幕接口 | 见 [MIPI DSI](../getting-started/interfaces/mipi-dsi.md) |
 | 19 | 触摸屏接口（TP） | 见 [MIPI DSI](../getting-started/interfaces/mipi-dsi.md) |

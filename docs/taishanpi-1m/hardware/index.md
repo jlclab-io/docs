@@ -40,7 +40,7 @@ import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 | No. | Interface | Notes |
 |---|---|---|
 | 14 | microSD card holder | |
-| 15 | External debugging contacts | 2.54 mm pads: GND, +12V, RTC, MICP, SPKP, SPKN, +5V, RX, TX; [RTC](../getting-started/interfaces/rtc.md) |
+| 15 | External debugging contacts | 2.54 mm pads, in silkscreen order: GND, +12V, RTC, GND, MICP, GND, SPKP, SPKN, +5V, RX, TX, GND; [RTC](../getting-started/interfaces/rtc.md) |
 | 16 | 39-pin expansion connector | USB 2.0/3.0, Ethernet, SATA and more, through an expansion board |
 | 18 | MIPI DSI connector | [MIPI DSI](../getting-started/interfaces/mipi-dsi.md) |
 | 19 | Touch panel connector (TP) | [MIPI DSI](../getting-started/interfaces/mipi-dsi.md) |

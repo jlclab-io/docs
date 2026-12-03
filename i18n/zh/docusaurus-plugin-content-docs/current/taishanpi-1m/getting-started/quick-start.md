@@ -13,7 +13,7 @@ import {ArmbianBoardId, ArmbianKernels} from '@site/src/components/Generated';
 本页带你在不带 eMMC 的 JLCLab TaishanPi 1M（wiki 里的"1+0"）上，从 microSD 卡跑起 Armbian。
 
 :::note 带 eMMC 的版本
-带 eMMC 的版本（例如"2+16"）目前还没有文档说明如何上手 Armbian。这些版本请按[安装系统](./install-system.md)烧录 LCKFB 镜像。
+带 eMMC 的版本（例如"2+16"）没有文档说明如何上手 Armbian。这些版本请按[安装系统](./install-system.md)烧录 LCKFB 镜像。
 :::
 
 ## 准备 {#what-you-need}

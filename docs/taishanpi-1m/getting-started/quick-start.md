@@ -14,7 +14,7 @@ This page takes a JLCLab TaishanPi 1M without eMMC (the wiki's "1+0")
 to a running Armbian system from a microSD card.
 
 :::note Variants with eMMC
-No Armbian getting-started path is documented yet for the variants with
+No Armbian getting-started path is documented for the variants with
 eMMC (for example "2+16"). For those, write the LCKFB image as in
 [install a system](./install-system.md).
 :::

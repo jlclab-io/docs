@@ -27,7 +27,7 @@ JLCLab TaishanPi 1M（立创·泰山派）是一块基于 Rockchip RK3566 的 70
   ]}
 />
 
-从这里开始（Armbian 快速上手只适用于不带 eMMC 的 1+0 版本；带 eMMC 的版本目前还没有 Armbian 上手文档，请用 LCKFB 镜像）：[安装系统](./getting-started/install-system.md)、
+从这里开始（Armbian 快速上手只适用于不带 eMMC 的 1+0 版本；带 eMMC 的版本没有 Armbian 上手文档，请用 LCKFB 镜像）：[安装系统](./getting-started/install-system.md)、
 [40-pin 引脚定义](./hardware/index.md#40-pin-header)、
 [调试串口](./getting-started/interfaces/debug-uart.md)、
 [Armbian 快速上手](./getting-started/quick-start.md)。
