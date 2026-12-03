@@ -6,7 +6,7 @@ description: Give each of the 15 MicroDuck servos its own bus ID from the calibr
 
 # MicroDuck servo ID assignment
 
-Applies to: the LCKFB MicroDuck robot image (Debian 12) on the TaishanPi 1M. From the LCKFB wiki: [ID assignment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/id-assignment.html).
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12); not tested on Armbian · **Source:** [LCKFB wiki: ID assignment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/id-assignment.html)
 
 With the network set up ([First configuration](./first-configuration.md)), servo IDs are assigned from a web page. The ID is the address of a servo on the bus: the JLCLab TaishanPi 1M uses it to find the joint it controls.
 
@@ -99,13 +99,7 @@ The example assigns a servo with ID `30` to the right hip yaw, target ID `10` (t
 The ID is written to the servo's non-volatile memory and survives power-off. This changes only the ID; it does not set HOME, direction, range or the hardware center. To correct a wrong ID, repeat the same procedure. The target ID must not be used by another servo on the bus; do not pick another joint's ID just to continue.
 :::
 
-On success the page shows a message similar to:
-
-```
-ID 1 → 10 已回读确认，舵机保持断力；请重新扫描后再操作
-```
-
-(ID 1 to 10 confirmed by read-back, servo stays torque-off; scan again before continuing.) The program has checked that the new ID answers, the old ID no longer answers, the torque is off, and the memory lock is restored. The page then clears the selection and needs a new scan.
+On success the page reports that the change from the old ID to the new ID was confirmed by read-back, that the servo stays torque-off, and that you should scan again before continuing. The program has checked that the new ID answers, the old ID no longer answers, the torque is off, and the memory lock is restored. The page then clears the selection and needs a new scan.
 
 If an error appears, or the network drops during the write, do not assume the change failed and click again. The ID may already have changed: restore the connection, scan to find the actual address, then decide.
 
@@ -124,12 +118,12 @@ Number one leg, then the other leg, then the neck and head, and label each servo
 When all IDs are assigned, cut servo power, connect all 15 servos as in the complete robot, restore power, and run a full scan on the ID page. It should find these 15 distinct IDs:
 
 ```
-右腿：10、11、12、13、14
-左腿：20、21、22、23、24
-颈部、头部和嘴部：30、31、32、33、34
+Right leg: 10, 11, 12, 13, 14
+Left leg: 20, 21, 22, 23, 24
+Neck, head and mouth: 30, 31, 32, 33, 34
 ```
 
-(Right leg; left leg; neck, head and mouth.) Check that:
+Check that:
 
 - The scan has exactly these 15 IDs, with no remaining factory ID or extra address.
 - Each ID is at the right position, and left and right are not swapped.

@@ -6,7 +6,7 @@ description: 在 Windows 10 的 WSL2 中安装 Ubuntu 20.04，作为 TaishanPi 1
 
 # WSL2 编译主机 {#wsl2-build-host}
 
-适用于：Windows 10 电脑（编译主机）。来源：LCKFB wiki [使用WSL2安装Ubuntu（不推荐）](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/wsl2-install-ubuntu.html)。
+**适用于：** 用作 LCKFB SDK 编译主机的 Windows 10 电脑 · **来源：** [LCKFB wiki：使用WSL2安装Ubuntu（不推荐）](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/wsl2-install-ubuntu.html)
 
 :::warning
 LCKFB 标注此方法为不推荐。编译 JLCLab TaishanPi 1M 的 SDK，LCKFB 主推 [Docker 编译主机](./docker-build-host.md)，[VirtualBox 编译主机](./virtualbox-build-host.md) 也可以。

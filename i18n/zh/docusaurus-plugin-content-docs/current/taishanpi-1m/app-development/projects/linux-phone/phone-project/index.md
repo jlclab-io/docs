@@ -6,13 +6,9 @@ description: Linux 小手机项目的硬件：TaishanPi 1M 的 3.1 寸屏幕扩�
 
 # 手机综合项目与扩展板硬件 {#phone-project-and-expansion-board-hardware}
 
-适用于：扩展板硬件，以及 LCKFB Android 11 和 Linux SDK。来源：LCKFB wiki [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)。
+**适用于：** 扩展板硬件，任意系统；软件部分基于 LCKFB Android 11 和 Linux SDK · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 Linux 小手机项目的最后一部分把前面所学内容组合起来，用 JLCLab TaishanPi 1M、一块 3.1 寸 MIPI 触摸屏和一块扩展板做成一台桌面小手机。成品尺寸 82 x 50 x 17 mm。内容包括硬件设计、焊接调试、驱动编写、系统定制和外壳。
-
-![放在桌上显示时钟的成品手机](/img/taishanpi-1m/projects/linux-phone/phone-project-1.webp)
-
-![横屏和竖屏两台成品手机](/img/taishanpi-1m/projects/linux-phone/phone-project-2.webp)
 
 本页讲硬件，其余内容分为：
 
@@ -27,7 +23,7 @@ Linux 小手机项目的最后一部分把前面所学内容组合起来，用 J
 
 ## 视频 {#video}
 
-[【Linux手机硬件设计】立创·泰山派RK3566 Linux开发板训练营第七课](https://www.bilibili.com/video/BV1Br421378c/)（Bilibili，硬件设计课）。
+[【Linux手机硬件设计】立创·泰山派RK3566 Linux开发板训练营第七课](https://www.bilibili.com/video/BV1Br421378c/)（Bilibili）。
 
 ## 电路 {#circuit}
 
@@ -73,7 +69,7 @@ wiki 在嘉立创 EDA 专业版（[pro.lceda.cn/editor](https://pro.lceda.cn/edi
 
 ### 原理图 {#schematic}
 
-1. 创建工程（wiki 中名为 `【泰山派RK3566】胖妞手机扩展板设计`）。先在 `Schematic1` 图页画原理图，再在 `PCB1` 画 PCB。
+1. 创建工程。先在 `Schematic1` 图页画原理图，再在 `PCB1` 画 PCB。
 2. 从常用库、顶部放置菜单（Shift+F）或底部库面板（S）放置器件，按 BOM `泰山派RK3566胖妞手机扩展板物料BOM.xlsx` 中的器件编号搜索：[下载](../../../../downloads.md)，`第09章.【立创·泰山派】项目案例` > `【智能小手机】项目资料` > `7.手机综合项目` > `物流BOM` > `泰山派RK3566胖妞手机扩展板物料BOM.xlsx`。
 3. 连线；同名网络标签可代替导线。用矩形框和文字标出各电路模块，再执行“设计”>“检查 DRC”。
 

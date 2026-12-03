@@ -6,7 +6,7 @@ description: Install Ubuntu 20.04 under WSL2 on Windows 10 as a build host for t
 
 # WSL2 build host
 
-Applies to: a Windows 10 PC (build host). From the LCKFB wiki: [Install Ubuntu with WSL2 (not recommended)](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/wsl2-install-ubuntu.html).
+**Applies to:** a Windows 10 PC used as build host for the LCKFB SDKs · **Source:** [LCKFB wiki: Install Ubuntu with WSL2 (not recommended)](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/wsl2-install-ubuntu.html)
 
 :::warning
 LCKFB marks this method as not recommended. For the JLCLab TaishanPi 1M SDKs, LCKFB recommends the [Docker build host](./docker-build-host.md); a [VirtualBox build host](./virtualbox-build-host.md) also works.

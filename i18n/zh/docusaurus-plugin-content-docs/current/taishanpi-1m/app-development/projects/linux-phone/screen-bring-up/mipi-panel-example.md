@@ -6,7 +6,7 @@ description: 在 TaishanPi 1M 上点亮标准 31 Pin 10.1 寸 800x1280 MIPI DSI 
 
 # MIPI 实例：10.1 寸 800x1280 屏 {#mipi-example-101-inch-800x1280-panel}
 
-适用于：LCKFB Linux SDK（内核设备树），同时提供 Android 补丁。来源：LCKFB wiki [屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) 中的 MIPI 部分。
+**适用于：** LCKFB Linux SDK（内核设备树），同时提供 Android 补丁 · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 本页在 JLCLab TaishanPi 1M 上点亮一块标准 31 Pin MIPI 屏。引脚定义、背光电流限制和初始化序列格式请先看 [MIPI DSI 屏](./mipi.md)。
 
@@ -259,8 +259,6 @@ JDEVB_DSILANE(4);//DSI Lane
 
 为什么用同向排线：板子 PCB 上 FPC 座第 1 脚是 `MIPI_DSI_VCC_LED+`。屏幕手册第 11 页给出了屏幕 FPC 座第 1 脚的位置，结合前面的线序分析可知它的第 1 脚也是 LED+。用同向排线时第 1 脚正好对上。
 
-![PCB 局部：DSI FPC 座第 1 脚为 MIPI_DSI_VCC_LED+](/img/taishanpi-1m/projects/linux-phone/screen-bring-up-5.webp)
-
 ## 设备树 {#device-tree}
 
 在用户设备树 `linux/kernel/arch/arm64/boot/dts/tspi-rk3566-user-v10-linux.dts` 中打开 DSI 的 include，并关闭 HDMI：
@@ -281,7 +279,7 @@ index 97da688286b2..c80eda51d362 100755
 -#include "tspi-rk3566-hdmi-v10.dtsi"
 +// #include "tspi-rk3566-hdmi-v10.dtsi"
 
- //【开/关】摄像头 目前视频的是ov5659
+ //【开/关】摄像头
  #include "tspi-rk3566-csi-v10.dtsi"
 ```
 

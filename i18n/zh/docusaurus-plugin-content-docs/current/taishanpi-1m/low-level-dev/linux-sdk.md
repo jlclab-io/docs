@@ -6,7 +6,7 @@ description: 为 TaishanPi 1M 下载、同步并编译 4.19 内核的 LCKFB Linu
 
 # 编译 Linux SDK（4.19 内核） {#build-the-linux-sdk-kernel-419}
 
-适用于：LCKFB Linux SDK（4.19 内核），Linux 电脑（编译主机）。来源：LCKFB wiki [Linux系统编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html)。
+**适用于：** Ubuntu 18.04 编译主机上的 LCKFB Linux SDK（4.19 内核） · **来源：** [LCKFB wiki：Linux系统编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html)
 
 本页编译 JLCLab TaishanPi 1M 的 LCKFB Linux SDK。瑞芯微官方的 `Rockchip_Developer_Guide_Linux_Software_CN.pdf` 对 SDK 有详细说明，可在厂商网盘下载（见[下载](../downloads.md)）：`百度网盘` -> `第04章.【立创·泰山派】参考资料` -> `【瑞芯微】官方资料` -> `Linux`。新手可以先跟着更详细的[胖妞手机项目](../app-development/projects/linux-phone/index.md)。
 
@@ -235,8 +235,6 @@ SDK$make qplayer-rebuild
 
 ```
 SDK$make qplayer-dirclean
-或者
-SDK$rm -rf /buildroot/output/rockchip_rk3566/build/qlayer-1.0
 ```
 
 ## 编译 Debian {#build-debian}
@@ -447,22 +445,21 @@ apt-get install net-tools
 apt-get install wireless-tools
 apt-get install network-manager
 apt-get install iputils-ping
---------下面建议必须装---------
-apt-get install vim #语言包
-apt-get install language-pack-en-base #这个必须要否则无法生成/etc/network/interfaces配网文件
+# 下面建议必须装
+apt-get install vim
+# 这个必须要，否则无法生成 /etc/network/interfaces 配网文件
+apt-get install language-pack-en-base
 apt-get install ifupdown
-#ping
-apt-get install inetutils-ping #串口
-apt-get install cutecom #录音
-apt-get install audacity #摄像头
+apt-get install inetutils-ping
+apt-get install cutecom
+apt-get install audacity
 apt-get install v4l-utils
-apt-get install cheese #浏览器
+apt-get install cheese
 apt-get install chromium-browser
-wifi
 apt-get install wpasupplicant
 ```
 
-wiki 建议虚线以下的软件包都安装；`language-pack-en-base` 是生成 `/etc/network/interfaces` 所必需的。
+wiki 建议 `# 下面建议必须装` 之后的软件包都安装；`language-pack-en-base` 是生成 `/etc/network/interfaces` 所必需的。
 
 可选桌面：
 

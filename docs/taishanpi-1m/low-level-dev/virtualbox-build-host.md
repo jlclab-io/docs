@@ -6,7 +6,7 @@ description: Set up an Ubuntu 18.04 virtual machine in VirtualBox on Windows to 
 
 # VirtualBox build host
 
-Applies to: a Windows PC (build host). From the LCKFB wiki: [VirtualBox compilation environment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/virtualBox-ubuntu-compiling-environment.html).
+**Applies to:** a Windows PC used as build host for the LCKFB SDKs · **Source:** [LCKFB wiki: VirtualBox compilation environment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/virtualBox-ubuntu-compiling-environment.html)
 
 This page sets up an Ubuntu 18.04 virtual machine in VirtualBox for building the JLCLab TaishanPi 1M vendor SDKs.
 

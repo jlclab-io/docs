@@ -6,7 +6,7 @@ description: Display timing basics, the display interfaces of the TaishanPi 1M, 
 
 # Screen selection and bring-up
 
-Applies to: the LCKFB Linux SDK (kernel device tree). From the LCKFB wiki: [Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html).
+**Applies to:** LCKFB Linux SDK (kernel device tree) · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 The JLCLab TaishanPi 1M has three display interfaces: HDMI, eDP and MIPI DSI. This part of the Linux phone project explains the panel timing parameters and how to bring up each kind of screen. The display drivers are already in the SDK; bringing up a panel means entering the panel's parameters (and, for MIPI, its init sequence) in the device tree.
 
@@ -56,11 +56,11 @@ With wrong values the worst case is a lit backlight with no image; milder cases 
 Refresh rate:
 
 ```
-刷新率 = 时钟 / ((总宽度Horizontal Total) * (总高度Vertical Total))
+refresh rate = clock / ((Horizontal Total) * (Vertical Total))
 
-刷新率 = 时钟 / ((有效宽度+HSYNC宽+HBP+HFP) * (有效高度+VSYNC宽+VBP+VFP))
+refresh rate = clock / ((active width + HSYNC width + HBP + HFP) * (active height + VSYNC width + VBP + VFP))
 
-刷新率 = 72300000 / ((1366+32+160+48) * (768+6+32+3))
+refresh rate = 72300000 / ((1366+32+160+48) * (768+6+32+3))
 ```
 
 That is: refresh rate = pixel clock / (Horizontal Total x Vertical Total), where each total is the active size plus sync width plus back porch plus front porch.
@@ -82,10 +82,6 @@ HDMI is hot-pluggable and needs no panel parameters: plug it in and it works.
 - Supported modes (from the datasheet): 1920x1080 at 120 Hz, 4096x2304 at 60 Hz.
 - The board uses a Micro HDMI connector. For a standard HDMI cable use a Micro HDMI to HDMI adapter, or use a Micro HDMI cable.
 
-![Top of the TaishanPi 1M with the Micro HDMI connector highlighted](/img/taishanpi-1m/projects/linux-phone/screen-bring-up-1.webp)
-
-![Micro HDMI to HDMI adapters](/img/taishanpi-1m/projects/linux-phone/screen-bring-up-2.webp)
-
 ### Turn HDMI off or on
 
 HDMI is switched in the user device tree `tspi-rk3566-user-v10-linux.dts` by commenting out or restoring the include of `tspi-rk3566-hdmi-v10.dtsi`.
@@ -100,11 +96,11 @@ index 02d183d4dc69..a94dab56a544 100755
 @@ -36,7 +36,7 @@
  // #include "tspi-rk3566-dsi-v10.dtsi"
 
- //【开/关】HDMI 显示屏幕配置，里面内容几乎可以不用动，如果不需要hdmi显示直接注释掉即可
+ // [on/off] HDMI display config; its contents rarely need changes. Comment it out if HDMI is not needed
 -#include "tspi-rk3566-hdmi-v10.dtsi"
 +// #include "tspi-rk3566-hdmi-v10.dtsi"
 
- //【开/关】摄像头 目前视频的是ov5695
+ // [on/off] camera
  #include "tspi-rk3566-csi-v10.dtsi"
 ```
 
@@ -118,11 +114,11 @@ index 02d183d4dc69..a94dab56a544 100755
 @@ -36,7 +36,7 @@
  // #include "tspi-rk3566-dsi-v10.dtsi"
 
- //【开/关】HDMI 显示屏幕配置，里面内容几乎可以不用动，如果不需要hdmi显示直接注释掉即可
+ // [on/off] HDMI display config; its contents rarely need changes. Comment it out if HDMI is not needed
 -//#include "tspi-rk3566-hdmi-v10.dtsi"
 +#include "tspi-rk3566-hdmi-v10.dtsi"
 
- //【开/关】摄像头 目前视频的是ov5659
+ // [on/off] camera
  #include "tspi-rk3566-csi-v10.dtsi"
 ```
 

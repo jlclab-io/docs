@@ -6,7 +6,7 @@ description: Choosing and cabling a 30-pin eDP panel for the TaishanPi 1M and se
 
 # eDP panel bring-up
 
-Applies to: the LCKFB Linux SDK (kernel device tree). From the LCKFB wiki: [Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html), eDP section.
+**Applies to:** LCKFB Linux SDK (kernel device tree) · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 eDP (embedded DisplayPort) is the interface most laptop panels use. Most eDP panels have similar parameters, but some still need their timings set, and a panel with wrong timings may not light up. The eDP connector of the JLCLab TaishanPi 1M is on the top of the board.
 
@@ -96,18 +96,18 @@ index 97da688286b2..2c54798fcd2d 100755
 @@ -30,13 +30,13 @@
  #include "tspi-rk3566-core-v10.dtsi"
 
- //【开/关】EDP 显示屏幕配置，用户可以基于此复制自己的屏幕，注意EDP与MIPI屏幕互斥，因为共用了VOP如果需要同显自行修改
+ // [on/off] eDP display config; copy it for your own panel. eDP and MIPI are mutually exclusive because they share a VOP; change this yourself for dual display
 -// #include "tspi-rk3566-edp-v10.dtsi"
 +#include "tspi-rk3566-edp-v10.dtsi"
 
- //【开/关】mipi 显示屏幕配置，用户可以基于此复制自己的屏幕，注意EDP与MIPI屏幕互斥，因为共用了VOP如果需要同显自行修改
+ // [on/off] MIPI display config; copy it for your own panel. eDP and MIPI are mutually exclusive because they share a VOP; change this yourself for dual display
  // #include "tspi-rk3566-dsi-v10.dtsi"
 
- //【开/关】HDMI 显示屏幕配置，里面内容几乎可以不用动，如果不需要hdmi显示直接注释掉即可
+ // [on/off] HDMI display config; its contents rarely need changes. Comment it out if HDMI is not needed
 -#include "tspi-rk3566-hdmi-v10.dtsi"
 +// #include "tspi-rk3566-hdmi-v10.dtsi"
 
- //【开/关】摄像头 目前视频的是ov5659
+ // [on/off] camera
  #include "tspi-rk3566-csi-v10.dtsi"
 ```
 
@@ -120,68 +120,68 @@ The eDP device tree is `tspisdk/kernel/arch/arm64/boot/dts/rockchip/tspi-rk3566-
 ```
 / {
         edp_panel: edp-panel {
-                compatible = "simple-panel";    //上节我们讲过的edp驱动通过这个来匹配设备树
-                backlight = <&backlight>;   // 引用背光，在下面背光是一个PWM信号
-                enable-gpios = <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;  // 激活GPIO引脚
-                enable-delay-ms = <120>;  // 开启延迟时间（毫秒）
-                pinctrl-0 = <&edp_en_gpio>;  // 引脚控制器
+                compatible = "simple-panel";    // the eDP driver matches the device tree by this
+                backlight = <&backlight>;   // reference to the backlight; below, the backlight is a PWM signal
+                enable-gpios = <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;  // enable GPIO pin
+                enable-delay-ms = <120>;  // enable delay (ms)
+                pinctrl-0 = <&edp_en_gpio>;  // pin controller
 
                 edp_disp_timings: display-timings {
                         native-mode = <&edp_timing0>;
-                        /*开始：这一部分就是我们要调试的屏幕参数了*/
+                        /* start: these are the panel timings to tune */
                         edp_timing0: edp_timing0 {
-                                clock-frequency = <150000000>;  // 像素时钟频率
-                                hactive = <1920>;  // 水平像素数
-                                vactive = <1080>;  // 垂直像素数
-                                hfront-porch = <150>;  // 水平前肩期
-                                hsync-len = <5>;  // 水平同步长度
-                                hback-porch = <5>;  // 水平后肩期
-                                vfront-porch = <3>;  // 垂直前肩期
-                                vsync-len = <1>;  // 垂直同步长度
-                                vback-porch = <9>;  // 垂直后肩期
-                                hsync-active = <0>;  // 水平同步有效状态
-                                vsync-active = <0>;  // 垂直同步有效状态
-                                de-active = <0>;  // DE有效状态
-                                pixelclk-active = <0>;  // 像素时钟有效状态
+                                clock-frequency = <150000000>;  // pixel clock
+                                hactive = <1920>;  // horizontal pixels
+                                vactive = <1080>;  // vertical pixels
+                                hfront-porch = <150>;  // horizontal front porch
+                                hsync-len = <5>;  // hsync length
+                                hback-porch = <5>;  // horizontal back porch
+                                vfront-porch = <3>;  // vertical front porch
+                                vsync-len = <1>;  // vsync length
+                                vback-porch = <9>;  // vertical back porch
+                                hsync-active = <0>;  // hsync active level
+                                vsync-active = <0>;  // vsync active level
+                                de-active = <0>;  // DE active level
+                                pixelclk-active = <0>;  // pixel clock active level
                         };
-                        /*结束：这一部分就是我们要调试的屏幕参数了*/
+                        /* end: these are the panel timings to tune */
                 };
 
                 ports {
                         panel_in_edp: endpoint {
-                                remote-endpoint = <&edp_out_panel>;  // 引用端点连接
+                                remote-endpoint = <&edp_out_panel>;  // endpoint reference
                         };
                 };
         };
-        /*这是我们的背光*/
+        /* the backlight */
         backlight: backlight {
                 compatible = "pwm-backlight";
-                pwms = <&pwm4 0 25000 0>;  // PWM参数设置
-                brightness-levels = <  // 亮度级别
+                pwms = <&pwm4 0 25000 0>;  // PWM settings
+                brightness-levels = <  // brightness levels
                         0 20 20 21 21 22 22 23
-                        // 其他亮度级别
+                        // other brightness levels
                         ...
                         254 255
                 >;
-                default-brightness-level = <200>;  // 默认亮度级别
+                default-brightness-level = <200>;  // default brightness level
         };
 };
 
-&pwm4 { //背光引脚使用的是PWM4
-        status = "okay";  // PWM状态为正常
+&pwm4 { // the backlight pin uses PWM4
+        status = "okay";  // PWM enabled
 };
 
 &pinctrl {
         edp {
-                edp_en_gpio: edp-en-gpio { //这个是edp对应的使能引脚
-                        rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;  // GPIO设置
+                edp_en_gpio: edp-en-gpio { // eDP enable pin
+                        rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;  // GPIO setting
                 };
         };
 };
 
 &edp {
         status = "okay";
-        force-hpd;  // 强制HPD，这里非常重要哟，因为我们硬件上面是没有去做检测的所以要强制
+        force-hpd;  // force HPD; important, because the hardware has no hot-plug detection
         ports {
                 edp_out: port@1 {
                         reg = <1>;
@@ -189,33 +189,33 @@ The eDP device tree is `tspisdk/kernel/arch/arm64/boot/dts/rockchip/tspi-rk3566-
                         #size-cells = <0>;
                         edp_out_panel: endpoint@0 {
                                 reg = <0>;
-                                remote-endpoint = <&panel_in_edp>;  // 远程端点连接
+                                remote-endpoint = <&panel_in_edp>;  // remote endpoint
                         };
                 };
         };
 };
 
 &edp_phy {
-        status = "okay";  // EDP PHY状态为正常
+        status = "okay";  // eDP PHY enabled
 };
 
 &route_edp {
-        status = "okay";  // EDP线路状态为正常
-        //注意我们前面有讲到rk3566有两个vop，我们这里就是来链接vop的，你可以选择1或者0这里我们选择0
-        connect = <&vp0_out_edp>;  // 连接设置
+        status = "okay";  // eDP route enabled
+        // the RK3566 has two VOP ports; this connects one. Either 0 or 1 works; 0 is used here
+        connect = <&vp0_out_edp>;  // connection
         // connect = <&vp1_out_edp>;
 };
-//注意我们前面有讲到rk3566有两个vop，我们这里就是来链接vop的，你可以选择1或者0这里我们选择0
+// the RK3566 has two VOP ports; this connects one. Either 0 or 1 works; 0 is used here
 &edp_in_vp0 {
-        status = "okay";  // EDP输入VP0状态为正常
+        status = "okay";  // eDP input from VP0 enabled
 };
-//注意我们前面有讲到rk3566有两个vop，我们这里就是来链接vop的，我们前面选择了vp0所以这里vp1就关掉
+// the RK3566 has two VOP ports; vp0 was chosen above, so vp1 is disabled here
 &edp_in_vp1 {
-        status = "disabled";  // 禁用EDP输入VP1
+        status = "disabled";  // eDP input from VP1 disabled
 };
 
 &edp_panel {
-        status = "okay";  // 打开edp面板，这个一定要打开哟如果用edp屏幕
+        status = "okay";  // enable the eDP panel; required when an eDP panel is used
 };
 ```
 
@@ -224,25 +224,25 @@ The eDP device tree is `tspisdk/kernel/arch/arm64/boot/dts/rockchip/tspi-rk3566-
 ```
 / {
         edp_panel: edp-panel {
-                compatible = "simple-panel";    //上节我们讲过的edp驱动通过这个来匹配设备树
-                backlight = <&backlight>;   // 引用背光，在下面背光是一个PWM信号
-        /*这是我们的背光*/
+                compatible = "simple-panel";    // the eDP driver matches the device tree by this
+                backlight = <&backlight>;   // reference to the backlight; below, the backlight is a PWM signal
+        /* the backlight */
         backlight: backlight {
                 compatible = "pwm-backlight";
-                pwms = <&pwm4 0 25000 0>;  // PWM参数设置
-                brightness-levels = <  // 亮度级别
+                pwms = <&pwm4 0 25000 0>;  // PWM settings
+                brightness-levels = <  // brightness levels
                         0 20 20 21 21 22 22 23
-                        // 其他亮度级别
+                        // other brightness levels
                         ...
                         254 255
-                        // 如果你在安卓里面调背光发现是反的可以把这个数组倒过来
+                        // if the backlight is inverted in Android, reverse this array
                 >;
-                default-brightness-level = <200>;  // 默认亮度级别
+                default-brightness-level = <200>;  // default brightness level
         };
 };
 
-&pwm4 { //背光引脚使用的是PWM4
-        status = "okay";  // PWM状态为正常
+&pwm4 { // the backlight pin uses PWM4
+        status = "okay";  // PWM enabled
 };
 ```
 
@@ -253,15 +253,15 @@ The backlight pin GPIO0_C3_d can be muxed to PWM4 (see the datasheet). If the ba
 ```
 / {
         edp_panel: edp-panel {
-                compatible = "simple-panel";    //上节我们讲过的edp驱动通过这个来匹配设备树
-                pinctrl-0 = <&edp_en_gpio>;  // 引脚控制器
+                compatible = "simple-panel";    // the eDP driver matches the device tree by this
+                pinctrl-0 = <&edp_en_gpio>;  // pin controller
                 .......
 };
 
 &pinctrl {
         edp {
-                edp_en_gpio: edp-en-gpio { //这个是edp对应的使能引脚
-                        rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;  // GPIO设置
+                edp_en_gpio: edp-en-gpio { // eDP enable pin
+                        rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;  // GPIO setting
                 };
         };
 };
@@ -290,7 +290,7 @@ The wiki maps these to the device tree as: `clock-frequency` = 72.3 MHz, `hactiv
 
 ```
 /*************************************************
-                11.6寸1366x768
+                11.6 inch 1366x768
 **************************************************/
 &edp_timing0 {
     clock-frequency = <72300000>;
@@ -323,7 +323,7 @@ Pixel clock too low causes flicker:
 
 ```
 &edp_timing0 {
-    clock-frequency = <7230000>;//72300000原来是这样，我们现在参数少了个0
+    clock-frequency = <7230000>;// originally 72300000; one zero is missing now
     hactive = <1366>;
     vactive = <768>;
     hfront-porch = <80>;
@@ -343,7 +343,7 @@ Pixel clock too high causes a garbled image. If a panel shows a garbled image fo
 
 ```
 &edp_timing0 {
-    clock-frequency = <99900000>;//72300000原来是这样，我们现在参数99900000
+    clock-frequency = <99900000>;// originally 72300000; now 99900000
     hactive = <1366>;
     vactive = <768>;
     hfront-porch = <80>;
@@ -364,8 +364,8 @@ Wrong resolution (the image is wrong):
 ```
 &edp_timing0 {
     clock-frequency = <72300000>;
-    hactive = <1920>;//正常1366
-    vactive = <1080>;//正常768
+    hactive = <1920>;// normally 1366
+    vactive = <1080>;// normally 768
     hfront-porch = <80>;
     hsync-len = <5>;
     hback-porch = <160>;

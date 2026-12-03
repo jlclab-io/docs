@@ -6,7 +6,7 @@ description: 以 TaishanPi 1M 为控制核心、复刻 XgoDuck 方案的桌面�
 
 # MicroDuck 双足机器人 {#microduck-biped-robot}
 
-适用于：TaishanPi 1M 上的 LCKFB MicroDuck 机器人镜像（Debian 12）。来源：LCKFB wiki [项目介绍](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/)。
+**适用于：** LCKFB MicroDuck 机器人镜像（Debian 12）；未在 Armbian 上测试 · **来源：** [LCKFB wiki：项目介绍](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/)
 
 本项目制作一只鸭子造型、约 25 厘米高的桌面级双足机器人，以 JLCLab TaishanPi 1M（Rockchip RK3566）作为控制核心。TaishanPi 1M 驱动 15 个串口舵机、读取姿态传感器，并运行强化学习训练得到的行走模型。教程复刻公开的 XgoDuck 方案：准备物料、完成组装、烧录配套镜像，再通过网页完成配置和标定，然后就可以操作机器人。
 

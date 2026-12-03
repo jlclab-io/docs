@@ -6,7 +6,7 @@ description: Cross-compile the SQLite3 library and use it from C programs on the
 
 # SQLite3 development environment
 
-Applies to: the LCKFB vendor Buildroot image, with an Ubuntu PC as the build host. Not tested on Armbian. From the LCKFB wiki: [SQLite3 database environment setup](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html).
+**Applies to:** LCKFB Buildroot image, Ubuntu build host; not tested on Armbian · **Source:** [LCKFB wiki: SQLite3 database environment setup](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html)
 
 Contributed to the LCKFB wiki by 斜杠花括号.
 
@@ -42,7 +42,7 @@ This installs the SQLite3 shared library (`.so`) and headers for the PC's archit
 
 ```
 #include <stdio.h>
-#include <sqlite3.h>  // 引用头文件
+#include <sqlite3.h>  // include the header
 int main(){
     sqlite3* my_db;
     int ret = sqlite3_open("test_database.db", &my_db);

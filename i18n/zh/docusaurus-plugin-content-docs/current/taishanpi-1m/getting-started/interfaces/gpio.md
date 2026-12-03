@@ -1,22 +1,25 @@
 ---
-title: Buildroot 40 针排针测试
+title: TaishanPi 1M 40 针排针
 sidebar_label: 40 针排针
-description: 在 LCKFB Buildroot 镜像上测试 TaishanPi 1M 40 针排针的 GPIO、串口、红外、I2C、SPI 和 PWM。
+description: 在 LCKFB Buildroot 和 Android 镜像上测试 JLCLab TaishanPi 1M 40 针排针的 GPIO、串口、红外、I2C、SPI 和 PWM。
 ---
 
-# Buildroot 40 针排针测试 {#buildroot-40-pin-header-tests}
+# 40 针排针 {#40-pin-header}
 
-适用于：LCKFB 官方 Buildroot 镜像。未在 Armbian 上公开测试。来源：LCKFB wiki [Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)。
+**适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
-JLCLab TaishanPi 1M 板载一个 40 针、2.54 mm 间距的贴片排针。默认引脚功能按树莓派排列，默认固件中的 GPIO 驱动也按此分配。很多引脚还支持其他复用功能（串口、PWM、音频等），需要自己改驱动。默认功能和复用功能见[硬件信息：40 针排针](../../hardware/index.md#40-pin-header)。
+JLCLab TaishanPi 1M 板载一个 40 针、2.54 mm 间距的贴片排针。默认引脚功能按树莓派排列，LCKFB 镜像中的 GPIO 驱动也按此分配。很多引脚还支持其他复用功能（串口、PWM、音频等），需要自己改驱动。引脚定义（含默认功能和复用功能）见[硬件信息：40 针排针](../../hardware/index.md#40-pin-header)。
 
 ![TaishanPi 1M 40 针排针原理图及默认信号名](/img/taishanpi-1m/other-systems/buildroot-5.webp)
 
-以下测试基于默认功能。先烧录 LCKFB 的 Buildroot、Ubuntu 或 Debian 固件（网盘：`第06章.【立创·泰山派】系统镜像`，见[资料下载](../../downloads.md)）。
+以下测试基于默认功能，Buildroot 和 Android 上使用相同的 sysfs 和设备节点：
+
+- **Buildroot**：在串口终端或 `adb shell` 中以 root 运行。
+- **Android**：在 `adb shell` 中运行（见 [ADB](../../app-development/adb.md)），先用 `su` 获取 root 权限。
 
 ## GPIO {#gpio}
 
-排针上除 12 个电源引脚外还有 28 个 IO 引脚，都可以作普通 GPIO 使用，但其中一些已被驱动默认配置为其他功能，剩下 14 个可用于 GPIO 测试（wiki 引脚表中标红）。下面以 GPIO0_B7（37 脚）为例，其他引脚类似。
+排针上除 12 个电源引脚外还有 28 个 IO 引脚，都可以作普通 GPIO 使用，但其中一些已被驱动默认配置为其他功能，剩下 14 个可用于 GPIO 测试。下面以 GPIO0_B7（37 脚）为例，其他引脚类似。
 
 :::warning
 输入测试时必须串一个 10 kΩ 电阻，另一端只接 GND 或 3.3 V。不要接到 5 V，以免烧坏 GPIO。
@@ -47,24 +50,22 @@ ID = 32 x bank + 8 x port + pin。GPIO0_B7：32 x 0 + 1 x 8 + 7 = 15。
 ### 输出 {#gpio-output}
 
 ```
-rk3566_tspi:/ # su
-rk3566_tspi:/ # echo 15 > /sys/class/gpio/export
-rk3566_tspi:/ # echo out > /sys/class/gpio/gpio15/direction
-rk3566_tspi:/ # echo 1 > /sys/class/gpio/gpio15/value
-rk3566_tspi:/ # echo 0 > /sys/class/gpio/gpio15/value
-rk3566_tspi:/ # echo 15> /sys/class/gpio/unexport
+echo 15 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio15/direction
+echo 1 > /sys/class/gpio/gpio15/value
+echo 0 > /sys/class/gpio/gpio15/value
+echo 15 > /sys/class/gpio/unexport
 ```
 
-依次为：获取 root 权限，导出 15 号引脚，设为输出，输出高电平，输出低电平，解除导出。逻辑分析仪上可以看到电平变化。
+依次为：导出 15 号引脚，设为输出，输出高电平，输出低电平，解除导出。逻辑分析仪上可以看到电平变化。
 
 ### 输入 {#gpio-input}
 
 ```
-rk3566_tspi:/ # su
-rk3566_tspi:/ # echo 15 > /sys/class/gpio/export
-rk3566_tspi:/ # echo in > /sys/class/gpio/gpio15/direction
-rk3566_tspi:/ # cat /sys/class/gpio/gpio15/value
-rk3566_tspi:/ # echo 15> /sys/class/gpio/unexport
+echo 15 > /sys/class/gpio/export
+echo in > /sys/class/gpio/gpio15/direction
+cat /sys/class/gpio/gpio15/value
+echo 15 > /sys/class/gpio/unexport
 ```
 
 `value` 读出 1 或 0，取决于引脚上的实际电平。
@@ -73,7 +74,7 @@ rk3566_tspi:/ # echo 15> /sys/class/gpio/unexport
 
 ## 串口 {#uart}
 
-排针上很多引脚可以复用为串口（见复用表）；按默认功能，排针上引出的是 UART3。
+排针上很多引脚可以复用为串口；按默认功能，排针上引出的是 UART3。
 
 ### 接线 {#uart-wiring}
 
@@ -81,14 +82,39 @@ rk3566_tspi:/ # echo 15> /sys/class/gpio/unexport
 
 ![CH340 USB 转 TTL 工具接到 40 针排针上的 UART3](/img/taishanpi-1m/other-systems/buildroot-9.webp)
 
-CH340 插入电脑后，设备管理器多出一个串口。用串口终端打开它（wiki 用 electerm，端口 COM34），波特率 9600，其他默认。
+CH340 插入电脑后，设备管理器多出一个串口。用串口终端打开它（wiki 用 electerm），波特率 9600，其他默认。
 
 ### 测试 {#uart-test}
 
-UART3 对应 `/dev/ttyS3`：
+UART3 对应 `/dev/ttyS3`。板子的串口参数必须与电脑上的串口工具一致，否则会乱码或收不到。一般格式：
+
+```
+stty -F /dev/ttyS3 <波特率> cs<数据位> <奇偶校验> <停止位> <流控制>
+```
+
+- 波特率：常用 9600、115200。
+- 数据位：5、6、7、8，一般为 8。
+- 奇偶校验：`-parity`（无校验）、`even`（偶校验）、`odd`（奇校验）。
+- 停止位：`-cstopb` 为 1 位，`cstopb` 为 2 位。
+- 流控制：`crtscts` 启用 RTS/CTS 硬件流控，`-crtscts` 禁用。
+
+这里只需设置波特率。然后发送 `lckfb-tspi`，电脑串口终端中正常显示：
+
+```
+stty -F /dev/ttyS3 9600
+echo "lckfb-tspi" > /dev/ttyS3
+```
+
+接收：在板子上运行 `cat`，然后在电脑串口终端输入任意字符并回车发送，板子上即可收到。
+
+```
+cat /dev/ttyS3
+```
+
+在 Android 上，`ls /dev/` 可以看到 `ttyS3`：
 
 <details>
-<summary><code>ls /dev/</code> 输出</summary>
+<summary>Android 上的 <code>ls /dev/</code> 输出</summary>
 
 ```
 rk3566_tspi:/ # ls /dev/
@@ -116,36 +142,6 @@ fd                                          ion          rfkill              ura
 
 </details>
 
-板子的串口参数必须与电脑上的串口工具一致，否则会乱码或收不到。一般格式：
-
-```
-stty -F /dev/ttyS3 <波特率> cs<数据位> <奇偶校验> <停止位> <流控制>
-```
-
-- 波特率：常用 9600、115200。
-- 数据位：5、6、7、8，一般为 8。
-- 奇偶校验：`-parity`（无校验）、`even`（偶校验）、`odd`（奇校验）。
-- 停止位：`-cstopb` 为 1 位，`cstopb` 为 2 位。
-- 流控制：`crtscts` 启用 RTS/CTS 硬件流控，`-crtscts` 禁用。
-
-这里只需设置波特率：
-
-```
-rk3566_tspi:/ # stty -F /dev/ttyS3 9600
-```
-
-发送 `lckfb-tspi`，电脑串口终端中正常显示：
-
-```
-rk3566_tspi:/ # echo "lckfb-tspi" > /dev/ttyS3
-```
-
-接收：在板子上运行 `cat`，然后在电脑串口终端输入任意字符（wiki 输入 `abcdefg1234567`）并回车发送，板子上即可收到。
-
-```
-rk3566_tspi:/ # cat /dev/ttyS3
-```
-
 ## 红外接收 {#infrared-receiver}
 
 32 脚（PWM15_IR_M0）可用作红外遥控接收。需要一个红外遥控器和一个红外接收头，例如 [IRM-56384](https://item.szlcsc.com/73157.html)。
@@ -162,11 +158,11 @@ rk3566_tspi:/ # cat /dev/ttyS3
 
 ![IRM-56384 红外接收头接到 1、32、39 脚](/img/taishanpi-1m/other-systems/buildroot-10.webp)
 
-### 测试 {#ir-test}
+LCKFB 镜像中的按键值不是固定的，可以在驱动中修改。遥控时对准接收头凸起的一面。
 
-默认固件中的按键值不是固定的，可以在驱动中修改。遥控时对准接收头凸起的一面。
+### Buildroot {#ir-buildroot}
 
-打开 shell（电脑上 `adb shell`，或串口终端），运行 `evtest`。接收头对应 `fe700030.pwm`，这里是 `event0`：
+运行 `evtest`。接收头对应 `fe700030.pwm`，这里是 `event0`：
 
 ```
 root@RK356X:/# evtest
@@ -290,6 +286,22 @@ Event: time 1501837323.905869, -------------- SYN_REPORT ------------
 
 </details>
 
+### Android {#ir-android}
+
+```
+rk3566_tspi:/ # getevent
+add device 1: /dev/input/event2
+  name:     "adc-keys"
+add device 2: /dev/input/event0
+  name:     "fe700030.pwm"
+add device 3: /dev/input/event1
+  name:     "rk805 pwrkey"
+/dev/input/event0: 0001 0002 00000001
+....................................
+```
+
+每行格式为 `/dev/input/eventX: EV_TYPE CODE VALUE`：上报事件的设备、事件类型、事件代码（哪个按键或事件）、事件值（状态，例如按下或松开）。`getevent` 会上报所有输入事件，包括触摸、鼠标等，测试时最好先断开这些设备。
+
 ## I2C {#i2c}
 
 排针上引出了 I2C2 和 I2C3 两组 I2C。正常测试需要总线上挂设备、IO 接上拉电阻并写好设备驱动。wiki 用的是简单粗暴的方法：板上这些 I2C 引脚没有上拉电阻，所以只能测 I2C2，因为它的引脚默认上拉。原理图中 GPIO0_B5/6_u 的 `u` 表示上拉，GPIO3_B5/6_d（I2C3）的 `d` 表示下拉。
@@ -306,17 +318,11 @@ Event: time 1501837323.905869, -------------- SYN_REPORT ------------
 
 ### 测试 {#i2c-test}
 
-列出 I2C 总线：
+列出 I2C 总线，再往 i2c-2 总线写任意数据，逻辑分析仪可以抓到波形：
 
 ```
-rk3566_tspi:/ # ls /sys/class/i2c-dev/
-i2c-0/  i2c-2/  i2c-3/  i2c-4/  i2c-6/
-```
-
-往 i2c-2 总线写任意数据，逻辑分析仪可以抓到波形：
-
-```
-rk3566_tspi:/ # echo -n " " > /dev/i2c-2
+ls /sys/class/i2c-dev/
+echo -n " " > /dev/i2c-2
 ```
 
 ## SPI {#spi}
@@ -350,12 +356,12 @@ echo setspeed 0 1000000 > /dev/spi_misc_test
 写测试：先让逻辑分析仪开始采样，再对 ID 0 写入一次 0 到 255，逻辑分析仪即可抓到数据：
 
 ```
-rk3566_tspi:/ # echo write 0 1 255 > /dev/spi_misc_test
+echo write 0 1 255 > /dev/spi_misc_test
 ```
 
 ## PWM {#pwm}
 
-排针上很多引脚可以复用为 PWM（见复用表）。按默认功能，12、33、35 脚是 PWM。
+排针上很多引脚可以复用为 PWM。按默认功能，12、33、35 脚是 PWM。
 
 ### 接线 {#pwm-wiring}
 
@@ -373,47 +379,29 @@ rk3566_tspi:/ # echo write 0 1 255 > /dev/spi_misc_test
 找到 PWM 设备。pwm4（`fe6e0000`）是 eDP 屏背光；pwm14 是 `fe700020`，pwm9 是 `fe6f0010`，pwm8 是 `fe6f0000`：
 
 ```
-rk3566_tspi:/ # find . -name "pwm"
-./sys/devices/platform/fe6e0000.pwm/pwm
-./sys/devices/platform/fe700020.pwm/pwm
-./sys/devices/platform/fe6f0010.pwm/pwm
-./sys/devices/platform/fe6f0000.pwm/pwm
+find / -name "pwm"
 ```
 
-以 pwm8 为例：
+以 pwm8（`/sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/`）为例。导出通道 0：通道从 0 开始，对应原理图上 `pwmx_mx` 中的 `mx`，pwm8_m0 即通道 0。导出后多出一个 `pwm0` 目录：
 
 ```
-rk3566_tspi:/ # ls /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/
-device  export  npwm  power  subsystem  uevent  unexport
-```
-
-导出通道。通道从 0 开始，对应原理图上 `pwmx_mx` 中的 `mx`；pwm8_m0 即通道 0。导出后多出一个 `pwm0` 目录：
-
-```
-rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/export
-rk3566_tspi:/ # ls /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/
-device  export  npwm  power  pwm0  subsystem  uevent  unexport
+echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/export
 ```
 
 设置周期（单位 ns，1000000000 即 1 秒）、占空比（这里 50%）和极性。`normal` 时高电平为占空部分，`inverted` 相反。
 
 ```
-rk3566_tspi:/ # echo 1000000000> /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/period
-rk3566_tspi:/ # echo 500000000> /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/duty_cycle
-rk3566_tspi:/ # echo 'normal' > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/polarity
+echo 1000000000 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/period
+echo 500000000 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/duty_cycle
+echo 'normal' > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/polarity
 ```
 
-启动和停止：
+启动、停止和解除导出：
 
 ```
-rk3566_tspi:/ # echo 1 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/enable
-rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/enable
-```
-
-解除导出：
-
-```
-rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/unexport
+echo 1 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/enable
+echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/enable
+echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/unexport
 ```
 
 ### 测试 {#pwm-test}
@@ -424,7 +412,7 @@ rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/unexpor
 echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/export
 echo 0 > /sys/devices/platform/fe6f0010.pwm/pwm/pwmchip2/export
 echo 0 > /sys/devices/platform/fe700020.pwm/pwm/pwmchip3/export
-echo 1000000000> /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/period
+echo 1000000000 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/period
 echo 1000000000 > /sys/devices/platform/fe6f0010.pwm/pwm/pwmchip2/pwm0/period
 echo 1000000000 > /sys/devices/platform/fe700020.pwm/pwm/pwmchip3/pwm0/period
 echo 500000000 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/duty_cycle

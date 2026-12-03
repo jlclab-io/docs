@@ -6,7 +6,9 @@ description: 社区共建：在 Ubuntu 22.04（而不是 18.04）上编译 Taish
 
 # Ubuntu 22.04 编译主机 {#ubuntu-2204-build-host}
 
-适用于：LCKFB Android 11 与 Linux（4.19 内核）SDK，Ubuntu 22.04 电脑（编译主机）。来源：LCKFB wiki [【共建】Ubuntu 22.04LTS编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-22-04-lts-compile.html)。由 Petercode 贡献到 LCKFB wiki。
+**适用于：** Ubuntu 22.04 编译主机上的 LCKFB Android 11 与 Linux（4.19 内核）SDK · **来源：** [LCKFB wiki：【共建】Ubuntu 22.04LTS编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-22-04-lts-compile.html)
+
+由 Petercode 贡献到 LCKFB wiki。
 
 JLCLab TaishanPi 1M 的 [Android SDK](./android-sdk.md) 和 [Linux SDK](./linux-sdk.md) 页面使用 Ubuntu 18.04，而 18.04 已停止支持。本页介绍在 Ubuntu 22.04 上编译：它对近几年新电脑的驱动支持更好，遇到编译问题也更容易搜到答案。
 

@@ -6,7 +6,7 @@ description: 通过 USB 连接 MicroDuck 的设置页面，配置 Wi-Fi，配对
 
 # MicroDuck 首次配置 {#microduck-first-configuration}
 
-适用于：TaishanPi 1M 上的 LCKFB MicroDuck 机器人镜像（Debian 12）。来源：LCKFB wiki [首次配置](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/first-configuration.html)。
+**适用于：** LCKFB MicroDuck 机器人镜像（Debian 12）；未在 Armbian 上测试 · **来源：** [LCKFB wiki：首次配置](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/first-configuration.html)
 
 镜像烧录完成、机器人装配好之后，接下来就要测试和调试。调试时一直插着 Type-C 线，机器人走两步就会被线拽住，所以这一步先打开无线控制：配置 Wi-Fi，需要时再配对蓝牙手柄。
 

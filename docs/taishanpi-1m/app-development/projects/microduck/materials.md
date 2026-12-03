@@ -6,7 +6,7 @@ description: Parts, tools and printed structure files needed to build the MicroD
 
 # MicroDuck bill of materials
 
-Applies to: the MicroDuck robot hardware. From the LCKFB wiki: [Bill of materials](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/material-purchase.html).
+**Applies to:** any system · **Source:** [LCKFB wiki: Bill of materials](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/material-purchase.html)
 
 Parts for the MicroDuck robot built on the JLCLab TaishanPi 1M. Shopping links are the ones the LCKFB wiki gives.
 
@@ -19,8 +19,6 @@ Parts for the MicroDuck robot built on the JLCLab TaishanPi 1M. Shopping links a
 | TaishanPi 1M expansion board | 1 | [Micro biped robot, EasyDuck (OSHWHub project)](https://oshwhub.com/li-chuang-kai-fa-ban/project_xyaqiktm) | Order the PCB yourself from the project files. Fan mounting: [R3080, black, 50 pcs](https://detail.tmall.com/item.htm?id=779643857622). Fan: [30 x 30 x 7 mm, 5 V](https://detail.tmall.com/item.htm?id=773958169153). The expansion board is fixed to the TaishanPi 1M with M3 x 10+6 brass standoffs. |
 | 7.4 V battery, 5C output, XH2.54 connector | 1 | [7.4 V 3400 mAh, DC + XH2.54, with charger](https://item.taobao.com/item.htm?id=733234510026) | A battery without the DC charging jack also works. It must be at least 2500 mAh, 7.4 V, 5 A output, with an XH2.54 connector. |
 | Full set of structural parts | 1 set | [Full structural kit (shell, screws, bearings)](https://item.taobao.com/item.htm?id=1085270601844) | The feet must be non-slip and made of TPU. |
-
-![MicroDuck expansion board for the TaishanPi 1M, with connectors for power, servos, fan, microphone and speaker](/img/taishanpi-1m/projects/microduck/materials-1.webp)
 
 ## Tools and consumables
 

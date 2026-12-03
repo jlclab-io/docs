@@ -6,8 +6,7 @@ description: 让 JLCLab TaishanPi 1M 进入 Loader 或 MaskROM 模式，通过 U
 
 # MaskROM 和 Loader 模式 {#maskrom-and-loader-mode}
 
-适用于：所有系统，这两种模式由 RK3566 的 BootROM 和引导程序提供。来源：LCKFB wiki
-[镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)。
+**适用于：** 任何系统 · **来源：** [LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)、[常见问题](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/)
 
 JLCLab TaishanPi 1M 可以在两种模式下通过 USB-C 口接收固件。两种模式都需要在 PC 上安装 Rockchip
 USB 驱动和烧录工具，见[安装系统](./install-system.md)。

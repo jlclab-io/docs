@@ -6,7 +6,7 @@ description: Drive a 0.96 inch SSD1315 I2C OLED from the TaishanPi 1M with Adafr
 
 # 0.96 inch SSD1315 OLED module
 
-Applies to: Raspberry Pi OS ported to the board (see [Raspberry Pi OS and OpenCV](./opencv-from-raspberry-pi.md)) with Adafruit Blinka. Not tested on Armbian. From the LCKFB wiki: [0.96-inch OLED monochrome module porting](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ssd1315-oled-module.html).
+**Applies to:** Raspberry Pi OS ported to the board, with Adafruit Blinka; not tested on Armbian · **Source:** [LCKFB wiki: 0.96-inch OLED monochrome module porting](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ssd1315-oled-module.html)
 
 Contributed to the LCKFB wiki by PY学习笔记.
 
@@ -36,7 +36,7 @@ The SSD1315 drives the same way as the SSD1306, except for scrolling. It has two
 
 ## Install the driver
 
-First set up Adafruit Blinka on the TaishanPi 1M as in the WeChat article [泰山派适配Adafruit Blinka，轻松接入CircuitPython传感器库](http://mp.weixin.qq.com/s?__biz=MzkzNDQzMTc0OA==&mid=2247484745&idx=1&sn=ceaccc85ecf4d0c110950e97c124cce8&chksm=c2bc1822f5cb91349331b3ec7fcdac7c82f4730b0a3b2b640b3555c34a0408d318dbbb7d4f4d&scene=21#wechat_redirect) (Chinese).
+First set up Adafruit Blinka on the TaishanPi 1M as in this [WeChat article on adapting Adafruit Blinka to the TaishanPi](http://mp.weixin.qq.com/s?__biz=MzkzNDQzMTc0OA==&mid=2247484745&idx=1&sn=ceaccc85ecf4d0c110950e97c124cce8&chksm=c2bc1822f5cb91349331b3ec7fcdac7c82f4730b0a3b2b640b3555c34a0408d318dbbb7d4f4d&scene=21#wechat_redirect) (Chinese).
 
 Adafruit's SSD1306 driver is `Adafruit_CircuitPython_SSD1306`. Install it in a terminal on the board:
 
@@ -54,13 +54,13 @@ from board import *
 import busio
 import adafruit_ssd1306
 
-#定义I2C
+#define I2C
 i2c = busio.I2C(I2C2_SCL, I2C2_SDA)
 
-#建立显示模块
+#create the display
 disp = adafruit_ssd1306.SSD1306_I2C(128, 32, i2c)
 
-#亮屏
+#light the screen
 disp.fill(1)
 disp.show()
 ```
@@ -83,34 +83,34 @@ import adafruit_ssd1306
 i2c = busio.I2C(I2C2_SCL, I2C2_SDA)
 disp = adafruit_ssd1306.SSD1306_I2C(128, 32, i2c)
 
-#清屏
+#clear the screen
 disp.fill(0)
 disp.show()
 
 width = disp.width
 height = disp.height
-#单色位图
+#monochrome bitmap
 image = Image.new("1", (width, height))
 
-#定义绘图对象
+#drawing object
 draw = ImageDraw.Draw(image)
 
-#绘制一个黑色填充的矩形以清屏
+#draw a black filled rectangle to clear the screen
 draw.rectangle((0, 0, width, height), outline=0, fill=0)
 
-#定义一些常量
+#constants
 padding = -2
 top = padding
 bottom = height - padding
 x = 0
 
-#定义字体
+#font
 font = ImageFont.load_default()
 
 while True:
     draw.rectangle((0, 0, width, height), outline=0, fill=0)
 
-    # 调用命令显示IP、CPU、内存、存储等信息
+    # run commands for IP, CPU, memory and disk information
     cmd = "hostname -I | cut -d' ' -f1"
     IP = subprocess.check_output(cmd, shell=True).decode("utf-8")
     cmd = 'cut -f 1 -d " " /proc/loadavg'
@@ -125,7 +125,7 @@ while True:
     draw.text((x, top + 16), MemUsage, font=font, fill=255)
     draw.text((x, top + 25), Disk, font=font, fill=255)
 
-    # 显示信息
+    # show the information
     disp.image(image)
     disp.show()
     time.sleep(0.1)

@@ -6,7 +6,7 @@ description: Wire an I2C touch panel to the TaishanPi 1M, enable the Goodix gt9x
 
 # Touch driver
 
-Applies to: the LCKFB Linux and Android SDKs (kernel). From the LCKFB wiki: [第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html).
+**Applies to:** LCKFB Linux and Android SDKs (kernel) · **Source:** [LCKFB wiki: Part 6, touch driver](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
 
 Part 6 of the [Linux phone project](../index.md). The earlier parts brought up HDMI, eDP and MIPI screens on the JLCLab TaishanPi 1M; this part adds touch input. A touch panel involves GPIO, interrupt, I2C and input drivers. Common controllers (Goodix, FocalTech) already have drivers in the kernel, so the goal here is to understand the framework and learn to configure and debug it.
 
@@ -16,7 +16,7 @@ This part is split into three pages:
 2. [Write a simulated touch driver](./write-a-driver.md): a minimal driver that reports random touches, and the input API it uses.
 3. [GT9271 driver and debugging](./gt9271-driver.md): a driver that reads the real panel over I2C, plus `i2cdetect` and `getevent`.
 
-Video (Chinese): [立创·泰山派RK3566 Linux开发板训练营第六课 (Bilibili)](https://www.bilibili.com/video/BV1qK421h72E/?spm_id_from=333.1350.jump_directly&vd_source=1ac9d6436bdaecdfe1708669fb8483d4)
+Video lesson (Bilibili, Chinese): [TaishanPi RK3566 Linux training camp, lesson 6](https://www.bilibili.com/video/BV1qK421h72E/)
 
 ## Learning goals
 
@@ -36,13 +36,7 @@ Touch panels can be I2C, SPI or USB. Most are I2C, so only I2C panels are covere
 
 The TaishanPi 1M brings the touch interface out on a 6-pin 0.5 mm FPC connector. Panels all use six wires, but vendors do not agree on the order or the connector. When the order differs, draw an adapter board (or, in volume, ask the panel vendor for a custom cable).
 
-The touch connector is on the back of the board (red box):
-
-![TaishanPi 1M back side with the TP connector marked](/img/taishanpi-1m/projects/linux-phone/touch-driver-1.webp)
-
-The schematic page is "LCM_MIPI_DSI AND TP" (connector FPC3). PCB location and pad names:
-
-![PCB view of the TP connector and its nets](/img/taishanpi-1m/projects/linux-phone/touch-driver-2.webp)
+The touch connector, labelled TP, is on the back of the board. The schematic page is "LCM_MIPI_DSI AND TP" (connector FPC3).
 
 #### Pin order
 
@@ -75,8 +69,6 @@ The panel vendor supplies a cable with two different connectors: `6PIN，MOLEX 5
 The panel pin order is printed on the panel FPC and in `FH-101054-V5(6PIN) 全贴合工程图-1028.pdf`:
 
 ![Pin order printed on the panel FPC: 1 VCC, 2 INT, 3 RST, 4 SCL, 5 SDA, 6 GND](/img/taishanpi-1m/projects/linux-phone/touch-driver-4.webp)
-
-![Pin table from the drawing](/img/taishanpi-1m/projects/linux-phone/touch-driver-5.webp)
 
 #### Drawing the board in JLCEDA Pro
 
@@ -113,24 +105,24 @@ The Goodix driver is in `SDK/kernel/drivers/input/touchscreen/gt9xx` and covers 
 The SDK already builds gt9xx into the kernel; this section only shows how the configuration works. Start from the Makefile in `SDK/kernel/drivers/input/touchscreen/gt9xx`:
 
 ```
-#SPDX-License-Identifier: GPL-2.0# 使用 GPL-2.0 许可证声明
+#SPDX-License-Identifier: GPL-2.0# GPL-2.0 licence
 
-#将 goodix_gt9xx.o 目标文件添加到编译选项 obj-y 中
+# add goodix_gt9xx.o to obj-y
 obj-y += goodix_gt9xx.o
 
-#将 gt9xx.o 目标文件添加到 goodix_gt9xx-y 目标列表中，用于编译链接
+# add gt9xx.o to the goodix_gt9xx-y objects to link
 goodix_gt9xx-y += gt9xx.o
 
-#将 gt9xx_update.o 目标文件也添加到 goodix_gt9xx-y 目标列表中，用于编译链接
+# add gt9xx_update.o to the goodix_gt9xx-y objects as well
 goodix_gt9xx-y += gt9xx_update.o
 ```
 
 `SDK/kernel/drivers/input/touchscreen/Makefile`:
 
 ```
-#省略
+# (omitted)
 obj-$(CONFIG_TOUCHSCREEN_GT9XX)     += gt9xx/
-#省略
+# (omitted)
 ```
 
 `CONFIG_TOUCHSCREEN_GT9XX` decides whether gt9xx is built: `y` (into the kernel), `m` (module) or `n` (off). Editing it by hand works for debugging but is not the right way. The `Kconfig` in the same directory makes the option available in menuconfig:
@@ -204,10 +196,10 @@ The parts of the node, step by step:
 #### I2C1
 
 ```
-//i2c1 节点追加
+// append to the i2c1 node
 &i2c1 {
     status = "okay";
-    /*加触摸*/
+    /* add the touch panel here */
 };
 ```
 
@@ -218,8 +210,8 @@ The schematic shows the touch interface on I2C1, with pull-ups on SDA and SCL al
 ```
 &i2c1 {
     status = "okay";
-    ts@5d { //触摸子节点
-        compatible = "goodix,gt9xx"; //这个非常重要，就是靠这个来匹配的驱动
+    ts@5d { // touch child node
+        compatible = "goodix,gt9xx"; // important: this matches the driver
     };
 };
 ```
@@ -248,9 +240,9 @@ static struct i2c_driver goodix_ts_driver = {
 ```
 &i2c1 {
     status = "okay";
-    ts@5d { //触摸子节点
+    ts@5d { // touch child node
         compatible = "goodix,gt9xx";
-        reg = <0x5d>; //触摸屏地址
+        reg = <0x5d>; // touch panel address
     };
 };
 ```
@@ -265,9 +257,9 @@ Several devices can share one I2C bus; the address selects one. Get it from the 
     ts@5d {
         compatible = "goodix,gt9xx";
         reg = <0x5d>;
-        tp-size = <89>; //触摸大小
-        max-x = <1280>; //屏幕最大值
-        max-y = <800>;  //屏幕最小值
+        tp-size = <89>; // touch size
+        max-x = <1280>; // maximum X
+        max-y = <800>;  // maximum Y
      };
 };
 ```
@@ -275,25 +267,25 @@ Several devices can share one I2C bus; the address selects one. Get it from the 
 `tp-size`, `max-x` and `max-y` are read by `gt9xx.c` and depend on the screen:
 
 ```
-    //2649行
-    /**************删减***************/
+    // line 2649
+    /************** (trimmed) **************/
     if (of_property_read_u32(np, "tp-size", &val)) {
         dev_err(&client->dev, "no max-x defined\n");
         return -EINVAL;
     }
-    //2715行
+    // line 2715
     if (of_property_read_u32(np, "max-x", &val)) {
         dev_err(&client->dev, "no max-x defined\n");
         return -EINVAL;
     }
-      //2720行
-     /**************删减***************/
+      // line 2720
+     /************** (trimmed) **************/
     //ts->abs_x_max = val;
     if (of_property_read_u32(np, "max-y", &val)) {
         dev_err(&client->dev, "no max-y defined\n");
         return -EINVAL;
     }
-     /**************删减***************/
+     /************** (trimmed) **************/
 ```
 
 #### Interrupt pin
@@ -309,7 +301,7 @@ Polling the panel is inefficient. The panel drives its INT pin when touched, so 
         tp-size = <89>;
         max-x = <1280>;
         max-y = <800>;
-        //中断引脚
+        // interrupt pin
         touch-gpio = <&gpio1 RK_PA0 IRQ_TYPE_LEVEL_LOW>;
      };
 };
@@ -318,7 +310,7 @@ Polling the panel is inefficient. The panel drives its INT pin when touched, so 
 `gt9xx.c` reads `touch-gpio`:
 
 ```
-//2711行
+// line 2711
 ts->irq_pin = of_get_named_gpio_flags(np, "touch-gpio", 0, (enum of_gpio_flags *)(&ts->irq_flags));
 ```
 
@@ -336,7 +328,7 @@ The interrupt pin is GPIO1_A0 in the schematic, so `&gpio1 RK_PA0`, triggered on
         max-x = <1280>;
         max-y = <800>;
         touch-gpio = <&gpio1 RK_PA0 IRQ_TYPE_LEVEL_LOW>;
-        //复位引脚
+        // reset pin
         reset-gpio = <&gpio1 RK_PA1 GPIO_ACTIVE_LOW>;
     };
 };
@@ -345,7 +337,7 @@ The interrupt pin is GPIO1_A0 in the schematic, so `&gpio1 RK_PA0`, triggered on
 `gt9xx.c` reads it with:
 
 ```
-//2712行
+// line 2712
 ts->rst_pin = of_get_named_gpio_flags(np, "reset-gpio", 0, &rst_flags);
 ```
 

@@ -6,7 +6,7 @@ description: Connect to the MicroDuck setup page over USB, set up Wi-Fi, and pai
 
 # MicroDuck first configuration
 
-Applies to: the LCKFB MicroDuck robot image (Debian 12) on the TaishanPi 1M. From the LCKFB wiki: [First-time configuration](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/first-configuration.html).
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12); not tested on Armbian · **Source:** [LCKFB wiki: First-time configuration](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/first-configuration.html)
 
 With the image flashed and the robot assembled, the next steps are testing and tuning. A Type-C cable left plugged in holds the robot back after a few steps, so this page first sets up wireless control: Wi-Fi, and optionally a Bluetooth gamepad.
 

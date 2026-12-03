@@ -6,7 +6,7 @@ description: Enable Qt5 in the Buildroot configuration of the LCKFB Linux SDK an
 
 # Add Qt to the Buildroot image
 
-Applies to: the LCKFB Linux SDK with Buildroot, on an Ubuntu 22.04 build host. From the LCKFB wiki: [RK3566 configuration for Buildroot with Qt](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rk3566-buildroot-add-qt.html).
+**Applies to:** LCKFB Linux SDK with Buildroot, Ubuntu 22.04 build host · **Source:** [LCKFB wiki: RK3566 configuration for Buildroot with Qt](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rk3566-buildroot-add-qt.html)
 
 Contributed to the LCKFB wiki by 今天敲代码了吗 &gt;&lt;.
 
@@ -42,17 +42,7 @@ Contributed to the LCKFB wiki by 今天敲代码了吗 &gt;&lt;.
    make menuconfig
    ```
 
-   ```
-
-   在Target packages
-   ->Graphic libraries and applications (graphic/text)
-   ->QT5
-
-   在QT5中添加所需的模块，一般gui module 、GIF support、JPEG support、PNG supoort 必选
-   另外推荐将fontconfig support也选上
-   ```
-
-   That is: under Target packages -> Graphic libraries and applications (graphic/text) -> Qt5, enable the modules you need; gui module, GIF support, JPEG support and PNG support are usually required, and fontconfig support is recommended.
+   Under Target packages -> Graphic libraries and applications (graphic/text) -> Qt5, enable the modules you need; gui module, GIF support, JPEG support and PNG support are usually required, and fontconfig support is recommended.
 
 6. Save the configuration:
 
@@ -66,7 +56,7 @@ Contributed to the LCKFB wiki by 今天敲代码了吗 &gt;&lt;.
    ./build.sh all
    ```
 
-For permission errors during the full build, see the author's post [【RK3566泰山派】全编译出现权限问题解决方法](https://blog.csdn.net/T541132/article/details/137672292) (Chinese).
+For permission errors during the full build, see the author's [post on fixing permission errors in the full build](https://blog.csdn.net/T541132/article/details/137672292) (Chinese).
 
 ## Test Qt {#test-qt}
 
@@ -82,4 +72,4 @@ After the build, qmake is in **buildroot/output/rockchip_rk3566/build/qt5base-5.
 - buildroot/output/rockchip_rk3566/build/qt5base-5.15.2/bin/qmake ./draganddrop.pro
 - make
 
-For `Unknown module(s) in QT: xxxx` errors with this qmake, see the author's post [使用buildroot系统的qmake编译QT出现Unknown module(s) in QT: xxxx 的错误解决方法](https://blog.csdn.net/T541132/article/details/138659995) (Chinese).
+For `Unknown module(s) in QT: xxxx` errors with this qmake, see the author's [post on this error](https://blog.csdn.net/T541132/article/details/138659995) (Chinese).

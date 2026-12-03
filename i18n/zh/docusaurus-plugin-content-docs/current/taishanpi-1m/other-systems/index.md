@@ -6,7 +6,7 @@ description: LCKFB 为 TaishanPi 1M 发布的官方镜像及其使用文档。
 
 # 其他系统 {#other-systems}
 
-适用于：LCKFB 官方镜像（Buildroot、Ubuntu、Debian、Android）。来源：LCKFB wiki [系统使用手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/)。
+**适用于：** LCKFB Buildroot、Ubuntu、Debian 和 Android 镜像 · **来源：** [LCKFB wiki：系统使用手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/)，[LCKFB wiki：资料下载中心](https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html)，[LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
 
 LCKFB 为 JLCLab TaishanPi 1M 发布了四种系统镜像，放在 LCKFB 网盘的 `第06章.【立创·泰山派】系统镜像` 下，每种一个文件夹（见[资料下载](../downloads.md)）：
 
@@ -21,8 +21,10 @@ Android 镜像不支持从 microSD 卡启动，需要板载 eMMC。烧录方法�
 
 LCKFB wiki 为其中两个镜像写了板卡使用文档：
 
-- [Buildroot](./buildroot/index.md)：供电、调试串口、系统状态、板载外设和 40 针排针测试。
+- [Buildroot](./buildroot/index.md)：烧录、连接、内存、频率、温度和存储。
 - [Android](./android/index.md)：Android 11 下的同类内容，另加通过 U 盘或 TF 卡更新屏参。
+
+各接口（显示屏、音频、摄像头、Wi-Fi、40 针排针等）在这些镜像上的用法见[接口](../getting-started/interfaces/power.md)。
 
 相关工具：
 

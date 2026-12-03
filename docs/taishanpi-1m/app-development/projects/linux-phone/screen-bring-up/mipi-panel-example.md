@@ -6,7 +6,7 @@ description: Bringing up a standard 31-pin 10.1 inch 800x1280 MIPI DSI panel (IL
 
 # MIPI example: 10.1 inch 800x1280 panel
 
-Applies to: the LCKFB Linux SDK (kernel device tree); Android patches are also provided. From the LCKFB wiki: [Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html), MIPI section.
+**Applies to:** LCKFB Linux SDK (kernel device tree), Android patches also provided · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 This page brings up a standard 31-pin MIPI panel on the JLCLab TaishanPi 1M. Read [MIPI DSI panels](./mipi.md) first for the pinout, the backlight current limit and the init sequence format.
 
@@ -22,7 +22,7 @@ Seller's documents, in the [download center](../../../../downloads.md) under `�
 Reference init sequence from the seller. The first lines are the seller's timing macros; the rest is the register list in the seller's format:
 
 ```
-//params->dsi.LANE_NUM= LCM_THREE_LANE;//需修改代码,打开PAGE4下的//{0x00,1,{0x00}},//3L  打开此行
+//params->dsi.LANE_NUM= LCM_THREE_LANE;// change the code: enable //{0x00,1,{0x00}},//3L under PAGE4
 
 JDEVB_RSOX(800);
 JDEVB_RSOY(1280);
@@ -169,7 +169,7 @@ JDEVB_DSILANE(4);//DSI Lane
 {0x8A,1,{0x02}},     //BW_CGOUT_L[22]
 
 {0xFF,3,{0x98,0x81,0x04}},//PAGE4
-//{0x00,1,{0x00}},//3L  打开此行
+//{0x00,1,{0x00}},//3L  enable this line
 //{0x2F,1,{0x01}},//BIST
 {0x3B,1,{0xC0}},    // ILI4003D sel
 {0x6C,1,{0x15}},
@@ -259,8 +259,6 @@ Panel and board connect with a 0.3 mm 31-pin FFC cable, usually included by the 
 
 Why same-side: on the board PCB, pin 1 of the FPC connector is `MIPI_DSI_VCC_LED+`. Page 11 of the panel datasheet shows where pin 1 of the panel's connector is, and from the pinout check above its pin 1 is also LED+. With a same-side cable, pin 1 meets pin 1.
 
-![PCB detail: pin 1 of the DSI FPC connector is MIPI_DSI_VCC_LED+](/img/taishanpi-1m/projects/linux-phone/screen-bring-up-5.webp)
-
 ## Device tree
 
 Enable the DSI include in the user device tree `linux/kernel/arch/arm64/boot/dts/tspi-rk3566-user-v10-linux.dts` and disable HDMI:
@@ -273,15 +271,15 @@ index 97da688286b2..c80eda51d362 100755
 @@ -33,10 +33,10 @@
  // #include "tspi-rk3566-edp-v10.dtsi"
 
- //【开/关】mipi 显示屏幕配置，用户可以基于此复制自己的屏幕，注意EDP与MIPI屏幕互斥，因为共用了VOP如果需要同显自行修改
+ // [on/off] MIPI display config; copy it for your own panel. eDP and MIPI are mutually exclusive because they share a VOP; change this yourself for dual display
 -// #include "tspi-rk3566-dsi-v10.dtsi"
 +#include "tspi-rk3566-dsi-v10.dtsi"
 
- //【开/关】HDMI 显示屏幕配置，里面内容几乎可以不用动，如果不需要hdmi显示直接注释掉即可
+ // [on/off] HDMI display config; its contents rarely need changes. Comment it out if HDMI is not needed
 -#include "tspi-rk3566-hdmi-v10.dtsi"
 +// #include "tspi-rk3566-hdmi-v10.dtsi"
 
- //【开/关】摄像头 目前视频的是ov5659
+ // [on/off] camera
  #include "tspi-rk3566-csi-v10.dtsi"
 ```
 
@@ -396,7 +394,7 @@ The seller's sequence above uses a different format. It has two kinds of line.
 Format 1, `[address] [length] [data]`:
 
 ```
-[地址]   [长度]   [数据]
+[address]   [length]   [data]
 {0xFF,     3,  {0x98,0x81,0x03}},
 {0x01,     1,  {0x00}},
 ```
@@ -404,14 +402,14 @@ Format 1, `[address] [length] [data]`:
 Format 2, `[delay marker] [delay time] [empty]`:
 
 ```
-[延时类型]        [延时时间]    [空值]
+[delay type]        [delay time]    [empty]
 {REGFLAG_DELAY,     120,       {}},
 ```
 
 The Rockchip format is `[packet type] [delay] [data length] [data bytes]`. Converting line 1:
 
 ```
-转换前
+Before conversion
 {0xFF,3,{0x98,0x81,0x03}},//PAGE3
 ```
 
@@ -421,14 +419,14 @@ The Rockchip format is `[packet type] [delay] [data length] [data bytes]`. Conve
 - Data: the address followed by the data.
 
 ```
-转换后
+After conversion
 39 00 04 FF 98 81 03
 ```
 
 Line 2:
 
 ```
-转换前
+Before conversion
 {0x01,1,{0x00}},
 ```
 
@@ -441,7 +439,7 @@ One parameter, so short write `0x15`; no delay; address plus data is 2 bytes.
 The sleep-out command and the delay after it:
 
 ```
-转换前
+Before conversion
 {0x11,0,{0x00}},        //sleep out
 {REGFLAG_DELAY, 120, {}},
 ```
@@ -449,7 +447,7 @@ The sleep-out command and the delay after it:
 No parameters, so short write `0x05`; the following 120 ms delay becomes `0x78`; length 1 (the address only, since the data is empty).
 
 ```
-转换后
+After conversion
 05 78 01 11
 ```
 
@@ -591,7 +589,7 @@ The complete converted sequence:
 
             39 00 04 FF 98 81 04
             //15 00 02 00 00  //
-            // 15 00 02 2F 01   //bist 用户调试，屏幕会闪演示测试
+            // 15 00 02 2F 01   // BIST for debugging: the panel shows flashing test patterns
             15 00 02 3B C0
             15 00 02 6C 15
             15 00 02 6E 30
@@ -682,14 +680,14 @@ The sequence writes configuration registers of the panel's driver IC, as with an
 The ILI9881C registers are arranged in pages (Page 0 to Page 4), each with an enter command. `39 00 04 FF 98 81 XX` enters page XX:
 
 ```
-39 00 04 FF 98 81 03 //进入Page3页
-/*...页面3相关寄存器操作....*/
-39 00 04 FF 98 81 04 //进入Page4页
-/*...页面4相关寄存器操作....*/
-39 00 04 FF 98 81 01 //进入Page1页
-/*...页面1相关寄存器操作....*/
-39 00 04 FF 98 81 00  //进入Page0页
-/*...页面0相关寄存器操作....*/
+39 00 04 FF 98 81 03 // enter page 3
+/*... page 3 register writes ....*/
+39 00 04 FF 98 81 04 // enter page 4
+/*... page 4 register writes ....*/
+39 00 04 FF 98 81 01 // enter page 1
+/*... page 1 register writes ....*/
+39 00 04 FF 98 81 00  // enter page 0
+/*... page 0 register writes ....*/
 ```
 
 After entering a page, the sequence writes that page's registers; for example it enters Page 3 and writes registers 0x01 to 0x8A (datasheet section 5.2.4, page 115).

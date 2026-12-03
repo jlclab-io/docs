@@ -9,6 +9,8 @@ import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 
 # TaishanPi 1M hardware
 
+**Applies to:** any system · **Source:** [LCKFB wiki: IO allocation table](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/io-allocation-table.html)
+
 Hardware details of the JLCLab TaishanPi 1M.
 
 ## Front and rear views
@@ -69,7 +71,7 @@ Default functions, from LCKFB's pin assignment table.
 | SPI3_MOSI_M1 | GPIO4_C3 | 19 | 20 | | GND |
 | SPI3_MISO_M1 | GPIO4_C5 | 21 | 22 | GPIO3_A6 | GPIO |
 | SPI3_CLK_M1 | GPIO4_C2 | 23 | 24 | GPIO4_C6 | SPI3_CS0_M1 |
-| GND | | 25 | 26 | GPIO3_A7 | |
+| GND | | 25 | 26 | GPIO3_A7 | not assigned |
 | I2C3_SDA_M1 | GPIO3_B6 | 27 | 28 | GPIO3_B5 | I2C3_SCL_M1 |
 | GPIO | GPIO3_B0 | 29 | 30 | | GND |
 | GPIO | GPIO3_C2 | 31 | 32 | GPIO3_C5 | PWM15_IR_M0 |

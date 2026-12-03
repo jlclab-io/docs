@@ -6,7 +6,7 @@ description: 把社区移植的树莓派系统烧录到 TaishanPi 1M，并在上
 
 # 树莓派系统与 OpenCV {#raspberry-pi-os-and-opencv}
 
-适用于：社区移植到 JLCLab TaishanPi 1M 的树莓派系统，在 Linux PC（wiki 中为 Ubuntu 22.04）上烧录。未在 Armbian 上公开测试。来源：LCKFB wiki [移植树莓派系统跑opencv](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-porting-raspberrypi-to-opencv.html)。
+**适用于：** 社区移植的树莓派系统，在 Linux PC 上烧录；未在 Armbian 上测试 · **来源：** [LCKFB wiki：移植树莓派系统跑opencv](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-porting-raspberrypi-to-opencv.html)
 
 由 春初陳陳 贡献到 LCKFB wiki，资料和方法来自 B 站 UP 主 搞linux的旺仔。
 

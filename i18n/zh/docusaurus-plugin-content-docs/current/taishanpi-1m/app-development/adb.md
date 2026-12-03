@@ -6,7 +6,7 @@ description: 在 Windows 电脑上安装 ADB，并用它操作运行 LCKFB 官�
 
 # ADB {#adb}
 
-适用于：LCKFB 官方 Android 镜像，电脑为 Windows 10。ADB 在 LCKFB 的 Buildroot、Debian、Ubuntu 镜像上同样可用。来源：LCKFB wiki [ADB安装与使用教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html)。
+**适用于：** LCKFB Android 镜像，电脑为 Windows 10；ADB 在 LCKFB 的 Buildroot、Debian、Ubuntu 镜像上同样可用 · **来源：** [LCKFB wiki：ADB安装与使用教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html)
 
 ADB（Android Debug Bridge）是 Google 开发的命令行工具，用于和 Android 设备通信、调试，是 Android SDK 的一部分。它可以：
 

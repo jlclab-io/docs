@@ -6,7 +6,7 @@ description: 屏幕时序参数基础、TaishanPi 1M 的显示接口，以及在
 
 # 屏幕选型与调试 {#screen-selection-and-bring-up}
 
-适用于：LCKFB Linux SDK（内核设备树）。来源：LCKFB wiki [屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)。
+**适用于：** LCKFB Linux SDK（内核设备树） · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 JLCLab TaishanPi 1M 有三种显示接口：HDMI、eDP 和 MIPI DSI。本部分是 Linux 小手机项目的屏幕章节，讲解屏幕时序参数，以及如何点亮各类屏幕。显示驱动在 SDK 中已经写好，点屏就是在设备树中填入屏幕参数（MIPI 屏还要填初始化序列）。
 
@@ -80,10 +80,6 @@ HDMI 支持热插拔，基本不需要调屏参，即插即用。
 - 支持的模式（来自数据手册）：1920x1080 120 Hz，4096x2304 60 Hz。
 - 板子使用 Micro HDMI 接口。标准 HDMI 线需要 Micro HDMI 转 HDMI 转接头，或者换一根 Micro HDMI 线。
 
-![TaishanPi 1M 正面，标出 Micro HDMI 接口](/img/taishanpi-1m/projects/linux-phone/screen-bring-up-1.webp)
-
-![Micro HDMI 转 HDMI 转接头](/img/taishanpi-1m/projects/linux-phone/screen-bring-up-2.webp)
-
 ### 关闭或打开 HDMI {#turn-hdmi-off-or-on}
 
 在用户设备树 `tspi-rk3566-user-v10-linux.dts` 中注释或恢复 `tspi-rk3566-hdmi-v10.dtsi` 的 include。
@@ -102,7 +98,7 @@ index 02d183d4dc69..a94dab56a544 100755
 -#include "tspi-rk3566-hdmi-v10.dtsi"
 +// #include "tspi-rk3566-hdmi-v10.dtsi"
 
- //【开/关】摄像头 目前视频的是ov5695
+ //【开/关】摄像头
  #include "tspi-rk3566-csi-v10.dtsi"
 ```
 
@@ -120,6 +116,6 @@ index 02d183d4dc69..a94dab56a544 100755
 -//#include "tspi-rk3566-hdmi-v10.dtsi"
 +#include "tspi-rk3566-hdmi-v10.dtsi"
 
- //【开/关】摄像头 目前视频的是ov5659
+ //【开/关】摄像头
  #include "tspi-rk3566-csi-v10.dtsi"
 ```

@@ -6,7 +6,7 @@ description: 用手机浏览器或 PS5 手柄操控标定好的 MicroDuck 机器
 
 # 启动 MicroDuck 机器人 {#start-the-microduck-robot}
 
-适用于：TaishanPi 1M 上的 LCKFB MicroDuck 机器人镜像（Debian 12）。来源：LCKFB wiki [启动机器人](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/start-robot.html)。
+**适用于：** LCKFB MicroDuck 机器人镜像（Debian 12）；未在 Armbian 上测试 · **来源：** [LCKFB wiki：启动机器人](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/start-robot.html)
 
 完成 [首次配置](./first-configuration.md)、[舵机标定](./servo-configuration.md) 和 [姿态标定](./pose-configuration.md) 后，就可以控制机器人了。网页和 PS5 手柄都能使用。
 

@@ -6,7 +6,7 @@ description: Cross-compile C and C++ programs on an Ubuntu PC and run them on th
 
 # Run C and C++ programs
 
-Applies to: the LCKFB vendor Ubuntu image (Ubuntu 20.04) on the board, with an Ubuntu 18.04.6 PC or virtual machine as the build host. Not tested on Armbian. From the LCKFB wiki: [Running C and C++ programs](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-run-c-c-plus-program.html).
+**Applies to:** LCKFB Ubuntu 20.04 image on the board, Ubuntu 18.04.6 build host; not tested on Armbian · **Source:** [LCKFB wiki: Running C and C++ programs](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-run-c-c-plus-program.html)
 
 Contributed to the LCKFB wiki by 唐厉.
 

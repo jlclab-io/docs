@@ -6,7 +6,7 @@ description: 为 TaishanPi 1M 的 Buildroot 镜像交叉编译带 opencv_contrib
 
 # OpenCV 人脸识别编译环境 {#opencv-face-recognition-build-environment}
 
-适用于：使用 Buildroot 的 LCKFB Linux SDK，编译主机为 Ubuntu 18.04 虚拟机。来源：LCKFB wiki [OpenCV人脸识别](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html)。
+**适用于：** 使用 Buildroot 的 LCKFB Linux SDK，编译主机为 Ubuntu 18.04 · **来源：** [LCKFB wiki：OpenCV人脸识别](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html)
 
 由 Khalilduboa 贡献到 LCKFB wiki。
 
@@ -30,7 +30,7 @@ description: 为 TaishanPi 1M 的 Buildroot 镜像交叉编译带 opencv_contrib
 5. **BUILD_SHARED_LIBS**：选中为动态库，不选为静态库。
 6. **BUILD_opencv_world**：把所有模块编进一个库，可选，选上更方便。
 7. **WITH_V4L**：选中，摄像头需要。
-8. **MODULES_PATH**：额外的模块。人脸识别项目选择 `opencv_contrib/module/face`。
+8. **MODULES_PATH**：额外的模块。人脸识别项目选择 opencv_contrib 中的 `face` 模块。
 9. **make**：点 Generate，然后在生成目录下 `make`。`make -j8` 大约要半小时。最后 `make install`。
 
 ## 使用 {#use-the-library}
@@ -44,7 +44,7 @@ wiki 的项目是 Qt 程序（见 [TaishanPi 1M 上的 Qt5](./qt5.md)，用 Buil
 ```
 LIBS += -L/home/book/for_arm/opencv4-arm/lib -lopencv_world \
 
-INCLUDEPATH += />home/book/for_arm/opencv4-arm/include/opencv4
+INCLUDEPATH += /home/book/for_arm/opencv4-arm/include/opencv4
 INCLUDEPATH += /home/book/for_arm/opencv4-arm/include/opencv4/opencv2
 ```
 

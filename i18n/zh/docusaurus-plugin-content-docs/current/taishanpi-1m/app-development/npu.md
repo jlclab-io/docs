@@ -6,7 +6,7 @@ description: 用 Rockchip 的 RKNN 运行时在 JLCLab TaishanPi 1M 的 RK3566 N
 
 # 使用 NPU {#using-the-npu}
 
-适用于：使用 vendor 内核的 Armbian。
+**适用于：** 使用 vendor 内核的 Armbian
 
 ## Armbian（vendor 内核） {#armbian-vendor-kernel}
 
@@ -31,7 +31,7 @@ Rockchip 的大模型运行时 [RKLLM](https://github.com/airockchip/rknn-llm) �
 
 ## RKNN MobileNetV3 示例 {#rknn-mobilenetv3}
 
-适用于：LCKFB 官方 Debian 10 镜像。未在 Armbian 上公开测试。来源：LCKFB wiki [RKNN_MobileNetV3使用](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html)。
+**适用于：** LCKFB Debian 10 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：RKNN_MobileNetV3使用](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html)
 
 由 罗翊铭 贡献到 LCKFB wiki。
 

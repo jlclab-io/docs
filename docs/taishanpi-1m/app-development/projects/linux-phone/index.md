@@ -6,13 +6,11 @@ description: A training-camp project that builds a small smartphone on the Taish
 
 # Linux phone project
 
-Applies to: the LCKFB Linux and Android SDKs. From the LCKFB wiki: [【胖妞手机】实战项目资料](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/).
+**Applies to:** LCKFB Linux SDK and Android 11 SDK · **Source:** [LCKFB wiki: Linux phone project materials](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/)
 
-This project, called 胖妞手机 ("fat little phone") on the LCKFB wiki, builds a simple smartphone on the JLCLab TaishanPi 1M. It is aimed at beginners and covers the basics of Linux development: common commands, SDK builds, device tree drivers, eDP and MIPI screen bring-up, character drivers, hardware circuit design and enclosure design. With these, small projects with a screen and GPIO are within reach.
+This project, called "fat little phone" (胖妞手机) on the LCKFB wiki, builds a simple smartphone on the JLCLab TaishanPi 1M. It is aimed at beginners and covers the basics of Linux development: common commands, SDK builds, device tree drivers, eDP and MIPI screen bring-up, character drivers, hardware circuit design and enclosure design. With these, small projects with a screen and GPIO are within reach.
 
-![Two finished phones built on the TaishanPi 1M, landscape and portrait](/img/taishanpi-1m/projects/linux-phone/phone-project-2.webp)
-
-Camp opening video (Bilibili, Chinese): [【免费学训练营开营直播回放】立创·泰山派RK3566 Linux开发板](https://www.bilibili.com/video/BV1gF4m1u7n3/).
+Camp opening video (Bilibili, Chinese): [Training camp opening livestream replay, TaishanPi RK3566 Linux board](https://www.bilibili.com/video/BV1gF4m1u7n3/).
 
 ## Contents
 

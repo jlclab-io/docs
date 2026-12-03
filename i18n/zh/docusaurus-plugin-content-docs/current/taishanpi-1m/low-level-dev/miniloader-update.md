@@ -6,11 +6,11 @@ description: 替换旧版 TaishanPi 1M update.img 中的 loader，使采用新 D
 
 # 更新镜像中的 MiniLoaderAll.bin {#update-miniloaderallbin-in-an-image}
 
-适用于：LCKFB 厂商 `update.img` 镜像（Debian 和 Android），使用 Linux 电脑或 Windows 上的 RKDevTool。来源：LCKFB wiki [泰山派 MiniLoaderAll.bin 修改](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html)。
+**适用于：** LCKFB Debian 与 Android 的 `update.img` 镜像，在 Linux 电脑上或用 Windows 版 RKDevTool 重新打包 · **来源：** [LCKFB wiki：泰山派 MiniLoaderAll.bin 修改](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html)
 
 ## 背景 {#background}
 
-由于 DDR 供应紧张，LCKFB 依据瑞芯微的 DDR 适配表，为 JLCLab TaishanPi 1M 适配了一款国产 DDR。用旧版 SDK 编译的镜像无法在 MaskROM 模式下烧录到使用这款 DDR 的板子。解决方法是把镜像中的 `MiniLoaderAll.bin` 换成新版。LCKFB 表示会尽快发布新版 SDK。
+由于 DDR 供应紧张，LCKFB 依据瑞芯微的 DDR 适配表，为 JLCLab TaishanPi 1M 适配了一款国产 DDR。用旧版 SDK 编译的镜像无法在 MaskROM 模式下烧录到使用这款 DDR 的板子。解决方法是把镜像中的 `MiniLoaderAll.bin` 换成新版。
 
 新版 loader：[百度网盘 MiniLoaderAll.bin](https://pan.baidu.com/s/1uL8HIA5rNC2eTLd_hQol_g?pwd=LJPI)
 

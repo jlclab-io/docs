@@ -6,23 +6,23 @@ description: The basic shell, vim, Git and patch commands used in the TaishanPi 
 
 # Common Linux and Git commands
 
-Applies to: a Linux PC (build host) and the LCKFB vendor images. From the LCKFB wiki: [第三部分：Linux常用命令](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html).
+**Applies to:** Ubuntu build host and LCKFB vendor images; not tested on Armbian · **Source:** [LCKFB wiki: Part 3, common Linux commands](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html)
 
-Part 3 of the [Linux phone project](./index.md) for the JLCLab TaishanPi 1M. Video lesson (Bilibili, Chinese): [立创·泰山派RK3566 Linux开发板训练营第二课](https://www.bilibili.com/video/BV1bx421f7HW/).
+Part 3 of the [Linux phone project](./index.md) for the JLCLab TaishanPi 1M. Video lesson (Bilibili, Chinese): [TaishanPi RK3566 Linux board training camp, lesson 2](https://www.bilibili.com/video/BV1bx421f7HW/).
 
 The wiki's advice: learn a few basic commands, look up the rest when needed, practise instead of memorising, use `--help`, and search. References:
 
-- Linux: [Linux 常用命令学习 (runoob.com)](https://www.runoob.com/w3cnote/linux-common-command-2.html), [Linux命令大全 (linuxcool.com)](https://www.linuxcool.com/)
-- Git: [Git教程 (yiibai.com)](https://www.yiibai.com/git), [Learn Git Branching](https://learngitbranching.js.org/?locale=zh_CN)
+- Linux: [Common Linux commands (runoob.com, Chinese)](https://www.runoob.com/w3cnote/linux-common-command-2.html)
+- Git: [Git tutorial (yiibai.com, Chinese)](https://www.yiibai.com/git), [Learn Git Branching](https://learngitbranching.js.org/?locale=zh_CN)
 
 ## Linux commands
 
-Every command takes options; only the simplest and most common forms are shown. In the syntax lines, `[选项/可为空]` means "options, may be empty".
+Every command takes options; only the simplest and most common forms are shown. In the syntax lines, parts in square brackets are optional.
 
 ### ls: list files and directories
 
 ```
-ls [选项/可为空] [文件/目录/可为空]
+ls [options] [file/directory]
 ```
 
 - List the current directory:
@@ -43,33 +43,33 @@ ls [选项/可为空] [文件/目录/可为空]
   ```
 - Human-readable sizes, combining options:
   ```
-  ls -lh组合选项，
+  ls -lh
   ```
 
 ### mkdir: create directories
 
 ```
-mkdir [选项/可为空] 目录名
+mkdir [options] directory
 ```
 
 - Create one directory:
   ```
-  mkdir 目录
+  mkdir directory
   ```
 - Create a path, including missing parents:
   ```
-  mkdir -p /路径/目录
+  mkdir -p /path/directory
   ```
 
 ### cd: change the working directory
 
 ```
-cd [目录路径]
+cd [directory]
 ```
 
 - Go to a directory:
   ```
-  cd /目录
+  cd /directory
   ```
 - Go to the user's home directory (usually `/home/username`):
   ```
@@ -104,7 +104,7 @@ The wiki shows these only as animations:
 ### rm: delete files or directories
 
 ```
-rm [选项/可为空] [文件或目录...]
+rm [options] [file or directory...]
 ```
 
 - Delete a file:
@@ -123,7 +123,7 @@ rm [选项/可为空] [文件或目录...]
 ### mv: move or rename files and directories
 
 ```
-mv [选项/可为空] 源文件或目录 目标文件或目录
+mv [options] source destination
 ```
 
 - Move a file:
@@ -146,19 +146,19 @@ mv [选项/可为空] 源文件或目录 目标文件或目录
 ### grep: search text in files
 
 ```
-grep [选项/可为空] 模式 文件名
+grep [options] pattern file
 ```
 
-Search recursively in the current directory and its subdirectories, printing line numbers (`要查找的字符` is the text to find):
+Search recursively in the current directory and its subdirectories, printing line numbers:
 
 ```
-grep -r -n "要查找的字符" ./
+grep -r -n "text-to-find" ./
 ```
 
 ### find: find files
 
 ```
-find [路径] [选项] [操作]
+find [path] [options] [action]
 ```
 
 There are many options (`-name`, `-type`, `-size` and others). The most used is search by name:
@@ -175,7 +175,7 @@ find . -name "tspi-rk3566-dsi-v10.dtsi"
 Other tools such as zip and unzip work on the same principle.
 
 ```
-tar [选项] [压缩文件名] [文件或目录...]
+tar [options] [archive] [files or directories...]
 ```
 
 Common options:
@@ -194,21 +194,21 @@ By file extension:
 
 - `.tar.gz` or `.tgz`:
   ```
-  压缩：tar -czf package.tar.gz file1.txt file2.txt directory
-  解压缩：tar -xzf package.tar.gz
+  tar -czf package.tar.gz file1.txt file2.txt directory
+  tar -xzf package.tar.gz
   ```
 - `.tar.bz2` or `.tbz2`:
   ```
-  压缩：tar -cjf package.tar.bz2 file1.txt file2.txt directory
-  解压缩：tar -xjf package.tar.bz2
+  tar -cjf package.tar.bz2 file1.txt file2.txt directory
+  tar -xjf package.tar.bz2
   ```
 - `.tar.xz`:
   ```
-  压缩：tar -cJf package.tar.xz file1.txt file2.txt directory
-  解压缩：tar -xJf package.tar.xz
+  tar -cJf package.tar.xz file1.txt file2.txt directory
+  tar -xJf package.tar.xz
   ```
 
-(压缩 = compress, 解压缩 = extract.) The option `-C` (capital C) sets the directory tar works in.
+In each pair, the first line compresses and the second extracts. The option `-C` (capital C) sets the directory tar works in.
 
 ### vim: text editor
 
@@ -224,11 +224,13 @@ Open or create a file:
 
 ```
 vim filename.txt
-如果是root权限文件需要在前面加sudo
-sudo filenam.txt
 ```
 
-For files owned by root, put `sudo` in front.
+For files owned by root, put `sudo` in front:
+
+```
+sudo vim filename.txt
+```
 
 Modes:
 
@@ -278,11 +280,11 @@ sudo apt install git
 Set user name and e-mail (any values work if you never push to a remote):
 
 ```
-git config --global user.name "你的用户名"
+git config --global user.name "your-name"
 ```
 
 ```
-git config --global user.email "你的电子邮件地址"
+git config --global user.email "your-email"
 ```
 
 ### Step 3: create or clone a repository
@@ -296,7 +298,7 @@ git init
 or clone an existing remote repository:
 
 ```
-git clone 远程仓库的 URL
+git clone <remote-repository-url>
 ```
 
 ### Step 4: everyday commands
@@ -306,13 +308,13 @@ Show the repository status: `git status`.
 Stage a file:
 
 ```
-git add 文件名
+git add file-name
 ```
 
 Commit:
 
 ```
-git commit -m "提交信息"
+git commit -m "commit message"
 ```
 
 Show history:
@@ -324,13 +326,13 @@ git log
 Create a branch:
 
 ```
-git branch 分支名
+git branch branch-name
 ```
 
 Switch to a branch:
 
 ```
-git checkout 分支名
+git checkout branch-name
 ```
 
 ### Step 5: push and pull
@@ -338,13 +340,13 @@ git checkout 分支名
 Push:
 
 ```
-git push 远程仓库名 分支名
+git push remote-name branch-name
 ```
 
 Pull:
 
 ```
-git pull 远程仓库名 分支名
+git pull remote-name branch-name
 ```
 
 ### Step 6: undo changes
@@ -352,7 +354,7 @@ git pull 远程仓库名 分支名
 Discard changes to a file:
 
 ```
-git checkout 文件名
+git checkout file-name
 ```
 
 ## Patches
@@ -370,13 +372,13 @@ git init
 Stage the files:
 
 ```
-git add 文件名
+git add file-name
 ```
 
 Commit:
 
 ```
-git commit -m "提交信息"
+git commit -m "commit message"
 ```
 
 After making your changes, write the difference to a patch:

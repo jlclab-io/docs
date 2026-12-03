@@ -37,9 +37,9 @@ names are Chinese and are given as they are.
 In `第05章.【立创·泰山派】系统SDK`
 ([building the SDKs](./low-level-dev/index.md)):
 
-| Folder | File | Purpose |
+| Folder | Tool or file | Purpose |
 |---|---|---|
-| `【SDK】Linux` | `tspi_linux_sdk_repo_20261116.tar.gz` | Linux SDK, repo version ([Linux SDK](./low-level-dev/linux-sdk.md)) |
+| `【SDK】Linux` | Linux SDK, repo version | see [Linux SDK](./low-level-dev/linux-sdk.md) |
 | | `tspi_linux_sdk_20230916.tar.gz` | Linux SDK, non-repo version |
 | | `Tspi_Linux_config.cfg` | configuration for the flashing tool; sets the write addresses when imported |
 | | `buildroot_dl_4c7c9df616fb.tar.gz` | replacement `dl` directory for Buildroot builds |
@@ -53,13 +53,13 @@ In `第05章.【立创·泰山派】系统SDK`
 In `第07章.【立创·泰山派】开发工具` (the wiki's list ends with "...", so the
 folder holds more):
 
-| File | Purpose |
+| Tool or file | Purpose |
 |---|---|
-| `DriverAssitant_v5.11.zip` | Rockchip USB driver |
+| DriverAssitant | Rockchip USB driver |
 | `USB转串口驱动-CH340.zip` | CH340 USB-serial driver |
-| `SDDiskTool_v1.7.zip` | makes microSD boot and update cards |
+| SDDiskTool | makes microSD boot and update cards |
 | `scrcpy-win64-v2.3.1.zip` | screen mirroring for Android ([scrcpy](./app-development/scrcpy.md)) |
-| `RKDevTool_Release_v2.92.zip` | image flashing tool |
+| RKDevTool | image flashing tool |
 | ADB platform tools | [ADB](./app-development/adb.md) |
 | `MobaXterm_Portable_v20.3.zip` | terminal ([debug UART](./getting-started/interfaces/debug-uart.md)) |
 

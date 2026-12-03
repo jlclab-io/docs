@@ -6,7 +6,7 @@ description: TaishanPi 1M 上 Linux 小手机项目 3.1 寸屏的触摸驱动和
 
 # 手机综合项目触摸驱动与开机 logo {#phone-project-touch-driver-and-boot-logo}
 
-适用于：LCKFB Android 11 和 Linux SDK（厂商内核）。来源：LCKFB wiki [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)“软件开发”部分。
+**适用于：** LCKFB Android 11 和 Linux SDK（厂商内核），未在 Armbian 上测试 · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 JLCLab TaishanPi 1M 上 Linux 小手机项目 3.1 寸屏幕扩展板的触摸驱动和开机 logo。背光驱动和屏幕参数见[驱动](./drivers.md)，硬件见[手机综合项目](./index.md)。
 
@@ -281,7 +281,7 @@ static irqreturn_t my_touch_irq_handler(int irq, void *dev_id)
             // 直接上报数据
             input_report_abs(ts->input_dev, ABS_MT_POSITION_X, 480-input_x); // 报告X坐标
             input_report_abs(ts->input_dev, ABS_MT_POSITION_Y, input_y); // 报告Y坐标
-        else if(event_flag == 1){ // 如果是触摸抬起
+        }else if(event_flag == 1){ // 如果是触摸抬起
             // 上报事件
             input_mt_report_slot_state(ts->input_dev, MT_TOOL_FINGER, false); // 设置为抬起状态
         }
@@ -312,7 +312,7 @@ touch_num = point_data[0]&0x0f;     // 获取触摸点的数量
 **TOUCHn_XH / TOUCHn_XL。** `TOUCHn_XH` 的 [7:6] 位是事件标志：00b 按下，01b 抬起，10b 接触（长按），11b 保留。
 
 ```
-event_flag = touch_data0 >> 6;
+event_flag = touch_data[0] >> 6;
 ```
 
 `TOUCHn_XH` 的 [3:0] 位是 X 坐标的 [11:8] 位，与 `TOUCHn_XL` 的 [7:0] 位组合：

@@ -8,8 +8,9 @@ import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/compo
 
 # Armbian on the TaishanPi 1M
 
-Armbian supports the JLCLab TaishanPi 1M as a community board since June
-2024. Installing it: [quick start](../getting-started/quick-start.md).
+**Applies to:** Armbian
+
+Armbian supports the JLCLab TaishanPi 1M as a community board. Installing it: [quick start](../getting-started/quick-start.md).
 Using it (first login, armbian-config, networking, SSH, updates):
 [System usage](/system-usage).
 
@@ -32,11 +33,10 @@ RK3566.
 
 ## Tested on hardware {#test-status}
 
-Hardware tests reported publicly to Armbian:
-
-| Test | vendor | current | edge |
-|---|---|---|---|
-| Image builds and the system starts | yes | yes | yes |
+Boot tests of this board are reported in Armbian's pull requests
+[#6767](https://github.com/armbian/build/pull/6767),
+[#8428](https://github.com/armbian/build/pull/8428) and
+[#11066](https://github.com/armbian/build/pull/11066).
 
 Armbian's U-Boot raises the NPU supply (RK809 BUCK4) to 900 mV. Left at
 0.5 V, the vendor kernel panicked when it powered the NPU.

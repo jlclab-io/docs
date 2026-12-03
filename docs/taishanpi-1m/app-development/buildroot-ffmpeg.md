@@ -6,7 +6,7 @@ description: Cross-compile x264 and Rockchip's FFmpeg fork and install them on t
 
 # Add FFmpeg to the Buildroot image
 
-Applies to: the LCKFB vendor Buildroot image, with an Ubuntu 18.04.6 PC or virtual machine as the build host. Not tested on Armbian, Debian or Ubuntu; the step that copies files to the board differs there. From the LCKFB wiki: [Adding FFmpeg to Buildroot](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/buildroot-add-ffmpeg.html).
+**Applies to:** LCKFB Buildroot image, Ubuntu 18.04.6 build host; not tested on Armbian, Debian or Ubuntu · **Source:** [LCKFB wiki: Adding FFmpeg to Buildroot](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/buildroot-add-ffmpeg.html)
 
 ## 1. Flash the image {#flash-the-image}
 
@@ -54,23 +54,20 @@ touch autoConfig.sh
 gedit autoConfig.sh
 ```
 
-Content of `autoConfig.sh`. `TOOLCHAIN_DIR` is the toolchain path noted in step 2:
+Content of `autoConfig.sh`, without the wiki's progress messages and error checks. `TOOLCHAIN_DIR` is the toolchain path noted in step 2:
 
 ```
 #!/bin/bash
 
-# 定义变量
-# 设置x264的安装位置
+# Install location of x264
 PREFIX="./x264build"
 
-# 交叉编译器bin路径,使用aarch64-linux-gnu-gcc -v命令查看
+# Cross compiler bin path, see aarch64-linux-gnu-gcc -v
 TOOLCHAIN_DIR="/opt/gcc-aarch64-linux-gnu/bin"
 
-# 工具链前缀，用于指定交叉编译工具的路径
+# Toolchain prefix
 TOOLCHAIN="$TOOLCHAIN_DIR/aarch64-linux-gnu-"
 
-# 运行 configure 脚本
-echo "正在配置 x264..."
 ./configure \
   --prefix=$PREFIX \
   --disable-asm \
@@ -80,52 +77,9 @@ echo "正在配置 x264..."
   --cross-prefix=$TOOLCHAIN \
   --enable-pic
 
-# 检查 configure 的返回状态
-if [ $? -ne 0 ]; then
-  echo "错误：配置 x264 失败。"
-  exit 1
-else
-  echo "配置成功。"
-fi
-
-# 编译 x264
-echo "正在编译 x264..."
-# 使用 nproc 获取处理器核心数，以确定并行编译的进程数
 make -j$(nproc)
-
-# 检查编译的返回状态
-if [ $? -ne 0 ]; then
-  echo "错误：编译 x264 失败。"
-  exit 1
-else
-  echo "编译成功。"
-fi
-
-# 安装 x264
-echo "正在安装 x264..."
 make install
-
-# 检查安装的返回状态
-if [ $? -ne 0 ]; then
-  echo "错误：安装 x264 失败。"
-  exit 1
-else
-  echo "安装成功。"
-fi
-
-# 清理构建目录
-echo "正在清理..."
 make clean
-
-# 检查清理的返回状态
-if [ $? -ne 0 ]; then
-  echo "警告：清理构建目录失败。"
-else
-  echo "构建过程完成。"
-fi
-
-# 脚本正常退出
-exit 0
 ```
 
 Save and close the file. Make the script executable and run it:
@@ -149,7 +103,7 @@ pwd
 Go back to the parent directory of `x264` and clone ffmpeg-rockchip:
 
 ```
-git clone https://gitclone.com/github.com/nyanmisaka/ffmpeg-rockchip.git
+git clone https://github.com/nyanmisaka/ffmpeg-rockchip.git
 ```
 
 ### Cross-compile FFmpeg {#cross-compile-ffmpeg}
@@ -174,27 +128,19 @@ touch autoConfig.sh
 gedit autoConfig.sh
 ```
 
-Content of `autoConfig.sh`. Set `X264_BUILD_DIR` to the path printed by `pwd` above; it is different on every machine:
+Content of `autoConfig.sh`, again without progress messages and error checks. Set `X264_BUILD_DIR` to the path printed by `pwd` above; it is different on every machine:
 
 ```
-# 定义前缀目录
+# Install location
 PREFIX="./ffmpeg_rk_build"
 
-# x264安装目录的绝对路径
+# Absolute path of the x264 install directory
 X264_BUILD_DIR="/home/lipeng/share/TaiShanPai/x264/x264build"
 
-# x264安装目录中include目录绝对路径
 X264_INCLUDE_DIR="$X264_BUILD_DIR/include"
-# x264安装目录中lib目录绝对路径
 X264_LIB_DIR="$X264_BUILD_DIR/lib"
 
-# 设置 PKG_CONFIG_PATH 环境变量
 export PKG_CONFIG_PATH=$X264_LIB_DIR/pkgconfig:$PKG_CONFIG_PATH
-
-echo "配置环境变量："
-echo "export PKG_CONFIG_PATH=$X264_LIB_DIR/pkgconfig:$PKG_CONFIG_PATH"
-
-echo "正在配置./configure..."
 
 ./configure \
         --prefix=$PREFIX \
@@ -215,53 +161,9 @@ echo "正在配置./configure..."
         --enable-nonfree \
         --enable-pthreads
 
-# 检查 ./configure 是否成功
-if [ $? -eq 0 ]; then
-    echo "./configure配置成功！"
-else
-    echo "./configure配置失败！请检查您的环境！！！"
-fi
-
-# 运行 make
-echo "正在编译 ffmpeg-rockchip..."
-# 使用 nproc 获取处理器核心数，以确定并行编译的进程数
 make -j$(nproc)
-
-if [ $? -eq 0 ]; then
-    echo "Make成功！！！"
-else
-    echo "Make失败！！请检查错误信息，清除错误之后再次尝试！！"
-    exit 1
-fi
-
-# 运行 make install
-echo "正在安装 ffmpeg-rockchip..."
-
 make install
-
-if [ $? -eq 0 ]; then
-    echo "Make intall 安装成功！！！！"
-        echo "============================================="
-        echo "ffmpeg_rk 被安装在$PREFIX!"
-        echo "============================================="
-else
-    echo "Make install 安装失败！！请检查错误信息，清除错误之后再次尝试！！"
-    exit 1
-fi
-
-# 清理构建目录
-echo "正在清理..."
 make clean
-
-# 检查清理的返回状态
-if [ $? -ne 0 ]; then
-  echo "警告：清理构建目录失败。"
-else
-  echo "构建过程完成。"
-fi
-
-# 脚本正常退出
-exit 0
 ```
 
 Save, make it executable and run it:

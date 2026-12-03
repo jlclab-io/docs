@@ -6,7 +6,7 @@ description: TaishanPi 1M 的 LCKFB 厂商 SDK、所需的编译主机以及相�
 
 # 底层开发 {#low-level-development}
 
-适用于：LCKFB 厂商 SDK 与 Linux PC（编译主机）。来源：LCKFB wiki [固件编译手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/)。
+**适用于：** x86_64 Ubuntu 编译主机上的 LCKFB 厂商 SDK；Armbian 不使用这些 SDK · **来源：** [LCKFB wiki：固件编译手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/)
 
 LCKFB 为 JLCLab TaishanPi 1M 提供源码 SDK。每套 SDK 都能编译出完整固件（loader、U-Boot、内核、根文件系统），再用瑞芯微开发工具（RKDevTool）烧录，见[安装系统](../getting-started/install-system.md)。SDK 从厂商网盘下载，见[下载](../downloads.md)。这些页面都不适用于 Armbian，Armbian 有自己的构建系统。
 

@@ -6,7 +6,7 @@ description: Build a minimal I2C input driver for the TaishanPi 1M that reports 
 
 # Write a simulated touch driver
 
-Applies to: the LCKFB Linux and Android SDKs (kernel); the module test uses the LCKFB vendor Android image. From the LCKFB wiki: [第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html).
+**Applies to:** LCKFB Linux and Android SDKs (kernel); the module test uses the LCKFB Android image · **Source:** [LCKFB wiki: Part 6, touch driver](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
 
 Second page of the [touch driver](./index.md) part of the Linux phone project for the JLCLab TaishanPi 1M. `gt9xx.c` is cluttered by compatibility code and macros, so instead of reading it, write a touch driver from scratch: first a simulated driver that reports random touches on a timer (this page), then one that reads the GT9271 panel ([next page](./gt9271-driver.md)).
 
@@ -60,40 +60,40 @@ static struct timer_list my_timer;
 
 void my_timer_callback(struct timer_list *timer)
 {
-    unsigned int x, y;  // 定义无符号整型变量 x 和 y
-    static bool isDown = false;  // 定义静态布尔变量 isDown，并初始化为 false
+    unsigned int x, y;  // unsigned integers x and y
+    static bool isDown = false;  // static bool isDown, initialised to false
 
-    // 生成随机数 x，取模得到的值在 [0, 1279] 范围内
+    // random x, modulo gives a value in [0, 1279]
     get_random_bytes(&x, sizeof(x));
     x %= 1280;
 
-    // 生成随机数 y，取模得到的值在 [0, 1279] 范围内
+    // random y
     get_random_bytes(&y, sizeof(y));
     y %= 800;
 
-    // 打印调试信息，包括 isDown 的值、x 和 y 的值
+    // debug output: isDown, x and y
     MY_DEBUG("isDown:%d x:%d y:%d!\n", isDown, x, y);
 
-    // 设定输入设备的触摸槽位
+    // select the touch slot
     input_mt_slot(input_dev, 0);
 
-    // 报告输入设备的触摸槽位状态，MT_TOOL_FINGER 表示手指状态，isDown 表示是否按下
+    // report the slot state; MT_TOOL_FINGER means a finger, isDown whether it is pressed
     input_mt_report_slot_state(input_dev, MT_TOOL_FINGER, isDown);
 
-    // 翻转 isDown 的值模仿手抬起和按下
+    // toggle isDown to simulate press and release
     isDown = !isDown;
 
-    // 报告输入设备的绝对位置信息：x、y 坐标，触摸面积，触摸宽度
+    // report the absolute position x, y
     input_report_abs(input_dev, ABS_MT_POSITION_X, x);
     input_report_abs(input_dev, ABS_MT_POSITION_Y, y);
 
-    // 报告输入设备的指针仿真信息
+    // report pointer emulation
     input_mt_report_pointer_emulation(input_dev, true);
 
-    // 同步输入事件
+    // sync the input events
     input_sync(input_dev);
 
-    // 重新设置定时器，2 秒后再次触发
+    // re-arm the timer
     mod_timer(timer, jiffies + msecs_to_jiffies(200));
 }
 
@@ -102,41 +102,40 @@ static int my_touch_ts_probe(struct i2c_client *client,
 {
     int ret;
 
-    // 打印调试信息
+    // debug output
     MY_DEBUG("locat");
 
-    // 分配输入设备对象
+    // allocate the input device
     input_dev = devm_input_allocate_device(&client->dev);
     if (!input_dev) {
         dev_err(&client->dev, "Failed to allocate input device.\n");
         return -ENOMEM;
     }
 
-    // 设置输入设备的名称和总线类型
+    // set the input device name and bus type
     input_dev->name = "my touch screen";
     input_dev->id.bustype = BUS_I2C;
 
-    /*设置触摸 x 和 y 的最大值*/
-    // 设置输入设备的绝对位置参数
+    /* set the maximum touch x and y */
     input_set_abs_params(input_dev, ABS_MT_POSITION_X, 0, 1280, 0, 0);
     input_set_abs_params(input_dev, ABS_MT_POSITION_Y, 0, 800, 0, 0);
 
-    // 初始化多点触摸设备的槽位
+    // initialise the multi-touch slots
     ret = input_mt_init_slots(input_dev, 5, INPUT_MT_DIRECT);
     if (ret) {
         dev_err(&client->dev, "Input mt init error\n");
         return ret;
     }
 
-    // 注册输入设备
+    // register the input device
     ret = input_register_device(input_dev);
     if (ret)
         return ret;
 
-    // 初始化定时器
+    // initialise the timer
     timer_setup(&my_timer, my_timer_callback, 0);
 
-    // 设置定时器，5 秒后第一次触发
+    // arm the timer: first trigger after 5 seconds
     mod_timer(&my_timer, jiffies + msecs_to_jiffies(5000));
 
     return 0;
@@ -186,16 +185,16 @@ MODULE_AUTHOR("wucaicheng@qq.com");
 Add a Makefile in `my_touch/`:
 
 ```
-#如果编译成.ko的话就选obj-m,如果编译到内核就obj-y
+# obj-m builds a .ko module, obj-y builds into the kernel
 obj-y        += my_touch.o
 ```
 
 In the Makefile of the `touchscreen` directory, disable gt9xx (so it does not interfere) and add `my_touch`:
 
 ```
-#obj-n 把gt9xx给屏蔽掉避免后面影响
+# obj-n: disable gt9xx so it does not interfere
 obj-n                               += gt9xx/
-#obj-y 编译我们的my_touch
+# obj-y: build our my_touch
 obj-y                               += my_touch/
 ```
 
@@ -228,7 +227,7 @@ With `obj-y` in `my_touch/Makefile` the driver is built into the kernel. Rebuild
 Flashing boot is easy with eMMC. Without eMMC, build a `.ko` and load it on the board. Change `my_touch/Makefile` to `obj-m`:
 
 ```
-#如果编译成.ko的话就选obj-m,如果编译到内核就obj-y
+# obj-m builds a .ko module, obj-y builds into the kernel
 obj-m        += my_touch.o
 ```
 
@@ -284,114 +283,112 @@ The minimal framework with everything else removed, with comments:
 
 ```
 /*
- * 有些同学会好奇我怎么知道包含哪些头文件，其实我也不是一个个去找到的，
- * 我直接把gt9xx那里复制过来的，后面缺少什么就在加什么
- * 这里是驱动所依赖的头文件，它们提供了驱动编写所需的各种函数和宏定义。
+ * The headers were copied from the gt9xx driver; add more when something is missing.
+ * They provide the functions and macros the driver needs.
  */
-#include <linux/kernel.h>       // 内核常用宏和函数
-#include <linux/hrtimer.h>      // 高精度定时器
-#include <linux/i2c.h>          // I2C总线支持
-#include <linux/input.h>        // 输入设备支持
-#include <linux/module.h>       // 模块支持
-#include <linux/delay.h>        // 延时函数
-#include <linux/proc_fs.h>      // /proc文件系统支持
-#include <linux/string.h>       // 字符串操作
-#include <linux/uaccess.h>      // 用户空间访问支持
-#include <linux/vmalloc.h>      // 虚拟内存分配
-#include <linux/interrupt.h>    // 中断处理
-#include <linux/io.h>           // IO操作
-#include <linux/of_gpio.h>      // Open Firmware GPIO支持
-#include <linux/gpio.h>         // GPIO操作
-#include <linux/slab.h>         // 内存分配（如kmalloc和kfree）
+#include <linux/kernel.h>       // common kernel macros and functions
+#include <linux/hrtimer.h>      // high-resolution timers
+#include <linux/i2c.h>          // I2C bus support
+#include <linux/input.h>        // input device support
+#include <linux/module.h>       // module support
+#include <linux/delay.h>        // delay functions
+#include <linux/proc_fs.h>      // /proc file system support
+#include <linux/string.h>       // string operations
+#include <linux/uaccess.h>      // user space access
+#include <linux/vmalloc.h>      // virtual memory allocation
+#include <linux/interrupt.h>    // interrupt handling
+#include <linux/io.h>           // IO access
+#include <linux/of_gpio.h>      // Open Firmware GPIO support
+#include <linux/gpio.h>         // GPIO operations
+#include <linux/slab.h>         // memory allocation (kmalloc, kfree)
 
 /*
- * 这里我简单的封装了一个打印函数，回打印对应的函数和行号，方便定位消息
- * MY_DEBUG宏用于调试，当#if 1为真时，它将使用printk打印调试信息，包括函数名和行号。
+ * A small print wrapper that adds the function name and line number.
+ * With #if 1, MY_DEBUG prints through printk.
  */
 #if 1
 #define MY_DEBUG(fmt,arg...)  printk("MY_TOUCH:%s %d "fmt"",__FUNCTION__,__LINE__,##arg);
 #else
-#define MY_DEBUG(fmt,arg...)  // 当#if 0时，MY_DEBUG不执行任何操作
+#define MY_DEBUG(fmt,arg...)  // with #if 0, MY_DEBUG does nothing
 #endif
 
 /*
- * 探针函数
- * 这是I2C驱动的核心函数之一，当I2C总线上有新的设备被识别时，这个函数会被调用。
+ * Probe function
+ * Called when a matching device is found on the I2C bus.
  */
 static int my_touch_ts_probe(struct i2c_client *client,
             const struct i2c_device_id *id)
 {
-    MY_DEBUG("probe");  // 打印调试信息
-    return 0;           // 返回0表示成功
+    MY_DEBUG("probe");  // debug output
+    return 0;           // 0 means success
 }
 
 /*
- * 移除函数
- * 当I2C设备从总线上移除时，这个函数会被调用。
+ * Remove function
+ * Called when the I2C device is removed.
  */
 static int my_touch_ts_remove(struct i2c_client *client)
 {
-    MY_DEBUG("remove"); // 打印调试信息
-    return 0;           // 返回0表示成功
+    MY_DEBUG("remove"); // debug output
+    return 0;           // 0 means success
 }
 
 /*
- * 设备匹配表
- * 用于匹配设备树中的设备节点。
+ * Match table
+ * Matches device tree nodes.
  */
 static const struct of_device_id my_touch_of_match[] = {
-    { .compatible = "my,touch", },  // 兼容的设备树节点名称
-    { /* sentinel */ }              // 列表结束标志
+    { .compatible = "my,touch", },  // compatible string of the device tree node
+    { /* sentinel */ }              // end of list
 };
-MODULE_DEVICE_TABLE(of, my_touch_of_match); // 注册设备匹配表
+MODULE_DEVICE_TABLE(of, my_touch_of_match); // register the match table
 
 /*
- * I2C驱动结构体
- * 定义了I2C驱动的基本信息。
+ * I2C driver structure
+ * Basic information about the driver.
  */
 static struct i2c_driver my_touch_ts_driver = {
-    .probe      = my_touch_ts_probe,   // 探针函数  ，用于探测和初始化I2C设备
-    .remove     = my_touch_ts_remove,  // 移除函数 ，用于清理和卸载I2C设备
+    .probe      = my_touch_ts_probe,   // probe: detect and initialise the device
+    .remove     = my_touch_ts_remove,  // remove: clean up the device
     .driver = {
-        .name     = "my-touch",         // 驱动名称
-        .of_match_table = of_match_ptr(my_touch_of_match), // 设备树匹配表
+        .name     = "my-touch",         // driver name
+        .of_match_table = of_match_ptr(my_touch_of_match), // device tree match table
     },
 };
 
 /*
- * 模块初始化函数
- * 当模块加载时，这个函数会被调用。
+ * Module init function
+ * Called when the module is loaded.
  */
 static int __init my_ts_init(void)
 {
-    MY_DEBUG("init"); // 打印调试信息
-    return i2c_add_driver(&my_touch_ts_driver); // 注册I2C驱动
+    MY_DEBUG("init"); // debug output
+    return i2c_add_driver(&my_touch_ts_driver); // register the I2C driver
 }
 
 /*
- * 模块退出函数
- * 当模块卸载时，这个函数会被调用。
+ * Module exit function
+ * Called when the module is unloaded.
  */
 static void __exit my_ts_exit(void)
 {
-    MY_DEBUG("exit"); // 打印调试信息
-    i2c_del_driver(&my_touch_ts_driver); // 注销I2C驱动
+    MY_DEBUG("exit"); // debug output
+    i2c_del_driver(&my_touch_ts_driver); // unregister the I2C driver
 }
 
 /*
- * 使用module_init和module_exit宏来指定模块的初始化和退出函数。
- * 当模块被加载时，my_ts_init函数会被调用；当模块被卸载时，my_ts_exit函数会被调用。
+ * module_init and module_exit name the init and exit functions:
+ * my_ts_init runs on load, my_ts_exit on unload.
  */
-module_init(my_ts_init);     // 模块初始化时调用my_ts_init函数
-module_exit(my_ts_exit);     // 模块退出时调用my_ts_exit函数
+module_init(my_ts_init);     // my_ts_init on load
+module_exit(my_ts_exit);     // my_ts_exit on unload
 
 /*
- * 模块的许可证、描述和作者信息
- * 这些信息会被内核用来标识和管理模块。
+ * Licence, description and author of the module.
  */
-MODULE_LICENSE("GPL");       // 模块使用GNU通用公共许可证
-MODULE_DESCRIPTION("My touch driver");  // 模块描述
-MODULE_AUTHOR("wucaicheng@qq.com");    // 模块作者
+MODULE_LICENSE("GPL");       // GNU General Public License
+MODULE_DESCRIPTION("My touch driver");  // description
+MODULE_AUTHOR("wucaicheng@qq.com");    // author
 ```
 
 `my_touch_ts_probe` runs once `"my,touch"` matches a device tree node. After the driver is loaded, the kernel log shows these functions being called.
@@ -497,9 +494,9 @@ input_mt_slot(input_dev, 0);
 Tell the system whether the point is down or up:
 
 ```
-//按下
+// pressed
 input_mt_report_slot_state(input_dev, MT_TOOL_FINGER, true);
-//松开
+// released
 input_mt_report_slot_state(input_dev, MT_TOOL_FINGER, false);
 ```
 
@@ -537,22 +534,22 @@ input_sync(input_dev);
 Without a real panel, a timer simulates touches. Callback, re-armed for repetition:
 
 ```
-//定时器回调函数
+// timer callback
 void my_timer_callback(struct timer_list *timer){
-    //为了实现重复
+    // re-arm for repetition
     mod_timer(timer, jiffies + msecs_to_jiffies(200));
 }
 ```
 
 ```
-    // 初始化定时器
+    // initialise the timer
     timer_setup(&my_timer, my_timer_callback, 0);
 ```
 
 First trigger after 5 s:
 
 ```
-    // 设置定时器，5 秒后第一次触发
+    // arm the timer: first trigger after 5 seconds
 mod_timer(&my_timer, jiffies + msecs_to_jiffies(5000));
 ```
 

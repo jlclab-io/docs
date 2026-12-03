@@ -6,7 +6,7 @@ description: Drive the calibrated MicroDuck robot from a phone browser or a PS5 
 
 # Start the MicroDuck robot
 
-Applies to: the LCKFB MicroDuck robot image (Debian 12) on the TaishanPi 1M. From the LCKFB wiki: [Start the robot](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/start-robot.html).
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12); not tested on Armbian · **Source:** [LCKFB wiki: Start the robot](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/start-robot.html)
 
 With [first configuration](./first-configuration.md), [servo calibration](./servo-configuration.md) and [IMU calibration](./pose-configuration.md) done, the robot can be driven from a web page or with a PS5 gamepad. The web interface is in Chinese; button names are translated, with the Chinese label in quotes.
 
@@ -27,13 +27,7 @@ The first time, the robot must save the Wi-Fi name and password as in [First con
 **The hotspot must use the 2.4 GHz band with WPA2-Personal security.**
 :::
 
-**Once connected, the robot reads out its IP address in Chinese, and at the end the web port "九五二七" (9527).** The address is read in four groups separated by "点" (dot) and a pause, for example:
-
-```
-网络已连接。地址。一七二，点，二零，点，一零，点，二。网页端口，九五二七。
-```
-
-(Network connected. Address 172.20.10.2. Web port 9527.) Enter in the **address bar** of the phone browser:
+**Once connected, the robot reads out its IP address in Chinese, and at the end the web port "九五二七" (9527).** The address is read digit by digit in four groups, separated by "点" (dot) and a pause. For example, the robot announces that the network is connected, then the address 172.20.10.2, then the web port 9527. Enter in the **address bar** of the phone browser:
 
 ```
 172.20.10.2:9527

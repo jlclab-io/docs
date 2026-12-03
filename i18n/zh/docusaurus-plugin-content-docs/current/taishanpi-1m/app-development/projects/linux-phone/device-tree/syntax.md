@@ -6,7 +6,7 @@ description: 设备树的版本、注释、头文件、节点、标签、别名�
 
 # 设备树语法 {#device-tree-syntax}
 
-适用于：LCKFB Linux SDK 和 Linux 电脑（编译主机）。来源：LCKFB wiki [第四部分：Linux设备树](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)。
+**适用于：** Linux 编译主机上的 LCKFB Linux SDK · **来源：** [LCKFB wiki：第四部分：Linux设备树](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)
 
 JLCLab TaishanPi 1M [Linux 小手机项目](../index.md)第四部分的第二页。第一页 [Linux 设备树基础](./index.md)介绍了文件结构和下面示例用到的 dtc 编译器。
 
@@ -439,7 +439,7 @@ aliases{
 
 ```
 rk_headset: rk-headset {
-    compatible = "rockchip_headset"，"rockchip_headset2";
+    compatible = "rockchip_headset", "rockchip_headset2";
 };
 ```
 
@@ -510,6 +510,7 @@ reg = <0x00000001 0x03F02000 0x1000>;
         #address-cells = <2>;
         #size-cells = <0>;
         cpu0: cpu@0 {
+            /*
             受cpus节点的影响
             #address-cells = <2>;
             #size-cells = <0>;

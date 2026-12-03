@@ -6,7 +6,7 @@ description: Download, sync and build the LCKFB Linux SDK with kernel 4.19 for t
 
 # Build the Linux SDK (kernel 4.19)
 
-Applies to: the LCKFB Linux SDK (kernel 4.19) on a Linux PC (build host). From the LCKFB wiki: [Linux system compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html).
+**Applies to:** LCKFB Linux SDK (kernel 4.19) on an Ubuntu 18.04 build host · **Source:** [LCKFB wiki: Linux system compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html)
 
 This page builds the LCKFB Linux SDK for the JLCLab TaishanPi 1M. Rockchip's own guide, `Rockchip_Developer_Guide_Linux_Software_CN.pdf`, covers the SDK in detail; it is on the vendor cloud drive (see [Downloads](../downloads.md)) under `百度网盘` -> `第04章.【立创·泰山派】参考资料` -> `【瑞芯微】官方资料` -> `Linux`. Beginners may prefer the step-by-step [Linux phone project](../app-development/projects/linux-phone/index.md).
 
@@ -168,8 +168,8 @@ export RK_ROOTFS_SYSTEM=buildroot
 ```
 
 ```
-./build.sh all         # 只编译模块代码（u-Boot，kernel，Rootfs，Recovery）
-                                # 需要再执⾏./mkfirmware.sh 进⾏固件打包
+./build.sh all   # builds U-Boot, kernel, rootfs and recovery only
+                 # run ./mkfirmware.sh afterwards to package the firmware
 ```
 
 `./build.sh all` builds U-Boot, kernel, root file system and recovery. On the first build a dialog asks for the IO power domain voltages: choose 1.8 V for VCCIO4 and VCCIO6 and 3V3 for all others.
@@ -193,27 +193,27 @@ MiniLoaderAll.bin  oem.img   recovery.img   uboot.img   userdata.img
 U-Boot:
 
 ```
-#U-Boot编译命令
+# Build U-Boot
 ./build.sh uboot
-#查看U-Boot详细编译命令
+# Show the detailed U-Boot build commands
 ./build.sh -h uboot
 ```
 
 Kernel:
 
 ```
-#Kernel编译命令
+# Build the kernel
 ./build.sh kernel
-#查看Kernel详细编译命令
+# Show the detailed kernel build commands
 ./build.sh -h kernel
 ```
 
 Recovery (optional; some board configurations do not set it):
 
 ```
-#Recovery编译命令
+# Build recovery
 ./build.sh recovery
-#查看Recovery详细编译命令
+# Show the detailed recovery build commands
 ./build.sh -h recovery
 ```
 
@@ -235,8 +235,6 @@ SDK$make qplayer-rebuild
 
 ```
 SDK$make qplayer-dirclean
-或者
-SDK$rm -rf /buildroot/output/rockchip_rk3566/build/qlayer-1.0
 ```
 
 ## Build Debian
@@ -252,8 +250,8 @@ export RK_ROOTFS_SYSTEM=debian
 ```
 
 ```
-./build.sh all  # 只编译模块代码（u-Boot，kernel，Rootfs，Recovery）
-                # 需要再执⾏./mkfirmware.sh 进⾏固件打包
+./build.sh all   # builds U-Boot, kernel, rootfs and recovery only
+                 # run ./mkfirmware.sh afterwards to package the firmware
 ```
 
 On the first build, choose 1.8 V for VCCIO4 and VCCIO6 and 3V3 for all other power domains.
@@ -447,22 +445,21 @@ apt-get install net-tools
 apt-get install wireless-tools
 apt-get install network-manager
 apt-get install iputils-ping
---------下面建议必须装---------
-apt-get install vim #语言包
-apt-get install language-pack-en-base #这个必须要否则无法生成/etc/network/interfaces配网文件
+# Recommended:
+apt-get install vim
+# required, otherwise /etc/network/interfaces cannot be generated
+apt-get install language-pack-en-base
 apt-get install ifupdown
-#ping
-apt-get install inetutils-ping #串口
-apt-get install cutecom #录音
-apt-get install audacity #摄像头
+apt-get install inetutils-ping
+apt-get install cutecom
+apt-get install audacity
 apt-get install v4l-utils
-apt-get install cheese #浏览器
+apt-get install cheese
 apt-get install chromium-browser
-wifi
 apt-get install wpasupplicant
 ```
 
-The wiki recommends installing everything below the dashed line; `language-pack-en-base` is needed to generate `/etc/network/interfaces`.
+The wiki recommends installing everything from `# Recommended` on; `language-pack-en-base` is needed to generate `/etc/network/interfaces`.
 
 Optional desktop:
 
@@ -478,7 +475,7 @@ On campus networks and similar, the build host may only reach the internet in NA
 
 ```
 vim /etc/network/interfaces
-source-directory /etc/network/interfaces.d #以太网
+source-directory /etc/network/interfaces.d #Ethernet
 auto eth0
 iface eth0 inet dhcp
 #wifi

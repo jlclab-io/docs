@@ -6,7 +6,9 @@ description: 社区共建：在只有 8 GB 内存的主机上编译 TaishanPi 1M
 
 # 8 GB 内存编译 Android {#android-build-with-8-gb-of-ram}
 
-适用于：LCKFB Android 11 SDK，8 GB 内存的 Linux 电脑（编译主机）。来源：LCKFB wiki [【共建】8G内存编译Android固件](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-8g-memory-compiling-android-firmware.html)。由来之贾青葱贡献到 LCKFB wiki。
+**适用于：** 8 GB 内存 Linux 编译主机上的 LCKFB Android 11 SDK · **来源：** [LCKFB wiki：【共建】8G内存编译Android固件](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-8g-memory-compiling-android-firmware.html)
+
+由来之贾青葱贡献到 LCKFB wiki。
 
 本页记录在只有 8 GB 内存的主机上按 [Android SDK](./android-sdk.md) 流程编译 JLCLab TaishanPi 1M 固件时，为编译成功所做的修改。
 
@@ -43,9 +45,9 @@ sudo apt-get install git -y
 sudo apt install repo -y
 sudo apt-get install python2.7
 sudo apt-get install python3
-$设置 python2.7
+# 设置 python2.7
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python2.7 1
- $设置 python3.6
+ # 设置 python3.6
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 2
 
  sudo update-alternatives --config python

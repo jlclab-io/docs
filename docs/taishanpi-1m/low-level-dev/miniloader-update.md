@@ -6,11 +6,11 @@ description: Replace the loader in an older TaishanPi 1M update.img so that boar
 
 # Update MiniLoaderAll.bin in an image
 
-Applies to: LCKFB vendor `update.img` images (Debian and Android), with a Linux PC or RKDevTool on Windows. From the LCKFB wiki: [TaishanPi MiniLoaderAll.bin update](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html).
+**Applies to:** LCKFB Debian and Android `update.img` images, repacked on a Linux PC or with RKDevTool on Windows · **Source:** [LCKFB wiki: TaishanPi MiniLoaderAll.bin update](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html)
 
 ## Background
 
-Because of the DDR shortage, LCKFB qualified a Chinese-made DDR chip for the JLCLab TaishanPi 1M from Rockchip's DDR support list. Images built with the older SDK cannot be flashed to boards with this DDR in MaskROM mode. The fix is to replace `MiniLoaderAll.bin` in the image with the new one. LCKFB said a new SDK would follow.
+Because of the DDR shortage, LCKFB qualified a Chinese-made DDR chip for the JLCLab TaishanPi 1M from Rockchip's DDR support list. Images built with the older SDK cannot be flashed to boards with this DDR in MaskROM mode. The fix is to replace `MiniLoaderAll.bin` in the image with the new one.
 
 New loader: [MiniLoaderAll.bin on Baidu Netdisk](https://pan.baidu.com/s/1uL8HIA5rNC2eTLd_hQol_g?pwd=LJPI)
 

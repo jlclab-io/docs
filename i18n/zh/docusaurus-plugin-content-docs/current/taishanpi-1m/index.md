@@ -27,6 +27,11 @@ JLCLab TaishanPi 1M（立创·泰山派）是一块基于 Rockchip RK3566 的 70
   ]}
 />
 
+从这里开始：[安装系统](./getting-started/install-system.md)、
+[40-pin 引脚定义](./hardware/index.md#40-pin-header)、
+[调试串口](./getting-started/interfaces/debug-uart.md)、
+[Armbian 快速上手](./getting-started/quick-start.md)。
+
 :::tip 购买
 LCSC 编号 [C54110288](https://www.lcsc.com/product-detail/C54110288.html)，型号 <LcscModel code="C54110288" />。其他型号和配件见[购买](./where-to-buy.md)。
 :::
@@ -43,7 +48,7 @@ LCSC 编号 [C54110288](https://www.lcsc.com/product-detail/C54110288.html)，�
 | 摄像头 ISP | 8 MP，支持 HDR |
 | 内存 | LPDDR4/4X，1、2、4 或 8 GB |
 | 存储 | eMMC 8、16、32、64 或 128 GB，也有不带 eMMC 的版本；microSD 最大 512 GB |
-| 供电 | USB-C，5 V 3 A |
+| 供电 | USB-C |
 | PMIC | Rockchip RK809-5 |
 | 板子尺寸 | 70.0 x 45.0 mm |
 

@@ -4,30 +4,35 @@ sidebar_label: Getting started
 description: Write Armbian to a microSD card and boot the JLCLab TaishanPi 1M.
 ---
 
+import {ArmbianBoardId, ArmbianKernels} from '@site/src/components/Generated';
+
 # Getting started with the TaishanPi 1M
 
-Applies to: Armbian. For the LCKFB vendor images (Buildroot, Ubuntu,
-Debian, Android), see [installing a system](./install-system.md).
+**Applies to:** Armbian, on the variant without eMMC (1 GB RAM + 0 GB)
 
-This page takes a JLCLab TaishanPi 1M to a running Armbian system.
+This page takes a JLCLab TaishanPi 1M without eMMC to a running Armbian
+system from a microSD card. For the variants with eMMC (for example
+2 GB RAM + 16 GB eMMC), LCKFB documents writing its own images to the eMMC with RKDevTool
+([install a system](./install-system.md)). TODO(source needed): booting
+Armbian on a variant with eMMC.
 
 ## What you need
 
 - The board.
-- A USB-C power supply, 5 V 3 A.
+- A USB-C power supply.
 - A microSD card and a card reader.
 - A screen with HDMI input and a micro HDMI cable or adapter.
 - A USB keyboard. The board has no Ethernet port of its own; Ethernet
   needs an expansion board on the 39-pin connector.
-- Optional: a 3.3 V USB-serial adapter for the
+- Optional: a USB-serial adapter for the
   [serial console](./interfaces/debug-uart.md) (1500000 baud, 8N1).
 
 ## Get the image
 
 Download Armbian for the board from
 [armbian.com/lckfb-taishanpi](https://www.armbian.com/lckfb-taishanpi/).
-Armbian still uses the board ID `lckfb-taishanpi`. Three kernel branches
-are built: vendor, current and edge ([test status](../armbian/index.md)).
+Board ID <ArmbianBoardId soc="rk3566" />, kernel branches
+<ArmbianKernels slug="lckfb-taishanpi" /> ([Armbian on the TaishanPi 1M](../armbian/index.md)).
 
 ## Write the image to a microSD card
 
@@ -43,12 +48,6 @@ are built: vendor, current and edge ([test status](../armbian/index.md)).
 3. On the first start Armbian asks for a root password, a user account
    and the time zone
    ([First boot and login](../../system-usage/first-boot.md)).
-
-:::note Variants with eMMC
-LCKFB documents microSD boot for the variants without eMMC.
-TODO(source needed): whether a variant with a system on its eMMC boots
-from the card, and how to install Armbian to the eMMC.
-:::
 
 ## Next
 

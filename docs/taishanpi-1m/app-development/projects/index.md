@@ -6,7 +6,7 @@ description: Complete projects built on the TaishanPi 1M, an expansion board, an
 
 # Project cases
 
-Applies to: the LCKFB vendor images and SDK, depending on the project. From the LCKFB wiki: [Project cases](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/) and [Recommended open-source projects](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/open-source-project-recommendations.html).
+**Applies to:** LCKFB vendor images and SDK, depending on the project · **Source:** [LCKFB wiki: Project cases](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/), [LCKFB wiki: Recommended open-source projects](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/open-source-project-recommendations.html)
 
 Complete projects built on the JLCLab TaishanPi 1M, each a series of pages that goes from setup to a finished result.
 

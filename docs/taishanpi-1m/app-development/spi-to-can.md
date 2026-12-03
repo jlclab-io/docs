@@ -6,7 +6,7 @@ description: Add an MCP2515 SPI CAN controller to the TaishanPi 1M with the LCKF
 
 # SPI to CAN with the MCP2515
 
-Applies to: the LCKFB Linux SDK with a Buildroot root file system. From the LCKFB wiki: [SPI to CAN](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/spi-to-can.html).
+**Applies to:** LCKFB Linux SDK with Buildroot · **Source:** [LCKFB wiki: SPI to CAN](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/spi-to-can.html)
 
 Contributed to the LCKFB wiki by a community member.
 
@@ -86,7 +86,7 @@ Replace it with:
         mcp251x_clk:mcp251x-clk{
                 compatible="fixed-clock";
                 #clock-cells = <0>;
-                clock-frequency = <8000000>;    //mcp2515 jingzhenpinlv
+                clock-frequency = <8000000>;    //mcp2515 crystal frequency
 
         };
 };

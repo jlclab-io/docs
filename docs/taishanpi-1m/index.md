@@ -28,6 +28,11 @@ Board".
   ]}
 />
 
+Start here: [install a system](./getting-started/install-system.md),
+[40-pin pinout](./hardware/index.md#40-pin-header),
+[debug serial port](./getting-started/interfaces/debug-uart.md),
+[Armbian quick start](./getting-started/quick-start.md).
+
 :::tip Where to buy
 LCSC part [C54110288](https://www.lcsc.com/product-detail/C54110288.html), <LcscModel code="C54110288" />. Other variants and accessories: [Where to buy](./where-to-buy.md).
 :::
@@ -44,7 +49,7 @@ LCSC part [C54110288](https://www.lcsc.com/product-detail/C54110288.html), <Lcsc
 | Camera ISP | 8 MP with HDR |
 | RAM | LPDDR4/4X, 1, 2, 4 or 8 GB |
 | Storage | eMMC 8, 16, 32, 64 or 128 GB, or none; microSD up to 512 GB |
-| Power | USB-C, 5 V 3 A |
+| Power | USB-C |
 | PMIC | Rockchip RK809-5 |
 | Board size | 70.0 x 45.0 mm |
 

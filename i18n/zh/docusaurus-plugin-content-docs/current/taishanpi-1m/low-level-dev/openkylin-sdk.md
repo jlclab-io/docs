@@ -6,10 +6,10 @@ description: 在 Docker 或宿主机上编译 TaishanPi 5.10 内核 SDK 和 open
 
 # 编译 openKylin 2.0 {#build-openkylin-20}
 
-适用于：GitHub 上的 TaishanPi 5.10 内核 SDK 与 openKylin 2.0，Linux 电脑（编译主机）。来源：LCKFB wiki [OpenKylin2.0-SDK编译手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/openkylin-sdk-compilation.html)。
+**适用于：** Ubuntu 22.04 编译主机上的 TaishanPi 5.10 内核 SDK 与 openKylin 2.0 · **来源：** [LCKFB wiki：OpenKylin2.0-SDK编译手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/openkylin-sdk-compilation.html)
 
 :::warning
-LCKFB 在厂商网盘（见[下载](../downloads.md)）提供了一个编译好的示例镜像：`立创·泰山派开发板资料` -> `第06章.【立创·泰山派】系统镜像` -> `【镜像】OpenKylin`。编译 openKylin 需要具备相关的系统知识，LCKFB 目前暂时无法提供编译问题的支持。
+LCKFB 在厂商网盘（见[下载](../downloads.md)）提供了一个编译好的示例镜像：`立创·泰山派开发板资料` -> `第06章.【立创·泰山派】系统镜像` -> `【镜像】OpenKylin`。编译 openKylin 需要具备相关的系统知识，wiki 说明 LCKFB 不提供编译问题的支持。
 :::
 
 本页为 JLCLab TaishanPi 1M 编译 openKylin 2.0。wiki 页面为 2025-07-07 的 V1.0 版本。
@@ -389,7 +389,7 @@ cd ~/openkylin-sdk/host/
 ./build.sh lunch && ./build.sh extboot-dpkg && ./build.sh extboot
 ```
 
-提示时选择配置 `5`（wiki 说明这是已知问题，之后会解决）。编译后在 SDK 根目录生成几个 `.deb` 包（用于内核升级），并在 `kernel/` 目录生成内核镜像 `boot.img`。
+提示时选择配置 `5`。编译后在 SDK 根目录生成几个 `.deb` 包（用于内核升级），并在 `kernel/` 目录生成内核镜像 `boot.img`。
 
 ## 拉取 openKylin 构建工具 {#fetch-the-openkylin-builder}
 
@@ -403,7 +403,7 @@ git clone -b nile https://gitee.com/openkylin/openkylin-embedded-builder.git
 cd openkylin-embedded-builder/
 ```
 
-切换到以下版本。wiki 说明这是为了绕开 GitHub 上 TaishanPi 内核目前的问题，后续版本会解决。
+按 wiki 的要求切换到以下版本：
 
 ```
 # 切换指定节点
@@ -428,12 +428,7 @@ git status
 sudo ./check-env.sh && sudo ./okbuild.sh -p prop_tspi
 ```
 
-编译成功后在 `openkylin-embedded-builder/` 中生成 `.img` 根文件系统镜像：
-
-```
-lipeng@lipeng:~/openkylin-sdk/host/openkylin-embedded-builder$ ls -l *.img
--rw-r--r-- 1 root root 6220152832  7月  7 14:09 openKylin-Embedded-V2.0-rc-tspi-arm64.img
-```
+编译成功后在 `openkylin-embedded-builder/` 中生成 `.img` 根文件系统镜像。
 
 ## 生成固件 {#generate-the-firmware}
 

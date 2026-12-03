@@ -6,9 +6,7 @@ description: The published design files of the JLCLab TaishanPi 1M, its add-on b
 
 # Open-source hardware
 
-From the LCKFB wiki:
-[open-source hardware](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open-source-hardware/)
-and [opening the project files](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open-source-hardware/jlceda-project-file-opening.html).
+**Applies to:** any system · **Source:** [LCKFB wiki: open-source hardware](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open-source-hardware/), [opening the project files](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open-source-hardware/jlceda-project-file-opening.html)
 
 LCKFB publishes the JLCLab TaishanPi 1M and several add-ons as open
 hardware. The files in the cloud drive are in the

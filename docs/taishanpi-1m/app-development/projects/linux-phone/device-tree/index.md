@@ -6,7 +6,7 @@ description: Device tree file structure, the TaishanPi 1M device tree files and 
 
 # Linux device tree basics
 
-Applies to: the LCKFB Linux SDK and a Linux PC (build host). From the LCKFB wiki: [Part 4: Linux device tree](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html).
+**Applies to:** LCKFB Linux SDK on a Linux build host · **Source:** [LCKFB wiki: Part 4: Linux device tree](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)
 
 Part 4 of the [Linux phone project](../index.md) for the JLCLab TaishanPi 1M. Video lesson (Chinese): [TaishanPi RK3566 training camp, lesson 3: Linux device tree](https://www.bilibili.com/video/BV1ax4y1C7x3/).
 
@@ -48,13 +48,13 @@ Device trees are written as `.dts` and `.dtsi` files. DTC compiles them into a `
 The device trees of all Rockchip 64-bit SoCs and boards, the TaishanPi 1M included, are in:
 
 ```
-泰山派SDK/kernel/arch/arm64/boot/dts/rockchip$
+SDK/kernel/arch/arm64/boot/dts/rockchip$
 ```
 
 Files in this directory (shortened):
 
 ```
-泰山派SDK/kernel/arch/arm64/boot/dts/rockchip$ ls -a
+SDK/kernel/arch/arm64/boot/dts/rockchip$ ls -a
 Makefile
 rk3326-863-lp3-v10.dts                       rk3566-box-demo-v10-android9.dts
 rk3326-863-lp3-v10.dtsi                      rk3566-box-demo-v10.dts

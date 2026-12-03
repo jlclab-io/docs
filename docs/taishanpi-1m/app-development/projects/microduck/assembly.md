@@ -6,7 +6,7 @@ description: The 24 assembly steps of the MicroDuck robot, with screw counts, fo
 
 # MicroDuck assembly
 
-Applies to: the MicroDuck robot hardware. From the LCKFB wiki: [Structure assembly](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/assembly-structure.html).
+**Applies to:** any system · **Source:** [LCKFB wiki: Structure assembly](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/assembly-structure.html)
 
 The assembly steps and drawings of this chapter come from the public XgoDuck hardware documentation, [github.com/LuwuDynamics/xgoduck_hardware](https://github.com/LuwuDynamics/xgoduck_hardware). The drawings are copyright Luwu Dynamics and the repository has no formal license, so they are not copied here. Follow each step with its drawing on the [LCKFB wiki page](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/assembly-structure.html) or in the XgoDuck repository.
 

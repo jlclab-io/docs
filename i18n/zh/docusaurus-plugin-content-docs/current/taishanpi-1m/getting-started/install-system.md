@@ -6,9 +6,7 @@ description: 在 Windows、macOS 或 Linux 上，通过 USB-C 把 LCKFB 官方�
 
 # 安装系统 {#installing-a-system}
 
-适用于：LCKFB 官方镜像（Buildroot、Ubuntu、Debian、Android）。Armbian 的安装方法是把镜像写进
-microSD 卡，见[快速上手](./quick-start.md)。来源：LCKFB wiki
-[镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)。
+**适用于：** LCKFB 官方镜像（Buildroot、Ubuntu、Debian、Android）；Armbian 改为写入 microSD 卡，见[快速上手](./quick-start.md) · **来源：** [LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
 
 JLCLab TaishanPi 1M 可以从 eMMC 或 microSD 卡启动。带 eMMC 的版本（例如 2 GB 内存 + 16 GB eMMC）
 通常通过 USB 烧录；不带 eMMC 的版本（1 GB 内存 + 0 GB）从 microSD 卡启动。
@@ -18,9 +16,8 @@ JLCLab TaishanPi 1M 可以从 eMMC 或 microSD 卡启动。带 eMMC 的版本（
 - 一台 Windows 10 电脑。LCKFB 的 Windows 步骤是在 Windows 10 上写的，其他版本没有测试；
   macOS 和 Linux 的工具见文末。
 - 一根支持数据传输的 USB-C 线，不能是只能充电的线。
-- [资料下载中心](../downloads.md)的 `第07章.【立创·泰山派】开发工具` 文件夹里的：驱动
-  `DriverAssitant_v5.11.zip`、烧录工具 `RKDevTool_Release_v2.92.zip`，
-  以及做 microSD 卡用的 `SDDiskTool_v1.7.zip`。
+- [资料下载中心](../downloads.md)的 `第07章.【立创·泰山派】开发工具` 文件夹里的：Rockchip USB 驱动（DriverAssitant）、
+  烧录工具 RKDevTool，以及做 microSD 卡用的 SDDiskTool，都是 zip 压缩包。
 - 系统镜像，在下载中心的 `第06章.【立创·泰山派】系统镜像` 文件夹里。
 
 LCKFB 对 Rockchip 工具的建议：用 Windows 10；安装路径里不要有中文和特殊字符；microSD 卡和读卡器
@@ -30,7 +27,7 @@ LCKFB 对 Rockchip 工具的建议：用 Windows 10；安装路径里不要有�
 
 ### 安装驱动 {#install-the-driver}
 
-1. 解压 `DriverAssitant_v5.11.zip`。
+1. 解压 DriverAssitant 压缩包。
 2. 运行 `DriverInstall.exe`，Windows 要求时给管理员权限。
 3. 以前装过驱动的，先卸载旧驱动再安装。弹出安装成功的提示即可。
 
@@ -38,7 +35,7 @@ LCKFB 对 Rockchip 工具的建议：用 Windows 10；安装路径里不要有�
 
 ### 安装烧录工具 {#install-the-flashing-tool}
 
-解压 `RKDevTool_Release_v2.92.zip`，运行 `RKDevTool_Release_v2.92.exe`，不需要安装。
+解压 RKDevTool 压缩包，运行其中的 `RKDevTool_Release` 程序，不需要安装。
 
 ### 烧录镜像 {#write-the-image}
 
@@ -50,7 +47,7 @@ LCKFB 对 Rockchip 工具的建议：用 Windows 10；安装路径里不要有�
 
 ## microSD 卡 {#microsd-card}
 
-安装 `SDDiskTool_v1.7.zip`：解压后以管理员身份运行 `SD_Firmware_Tool.exe`。
+安装 SDDiskTool：解压压缩包后以管理员身份运行 `SD_Firmware_Tool.exe`。
 
 ### 从 microSD 卡启动 {#boot-from-a-microsd-card}
 

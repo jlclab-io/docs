@@ -6,17 +6,15 @@ description: 为 Linux 小手机项目定制 LCKFB Android 11 固件，包括型
 
 # 手机综合项目 Android 定制 {#phone-project-android-customization}
 
-适用于：LCKFB Android 11 SDK。来源：LCKFB wiki [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)“系统开发”部分。
+**适用于：** LCKFB Android 11 SDK · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 在 LCKFB Android 11 SDK 中为 JLCLab TaishanPi 1M 上的 Linux 小手机项目做的系统修改。SDK 环境见 [Android SDK](../../../../low-level-dev/android-sdk.md)。
 
 ## 型号 {#model-name}
 
-“关于”中默认设备名称和型号都是 `rk3566_tspi`。在 `SDK/device/rockchip/rk356x/rk3566_tspi/rk3566_tspi.mk` 中修改：
+“关于”中默认设备名称和型号都是 `rk3566_tspi`。在 `SDK/device/rockchip/rk356x/rk3566_tspi/rk3566_tspi.mk` 中把 `PRODUCT_MODEL := rk3566_tspi` 改为：
 
 ```
-PRODUCT_MODEL := rk3566_tspi
-修改为：
 PRODUCT_MODEL := my_fat_girl_phone
 ```
 

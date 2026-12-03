@@ -6,11 +6,11 @@ description: Download, sync and build the repo versions of the LCKFB Linux and A
 
 # SDK build
 
-Applies to: the LCKFB Linux SDK and Android 11 SDK, on a Linux PC (build host). From the LCKFB wiki: [第二部分：SDK编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html).
+**Applies to:** LCKFB Linux SDK and Android 11 SDK on an Ubuntu 18.04 build host · **Source:** [LCKFB wiki: Part 2, SDK build](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html)
 
 Part 2 of the [Linux phone project](./index.md) for the JLCLab TaishanPi 1M. Building the SDK is not needed for application work on a prebuilt image. It is needed to add drivers (for example CH340 in the kernel), bring up a new screen, customise the system or support your own board. Most build failures are environment problems.
 
-Video lesson (Bilibili, Chinese): [立创·泰山派RK3566 Linux开发板训练营第一课](https://www.bilibili.com/video/BV1QT4m1S7Ae/).
+Video lesson (Bilibili, Chinese): [TaishanPi RK3566 Linux board training camp, lesson 1](https://www.bilibili.com/video/BV1QT4m1S7Ae/).
 
 ## Environment
 
@@ -238,9 +238,9 @@ sudo apt-get install python3
 ```
 
 ```
- $设置 python2.7
+ # set python2.7
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python2.7 1
- $设置 python3.6
+ # set python3.6
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 2
 ```
 
@@ -342,7 +342,7 @@ Works for Android and Linux, after a successful full build and flash. Rebuilding
 In a driver Makefile, `obj-y` builds into the kernel and `obj-m` builds a module. Usually a config variable decides this; here `my_touch` is set to a module in its own Makefile:
 
 ```
-#如果编译成.ko的话就选obj-m,如果编译到内核就obj-y
+# obj-m builds a .ko module, obj-y builds into the kernel
 obj-m        += my_touch.o
 ```
 

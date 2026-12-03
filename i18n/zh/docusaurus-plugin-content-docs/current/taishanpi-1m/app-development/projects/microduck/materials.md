@@ -6,7 +6,7 @@ description: 用 TaishanPi 1M 制作 MicroDuck 机器人所需的零件、工具
 
 # MicroDuck 物料清单 {#microduck-bill-of-materials}
 
-适用于：MicroDuck 机器人硬件。来源：LCKFB wiki [物料清单](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/material-purchase.html)。
+**适用于：** 任意系统 · **来源：** [LCKFB wiki：物料清单](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/material-purchase.html)
 
 基于 JLCLab TaishanPi 1M 的 MicroDuck 机器人所需物料。购买链接沿用 LCKFB wiki 给出的链接。
 
@@ -19,8 +19,6 @@ description: 用 TaishanPi 1M 制作 MicroDuck 机器人所需的零件、工具
 | TaishanPi 1M 扩展板 | 1 个 | [微型双足机器人 - EasyDuck（OSHWHub 项目）](https://oshwhub.com/li-chuang-kai-fa-ban/project_xyaqiktm) | 需根据工程文件自行打样。风扇固定：[R3080（50 个）黑色](https://detail.tmall.com/item.htm?id=779643857622)。风扇规格：[30 x 30 x 7 mm 5V](https://detail.tmall.com/item.htm?id=773958169153)。扩展板与 TaishanPi 1M 用 M3 x 10+6 规格铜柱连接。 |
 | 7.4V 5C 输出 XH2.54 接口电池 | 1 块 | [7.4V（3400mAh）DC+XH2.54+充电器](https://item.taobao.com/item.htm?id=733234510026) | 也可选购不带 DC 充电口的电池，要求不小于 2500mAh、7.4V、5A 电流输出、XH2.54 接口。 |
 | 全套结构件 | 1 套 | [全套结构件（外壳+螺丝+轴承）](https://item.taobao.com/item.htm?id=1085270601844) | 脚部要防滑，需为 TPU 材质。 |
-
-![TaishanPi 1M 的 MicroDuck 扩展板，带电源、舵机、风扇、麦克风和喇叭接口](/img/taishanpi-1m/projects/microduck/materials-1.webp)
 
 ## 常用工具 {#tools-and-consumables}
 

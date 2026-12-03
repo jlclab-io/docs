@@ -36,7 +36,7 @@ JLCLab TaishanPi 1M 的 Armbian 镜像在
 
 | 文件夹 | 文件 | 用途 |
 |---|---|---|
-| `【SDK】Linux` | `tspi_linux_sdk_repo_20261116.tar.gz` | Linux SDK，repo 版本（见 [Linux SDK](./low-level-dev/linux-sdk.md)） |
+| `【SDK】Linux` | Linux SDK，repo 版本 | 见 [Linux SDK](./low-level-dev/linux-sdk.md) |
 | | `tspi_linux_sdk_20230916.tar.gz` | Linux SDK，非 repo 版本 |
 | | `Tspi_Linux_config.cfg` | 烧录工具的配置文件，导入后自动设定烧录地址 |
 | | `buildroot_dl_4c7c9df616fb.tar.gz` | 编译 Buildroot 时用来替换的 `dl` 库 |
@@ -49,13 +49,13 @@ JLCLab TaishanPi 1M 的 Armbian 镜像在
 
 在 `第07章.【立创·泰山派】开发工具` 里（wiki 的列表以"……"结尾，实际还有更多文件）：
 
-| 文件 | 用途 |
+| 工具或文件 | 用途 |
 |---|---|
-| `DriverAssitant_v5.11.zip` | Rockchip USB 驱动 |
+| DriverAssitant | Rockchip USB 驱动 |
 | `USB转串口驱动-CH340.zip` | CH340 串口驱动 |
-| `SDDiskTool_v1.7.zip` | 制作 microSD 启动卡和升级卡 |
+| SDDiskTool | 制作 microSD 启动卡和升级卡 |
 | `scrcpy-win64-v2.3.1.zip` | Android 投屏（见 [scrcpy](./app-development/scrcpy.md)） |
-| `RKDevTool_Release_v2.92.zip` | 镜像烧录工具 |
+| RKDevTool | 镜像烧录工具 |
 | ADB platform tools | 见 [ADB](./app-development/adb.md) |
 | `MobaXterm_Portable_v20.3.zip` | 终端软件（见[调试串口](./getting-started/interfaces/debug-uart.md)） |
 

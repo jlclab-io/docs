@@ -6,7 +6,7 @@ description: Unpack and build the LCKFB Android 11 SDK for the TaishanPi 1M, and
 
 # Build the Android 11 SDK
 
-Applies to: the LCKFB Android 11 SDK on a Linux PC (build host). From the LCKFB wiki: [Android system SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-sdk-compilation.html).
+**Applies to:** LCKFB Android 11 SDK on an Ubuntu 18.04 build host · **Source:** [LCKFB wiki: Android system SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-sdk-compilation.html)
 
 This page builds the LCKFB Android SDK for the JLCLab TaishanPi 1M, so that you can customize your own image. Beginners may prefer the vendor's [training camp tutorial](https://lceda001.feishu.cn/wiki/CF38wAxs1irt0zkPxOXcWJuCnDd#JoOYdYMCeom4uLxpuD4caKWfnzb), which goes into more detail.
 
@@ -173,9 +173,13 @@ This combines all images into one `update.img`, the format of the images LCKFB p
 
 ```
  ./build.sh -u
- 运行命令后会把镜像输出到下列目录：
+```
+
+The output directory then also contains `update.img`:
+
+```
 SDK/rockdev/Image-rk3566_tspi# ls
-baseparameter.img  boot.img    dtbo.img           misc.img       pcba_small_misc.img  recovery.img  super.img  update.img #这里
+baseparameter.img  boot.img    dtbo.img           misc.img       pcba_small_misc.img  recovery.img  super.img  update.img
 boot-debug.img     config.cfg  MiniLoaderAll.bin  parameter.txt  pcba_whole_misc.img  resource.img  uboot.img  vbmeta.img
 ```
 
@@ -220,8 +224,6 @@ Avoid `make clean` unless needed: a clean rebuild takes very long. If a change d
 Single modules can be built and pushed to the device with adb for debugging:
 
 ```
-mm：#编译当前目录下的模块，当前目录下要有Android.mk文件
-mmm：#编译指定路径下的模块，指定路径下要有Android.mk文件
+mm    # build the module in the current directory (needs an Android.mk there)
+mmm   # build the module in a given path (needs an Android.mk there)
 ```
-
-`mm` builds the module in the current directory and `mmm` the module in a given path; either needs an `Android.mk` there.

@@ -6,7 +6,7 @@ description: 为 TaishanPi 1M 解压并编译 LCKFB Android 11 SDK，并烧录�
 
 # 编译 Android 11 SDK {#build-the-android-11-sdk}
 
-适用于：LCKFB Android 11 SDK，Linux 电脑（编译主机）。来源：LCKFB wiki [Android系统SDK编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-sdk-compilation.html)。
+**适用于：** Ubuntu 18.04 编译主机上的 LCKFB Android 11 SDK · **来源：** [LCKFB wiki：Android系统SDK编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-sdk-compilation.html)
 
 本页编译 JLCLab TaishanPi 1M 的 LCKFB Android SDK，之后就可以定制自己的镜像。新手可以参考更详细的厂商[训练营教程](https://lceda001.feishu.cn/wiki/CF38wAxs1irt0zkPxOXcWJuCnDd#JoOYdYMCeom4uLxpuD4caKWfnzb)。
 
@@ -173,9 +173,13 @@ RKDevTool 和 Loader 模式见[安装系统](../getting-started/install-system.m
 
 ```
  ./build.sh -u
- 运行命令后会把镜像输出到下列目录：
+```
+
+输出目录中会多出 `update.img`：
+
+```
 SDK/rockdev/Image-rk3566_tspi# ls
-baseparameter.img  boot.img    dtbo.img           misc.img       pcba_small_misc.img  recovery.img  super.img  update.img #这里
+baseparameter.img  boot.img    dtbo.img           misc.img       pcba_small_misc.img  recovery.img  super.img  update.img
 boot-debug.img     config.cfg  MiniLoaderAll.bin  parameter.txt  pcba_whole_misc.img  resource.img  uboot.img  vbmeta.img
 ```
 
@@ -220,8 +224,6 @@ make ARCH=arm64 BOOT_IMG=../rockdev/Image-rk3566_tspi/boot.img tspi-rk3566-user-
 也可以单独编译模块，再用 adb 等方式推送到设备上调试：
 
 ```
-mm：#编译当前目录下的模块，当前目录下要有Android.mk文件
-mmm：#编译指定路径下的模块，指定路径下要有Android.mk文件
+mm    # 编译当前目录下的模块，当前目录下要有 Android.mk 文件
+mmm   # 编译指定路径下的模块，指定路径下要有 Android.mk 文件
 ```
-
-`mm` 编译当前目录下的模块，`mmm` 编译指定路径下的模块，所在目录都需要有 `Android.mk`。

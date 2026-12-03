@@ -6,13 +6,13 @@ description: TaishanPi 1M 上 Linux 小手机项目的 3D 打印外壳和组装�
 
 # 手机综合项目外壳与组装 {#phone-project-enclosure-and-assembly}
 
-适用于：Linux 小手机项目硬件。来源：LCKFB wiki [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)“外壳”部分。
+**适用于：** Linux 小手机项目硬件，任意系统 · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 Linux 小手机项目的外壳装下 JLCLab TaishanPi 1M、3.1 寸屏幕和扩展板（见[手机综合项目](./index.md)）。
 
 ## 模型文件 {#model-files}
 
-外壳由顶壳和底壳两部分组成。模型已上传到嘉立创 3D 模型库，可直接下单：[jlc-3dp.cn 模型](https://www.jlc-3dp.cn/model/modelDetail/43a38eb6f0724145b1c57a5c4f0d1ded.html)。
+外壳由顶壳和底壳两部分组成。
 
 两个外壳的 STL 和 STEP 文件（`顶壳.STL`、`顶壳.STEP`、`低壳.STL`、`低壳.STEP`）：[下载](../../../../downloads.md)，`百度网盘（立创·泰山派开发板资料）` > `第09章.【立创·泰山派】项目案例` > `【智能小手机】项目资料` > `7.手机综合项目` > `外观结构`。
 

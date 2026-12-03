@@ -6,7 +6,7 @@ description: MicroDuck 机器人的 24 个装配步骤及螺丝用量，对照 X
 
 # MicroDuck 结构组装 {#microduck-assembly}
 
-适用于：MicroDuck 机器人硬件。来源：LCKFB wiki [结构组装](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/assembly-structure.html)。
+**适用于：** 任意系统 · **来源：** [LCKFB wiki：结构组装](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/assembly-structure.html)
 
 本章的装配步骤与示意图来自 XgoDuck 公开硬件文档 [github.com/LuwuDynamics/xgoduck_hardware](https://github.com/LuwuDynamics/xgoduck_hardware)。示意图版权归 Luwu Dynamics 所有，该仓库未发布正式许可证，因此本站不转载。请对照 [LCKFB wiki 页面](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/assembly-structure.html) 或 XgoDuck 仓库中每一步的示意图进行装配。
 

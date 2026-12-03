@@ -1,84 +1,359 @@
 ---
 title: Buildroot 镜像
 sidebar_label: Buildroot
-description: 在 TaishanPi 1M 上使用 LCKFB Buildroot 镜像：供电、启动和调试连接。
+description: 在 TaishanPi 1M 上烧录 LCKFB Buildroot 镜像、连接调试，并查看内存、频率、温度和存储。
 ---
 
 # Buildroot 镜像 {#buildroot-image}
 
-适用于：LCKFB 官方 Buildroot 镜像。未在 Armbian 上公开测试。来源：LCKFB wiki [Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)。
+**适用于：** LCKFB Buildroot 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)
 
-本文介绍运行 LCKFB Buildroot 镜像的 JLCLab TaishanPi 1M，分为四页：
-
-- 本页：准备工作、烧录、供电和调试连接。
-- [系统状态](./system-status.md)：内存，DDR、CPU、GPU、NPU 频率，温度，存储。
-- [板载外设](./peripherals.md)：LED、按键、USB HOST、Wi-Fi 和蓝牙、显示屏、音频、摄像头、TF 卡、4G、RTC。
-- [40 针排针](./gpio-header.md)：GPIO、串口、红外、I2C、SPI、PWM 测试。
+本页介绍 JLCLab TaishanPi 1M 上 LCKFB Buildroot 镜像特有的内容：烧录、连接和查看系统状态。
 
 ## 准备工作 {#what-you-need}
 
 - 一台 Windows 10 电脑（wiki 基于它编写，LCKFB 未测试其他系统）。
-- 电脑上装好 [ADB](../../app-development/adb.md) 和串口终端（见[调试串口](../../getting-started/interfaces/debug-uart.md)）。
+- 电脑上装好 [ADB](../../app-development/adb.md) 和串口终端。
 - 可选，40 针排针测试用：逻辑分析仪、万用表。
-
-## 注意事项 {#handling-precautions}
-
-- 使用满足板子电压、电流要求的电源。电脑 USB 口电流有限，接了屏幕等设备时可能供电不足、无法开机。
-- 插拔连接器前先断电。
-- 拿板子时尽量捏板边，降低静电损坏器件的风险。
-- 插拔连接器时先对准。GH1.25 座子带锁扣，需按下卡扣再拔，不要拽线。
-- Micro HDMI 口和配送的转接板很脆弱，不要用力，以免焊盘被扯掉。
-- 高负载时 RK3566 温度明显升高，注意通风，必要时加散热片或风扇。
-- 包装盒是铁盒，虽然有海绵内衬仍可能导电，不要把板子放在盒里上电。
 
 ## 烧录镜像 {#flash-the-image}
 
-Buildroot 镜像在 LCKFB 网盘（[资料下载](../../downloads.md)）：`第06章.【立创·泰山派】系统镜像` -> `【镜像】Buildroot` -> `hdmi_20230915_update.img`。
+Buildroot 镜像在 LCKFB 网盘（[资料下载](../../downloads.md)）：`第06章.【立创·泰山派】系统镜像` -> `【镜像】Buildroot` -> `hdmi_20230915_update.img`。烧录方法见[安装系统](../../getting-started/install-system.md)。供电方法见[供电](../../getting-started/interfaces/power.md)。
 
-烧录方法见[安装系统](../../getting-started/install-system.md)。
+## 连接 {#connect}
 
-## 供电 {#power-the-board}
+- **串口终端**：见[调试串口](../../getting-started/interfaces/debug-uart.md)。连上后多按几次回车即可进入 shell。
+- **USB ADB**：ADB 是为 Android 开发的，但在 Buildroot 上也能用。USB-C 接电脑，确认设备管理器识别到 ADB 设备，再在 Windows 命令行运行 `adb shell`。见 [ADB](../../app-development/adb.md)。
 
-板子可以通过 USB-C 或外接电源座供电。
+## 接口 {#interfaces}
 
-:::warning
-USB-C 接电脑时，不要同时接外接电源座。板上虽有保护电路，LCKFB 仍不建议这样做，以免损坏电脑。
-:::
+各接口在本镜像上的用法见接口页面：[供电](../../getting-started/interfaces/power.md)、[按键](../../getting-started/interfaces/buttons.md)、[RGB 灯](../../getting-started/interfaces/led.md)、[USB](../../getting-started/interfaces/usb.md)、[Wi-Fi 和蓝牙](../../getting-started/interfaces/wifi-bluetooth.md)、[HDMI](../../getting-started/interfaces/hdmi.md)、[eDP](../../getting-started/interfaces/edp.md)、[MIPI DSI](../../getting-started/interfaces/mipi-dsi.md)、[音频](../../getting-started/interfaces/audio.md)、[摄像头](../../getting-started/interfaces/camera.md)、[TF 卡](../../getting-started/interfaces/microsd.md)、[4G 模块](../../getting-started/interfaces/4g.md)、[RTC](../../getting-started/interfaces/rtc.md) 和 [40 针排针](../../getting-started/interfaces/gpio.md)。
 
-### USB-C {#usb-c}
+## 系统状态 {#system-status}
 
-- 电源适配器：推荐 5 V、2.5 A。
-- 电脑 USB 口：USB-C 同时负责供电和 USB 数据（烧录、ADB）。电脑 USB 口一般只能提供约 500 mA，板上资源用多了很容易供电不足。如果板子反复进不了系统，换电源适配器试试。
-- 驱动 eDP 屏幕时需通过 GH1.25 电源座加电源小板供电，不能只用 USB-C。
+以下命令在串口终端或 `adb shell` 中运行。
 
-### 外接电源 {#external-power}
+### 内存和 DDR {#memory-and-ddr}
 
-- 外接电源通过 GH1.25 2P 座子接入，同时引出 2.54 mm 焊盘。注意正负极不要接反。
-- 适配器：12 V、2 A。
-- eDP 屏幕背光电源直接取自这个 GH1.25 座。LCKFB 提供的 eDP 屏幕背光支持 7 V 到 21 V，板上外接电源转 5 V 电路支持 5 V 到 18 V 输入，所以 LCKFB 选了 12 V。使用其他 eDP 屏幕时按屏幕厂商的供电要求调整，并保证在 5 V 到 18 V 以及屏幕允许的范围内。
+以 MB 为单位查看内存：
 
-### 启动 {#boot}
+```
+root@RK356X:/# free -m
+               total        used        free      shared  buff/cache   available
+Mem:            1972         124        1728          33         119        1789
+Swap:              0           0           0
+```
 
-硬件正常时，上电后电源指示灯亮，接着 USB 旁边的工作指示灯交替变色闪烁。屏幕显示 LCKFB logo，随后进入系统。
+更详细的信息：
 
-## 调试连接 {#debug-connections}
+<details>
+<summary><code>cat /proc/meminfo</code></summary>
 
-常用的调试方式有串口和 USB ADB 两种。ADB 也可以走网络，本文只讲 USB。
+```
+root@RK356X:/# cat /proc/meminfo
+MemTotal:        2019808 kB
+MemFree:         1770200 kB
+MemAvailable:    1833168 kB
+Buffers:            4772 kB
+Cached:            92788 kB
+SwapCached:            0 kB
+Active:            56656 kB
+Inactive:          61372 kB
+Active(anon):      45396 kB
+Inactive(anon):     9860 kB
+Active(file):      11260 kB
+Inactive(file):    51512 kB
+Unevictable:       24332 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                 8 kB
+Writeback:             0 kB
+AnonPages:         44844 kB
+Mapped:            76664 kB
+Shmem:             34780 kB
+KReclaimable:      25288 kB
+Slab:              47024 kB
+SReclaimable:      25288 kB
+SUnreclaim:        21736 kB
+KernelStack:        2400 kB
+PageTables:         1028 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1009904 kB
+Committed_AS:     214660 kB
+VmallocTotal:   263061440 kB
+VmallocUsed:        5500 kB
+VmallocChunk:          0 kB
+Percpu:              512 kB
+CmaTotal:          16384 kB
+CmaAllocated:       2112 kB
+CmaReleased:       14272 kB
+CmaFree:               0 kB
+```
 
-### 串口终端 {#serial-console}
+</details>
 
-- 需要一个 USB 转 TTL 工具，例如 CH340。
-- RK3566 的调试串口 UART2_RX_M0 和 UART2_TX_M0 通过 GH1.25 4P 座子和 2.54 mm 焊盘引出。只需接 TX、RX、GND 三根线：板子 TX 接工具 RX，板子 RX 接工具 TX，GND 接 GND。
+wiki 还列出了排查内存问题用的 `dumpsys meminfo`：
 
-  ![USB 转 TTL 工具接到 TaishanPi 1M 调试串口](/img/taishanpi-1m/other-systems/buildroot-1.webp)
+```
+root@RK356X:/# dumpsys meminfo
+```
 
-- 串口参数：波特率 1500000，8 位数据位，1 位停止位，无校验。
-- 连上后多按几次回车即可进入 shell，可以在里面运行 Linux 命令。
+DDR 的 devfreq 节点：
 
-### ADB {#adb}
+```
+root@RK356X:/# ls /sys/class/devfreq/dmc/
+available_frequencies  governor  polling_interval  trans_stat
+available_governors    load      power             uevent
+cur_freq               max_freq  subsystem         upthreshold
+device                 min_freq  system_status     userspace
+downdifferential       name      target_freq
+```
 
-ADB 是为 Android 开发的，但在 Buildroot 上也能用：
+DDR 支持的频点：
 
-1. USB-C 接电脑，确认板子已进入系统。
-2. 确认电脑设备管理器里识别到 ADB 设备。
-3. 在 Windows 命令行运行 `adb shell` 开始调试。
+```
+root@RK356X:/# cat /sys/class/devfreq/dmc/available_frequencies
+324000000 528000000 780000000 1056000000
+```
+
+可用的调频策略：
+
+```
+root@RK356X:/# cat /sys/class/devfreq/dmc/available_governors
+dmc_ondemand userspace powersave performance simple_ondemand
+```
+
+- `dmc_ondemand`：根据负载动态调整频率。
+- `userspace`：由用户手动设置频率。
+- `powersave`：最低频率，功耗最低。
+- `performance`：最高频率。
+- `simple_ondemand`：简化版 `dmc_ondemand`，跟随负载但调整较慢。
+
+当前 DDR 频率：
+
+```
+root@RK356X:/# cat /sys/class/devfreq/dmc/cur_freq
+528000000
+```
+
+### DDR 定频 {#fix-the-ddr-frequency}
+
+1. 把策略改为 `userspace`：
+
+   ```
+   root@RK356X:/# echo userspace > /sys/class/devfreq/dmc/governor
+   ```
+
+2. 写入频率，必须是 `available_frequencies` 中的值：
+
+   ```
+   root@RK356X:/# echo 1056000000 > /sys/class/devfreq/dmc/userspace/set_freq
+   ```
+
+3. 确认是否生效：
+
+   ```
+   root@RK356X:/# cat /sys/class/devfreq/dmc/cur_freq
+   1056000000
+   root@RK356X:/# cat /sys/class/devfreq/dmc/load
+   220@1056000000Hz
+   ```
+
+### CPU {#cpu}
+
+cpufreq 节点：
+
+```
+root@RK356X:/# ls /sys/devices/system/cpu/cpufreq/policy0/
+affected_cpus               related_cpus                   scaling_governor
+cpuinfo_cur_freq            scaling_available_frequencies  scaling_max_freq
+cpuinfo_max_freq            scaling_available_governors    scaling_min_freq
+cpuinfo_min_freq            scaling_cur_freq               scaling_setspeed
+cpuinfo_transition_latency  scaling_drive
+```
+
+CPU 支持的频点：
+
+```
+root@RK356X:/# cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies
+408000 600000 816000 1104000 1416000 1608000 1800000
+```
+
+可用的调频策略：
+
+```
+root@RK356X:/# cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors
+conservative ondemand userspace powersave interactive performance
+```
+
+- `conservative`：跟随负载，调整较慢，兼顾性能和功耗。
+- `ondemand`：负载高时升频，负载低时降频。
+- `userspace`：用户通过 `/sys/devices/system/cpu/cpufreq/policy0/scaling_setspeed` 手动设置频率。
+- `powersave`：最低频率。
+- `interactive`：跟随负载，调整较快，响应更平滑。
+- `performance`：最高频率。
+
+### CPU 定频 {#fix-the-cpu-frequency}
+
+```
+root@RK356X:/# echo userspace > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+```
+
+写入的值必须是 `scaling_available_frequencies` 中的：
+
+```
+root@RK356X:/# echo 1800000 > /sys/devices/system/cpu/cpufreq/policy0/scaling_setspeed
+```
+
+查看频率，四个核都与设置值一致即生效：
+
+```
+root@RK356X:/# cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq
+1800000
+1800000
+1800000
+1800000
+```
+
+### 温度 {#temperatures}
+
+先找到对应的温度节点：
+
+```
+root@RK356X:/ # cat /sys/class/thermal/thermal_zone0/type
+soc-thermal
+root@RK356X:/ # cat /sys/class/thermal/thermal_zone1/type
+gpu-thermal
+root@RK356X:/ # cat /sys/class/thermal/thermal_zone2/type
+test_battery
+```
+
+`thermal_zone0` 是 CPU（SoC），`thermal_zone1` 是 GPU，`thermal_zone2` 是电池。单位是毫摄氏度，41875 即 41.875 °C：
+
+```
+root@RK356X:/ # cat /sys/class/thermal/thermal_zone0/temp
+41875
+```
+
+### GPU {#gpu}
+
+```
+root@RK356X:/# ls /sys/class/devfreq/fde60000.gpu
+available_frequencies  device    max_freq  polling_interval  target_freq
+available_governors    governor  min_freq  power             trans_stat
+cur_freq               load      name      subsystem         uevent
+```
+
+支持的频点：
+
+```
+root@RK356X:/# cat /sys/class/devfreq/fde60000.gpu/available_frequencies
+800000000 700000000 600000000 400000000 300000000 200000000
+```
+
+调频策略（含义同上文 DDR）：
+
+```
+root@RK356X:/#  cat /sys/class/devfreq/fde60000.gpu/available_governors
+dmc_ondemand userspace powersave performance simple_ondemand
+```
+
+定频：
+
+```
+root@RK356X:/#  echo userspace > /sys/class/devfreq/fde60000.gpu/governor
+root@RK356X:/# cat /sys/class/devfreq/fde60000.gpu/governor
+userspace
+```
+
+写入的值必须是 `available_frequencies` 中的：
+
+```
+root@RK356X:/# echo 800000000 > /sys/class/devfreq/fde60000.gpu/userspace/set_freq
+```
+
+当前频率和负载：
+
+```
+root@RK356X:/# cat /sys/class/devfreq/fde60000.gpu/cur_freq
+800000000
+```
+
+```
+root@RK356X:/# cat /sys/class/devfreq/fde60000.gpu/load
+0@800000000Hz
+```
+
+GPU 温度是 `thermal_zone1`（见[温度](#temperatures)）：
+
+```
+root@RK356X:/ # cat /sys/class/thermal/thermal_zone1/temp
+41875
+```
+
+### NPU {#npu}
+
+NPU 的 devfreq 节点：
+
+```
+root@RK356X:/# ls /sys/class/devfreq/fde40000.npu
+available_frequencies  governor  name              target_freq
+available_governors    load      polling_interval  trans_stat
+cur_freq               max_freq  power             uevent
+device                 min_freq  subsystem         userspace
+```
+
+支持的频点：
+
+```
+root@RK356X:/# cat /sys/class/devfreq/fde40000.npu/available_frequencies
+200000000 297000000 400000000 600000000 700000000 800000000 900000000
+```
+
+调频策略：
+
+```
+root@RK356X:/# cat /sys/class/devfreq/fde40000.npu/available_governors
+dmc_ondemand userspace powersave performance simple_ondemand
+```
+
+定频：
+
+```
+root@RK356X:/#  echo userspace > /sys/class/devfreq/fde40000.npu/governor
+```
+
+```
+root@RK356X:/# echo 900000000 > /sys/class/devfreq/fde40000.npu/userspace/set_freq
+```
+
+当前频率和负载：
+
+```
+root@RK356X:/# cat /sys/class/devfreq/fde40000.npu/cur_freq
+900000000
+```
+
+```
+root@RK356X:/# cat /sys/class/devfreq/fde40000.npu/load
+100@900000000Hz
+```
+
+### eMMC {#emmc}
+
+查看存储空间：
+
+```
+root@RK356X:/#  df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       5.9G  219M  5.4G   4% /
+devtmpfs        977M     0  977M   0% /dev
+tmpfs           986M     0  986M   0% /dev/shm
+tmpfs           986M  860K  985M   1% /tmp
+tmpfs           986M  300K  985M   1% /run
+/dev/mmcblk0p7  123M   13M  104M  11% /oem
+/dev/mmcblk0p8  991M   25K  991M   1% /userdata
+```

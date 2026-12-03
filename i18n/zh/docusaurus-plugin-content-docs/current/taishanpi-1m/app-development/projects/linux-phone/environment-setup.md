@@ -6,7 +6,7 @@ description: 为 TaishanPi 1M 的 SDK 准备 Ubuntu 编译主机，并配置 SSH
 
 # 编译环境搭建 {#build-environment-setup}
 
-适用于：Linux 电脑（编译主机），桌面使用 Windows。来源：LCKFB wiki [第一部分：环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/programming-environment-setup.html)。
+**适用于：** Ubuntu 18.04 编译主机（VirtualBox、VMware、WSL2 或直接安装），配合 Windows 电脑 · **来源：** [LCKFB wiki：第一部分：环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/programming-environment-setup.html)
 
 JLCLab TaishanPi 1M [Linux 小手机项目](./index.md)的第 1 部分。视频课程（Bilibili）：[立创·泰山派RK3566 Linux开发板训练营第一课](https://www.bilibili.com/video/BV1QT4m1S7Ae/)。
 
@@ -59,7 +59,7 @@ wiki 作者测试过的两套配置：
 
 推荐版本：
 
-- VMware Workstation 17 Pro：[https://www.vmware.com/products/workstation-pro/workstation-pro-evaluation.html](https://www.vmware.com/products/workstation-pro/workstation-pro-evaluation.html)
+- VMware Workstation 17 Pro：[https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion)
 - Ubuntu `ubuntu-18.04.6-desktop-amd64`，可从中科大源 [https://mirrors.ustc.edu.cn/ubuntu-releases/](https://mirrors.ustc.edu.cn/ubuntu-releases/)、阿里云源 [https://mirrors.aliyun.com/ubuntu-releases/](https://mirrors.aliyun.com/ubuntu-releases/) 或官网 [https://ubuntu.com/download](https://ubuntu.com/download)（国内很慢）下载。
 
 ## SSH {#ssh}
@@ -127,13 +127,13 @@ Samba 把 Ubuntu 虚拟机里的目录映射成 Windows 的一个盘符，这样
 sudo apt-get install samba
 
 sudo apt-get install smbclient
-
-安装完成后执行
-
-samba -V
 ```
 
-安装完成后，`samba -V` 会输出版本号。
+安装完成后查看版本：
+
+```
+samba -V
+```
 
 ### 配置 {#configure}
 

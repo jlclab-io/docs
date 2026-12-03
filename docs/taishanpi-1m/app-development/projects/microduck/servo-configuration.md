@@ -6,7 +6,7 @@ description: Record HOME, range and direction for each MicroDuck joint, then the
 
 # MicroDuck servo calibration
 
-Applies to: the LCKFB MicroDuck robot image (Debian 12) on the TaishanPi 1M. From the LCKFB wiki: [Servo calibration](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/steering-configuration.html).
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12); not tested on Armbian · **Source:** [LCKFB wiki: Servo calibration](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/steering-configuration.html)
 
 Even with identical parts, each servo ends up at a slightly different angle once its horn and links are mounted. The ID only tells the software which servo to drive; calibration tells it where each joint stands, which way it turns and how far it may go. This page runs on the JLCLab TaishanPi 1M calibration bench.
 

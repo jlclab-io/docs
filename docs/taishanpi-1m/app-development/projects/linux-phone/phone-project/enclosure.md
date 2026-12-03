@@ -6,13 +6,13 @@ description: 3D printed case and step-by-step assembly of the Linux phone projec
 
 # Phone project enclosure and assembly
 
-Applies to: the Linux phone project hardware. From the LCKFB wiki: [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html), "外壳" section.
+**Applies to:** the Linux phone project hardware, any system · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 The case of the Linux phone project holds a JLCLab TaishanPi 1M, the 3.1-inch screen and its expansion board ([Phone project](./index.md)).
 
 ## Model files
 
-The case has a top shell and a bottom shell. The model is also published in the JLC 3D model library and can be ordered from there: [jlc-3dp.cn model](https://www.jlc-3dp.cn/model/modelDetail/43a38eb6f0724145b1c57a5c4f0d1ded.html).
+The case has a top shell and a bottom shell.
 
 STL and STEP files of both shells (`顶壳.STL`, `顶壳.STEP`, `低壳.STL`, `低壳.STEP`): [Downloads](../../../../downloads.md), `百度网盘（立创·泰山派开发板资料）` > `第09章.【立创·泰山派】项目案例` > `【智能小手机】项目资料` > `7.手机综合项目` > `外观结构`.
 

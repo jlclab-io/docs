@@ -6,7 +6,7 @@ description: 在 TaishanPi 1M 上通过中断经 I2C 读取汇顶 GT9271 的触�
 
 # GT9271 驱动与调试 {#gt9271-driver-and-debugging}
 
-适用于：LCKFB Linux 与 Android SDK（内核）；`getevent` 为 Android 工具。来源：LCKFB wiki [第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)。
+**适用于：** LCKFB Linux 与 Android SDK（内核）；`getevent` 是 Android 工具 · **来源：** [LCKFB wiki：第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
 
 JLCLab TaishanPi 1M Linux 小手机项目[触摸驱动](./index.md)部分的第三页。在[模拟驱动](./write-a-driver.md)的基础上改为读取 GT9271 触摸屏：通过复位脚和中断脚复位芯片，申请下降沿触发的线程化中断，从寄存器 0x814E 读取状态和第一个触摸点并上报，然后清零该寄存器，避免反复触发中断。probe 时还从 0x8140 读取芯片版本。由于 10.1 寸屏竖装，代码交换了 X 和 Y，并对 X 做了镜像（`800-input_x`）。
 
@@ -127,7 +127,7 @@ static irqreturn_t my_touch_irq_handler(int irq, void *dev_id)
     struct my_touch_dev *ts = dev_id;
     u8 addr[2] = {0x81,0x4E};
     u8 clear_buf[1] = {0};
-    u8 point_data[1+8*1]={0};//1个状态位置+10个触摸点，一个点是8个数据组成
+    u8 point_data[1+8*1]={0};
     u8 touch_num = 0;
     u8 buf_stats = 0;
     u8 *coor_data;
@@ -159,9 +159,8 @@ static irqreturn_t my_touch_irq_handler(int irq, void *dev_id)
         // 报告输入设备的触摸槽位状态，MT_TOOL_FINGER 表示手指状态，isDown 表示是否按下
         input_mt_report_slot_state(ts->input_dev, MT_TOOL_FINGER, true);
 
-        // 翻转 isDown 的值模仿手抬起和按下
         MY_SWAP(input_x, input_y);
-        // 报告输入设备的绝对位置信息：x、y 坐标，触摸面积，触摸宽度
+        // 报告输入设备的绝对位置信息：x、y 坐标
         input_report_abs(ts->input_dev, ABS_MT_POSITION_X, 800-input_x);
         input_report_abs(ts->input_dev, ABS_MT_POSITION_Y, input_y);
 

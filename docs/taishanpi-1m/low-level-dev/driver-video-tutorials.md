@@ -6,7 +6,9 @@ description: A community Bilibili video series on Linux driver development with 
 
 # Driver development video tutorials
 
-Applies to: the LCKFB Linux SDK. From the LCKFB wiki: [Driver development video tutorial](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-tspi-driver-video-tutorial.html). Contributed to the LCKFB wiki by 李Sir.
+**Applies to:** LCKFB Linux SDK; not tested on Armbian · **Source:** [LCKFB wiki: Driver development video tutorial](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-tspi-driver-video-tutorial.html)
+
+A community contribution to the LCKFB wiki.
 
 A Chinese-language video series on Linux driver development with the JLCLab TaishanPi 1M. The full collection is on [Bilibili](https://space.bilibili.com/1975084617/channel/collectiondetail?sid=2274154); the wiki lists these episodes:
 
@@ -22,4 +24,4 @@ A Chinese-language video series on Linux driver development with the JLCLab Tais
 | 3-1 | Device tree | [BV15i42127YJ](https://www.bilibili.com/video/BV15i42127YJ/) |
 | 3-2 | GPIO subsystem | [BV1VM4m1r7nG](https://www.bilibili.com/video/BV1VM4m1r7nG/) |
 
-The series is still being extended; check the collection for newer episodes.
+Newer episodes are listed in the collection.

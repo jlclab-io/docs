@@ -80,10 +80,7 @@ designs on its
 
 ## 4G HUB 2.0 expansion board
 
-From the LCKFB wiki:
-[4G HUB 2.0 ET100 HS expansion board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/).
-Applies to: the LCKFB vendor images (Buildroot, Ubuntu, Debian, Android).
-Not tested on Armbian.
+**Applies to:** LCKFB vendor images (Buildroot, Ubuntu, Debian, Android); not tested on Armbian · **Source:** [LCKFB wiki: 4G HUB 2.0 ET100 HS expansion board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)
 
 The board on the bottom 39-pin connector needs an updated kernel: the new
 kernel adds automatic Ethernet delay tuning and enables the power of the
@@ -104,9 +101,7 @@ The board's design files are published as open hardware
 
 ## 4-inch MIPI screen adapter board
 
-From the LCKFB wiki (community contribution by flyn):
-[MIPI 4-inch bar screen adapter board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html).
-Applies to: the LCKFB vendor Android image. Not tested on Armbian.
+**Applies to:** LCKFB Android image; not tested on Armbian · **Source:** [LCKFB wiki: MIPI 4-inch bar screen adapter board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html), contributed by flyn
 
 ![TaishanPi 1M driving the 4 inch bar screen through the adapter board](/img/taishanpi-1m/accessories/mipi-4inch-adapter.webp)
 
@@ -146,7 +141,7 @@ The new image is `android\kernel\boot.img`.
 
 ### Write the boot image
 
-1. Open `RKDevTool_Release_v2.92` and import the configuration file
+1. Open RKDevTool and import the configuration file
    `Android_Tspi_Kernel.cfg`, which is in the same folder as the project
    files.
 2. Select only the Boot entry and choose the `boot.img` from that folder.

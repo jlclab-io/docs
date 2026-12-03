@@ -1,81 +1,276 @@
 ---
 title: Android image
 sidebar_label: Android
-description: Power, first boot and debug connections for the LCKFB Android 11 image on the TaishanPi 1M.
+description: Flash the LCKFB Android 11 image on the TaishanPi 1M, connect to it, read its system status, and update display panel parameters from a USB drive or microSD card.
 ---
 
 # Android image {#android-image}
 
-Applies to: the LCKFB vendor Android image. From the LCKFB wiki: [Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html).
+**Applies to:** LCKFB Android image · **Source:** [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
-The LCKFB Android image is standard Android 11. This guide covers only the hardware side of the JLCLab TaishanPi 1M: the on-board resources, how to use them, and precautions that decide whether the board works. It is split into four pages:
-
-- This page: preparation, flashing, power and debug connections.
-- [System status](./system-status.md): memory, DDR and CPU frequency, temperatures, storage.
-- [On-board peripherals](./peripherals.md): LED, buttons, USB host, Wi-Fi and Bluetooth, displays, display panel parameters, audio, camera, microSD, 4G, RTC.
-- [40-pin header](./gpio-header.md): GPIO, UART, infrared, I2C, SPI and PWM tests.
+The LCKFB Android image is standard Android 11. This page covers what is specific to it on the JLCLab TaishanPi 1M: flashing, connecting, system status, and updating display panel parameters without rebuilding the SDK.
 
 ## What you need {#what-you-need}
 
 - A Windows 10 PC (the wiki was written on one; other systems were not tested by LCKFB).
-- [ADB](../../app-development/adb.md) and a serial terminal on the PC (see [Debug UART](../../getting-started/interfaces/debug-uart.md)).
-- The Android image written to the board.
+- [ADB](../../app-development/adb.md) and a serial terminal on the PC.
 - Optional, for the 40-pin header tests: a logic analyzer and a multimeter.
-
-## Handling precautions {#handling-precautions}
-
-- Use a power supply that meets the board's voltage and current needs. A PC USB port has limited current; with a screen attached the board may not boot.
-- Disconnect power before plugging or unplugging connectors.
-- Hold the board by its edges to reduce the risk of ESD damage.
-- Align connectors before inserting them. The GH1.25 connectors latch: press the latch to remove them, do not pull on the wires.
-- The Micro HDMI port and the supplied adapter board are fragile. Do not force them; the pads can tear off.
-- The RK3566 gets noticeably hot under heavy load. Keep it ventilated; add a heatsink or fan if needed.
-- The packaging box is metal. Even with the foam insert it may conduct, so never power the board inside the box.
 
 ## Flash the image {#flash-the-image}
 
-The Android images are in the LCKFB cloud drive ([Downloads](../../downloads.md)) under `第06章.【立创·泰山派】系统镜像` -> `【镜像】Android`. To write one, see [Install a system](../../getting-started/install-system.md). Android does not boot from a microSD card; use the eMMC.
+The Android images are in the LCKFB cloud drive ([Downloads](../../downloads.md)) under `第06章.【立创·泰山派】系统镜像` -> `【镜像】Android`. To write one, see [Install a system](../../getting-started/install-system.md). Android does not boot from a microSD card; use the eMMC. Power the board as described in [Power input](../../getting-started/interfaces/power.md).
 
-## Power the board {#power-the-board}
+## Connect {#connect}
 
-The board takes power from USB-C or from an external power connector.
+- **Serial console**: see [Debug UART](../../getting-started/interfaces/debug-uart.md).
+- **ADB over USB**: ADB debugging is on by default in the LCKFB Android image. Connect USB-C to the PC and make sure the board has booted. When ADB is connected, the Android notification shade shows an ADB notification and Device Manager on the PC shows the ADB device. Run `adb shell` in a Windows command prompt. See [ADB](../../app-development/adb.md), and [Scrcpy](../../app-development/scrcpy.md) to mirror the screen.
 
-:::warning
-If USB-C is connected to a PC, do not also connect the external power connector. The board has protection circuits, but LCKFB advises against it to avoid damaging the PC.
-:::
+## Interfaces {#interfaces}
 
-### USB-C {#usb-c}
+How to use each interface on this image is on the interface pages: [power input](../../getting-started/interfaces/power.md), [buttons](../../getting-started/interfaces/buttons.md), [RGB LED](../../getting-started/interfaces/led.md), [USB](../../getting-started/interfaces/usb.md), [Wi-Fi and Bluetooth](../../getting-started/interfaces/wifi-bluetooth.md), [HDMI](../../getting-started/interfaces/hdmi.md), [eDP](../../getting-started/interfaces/edp.md), [MIPI DSI](../../getting-started/interfaces/mipi-dsi.md), [audio](../../getting-started/interfaces/audio.md), [camera](../../getting-started/interfaces/camera.md), [microSD card](../../getting-started/interfaces/microsd.md), [4G module](../../getting-started/interfaces/4g.md), [RTC](../../getting-started/interfaces/rtc.md) and the [40-pin header](../../getting-started/interfaces/gpio.md).
 
-- Power adapter: 5 V, 2.5 A recommended.
-- PC USB port: USB-C carries both power and USB data (flashing, ADB). A PC port usually supplies about 500 mA, which is easily too little when more board resources are in use. If the board keeps failing to reach the system, try a power adapter.
-- An eDP screen needs power through the GH1.25 power connector and the power adapter board, not USB-C.
+## System status {#system-status}
 
-### External power {#external-power}
+Run these commands in `adb shell` or on the serial console.
 
-- The external supply connects to a GH1.25 2-pin connector, also brought out on 2.54 mm pads. Do not reverse the polarity.
-- Adapter: 12 V, 2 A.
-- The backlight of the eDP screen is powered directly from this GH1.25 connector. The LCKFB eDP screen accepts 7 V to 21 V backlight voltage, and the board's 5 V converter accepts 5 V to 18 V input, so LCKFB chose 12 V. With another eDP screen, follow its maker's supply requirements and stay within 5 V to 18 V and the screen's range.
+### Memory and DDR {#memory-and-ddr}
 
-### Boot {#boot}
+Memory in MB:
 
-With working hardware, the power LED lights when power is applied, then the work LED next to the USB port blinks in alternating colors. The screen shows the LCKFB logo and the board boots into the system.
+```
+rk3566_tspi:/ # free -m
+                total        used        free      shared     buffers
+Mem:             1956        1709         247           6           3
+-/+ buffers/cache:           1705         251
+Swap:             978           0         978
+```
 
-## Debug connections {#debug-connections}
+More detail. `MemTotal` is the total memory, `MemFree` the unused memory, `MemAvailable` the memory available including caches:
 
-Two debug paths are common: the serial console and ADB over USB. ADB also works over the network; this guide covers USB only.
+<details>
+<summary><code>cat /proc/meminfo</code></summary>
 
-### Serial console {#serial-console}
+```
+rk3566_r:/ # cat /proc/meminfo
+MemTotal:        2004112 kB
+MemFree:          326532 kB
+MemAvailable:    1112884 kB
+Buffers:            4516 kB
+Cached:           884012 kB
+SwapCached:            0 kB
+Active:           593564 kB
+Inactive:         622328 kB
+Active(anon):     426744 kB
+Inactive(anon):     3324 kB
+Active(file):     166820 kB
+Inactive(file):   619004 kB
+Unevictable:       99624 kB
+Mlocked:           99624 kB
+SwapTotal:       1002052 kB
+SwapFree:        1002052 kB
+Dirty:                68 kB
+Writeback:             0 kB
+AnonPages:        427020 kB
+Mapped:           497064 kB
+Shmem:              3796 kB
+KReclaimable:      96900 kB
+Slab:             112960 kB
+SReclaimable:      47268 kB
+SUnreclaim:        65692 kB
+KernelStack:       15888 kB
+PageTables:        38256 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     2004108 kB
+Committed_AS:   38875636 kB
+VmallocTotal:   263061440 kB
+VmallocUsed:       29748 kB
+VmallocChunk:          0 kB
+Percpu:             2544 kB
+CmaTotal:           8192 kB
+CmaAllocated:       2984 kB
+CmaReleased:        5208 kB
+CmaFree:               0 kB
+```
 
-- You need a USB to TTL adapter such as a CH340.
-- The RK3566 debug port, UART2_RX_M0 and UART2_TX_M0, is brought out on a GH1.25 4-pin connector and on 2.54 mm pads. Connect only TX, RX and GND: board TX to adapter RX, board RX to adapter TX, GND to GND.
+</details>
 
-  ![USB to TTL adapter wired to the debug UART of the TaishanPi 1M](/img/taishanpi-1m/other-systems/buildroot-1.webp)
+For memory troubleshooting:
 
-- Serial settings: 1500000 baud, 8 data bits, 1 stop bit, no parity.
-- Once connected, press Enter a few times to get a shell. You can run Linux commands there.
+```
+rk3566_tspi:/ # dumpsys meminfo
+```
 
-### ADB {#adb}
+DDR frequency:
 
-1. Connect USB-C to the PC and make sure the board has booted.
-2. ADB debugging is on by default in the LCKFB Android image. When ADB is connected, the Android notification shade shows an ADB notification, and Device Manager on the PC shows the ADB device.
-3. In a Windows command prompt, run `adb shell`. See [ADB](../../app-development/adb.md) for more.
+```
+rk3566_tspi:/ # cat /sys/class/devfreq/dmc/cur_freq
+324000000
+```
+
+### eMMC {#emmc}
+
+Android Settings shows storage use. From the shell:
+
+```
+rk3566_tspi:/# df -h
+Filesystem            Size  Used Avail Use% Mounted on
+tmpfs                 978M  816K  977M   1% /dev
+tmpfs                 978M     0  978M   0% /mnt
+/dev/block/mmcblk2p11  11M  144K   11M   2% /metadata
+/dev/block/dm-0       934M  931M  2.8M 100% /
+/dev/block/dm-5       676M   96K  676M   1% /mnt/scratch
+overlay               676M   96K  676M   1% /system
+overlay               676M   96K  676M   1% /vendor
+overlay               676M   96K  676M   1% /odm
+overlay               676M   96K  676M   1% /product
+overlay               676M   96K  676M   1% /system_ext
+tmpfs                 978M     0  978M   0% /apex
+tmpfs                 978M  264K  978M   1% /linkerconfig
+/dev/block/mmcblk2p10 356M  712K  355M   1% /cache
+/dev/block/dm-6       3.0G  952M  2.1G  31% /data
+tmpfs                 978M     0  978M   0% /data_mirror
+/dev/fuse             3.0G  952M  2.1G  31% /mnt/user/0/emulated
+```
+
+### CPU {#cpu}
+
+CPU frequency of each core:
+
+```
+rk3566_tspi:/ # cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_cur_freq
+1608000
+1608000
+1608000
+1608000
+```
+
+CPU temperature. Find the thermal zone first:
+
+```
+rk3566_r:/ # cat /sys/class/thermal/thermal_zone0/type
+soc-thermal
+rk3566_r:/ # cat /sys/class/thermal/thermal_zone1/type
+gpu-thermal
+rk3566_r:/ # cat /sys/class/thermal/thermal_zone2/type
+test_battery
+```
+
+`thermal_zone0` is the CPU (SoC), `thermal_zone1` the GPU, `thermal_zone2` the battery. Values are in millidegrees Celsius; 41875 is 41.875 °C:
+
+```
+rk3566_tspi:/ # cat /sys/class/thermal/thermal_zone0/temp
+41875
+```
+## Update panel parameters from a USB drive or microSD card {#update-panel-parameters}
+
+The board supports HDMI, eDP and MIPI displays. eDP and MIPI panels need panel parameters; without the right ones the panel stays dark or shows tearing, splitting, flicker or ripples. Normally each new panel means building the whole Android SDK, tuning the parameters in the kernel and flashing again. The LCKFB image below instead reads a parameter file from a USB drive or microSD card and restarts with the new parameters.
+
+### Use it {#use-it}
+
+1. Write the image: `第06章.【立创·泰山派】系统镜像` -> `【镜像】Android` -> `udisk_screen_20231030.img` ([Downloads](../../downloads.md)).
+2. Put the parameter file on a USB drive or microSD card. It must be named `rk3568_11_0_1_parameters.txt`.
+3. Boot the board into Android, then insert the drive. If the board finds an updated parameter file, it restarts a few seconds later with the new parameters.
+4. To clear the parameters: hold REC and press RST. The system LED blinks red slowly, then green quickly while erasing; when it turns solid blue the board is in update mode. Press RST to return to normal operation.
+
+Reference files: cloud drive `第04章.【立创·泰山派】参考资料` -> `ScreenParameter文件夹`; unpack after download.
+
+### Parameter file {#parameter-file}
+
+```
+# wucaicheng update screen parameters versions 0.1
+#【0:DSI】 1:eDP ;2:HDMI; 3:HDMI+EDP; 4:HDMI+DSI
+panel-type = 0;
+# panel info
+unprepare-delay-ms = 20;
+enable-delay-ms = 100;
+disable-delay-ms = 60;
+prepare-delay-ms = 20;
+reset-delay-ms = 30;
+init-delay-ms = 10;
+width-mm = 217;
+height-mm = 135;
+# panel timing
+clock-frequency = 71000000;
+hactive = 800;
+hfront-porch = 52;
+hsync-len = 8;
+hback-porch = 48;
+vactive = 1280;
+vfront-porch = 415;
+vsync-len = 6;
+vback-porch = 16;
+hsync-active = 0;
+vsync-active = 0;
+de-active = 0;
+pixelclk-active = 0;
+# for dsi panel
+dsi,flags = 2563;
+dsi,format = 0;
+dsi,lanes = 4;
+# panel-type = 2 is valid 0:Single; 1:dual-link-odd-even-pixels; 2:ual-link-even-odd-pixels; 3:ual-link-even-odd-pixels; 4:ual-link-even-odd-pixels;
+rockchip,link-type = 0;
+# panel-type = 0 is valid with a value greater than zero
+rockchip,lane-rate = 500;
+# panel-type = 4 is valid with a value greater than zero
+rockchip,division-mode = 0;
+# panel-type = 4 is valid with a value greater than zero
+rockchip,exchange-channel = 0;
+panel-init-sequence =
+      05 78 01 11
+      05 14 01 29;
+```
+
+**Display type** (`panel-type`):
+
+| Value | Display |
+|---|---|
+| 0 | MIPI |
+| 1 | eDP |
+| 2 | HDMI |
+| 3 | HDMI and eDP, same picture |
+| 4 | HDMI and MIPI, same picture. Both share one source, so a landscape HDMI screen with a portrait MIPI screen stretches the picture; use two screens with the same aspect ratio. |
+
+**Delays and size:**
+
+| Key | Example | Meaning |
+|---|---|---|
+| `unprepare-delay-ms` | 20 | delay at power-down, ms |
+| `enable-delay-ms` | 100 | delay to enable the display, ms |
+| `disable-delay-ms` | 60 | delay to disable the display, ms |
+| `prepare-delay-ms` | 20 | delay until ready to receive video, ms |
+| `reset-delay-ms` | 30 | reset delay, ms |
+| `init-delay-ms` | 10 | delay from reset to the init sequence, ms |
+| `width-mm` | 217 | physical width, mm |
+| `height-mm` | 135 | physical height, mm |
+
+**Timing:**
+
+| Key | Example | Meaning |
+|---|---|---|
+| `clock-frequency` | 71000000 | pixel clock, Hz |
+| `hactive` | 800 | horizontal resolution |
+| `hfront-porch` | 52 | horizontal front porch |
+| `hsync-len` | 8 | horizontal sync width |
+| `hback-porch` | 48 | horizontal back porch |
+| `vactive` | 1280 | vertical resolution |
+| `vfront-porch` | 415 | vertical front porch |
+| `vsync-len` | 6 | vertical sync width |
+| `vback-porch` | 16 | vertical back porch |
+| `hsync-active` | 0 | horizontal sync active low |
+| `vsync-active` | 0 | vertical sync active low |
+| `de-active` | 0 | DE active low |
+| `pixelclk-active` | 0 | pixel clock active low |
+
+**Panel interface:**
+
+| Key | Example | Meaning |
+|---|---|---|
+| `dsi,flags` | 2563 | DSI flags |
+| `dsi,format` | 0 | DSI video mode pixel format |
+| `dsi,lanes` | 4 | number of DSI lanes |
+| `rockchip,link-type` | 0 | Rockchip link type |
+| `rockchip,lane-rate` | 500 | Rockchip lane rate |
+
+**Init sequence:** `panel-init-sequence` is the MIPI panel initialization sequence, MIPI only; other panel types can leave it empty. Some panels are initialized by the panel maker, but most need this sequence.

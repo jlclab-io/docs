@@ -6,7 +6,9 @@ description: Community notes for building the TaishanPi 1M Android 11 SDK on a h
 
 # Android build with 8 GB of RAM
 
-Applies to: the LCKFB Android 11 SDK on a Linux PC (build host) with 8 GB of memory. From the LCKFB wiki: [Compile Android firmware with 8 GB of RAM](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-8g-memory-compiling-android-firmware.html). Contributed to the LCKFB wiki by 来之贾青葱.
+**Applies to:** LCKFB Android 11 SDK on a Linux build host with 8 GB of RAM · **Source:** [LCKFB wiki: Compile Android firmware with 8 GB of RAM](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-8g-memory-compiling-android-firmware.html)
+
+A community contribution to the LCKFB wiki.
 
 These notes follow the [Android SDK](./android-sdk.md) build for the JLCLab TaishanPi 1M on a host with only 8 GB of RAM, and list the changes that made it succeed.
 
@@ -16,12 +18,12 @@ Download the SDK and copy it to the build host (the author uses samba, into an `
 
 ```
 md5sum tspi_android_sdk_repo_20240202.tar.gz
-#自己校验的值
+# your checksum
 ```
 
 ```
 cat tspi_android_sdk_repo_20240202_md5sum.txt
-#官方sdk提供的校验值
+# checksum shipped with the SDK
 ```
 
 ## Unpack
@@ -30,7 +32,7 @@ The archive can be deleted afterwards to save space. It unpacks to a hidden `.re
 
 ```
 $ tar -xzf tspi_android_sdk_repo_20240202.tar.gz
-#sdk解压出来以后是一个.repo文件，以.开头的文件会隐藏，想要查看需要用 ls --all 命令。
+# The SDK unpacks to .repo; names starting with . are hidden, use ls --all to see them.
 ```
 
 ## Sync the sources
@@ -43,16 +45,16 @@ sudo apt-get install git -y
 sudo apt install repo -y
 sudo apt-get install python2.7
 sudo apt-get install python3
-$设置 python2.7
+# python2.7
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python2.7 1
- $设置 python3.6
+ # python3.6
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 2
 
  sudo update-alternatives --config python
 
-#然后通过选项 0，1，2 来切换 python 版本。
+# Then choose the Python version with option 0, 1 or 2.
 
-#最后开始同步
+# Finally, sync
 .repo/repo/repo sync -l -j88
 ```
 
@@ -83,7 +85,7 @@ sudo apt install whiptail
 ```
 ./mkimage.sh
 
-#查看时间是否和你编译时间接近，确保打包成功
+# Check that the file times are close to your build time
 ls rockdev/Image-rk3566_tspi/ -l
 ```
 
@@ -94,7 +96,7 @@ Check that the file times match your build time.
 ```
 ./build.sh -u
 
-#镜像打包完成，查看到目录下比之前多了一个 update.img 文件
+# The directory now also contains update.img
 ls rockdev/Image-rk3566_tspi/ -l
 ```
 
@@ -118,19 +120,19 @@ free -hm
 ### Adding a second swap file is not enough
 
 ```
-#1.进入根
+#1. Go to the root directory
 cd /
 
-#2.每段块1M，共16384块，即16G
+#2. 16384 blocks of 1 MB, 16 GB in total
 sudo dd if=/dev/zero of=/swap bs=1M count=16384
 
-#3./swap 被初始化为一个交换空间
+#3. Initialize /swap as swap space
 sudo mkswap /swap
 
-#4.激活swap空间
+#4. Enable the swap space
 sudo swapon /swap
 
-#5.验证结果是否OK
+#5. Check the result
 free -hm
 ```
 
@@ -145,25 +147,25 @@ Filename    Type    Size      Used    Priority
 ### Replace the swap file
 
 ```
-#1.进入根目录
+#1. Go to the root directory
 cd /
 
-#2.创建一个新的交换分区文件
+#2. Create a new swap file
 sudo dd if=/dev/zero of=/swap2file bs=1M count=32768
 
-#3.创建swap文件系统
+#3. Format it as swap
 sudo mkswap -f swap2file
 
-#4.开启新的swap
+#4. Enable the new swap
 sudo swapon swap2file
 
-#5.关闭并删除原有的swap文件
+#5. Disable and delete the old swap file
 sudo swapoff swapfile && sudo rm /swapfile
 
-#6.设置开机启动:将/etc/fstab中的swapfile改为 swap2file
+#6. Enable it at boot: replace swapfile with swap2file in /etc/fstab
 /swap2file none swap sw 0 0
 
-#7.最后使用free -hm命令，验证是否ok。
+#7. Check with free -hm
 free -hm
 ```
 
@@ -174,15 +176,13 @@ Step 6 is a line to put in `/etc/fstab` in place of the old `swapfile` entry. Af
 On Ubuntu 18.04:
 
 ```
-#停用原swap空间，并删除原swapfile文件。
-#移除SWAP分区
-#Ubuntu18.04要停用并删除SWAP文件，请按照下列步骤操作：
-#1首先输入以下命令停用 SWAP 空间：
+# Disable and delete the swap file on Ubuntu 18.04
+#1. Disable the swap space:
 sudo swapoff -v /swapfile
 
-#2在 /etc/fstab 文件中删除有效 swap 的行。
+#2. Delete the active swap line from /etc/fstab.
 
-#3最后执行以下命令删除 swapfile 文件：
+#3. Delete the swap file:
 sudo rm /swapfile
 ```
 
@@ -193,14 +193,12 @@ With the larger swap the build still failed with `java.lang.OutOfMemoryError: Ja
 1. Make the kernel start using swap while about 1.5 GB of memory is still free. By default swap starts only when free memory is very low, and by then the system may already hang:
 
    ```
-   #系统只有当虚拟内存不足才会启动Swap，比如系统默认内存只有6000KB时才会启用交换空间，但是此时系统可能已经卡死，无法启动swap，所以需要更改设置。
-   #终端输入命令：
+   # By default swap is used only when free memory is very low; by then the system may already hang.
+   # In a terminal:
    sudo vim /etc/sysctl.conf
-   #在最后面添加如下语句
-   #大致1.5G
+   # Add at the end (about 1.5 GB):
    vm.min_free_kbytes=1500000
-   #保存退出
-   #然后重启开机
+   # Save, quit and reboot
    ```
 
    Add `vm.min_free_kbytes=1500000` at the end of `/etc/sysctl.conf` and reboot.
@@ -212,25 +210,25 @@ With the larger swap the build still failed with `java.lang.OutOfMemoryError: Ja
 The author also lists this sequence (from an AI assistant) for replacing `swapfile` with a 32 GB `swap2file`:
 
 ```
-#1.停止使用当前的交换文件。可以使用以下命令停止使用swapfile：
+#1. Stop using the current swap file:
 sudo swapoff /swapfile
 
-#2.创建新的交换文件swap2file。可以使用以下命令创建一个大小为32G的交换文件：
+#2. Create a 32 GB swap file swap2file:
 sudo fallocate -l 32G /swap2file
 
-#3.设置交换文件的权限。使用以下命令设置交换文件的权限，以便只有root用户可以读写该文件：
+#3. Allow only root to read and write it:
 sudo chmod 600 /swap2file
 
-#4.将新的交换文件设置为交换空间。使用以下命令将新的交换文件设置为交换空间：
+#4. Format it as swap:
 sudo mkswap /swap2file
 
-#5.启用新的交换文件。使用以下命令启用新的交换文件：
+#5. Enable it:
 sudo swapon /swap2file
 
-#6.更新`/etc/fstab`文件。编辑`/etc/fstab`文件，将原来的swapfile条目替换为新的swap2file条目。例如，将以下内容添加到`/etc/fstab`文件中：
+#6. In /etc/fstab, replace the swapfile entry with this line:
 /swap2file none swap sw 0 0
 
-#7.保存并关闭`/etc/fstab`文件。
+#7. Save and close /etc/fstab.
 
-#完成以上步骤后，系统将使用新的交换文件swap2file作为交换空间。
+# The system now uses swap2file as swap space.
 ```

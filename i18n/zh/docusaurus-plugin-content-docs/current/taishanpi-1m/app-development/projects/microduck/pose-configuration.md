@@ -6,7 +6,7 @@ description: 在标定网页中标定 MicroDuck 姿态传感器（IMU）的安�
 
 # MicroDuck 姿态标定 {#microduck-imu-calibration}
 
-适用于：TaishanPi 1M 上的 LCKFB MicroDuck 机器人镜像（Debian 12）。来源：LCKFB wiki [姿态标定](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/pose-configuration.html)。
+**适用于：** LCKFB MicroDuck 机器人镜像（Debian 12）；未在 Armbian 上测试 · **来源：** [LCKFB wiki：姿态标定](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/pose-configuration.html)
 
 关节标定好（[舵机标定](./servo-configuration.md)）之后，这一步让机器人分清身体的前后、左右和倾斜方向。IMU 要先固定牢，标定过程中不要改变它的安装位置。标定在 JLCLab TaishanPi 1M 的标定台中进行。
 

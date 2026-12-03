@@ -6,7 +6,7 @@ description: Build an Ubuntu 18.04 Docker image with every dependency of the Tai
 
 # Docker build host
 
-Applies to: a Linux PC (build host). From the LCKFB wiki: [Docker compilation environment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/docker-compiling-environment.html).
+**Applies to:** a Linux build host for the LCKFB SDKs · **Source:** [LCKFB wiki: Docker compilation environment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/docker-compiling-environment.html)
 
 Builds of the JLCLab TaishanPi 1M SDKs often fail because every host is set up differently. A Docker container gives every build the same Ubuntu 18.04 environment. LCKFB recommends this method and uses it themselves.
 
@@ -67,7 +67,7 @@ Check the installation:
 
 ```
 sudo docker -v
-# 打印出版本号
+# prints the version number
 Docker version 24.0.2, build cb74dfc
 ```
 
@@ -76,36 +76,37 @@ Docker version 24.0.2, build cb74dfc
 Create a directory and a Dockerfile in it:
 
 ```
-#创建目录
-root@filex-virtual-machine:/home/LCKFB_RK3566# mkdir docker_lckfb_android_sdk/ #进入目录
+# Create the directory
+root@filex-virtual-machine:/home/LCKFB_RK3566# mkdir docker_lckfb_android_sdk/
+# Enter it
 root@filex-virtual-machine:/home/LCKFB_RK3566# cd docker_lckfb_android_sdk/
-编写Dockerfile文件
+# Write the Dockerfile
 root@filex-virtual-machine:/home/LCKFB_RK3566/docker_lckfb_android_sdk# vim dockerfile
 ```
 
 Dockerfile content:
 
 ```dockerfile
-# 设置基础镜像为Ubuntu 18.04
+# Base image: Ubuntu 18.04
 FROM ubuntu:18.04
 
-# 设置作者信息
+# Author
 MAINTAINER lckfb "service@lckfb.com"
 
-# 设置环境变量，用于非交互式安装
+# Non-interactive package installation
 ENV DEBIAN_FRONTEND=noninteractive
 
-# 备份源列表文件
+# Back up the package source list
 RUN cp -a /etc/apt/sources.list /etc/apt/sources.list.bak
 
-# 更新包列表
+# Update the package list
 RUN apt update
 
-# 安装基本的编译工具和依赖
+# Basic build tools and dependencies
 RUN apt install -y build-essential crossbuild-essential-arm64 \
  bash-completion vim sudo locales time rsync bc python
 
-# 安装其他依赖包，这里编译android11sdk需要的环境
+# Further packages needed to build the Android 11 SDK
 RUN apt install -y repo git ssh libssl-dev liblz4-tool lib32stdc++6 \
  expect patchelf chrpath gawk texinfo diffstat binfmt-support \
  qemu-user-static live-build bison flex fakeroot cmake \
@@ -115,26 +116,26 @@ RUN apt install -y repo git ssh libssl-dev liblz4-tool lib32stdc++6 \
 
 RUN apt install -y bear
 
-# 再次更新包列表并安装任何未安装的依赖
+# Update again and install any missing dependencies
 RUN apt update && apt install -y -f
 
-# 生成本地化语言支持
+# Generate the locale
 RUN locale-gen en_US.UTF-8
 ENV LANG en_US.UTF-8
 
-# 创建开发板用户
+# Create the board user
 RUN useradd -c 'lckfb user' -m -d /home/lckfb -s /bin/bash lckfb
 
-# sudo免密登录
+# sudo without password
 RUN sed -i -e '/\%sudo/ c \%sudo ALL=(ALL) NOPASSWD: ALL' /etc/sudoers
 RUN usermod -a -G sudo lckfb
 
 USER lckfb
 
-# 设置docker工作目录为/home/lckfb
+# Working directory /home/lckfb
 WORKDIR /home/lckfb
 
-#容器使用这个内核方法
+# Start a container from this image like this:
 #docker run --privileged --mount type=bind,source=/home/LCKFB_RK3566/ROCKCHIP_ANDROID11.0_SDK_RELEASE/ROCKCHIP_ANDROID11.0_SDK_RELEASE,target=/home/lckfb/android11 --name="lckfb_android11_sdk" -h lckfb -it lckfb_android11_sdk_cmp
 ```
 
@@ -187,8 +188,8 @@ CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES
 Start the container and attach to its terminal:
 
 ```
-docker start lckfb_android11_sdk #启动容器
-docker attach lckfb_android11_sdk #附加到正在运行的名为lckfb_android11_sdk的容器的终端上，以便与容器进行交互
+docker start lckfb_android11_sdk   # start the container
+docker attach lckfb_android11_sdk  # attach to its terminal
 ```
 
 Leave the container:

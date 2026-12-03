@@ -6,11 +6,9 @@ description: 基于 TaishanPi 1M 制作一台简易智能小手机的训练营�
 
 # Linux 小手机项目 {#linux-phone-project}
 
-适用于：LCKFB Linux 与 Android SDK。来源：LCKFB wiki [【胖妞手机】实战项目资料](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/)。
+**适用于：** LCKFB Linux SDK 与 Android 11 SDK · **来源：** [LCKFB wiki：【胖妞手机】实战项目资料](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/)
 
 本项目在 LCKFB wiki 上叫“胖妞手机”，目标是用 JLCLab TaishanPi 1M 做一台简易智能小手机。项目面向新手，涵盖 Linux 开发入门的必备内容：常用命令、SDK 编译、设备树驱动、eDP 与 MIPI 屏幕调试、字符驱动、硬件电路设计和外壳设计。掌握这些后，带屏幕、带 GPIO 的简单小制作都不在话下。
-
-![基于 TaishanPi 1M 的两台成品，横屏和竖屏](/img/taishanpi-1m/projects/linux-phone/phone-project-2.webp)
 
 训练营开营视频（Bilibili）：[【免费学训练营开营直播回放】立创·泰山派RK3566 Linux开发板](https://www.bilibili.com/video/BV1gF4m1u7n3/)。
 

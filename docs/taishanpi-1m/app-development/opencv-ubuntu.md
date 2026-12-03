@@ -6,7 +6,7 @@ description: Install Python OpenCV and libopencv on the TaishanPi 1M Ubuntu imag
 
 # Install OpenCV on Ubuntu
 
-Applies to: the LCKFB vendor Ubuntu image. Not tested on Armbian. From the LCKFB wiki: [Install OpenCV on Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-install-opencv.html).
+**Applies to:** LCKFB Ubuntu image; not tested on Armbian · **Source:** [LCKFB wiki: Install OpenCV on Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-install-opencv.html)
 
 Contributed to the LCKFB wiki by 李先生.
 
@@ -84,27 +84,27 @@ int main(int argc, char** argv)
         return -1;
     }
 
-    // 加载图像
+    // load the image
     cv::Mat img = cv::imread(argv[1], cv::IMREAD_COLOR);
     if(img.empty())
         {
-        std::cout << "没有找到图片或者打开失败！" << std::endl;
+        std::cout << "Image not found or could not be opened!" << std::endl;
         return -1;
     }
 
-    // 翻转图像
+    // flip the image
     cv::Mat flipped;
-    cv::flip(img, flipped, 0); // 第三个参数为0表示垂直翻转，1表示水平翻转，-1表示同时进行水平和垂直翻转
+    cv::flip(img, flipped, 0); // third argument: 0 flips vertically, 1 horizontally, -1 both
 
-    // 保存图像
+    // save the image
     bool success = cv::imwrite(argv[2], flipped);
     if(!success)
         {
-        std::cout << "写入图片时出错！" << std::endl;
+        std::cout << "Error writing the image!" << std::endl;
     }
         else
         {
-        std::cout << "写入和保存成功！！" << std::endl;
+        std::cout << "Written and saved!" << std::endl;
     }
 
     return 0;

@@ -6,7 +6,7 @@ description: Run models on the RK3566 NPU of the JLCLab TaishanPi 1M with Rockch
 
 # Using the NPU
 
-Applies to: Armbian with the vendor kernel.
+**Applies to:** Armbian with the vendor kernel
 
 ## Armbian (vendor kernel) {#armbian-vendor-kernel}
 
@@ -37,7 +37,7 @@ documentation in that repository.
 
 ## RKNN MobileNetV3 example {#rknn-mobilenetv3}
 
-Applies to: the LCKFB vendor Debian 10 image. Not tested on Armbian. From the LCKFB wiki: [RKNN_MobileNetV3 usage](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html).
+**Applies to:** LCKFB Debian 10 image; not tested on Armbian · **Source:** [LCKFB wiki: RKNN_MobileNetV3 usage](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html)
 
 Contributed to the LCKFB wiki by 罗翊铭.
 

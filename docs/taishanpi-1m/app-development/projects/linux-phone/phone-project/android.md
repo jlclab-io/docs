@@ -6,17 +6,15 @@ description: Customize the LCKFB Android 11 build for the Linux phone project, f
 
 # Phone project Android customization
 
-Applies to: the LCKFB Android 11 SDK. From the LCKFB wiki: [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html), "系统开发" section.
+**Applies to:** the LCKFB Android 11 SDK · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 System changes for the Linux phone project on the JLCLab TaishanPi 1M, made in the LCKFB Android 11 SDK. SDK setup: [Android SDK](../../../../low-level-dev/android-sdk.md).
 
 ## Model name
 
-The default device name and model in About are `rk3566_tspi`. Change it in `SDK/device/rockchip/rk356x/rk3566_tspi/rk3566_tspi.mk`:
+The default device name and model in About are `rk3566_tspi`. Change it in `SDK/device/rockchip/rk356x/rk3566_tspi/rk3566_tspi.mk`, change `PRODUCT_MODEL := rk3566_tspi` to:
 
 ```
-PRODUCT_MODEL := rk3566_tspi
-修改为：
 PRODUCT_MODEL := my_fat_girl_phone
 ```
 
@@ -25,7 +23,7 @@ PRODUCT_MODEL := my_fat_girl_phone
 Android 11 syncs time when online, but with the wrong time zone the clock is off by hours. Set China time in `SDK/device/rockchip/rk356x/rk3566_tspi/rk3566_tspi.mk`:
 
 ```
-#添加时区为亚洲上海
+#set the time zone to Asia/Shanghai
 PRODUCT_PROPERTY_OVERRIDES += persist.sys.timezone=Asia/Shanghai
 ```
 
@@ -34,7 +32,7 @@ PRODUCT_PROPERTY_OVERRIDES += persist.sys.timezone=Asia/Shanghai
 Density sets UI scaling. A high density on the 3.1-inch screen leaves room for only a few icons. In `SDK/device/rockchip/rk356x/rk3566_tspi/rk3566_tspi.mk`:
 
 ```
-#修改密度这里是240
+#density, here 240
 PRODUCT_PROPERTY_OVERRIDES += ro.sf.lcd_density=240
 ```
 
@@ -44,9 +42,9 @@ Apps placed in the SDK are installed with the system. Under `SDK/device/rockchip
 
 ```
 SDK/device/rockchip/rk356x/rk3566_tspi
-preinstall             //不可卸载应用
-preinstall_del         //可卸载卸载，恢复出厂设置复原应用
-preinstall_del_forever //可卸载应用，恢复出厂设置不会复原
+preinstall             //apps that cannot be uninstalled
+preinstall_del         //can be uninstalled, restored by a factory reset
+preinstall_del_forever //can be uninstalled, not restored by a factory reset
 ```
 
 - `preinstall`: cannot be uninstalled.
@@ -95,32 +93,32 @@ index 9acab2d..608914a 100755
 -        // MY_SWAP(input_x,input_y);
 +        MY_SWAP(input_x,input_y);
          MY_DEBUG("i:%d,x:%d,y:%d",i,input_x,input_y);
-         // 设定输入设备的触摸槽位
+         // select the touch slot of the input device
          input_mt_slot(ts->input_dev, touch_id);
 @@ -151,11 +151,11 @@ static irqreturn_t my_touch_irq_handler(int irq, void *dev_id)
          if(event_flag == 0){
-             // 如果是按下上报按下和坐标
+             // press: report the press and the coordinates
              input_mt_report_slot_state(ts->input_dev, MT_TOOL_FINGER, true);
 -            input_report_abs(ts->input_dev, ABS_MT_POSITION_X, 480-input_x);
 +            input_report_abs(ts->input_dev, ABS_MT_POSITION_X, input_x);
              input_report_abs(ts->input_dev, ABS_MT_POSITION_Y, input_y);
          }else if (event_flag == 2){
-             // 如果是长按直接上报数据
+             // held: report the data directly
 -            input_report_abs(ts->input_dev, ABS_MT_POSITION_X, 480-input_x);
 +            input_report_abs(ts->input_dev, ABS_MT_POSITION_X, input_x);
              input_report_abs(ts->input_dev, ABS_MT_POSITION_Y, input_y);
          }else if(event_flag == 1){
-             // 触摸抬起，上报事件
+             // release: report the event
 @@ -277,8 +277,8 @@ static int my_touch_ts_probe(struct i2c_client *client,
 
-     /*设置触摸 x 和 y 的最大值*/
-     // 设置输入设备的绝对位置参数
+     /*maximum touch x and y*/
+     // absolute position parameters of the input device
 -    input_set_abs_params(ts->input_dev, ABS_MT_POSITION_X, 0, 480, 0, 0);
 -    input_set_abs_params(ts->input_dev, ABS_MT_POSITION_Y, 0, 800, 0, 0);
 +    input_set_abs_params(ts->input_dev, ABS_MT_POSITION_X, 0, 800, 0, 0);
 +    input_set_abs_params(ts->input_dev, ABS_MT_POSITION_Y, 0, 480, 0, 0);
 
-     // 初始化多点触摸设备的槽位
+     // initialize the multi-touch slots
      ret = input_mt_init_slots(ts->input_dev, 5, INPUT_MT_DIRECT);
 ```
 
@@ -185,27 +183,27 @@ The wiki imports a video into Photoshop and exports it as one image per frame (t
 import os
 import shutil
 
-# 源文件夹路径
+# source folder
 src_folder = './hztest/'
 
-# 目标文件夹路径
+# destination folder
 dest_folder = './out/'
 
-# 重命名函数
+# rename function
 def rename_files(src_folder, dest_folder):
-    # 确保目标文件夹存在
+    # make sure the destination exists
     if not os.path.exists(dest_folder):
         os.makedirs(dest_folder)
 
-    # 遍历源文件夹中的文件
+    # walk through the source folder
     for filename in sorted(os.listdir(src_folder)):
-        # 提取文件名和扩展名
+        # split name and extension
         name, ext = os.path.splitext(filename)
 
-        # 提取图层号
+        # layer number
         layer_num = int(name.split(' ')[-1])
 
-        # 根据图层号重命名文件
+        # new name from the layer number
         if layer_num < 10:
             new_filename = f"000{layer_num}{ext}"
         elif layer_num < 100:
@@ -213,11 +211,11 @@ def rename_files(src_folder, dest_folder):
         else:
             new_filename = f"0{layer_num}{ext}"
 
-        # 拷贝文件并重命名
+        # copy and rename
         shutil.copy(os.path.join(src_folder, filename), os.path.join(dest_folder, new_filename))
         print(f"Renamed {filename} to {new_filename}")
 
-# 调用重命名函数
+# call the rename function
 rename_files(src_folder, dest_folder)
 ```
 

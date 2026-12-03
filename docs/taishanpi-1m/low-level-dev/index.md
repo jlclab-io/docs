@@ -6,7 +6,7 @@ description: The LCKFB vendor SDKs for the TaishanPi 1M, the build hosts they ne
 
 # Low-level development
 
-Applies to: the LCKFB vendor SDKs and a Linux PC (build host). From the LCKFB wiki: [Firmware compilation manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/).
+**Applies to:** LCKFB vendor SDKs on an x86_64 Ubuntu build host; Armbian does not use them · **Source:** [LCKFB wiki: Firmware compilation manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/)
 
 LCKFB publishes source SDKs for the JLCLab TaishanPi 1M. Each SDK builds a complete firmware (loader, U-Boot, kernel, root file system) that is flashed with the Rockchip development tool (RKDevTool), as described in [Install a system](../getting-started/install-system.md). The SDKs are downloaded from the vendor's cloud drive, see [Downloads](../downloads.md). None of these pages apply to Armbian, which has its own build system.
 

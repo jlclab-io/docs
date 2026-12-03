@@ -6,7 +6,7 @@ description: 在 TaishanPi 1M 的 Ubuntu 镜像上安装 Python OpenCV 和 libop
 
 # 在 Ubuntu 上安装 OpenCV {#install-opencv-on-ubuntu}
 
-适用于：LCKFB 官方 Ubuntu 镜像。未在 Armbian 上公开测试。来源：LCKFB wiki [Ubuntu安装OpenCV](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-install-opencv.html)。
+**适用于：** LCKFB Ubuntu 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Ubuntu安装OpenCV](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-install-opencv.html)
 
 由 李先生 贡献到 LCKFB wiki。
 

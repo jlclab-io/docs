@@ -6,7 +6,7 @@ description: 为 MicroDuck 每个关节记录 HOME、活动范围和方向，再
 
 # MicroDuck 舵机标定 {#microduck-servo-calibration}
 
-适用于：TaishanPi 1M 上的 LCKFB MicroDuck 机器人镜像（Debian 12）。来源：LCKFB wiki [舵机标定](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/steering-configuration.html)。
+**适用于：** LCKFB MicroDuck 机器人镜像（Debian 12）；未在 Armbian 上测试 · **来源：** [LCKFB wiki：舵机标定](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/steering-configuration.html)
 
 同样一套零件，每只舵机装上舵盘和连杆后，初始角度也会有差别。分配 ID 只是让软件知道控制哪只舵机，还需要标定，才能知道它站立时停在哪里、往哪边转、最多能转到哪里。本页在 JLCLab TaishanPi 1M 的标定台中进行。
 

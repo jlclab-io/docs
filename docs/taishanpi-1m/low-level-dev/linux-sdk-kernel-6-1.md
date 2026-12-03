@@ -6,7 +6,7 @@ description: Unpack, sync and build the LCKFB kernel 6.1 Linux SDK for the Taish
 
 # Build the Linux SDK (kernel 6.1)
 
-Applies to: the LCKFB Linux SDK with kernel 6.1 on a Linux PC (build host). From the LCKFB wiki: [Kernel 6.1 Linux system compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/kernel6-1-linux-compilation.html).
+**Applies to:** LCKFB Linux SDK (kernel 6.1) on an Ubuntu 22.04 build host · **Source:** [LCKFB wiki: Kernel 6.1 Linux system compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/kernel6-1-linux-compilation.html)
 
 The kernel 6.1 SDK for the JLCLab TaishanPi 1M builds Buildroot, Debian and Ubuntu images. Compared with the [kernel 4.19 SDK](./linux-sdk.md) it uses newer build scripts and toolchains. The wiki page is version 1.0 of 2026-04-02.
 
@@ -72,7 +72,7 @@ Unpacking into the current folder (not recommended):
 Unpacking into a given directory (for example `./extract_sdk.sh /home/liguoyi/Desktop`):
 
 ```
-./extract_sdk.sh 要解压的目录
+./extract_sdk.sh <target-directory>
 ```
 
 The wiki unpacks into `tspi_1m_linux_kernel6.1_sdk` one level up; the directory is created if missing:
@@ -110,9 +110,9 @@ sudo apt-get install python3
 Register both Python versions, since some steps use Python 2 and others Python 3:
 
 ```
- $设置 python2.7
+ # python2.7
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python2.7 1
- $设置 python3.6
+ # python3.6
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 2
 ```
 
@@ -241,19 +241,18 @@ The build can stop because `sources.buildroot.net` no longer serves `make-4.3.ta
 Download the file by hand and build again:
 
 ```
-# 1. 去到dl库下的make目录
+# 1. Go to the make directory in the download cache
 cd buildroot/dl/make/
 
-# 2. 手动下载（找一个可用的镜像）
-# 可以尝试其他镜像源，例如:
+# 2. Download by hand from a working mirror, for example:
 wget -O make-4.3.tar.lz https://ftp.gnu.org/gnu/make/make-4.3.tar.lz
-# 或者使用 GitHub 镜像
+# or the GitHub mirror
 #wget -O make-4.3.tar.lz https://github.com/mirror/make/releases/download/make-4.3/make-4.3.tar.lz
 
-# 3. 回到SDK根目录下
+# 3. Back to the SDK root
 cd ../../../
 
-# 4. 重新编译
+# 4. Build again
 ./build.sh lunch:rockchip_rk3566_taishanpi_1m_v10_defconfig && ./build.sh
 ```
 
@@ -294,7 +293,7 @@ One-time setup:
 sudo apt update && sudo apt full-upgrade && sudo ./host_check.sh && sudo pip3 install pyelftools && sudo ln -sf /usr/bin/python3 /usr/bin/python && sudo sed -i -e '/\%sudo/ c \%sudo ALL=(ALL) NOPASSWD: ALL' /etc/sudoers && sudo usermod -a -G sudo $USER && exec su - $USER
 ```
 
-If this reports `sudo: ./host_check.sh：找不到命令` (command not found), run `chmod +x host_check.sh`. If a check fails, fix it as the script suggests and run the command again.
+If this reports `sudo: ./host_check.sh: command not found`, run `chmod +x host_check.sh`. If a check fails, fix it as the script suggests and run the command again.
 
 ### Build the kernel packages
 

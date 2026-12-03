@@ -6,7 +6,7 @@ description: 获取 OpenHarmony 4.0 Release 源码，打上 LCKFB 的 TaishanPi 
 
 # 编译 OpenHarmony 4.0 {#build-openharmony-40}
 
-适用于：OpenHarmony 4.0 Release 加 LCKFB 补丁，Linux 电脑（编译主机）。来源：LCKFB wiki [OpenHarmony4.0 SDK编译手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/openharmony-sdk-compilation.html)。
+**适用于：** OpenHarmony 4.0 Release 加 LCKFB 补丁，在 Ubuntu 20.04 主机的 Docker 中编译 · **来源：** [LCKFB wiki：OpenHarmony4.0 SDK编译手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/openharmony-sdk-compilation.html)
 
 本页为 JLCLab TaishanPi 1M 编译 OpenHarmony 4.0。wiki 页面为 2024-08-20 的 V1.0 版本。OpenHarmony 4.0 版本说明：[OpenHarmony-v4.0-release.md](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v4.0-release.md)。
 

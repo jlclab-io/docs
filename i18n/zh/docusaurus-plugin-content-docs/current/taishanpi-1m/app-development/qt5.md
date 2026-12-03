@@ -6,7 +6,7 @@ description: 为官方 Ubuntu 镜像交叉编译 Qt 5.12.10，或在官方 Build
 
 # TaishanPi 1M 上的 Qt5 {#qt5-on-the-taishanpi-1m}
 
-适用于：LCKFB 官方 Ubuntu 镜像，以及使用 Buildroot 的 LCKFB Linux SDK，编译主机为 Ubuntu 18.04.6 PC 或虚拟机。未在 Armbian 上公开测试。来源：LCKFB wiki [Qt5移植](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html)。
+**适用于：** LCKFB Ubuntu 镜像，以及使用 Buildroot 的 LCKFB Linux SDK，编译主机为 Ubuntu 18.04.6；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Qt5移植](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html)
 
 演示项目是在 Windows 上用 Qt 5.12.10 编写的，示例程序名为 `ClockTop`。
 
@@ -16,13 +16,7 @@ description: 为官方 Ubuntu 镜像交叉编译 Qt 5.12.10，或在官方 Build
 
 ### 1. 安装交叉编译器 {#install-the-cross-compiler}
 
-从 [https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/](https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/) 下载 Linaro 工具链。把下载的压缩包复制到 `/opt`，在 `/opt` 下解压：
-
-```
-sudo tar -xvf gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar -C /opt/
-```
-
-把文件夹重命名为 **gcc-aarch64-linux-gnu**：
+从 [https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/](https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/) 下载 Linaro 工具链。把下载的压缩包复制到 `/opt`，在 `/opt` 下解压。把文件夹重命名为 **gcc-aarch64-linux-gnu**：
 
 ```
 sudo mv gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu gcc-aarch64-linux-gnu

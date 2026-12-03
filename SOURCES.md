@@ -673,7 +673,7 @@ Images
 
 | Fact | Source |
 |---|---|
-| "LCSC Taishan-RK3566-Linux Dev Board", 70 x 45 mm, 22 nm, 4x A55 at 1.8 GHz, Mali-G52 2EE and APIs, 1 TOPS, video, 8M ISP, LPDDR4/4X 1/2/4/8 GB, eMMC 8 to 128 GB, TF up to 512 GB, USB-C 5 V 3 A, micro HDMI / eDP / DSI modes, CSI 4-lane 30-pin, USB 2.0 Type-A, 2.4 GHz Wi-Fi/BT, debug UART, 40-pin functions, speaker 1.3 W and mic via RK809-5, buttons, RGB LED | W1-POSTER |
+| "LCSC Taishan-RK3566-Linux Dev Board", 70 x 45 mm, 22 nm, 4x A55 at 1.8 GHz, Mali-G52 2EE and APIs, 1 TOPS, video, 8M ISP, LPDDR4/4X 1/2/4/8 GB, eMMC 8 to 128 GB, TF up to 512 GB, USB-C, micro HDMI / eDP / DSI modes, CSI 4-lane 30-pin, USB 2.0 Type-A, 2.4 GHz Wi-Fi/BT, debug UART, 40-pin functions, speaker 1.3 W and mic via RK809-5, buttons, RGB LED | W1-POSTER |
 | 39-pin connector signals | L-1M brief ("39Pin 高速信号扩展接口"), W1-POSTER ("Bottom layer, high-speed 39Pin expansion interface") |
 | Variants without eMMC exist ("1+0") | W1-FLASH |
 | Photo `static/img/boards/taishanpi-1m.webp` | Armbian board image, see "Hardware pages" below |
@@ -696,7 +696,9 @@ Images
 
 | Fact | Source |
 |---|---|
-| 5 V 3 A USB-C | W1-POSTER |
+| USB-C power | W1-POSTER |
+| Board ID and kernel branches | generated (`armbian-boards.json`) |
+| Variant without eMMC boots from microSD; RKDevTool writes LCKFB images to the eMMC | W1-FLASH-ZH |
 | Ethernet only through the 39-pin connector | W1-POSTER, L-1M brief |
 | Armbian page, ID, kernels | A-DL, A-CSC1 |
 | First start prompts | MS-USE |
@@ -718,12 +720,9 @@ Images
 
 | Fact | Source |
 |---|---|
-| Added June 2024 | A-6767 (merged 2024-06-20) |
 | ID, kernels, U-Boot v2025.04, defconfig, DTB, empty maintainer | A-CSC1 |
-| Boots on vendor | A-6767, A-11066 |
-| Boots on current and edge | A-8428 |
+| Boot tests are in PRs #6767, #8428, #11066 (linked, not tabulated) | A-6767, A-8428, A-11066 |
 | NPU supply 900 mV fix | A-11066 |
-| Everything else "not tested" | no public test result found in the PRs above |
 
 ## docs/taishanpi-1m/faq.md and where-to-buy.md
 
@@ -752,14 +751,14 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 
 | Fact | Source |
 |---|---|
-| GH1.25 4P, pins GND TX RX VCC, VCC tied to 5 V, 1500000 baud, electerm and MobaXterm steps, SSH steps, user root password lckfb | W1-UART |
+| GH1.25 4P, pins GND TX RX VCC, VCC tied to 5 V, 1500000 baud, electerm and MobaXterm steps | W1-UART |
 
 ## docs/taishanpi-1m/downloads.md
 
 | Fact | Source |
 |---|---|
 | Cloud drive link, folder structure, SDK and tool files | W1-DL |
-| Linux SDK repo package `tspi_linux_sdk_repo_20261116.tar.gz` | https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html |
+| Linux SDK repo version (named on the Linux SDK page) | https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html |
 | oshwhub links | W1-OSHW-ZH |
 
 ## docs/taishanpi-1m/hardware/open-source-hardware.md
@@ -773,9 +772,14 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 
 | Page | Item left out | Conflict |
 |---|---|---|
-| getting-started/install-system.md | Tool versions RKDevTool v2.93 and SDDiskTool v1.69 | The preparation list of W1-FLASH-ZH names `RKDevTool_Release_v2.93` and `SDDiskTool_v1.69.zip`; the file names in the cloud drive (W1-DL) and in the same page's steps are `RKDevTool_Release_v2.92.zip` and `SDDiskTool_v1.7.zip`, which the page uses |
+| getting-started/install-system.md, downloads.md, accessories.md | Versions of DriverAssitant, RKDevTool and SDDiskTool | W1-FLASH-ZH names `RKDevTool_Release_v2.93` and `SDDiskTool_v1.69.zip` in its list and v2.92 and v1.7 in its steps and in W1-DL; the MicroDuck flashing page names DriverAssitant v5.1.1 against v5.11 elsewhere. Pages name the tools without versions |
 | getting-started/install-system.md | The macOS flashing command line | W1-FLASH-ZH makes `upgrade_tool` executable, then runs `./upgradetool uf hdmi_20230915_update.img` (a different name) |
 | downloads.md | `tspi_linux_sdk_repo_20240131.tar.gz` and its md5sum file | W1-DL lists the 20240131 package; the Linux SDK page https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html uses `tspi_linux_sdk_repo_20261116.tar.gz`; the site keeps the newer one |
+| downloads.md | Linux SDK repo file name | the download center (W1-DL) and the Linux SDK page name different packages; downloads.md names no file and links the Linux SDK page |
+| index.md, getting-started/quick-start.md, other-systems, interfaces/power.md | Supply current | W1-POSTER says 5 V 3 A; the Buildroot and Android usage pages (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html , https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html) recommend 5 V 2.5 A |
+| getting-started/quick-start.md | "3.3 V" for the USB-serial adapter | no source |
+| armbian/index.md | "since June 2024" and the hand-written test table | hand-written status (rule 9); replaced by links to the PRs |
+| getting-started/interfaces/debug-uart.md | SSH steps (vendor Ubuntu image) and SSH to a build VM | not about the debug UART; the page applies to any system. Armbian SSH: system-usage/ssh |
 | downloads.md | ADB package file name | W1-DL lists `platform-tools_r33.0.3-linux.zip`; the ADB page https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html names `platform-tools_r33.0.3-windows.zip` |
 | faq.md | Ubuntu version of the mksquashfs.h answer | W1-FAQ's question says Ubuntu 22.04, its answer says Ubuntu 22.10 |
 
@@ -929,6 +933,47 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 |---|---|
 | Two-adapter network setup | The page first describes two network adapters, then marks that setup as withdrawn in favour of one bridged adapter (https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/virtualBox-ubuntu-compiling-environment.html) |
 
+### Left out of docs/taishanpi-1m/low-level-dev/android-13-sdk.md (vendor scripts linked, not copied)
+
+| Item | Reason |
+|---|---|
+| Full source of `extract_sdk.sh` and `tspi-sdk-init.sh` (about 820 lines with Chinese comments and messages) | Long vendor scripts are linked, not copied (AGENTS.md rule 8); the page links https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-13-sdk-compilation.html and summarizes what each script does from its source there |
+
+### Left out of docs/taishanpi-1m/low-level-dev/linux-sdk.md (code checked)
+
+| Item | Conflict |
+|---|---|
+| Alternative clean command `SDK$rm -rf /buildroot/output/rockchip_rk3566/build/qlayer-1.0` | The package is `qplayer` in the commands above it; the directory name `qlayer-1.0` and the leading `/` cannot be confirmed from the page (https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html) |
+| Bare `wifi` line in the package list | Not a command; the page gives no correct form (https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html) |
+
+### Left out of docs/taishanpi-1m/low-level-dev/backup-system-image.md (code checked)
+
+| Item | Conflict |
+|---|---|
+| `rsync -version` | Not a valid rsync version option (`--version`); the page gives no other form (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/extraction-board-system.html) |
+
+### Left out of docs/taishanpi-1m/low-level-dev/openkylin-sdk.md (time-dependent or untranslatable)
+
+| Item | Reason |
+|---|---|
+| Reason for checking out commits 7ff84ba7... and b57223f5... ("the TaishanPi kernel on GitHub has a problem that next month's release will fix") and "configuration 5 is a known issue" | Time-dependent claims (AGENTS.md rule 9) (https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/openkylin-sdk-compilation.html) |
+| `ls -l *.img` output of the built image | Output in a Chinese locale; the step stands without it |
+
+### Left out of docs/taishanpi-1m/low-level-dev/miniloader-update.md and driver-video-tutorials.md (time-dependent)
+
+| Item | Reason |
+|---|---|
+| "A new SDK will be uploaded soon" (https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html); "the series is still being updated" (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-tspi-driver-video-tutorial.html) | Time-dependent claims (AGENTS.md rule 9) |
+
+### Link check (2026-12-03)
+
+| URL | Result |
+|---|---|
+| https://blog.csdn.net/qq_33544860/article/details/135284097, https://blog.csdn.net/weixin_37933648/article/details/131461406 | HTTP 521 with a JavaScript bot challenge page: bot wall, treated as alive |
+| https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v4.0-release.md | HTTP 405 with a bot challenge script: bot wall, treated as alive |
+| https://mirrors.ustc.edu.cn/ubuntu-releases/ | 403 without a browser user agent, 200 with one |
+| LCKFB wiki pages, https://www.microsoft.com/store/productId/9N0DX20HK701?ocid=pdpshare | Timed out at 30 s; 200 (wiki) and 302 redirect (Microsoft Store) on retry with 90 s. All other links: 200 |
+
 ## docs/taishanpi-1m/other-systems/index.md
 
 | Fact | Source |
@@ -942,38 +987,149 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 
 | Fact | Source |
 |---|---|
-| Whole page (preparation, precautions, image path, power, boot, debug UART, ADB) | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html) |
+| Whole page (requirements, image path, connecting, system status commands and outputs) | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html) |
+| Code fix: `ls /sys/class/devfreq/s /sys/class/devfreq/fde40000.npu` shown as `ls /sys/class/devfreq/fde40000.npu` | same page: the output lists only the fde40000.npu node, and the GPU step uses `ls /sys/class/devfreq/fde60000.gpu` |
 
-| Image | Source |
+### Left out of docs/taishanpi-1m/other-systems/buildroot/index.md (sources disagree)
+
+| Item | Conflict |
 |---|---|
-| `static/img/taishanpi-1m/other-systems/buildroot-1.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_141501.png |
+| Image to flash in the preparation list | Wiki preparation list (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html) says the Android firmware; the flashing step on the same page says the Buildroot image hdmi_20230915_update.img |
+| Governor check after setting the NPU governor | Wiki (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html) sets fde40000.npu/governor, then checks with cat fde60000.gpu/governor (the GPU node) |
+| Supply current (5 V 2.5 A adapter, about 500 mA from a PC port, 12 V 2 A external adapter) | Wiki Buildroot and Android pages (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html, https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html) say 5 V 2.5 A; other LCKFB pages for the board say 5 V 3 A. All current values dropped site-wide |
 
-## docs/taishanpi-1m/other-systems/buildroot/system-status.md
+## docs/taishanpi-1m/other-systems/android/index.md
 
 | Fact | Source |
 |---|---|
-| Whole page (commands, outputs, governor descriptions) | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html) |
+| Whole page (requirements, image paths, ADB, system status, panel parameter update and parameter file) | LCKFB wiki, Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+| Android does not boot from microSD | LCKFB wiki, 镜像烧录教程: https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html |
 
-## docs/taishanpi-1m/other-systems/buildroot/peripherals.md
+### Left out of docs/taishanpi-1m/other-systems/android/index.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| NPU temperature (thermal_zone1, 40 °C) | Wiki (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html) reads the NPU temperature from thermal_zone1; the same page lists thermal_zone1 as gpu-thermal |
+| Supply current | as for buildroot/index.md |
+
+## docs/taishanpi-1m/getting-started/interfaces/power.md
 
 | Fact | Source |
 |---|---|
-| Whole page (LED, buttons, USB host, Wi-Fi, Bluetooth, HDMI, eDP, MIPI, audio, camera, microSD, 4G, RTC; commands, image file names) | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html) |
-| RGB LED, AP6212, MIPI panel, RTC battery part links | LCSC product pages linked from the wiki: https://item.szlcsc.com/347869.html, https://item.szlcsc.com/2941698.html, https://item.szlcsc.com/43215251.html, https://item.szlcsc.com/5782992.html |
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+
+### Left out of docs/taishanpi-1m/getting-started/interfaces/power.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| USB-C supply current, PC port current, external adapter current | Wiki Buildroot/Android pages (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html, https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html) say 5 V 2.5 A for USB-C and 12 V 2 A external; other LCKFB sources for the board say 5 V 3 A |
+
+## docs/taishanpi-1m/getting-started/interfaces/buttons.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+
+## docs/taishanpi-1m/getting-started/interfaces/led.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+| RGB LED part link | https://item.szlcsc.com/347869.html (linked from the wiki; LCSC product pages return HTTP 405 to scripted requests (bot protection), treated as alive (checked 2026-12-03)) |
+
+## docs/taishanpi-1m/getting-started/interfaces/usb.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+
+## docs/taishanpi-1m/getting-started/interfaces/wifi-bluetooth.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+| AP6212 part link | https://item.szlcsc.com/2941698.html (linked from the wiki; LCSC product pages return HTTP 405 to scripted requests (bot protection), treated as alive (checked 2026-12-03)) |
+| Placeholders your-wifi-name, your-wifi-password | replace the wiki author's own network name and password in the config and wifi_start.sh examples |
+
+## docs/taishanpi-1m/getting-started/interfaces/hdmi.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+
+## docs/taishanpi-1m/getting-started/interfaces/edp.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
 
 | Image | Source |
 |---|---|
 | `static/img/taishanpi-1m/other-systems/buildroot-2.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_183323.png |
-| `static/img/taishanpi-1m/other-systems/buildroot-3.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_202829.png |
-| `static/img/taishanpi-1m/other-systems/buildroot-4.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_070743.png |
 
-## docs/taishanpi-1m/other-systems/buildroot/gpio-header.md
+## docs/taishanpi-1m/getting-started/interfaces/mipi-dsi.md
 
 | Fact | Source |
 |---|---|
-| Whole page (GPIO, UART, IR, I2C, SPI, PWM tests, commands, outputs) | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html) |
-| Wiring tables (UART3, IR, I2C, SPI, PWM pins and logic analyzer channels) | transcribed from table images on the same wiki page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_085326.png (UART3), https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_234901.png (IR), https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_040912.png (I2C), https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_191924.png (SPI), https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_020824.png (PWM) |
-| IRM-56384 part link | https://item.szlcsc.com/73157.html (linked from the wiki) |
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+| 10.1 inch panel part link | https://item.szlcsc.com/43215251.html (linked from the wiki; LCSC product pages return HTTP 405 to scripted requests (bot protection), treated as alive (checked 2026-12-03)) |
+
+| Image | Source |
+|---|---|
+| `static/img/taishanpi-1m/other-systems/buildroot-3.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_202829.png |
+
+### Left out of docs/taishanpi-1m/getting-started/interfaces/mipi-dsi.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| Screen size named for the Android MIPI panel image | Wiki (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html) calls it the "8寸屏幕固件"; the section is the 10.1 inch panel and the file is LCKFB-TSPI-10.1inch-MIPI-TP_20241024.img |
+
+## docs/taishanpi-1m/getting-started/interfaces/audio.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+
+## docs/taishanpi-1m/getting-started/interfaces/camera.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+
+| Image | Source |
+|---|---|
+| `static/img/taishanpi-1m/other-systems/buildroot-4.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_070743.png |
+
+## docs/taishanpi-1m/getting-started/interfaces/microsd.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+
+## docs/taishanpi-1m/getting-started/interfaces/4g.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+
+## docs/taishanpi-1m/getting-started/interfaces/rtc.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+| RTC battery part link | https://item.szlcsc.com/5782992.html (linked from the wiki; LCSC product pages return HTTP 405 to scripted requests (bot protection), treated as alive (checked 2026-12-03)) |
+| Code fix: `date -s "2023-09-022 22:22:33"` shown as `date -s "2023-09-22 22:22:33"` | same page: the command's output reads Fri Sep 22 22:22:33 UTC 2023 |
+
+## docs/taishanpi-1m/getting-started/interfaces/gpio.md
+
+| Fact | Source |
+|---|---|
+| Whole page | LCKFB wiki, Buildroot系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/buildroot-system-usage.html); Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
+| Wiring tables (UART3, IR, I2C, SPI, PWM pins and logic analyzer channels) | transcribed from table images on the Buildroot wiki page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_085326.png (UART3), https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_234901.png (IR), https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_040912.png (I2C), https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_191924.png (SPI), https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_020824.png (PWM) |
+| IRM-56384 part link | https://item.szlcsc.com/73157.html (linked from the wiki; LCSC product pages return HTTP 405 to scripted requests (bot protection), treated as alive (checked 2026-12-03)) |
+| Code fixes: `echo 15> .../unexport`, `echo 1000000000> .../period`, `echo 500000000> .../duty_cycle` shown with a space before `>` | same page: the other lines of the same sequences use `echo N > file` |
+| Code fix: `find . -name "pwm"` run at `/` shown as `find / -name "pwm"` | same page: the prompt shows the command run in / and the results start with ./sys |
+| Prompts and `su` removed from the shared command blocks; `su` stated for Android only | the Buildroot wiki page shows these tests with the Android prompt and su; the Buildroot shell runs as root (root@RK356X prompt on the same page) |
 
 | Image | Source |
 |---|---|
@@ -987,109 +1143,23 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 | `static/img/taishanpi-1m/other-systems/buildroot-12.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_130704.png |
 | `static/img/taishanpi-1m/other-systems/buildroot-13.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_225541.png |
 
-Note: images 6 to 8 are cropped to remove a Chinese caption under the drawing. Images buildroot-1 to buildroot-4 are also used on the Android pages.
+Note: images 6 to 8 are cropped to remove a Chinese caption under the drawing.
 
-## docs/taishanpi-1m/other-systems/android/index.md
+### Left out of docs/taishanpi-1m/getting-started/interfaces/gpio.md (sources disagree)
 
-| Fact | Source |
+| Item | Conflict |
 |---|---|
-| Whole page (preface, preparation, precautions, power, boot, debug UART, ADB) | LCKFB wiki, Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
-| Android does not boot from microSD | LCKFB wiki, 镜像烧录教程: https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html |
-
-Image: buildroot-1.webp (source listed under buildroot/index.md).
-
-## docs/taishanpi-1m/other-systems/android/system-status.md
-
-| Fact | Source |
-|---|---|
-| Whole page | LCKFB wiki, Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
-
-## docs/taishanpi-1m/other-systems/android/peripherals.md
-
-| Fact | Source |
-|---|---|
-| Whole page (LED, buttons, USB, Wi-Fi, Bluetooth, HDMI, eDP, MIPI, panel parameters via USB/TF, audio, camera, microSD, EC20, RTC; image file names) | LCKFB wiki, Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
-| LCSC part links (RGB LED, AP6212, MIPI panel, RTC battery) | linked from the wiki: https://item.szlcsc.com/347869.html, https://item.szlcsc.com/2941698.html, https://item.szlcsc.com/43215251.html, https://item.szlcsc.com/5782992.html |
-
-Images: buildroot-2, buildroot-3, buildroot-4 (sources listed under buildroot/peripherals.md).
-
-## docs/taishanpi-1m/other-systems/android/gpio-header.md
-
-| Fact | Source |
-|---|---|
-| Whole page | LCKFB wiki, Android系统使用文档: https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html (English: https://wiki.lckfb.com/en/tspi-rk3566/system-usage/android-system-usage.html) |
-| Wiring tables and header schematic | as for buildroot/gpio-header.md (same tables and schematic on the Buildroot page) |
-
-Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.md).
+| UART3 header pin numbers | Wiki Buildroot text (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html) says pins 8 and 9 in one place, 9 and 10 in another; Android text (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html) says 8 and 9; the wiring table (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_085326.png) lists pin 9 as UART3_RX_M1; the header schematic (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_031427.png) shows UART3_TX_M1 on pin 8, UART3_RX_M1 on pin 10, pin 9 GND |
+| Signal name of header pin 5 (I2C test) | Wiki wiring table (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_040912.png) says I2C2_SDA_M0; header schematic (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_212256.png) says I2C2_SCL_M0 |
+| Names of the three PWM test channels | Wiki text calls them PWM8, PWM9, PWM10; its own device list and wiring table give pwm8, pwm9 and pwm14 |
+| Statement that the tests run on Buildroot, Ubuntu and Debian | Buildroot wiki page asks for a Buildroot/Ubuntu/Debian image but shows the GPIO, UART, I2C, SPI and PWM tests in an Android shell with an Android /dev listing |
 
 ## docs/taishanpi-1m/app-development/adb.md
 
 | Fact | Source |
 |---|---|
 | Whole page (install, PATH setup, commands, outputs; tool-use index folded in) | LCKFB wiki, ADB安装与使用教程: https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html (English: https://wiki.lckfb.com/en/tspi-rk3566/tool-use/adb-install-use.html); index: https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/ |
-| Download center lists platform-tools_r33.0.3-linux.zip | LCKFB wiki, 资料下载中心: https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html |
-| ADB online documentation link | https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/master/docs/user/adb.1.md (printed by adb help on the wiki page) |
-
-## docs/taishanpi-1m/app-development/scrcpy.md
-
-| Fact | Source |
-|---|---|
-| Whole page (features, requirements, download path, console output) | LCKFB wiki, Scrcpy同屏工具使用手册: https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use.html (English: https://wiki.lckfb.com/en/tspi-rk3566/tool-use/scrcpy-tool-use.html) |
-| Shortcut table | transcribed from the table image on the same page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use/scrcpy-tool-use_20240829_193437.png |
-| scrcpy project and releases | https://github.com/Genymobile/scrcpy (linked from the wiki) |
-
-## docs/taishanpi-1m/app-development/usb-rndis-network.md
-
-| Fact | Source |
-|---|---|
-| Whole page (defconfig patch, board versions, steps, commands) | LCKFB wiki, USB共享网络教程【RNDIS】: https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis.html (no English page) |
-| File names in the RNDIS folder, folder under 第06章 | cloud drive screenshot on the same page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis/usb-share-network-rndis_20241115_183509.png |
-| Kernel-only update steps in RKDevTool | animation on the same page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis/usb-share-network-rndis_20241115_183445.gif |
-| Windows Internet Connection Sharing steps | animation on the same page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis/usb-share-network-rndis_20241115_183814.gif |
-| Cfg file is the flashing tool configuration | LCKFB wiki, 资料下载中心: https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html |
-
-### Left out of docs/taishanpi-1m/other-systems/buildroot/gpio-header.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| UART3 header pin numbers | Wiki text (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html) says pins 8 and 9 in one place, 9 and 10 in another; its wiring table (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_085326.png) lists pin 9 as UART3_RX_M1; its header schematic (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_031427.png) shows UART3_TX_M1 on pin 8, UART3_RX_M1 on pin 10, pin 9 GND |
-| Signal name of header pin 5 (I2C test) | Wiki wiring table (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_040912.png) says I2C2_SDA_M0; header schematic (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_212256.png) says I2C2_SCL_M0 |
-| Names of the three PWM test channels | Wiki text (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html) calls them PWM8, PWM9, PWM10; its own device list and wiring table give pwm8, pwm9 and pwm14 |
-| Note that the commands work on Buildroot with a different prompt | Wiki Buildroot page (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html) shows Android prompts and an Android /dev listing in these examples; the shell prompt elsewhere on the page is root@RK356X |
-
-### Left out of docs/taishanpi-1m/other-systems/android/gpio-header.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| UART3 header pin numbers | Wiki text (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html) says pins 8 and 9, its wiring table lists pin 9 as UART3_RX_M1; header schematic (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_031427.png) shows pin 8 TX, pin 10 RX, pin 9 GND |
-| Signal name of header pin 5 (I2C test) | As on the Buildroot page: table says I2C2_SDA_M0, schematic says I2C2_SCL_M0 |
-| Names of the three PWM test channels | Wiki text says PWM8, PWM9, PWM10; device list gives pwm8, pwm9, pwm14 |
-
-### Left out of docs/taishanpi-1m/other-systems/buildroot/index.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| Image to flash in the preparation list | Wiki preparation list (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html) says the Android firmware; the flashing step on the same page says the Buildroot image hdmi_20230915_update.img |
-| Note on Android vs Buildroot shell prompts | Same page shows both rk3566_tspi (Android) and root@RK356X prompts for Buildroot examples |
-
-### Left out of docs/taishanpi-1m/other-systems/buildroot/system-status.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| Governor check after setting the NPU governor | Wiki (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html) sets fde40000.npu/governor, then checks with cat fde60000.gpu/governor (the GPU node) |
-| Commentary on the NPU ls command | Wiki command lists /sys/class/devfreq/s and fde40000.npu; listing kept verbatim, commentary removed |
-
-### Left out of docs/taishanpi-1m/other-systems/android/system-status.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| NPU temperature (thermal_zone1, 40 °C) | Wiki (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html) reads the NPU temperature from thermal_zone1; the same page lists thermal_zone1 as gpu-thermal |
-
-### Left out of docs/taishanpi-1m/other-systems/android/peripherals.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| Screen size named for the MIPI panel image | Wiki (https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html) calls it the "8寸屏幕固件"; the section is the 10.1 inch panel and the file is LCKFB-TSPI-10.1inch-MIPI-TP_20241024.img |
+| ADB online documentation link | https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/master/docs/user/adb.1.md (printed by adb help on the wiki page; HTTP 200, checked 2026-12-03) |
 
 ### Left out of docs/taishanpi-1m/app-development/adb.md (sources disagree)
 
@@ -1098,11 +1168,29 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 | ADB package file name and version | ADB page (https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html) says platform-tools_r33.0.3-windows.zip; download center (https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html) lists platform-tools_r33.0.3-linux.zip |
 | `adb dmesg` command | ADB page gives `adb dmesg`; the adb help output on the same page has no dmesg command (the page's shell example runs dmesg inside adb shell, which is kept) |
 
+## docs/taishanpi-1m/app-development/scrcpy.md
+
+| Fact | Source |
+|---|---|
+| Whole page (features, requirements, download path, console output) | LCKFB wiki, Scrcpy同屏工具使用手册: https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use.html (English: https://wiki.lckfb.com/en/tspi-rk3566/tool-use/scrcpy-tool-use.html) |
+| Shortcut table | transcribed from the table image on the same page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use/scrcpy-tool-use_20240829_193437.png |
+| scrcpy project and releases | https://github.com/Genymobile/scrcpy (linked from the wiki; HTTP 200, checked 2026-12-03) |
+
+## docs/taishanpi-1m/app-development/usb-rndis-network.md
+
+| Fact | Source |
+|---|---|
+| Whole page (defconfig patch, board versions, steps, commands) | LCKFB wiki, USB共享网络教程【RNDIS】: https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis.html (no English page) |
+| File names in the RNDIS folder | cloud drive screenshot on the same page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis/usb-share-network-rndis_20241115_183509.png |
+| Kernel-only update steps in RKDevTool | animation on the same page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis/usb-share-network-rndis_20241115_183445.gif |
+| Windows Internet Connection Sharing steps | animation on the same page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis/usb-share-network-rndis_20241115_183814.gif |
+| Cfg file is the flashing tool configuration | LCKFB wiki, 资料下载中心: https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html |
+
 ### Left out of docs/taishanpi-1m/app-development/usb-rndis-network.md (sources disagree)
 
 | Item | Conflict |
 |---|---|
-| Cloud drive chapter of the RNDIS folder | Wiki text (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis.html) says 第07章.【立创·泰山派】系统镜像; its screenshot (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis/usb-share-network-rndis_20241115_183509.png) and the download center show system images under 第06章 |
+| Cloud drive chapter of the RNDIS folder | Wiki text (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis.html) says 第07章.【立创·泰山派】系统镜像; its screenshot (.../usb-share-network-rndis_20241115_183509.png) and the download center show system images under 第06章 |
 
 ## docs/taishanpi-1m/app-development/c-cpp-programs.md
 
@@ -1110,7 +1198,7 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 |---|---|
 | Whole page (steps, commands, paths) | LCKFB wiki, Running C and C++ programs: https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-run-c-c-plus-program.html (English: https://wiki.lckfb.com/en/tspi-rk3566/documentation/gj-run-c-c-plus-program.html) |
 | `hello.c` source (transcribed from the wiki's screen recording) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/gj-run-c-c-plus-program/gj-run-c-c-plus-program_20240830_101157.gif |
-| `hello.cpp` compile command and the x86 run error (from the wiki's terminal screenshots) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/gj-run-c-c-plus-program/gj-run-c-c-plus-program_20240830_115853.png, https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/gj-run-c-c-plus-program/gj-run-c-c-plus-program_20240830_073835.png |
+| The x86 run error (from the wiki's terminal screenshot) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/gj-run-c-c-plus-program/gj-run-c-c-plus-program_20240830_073835.png |
 
 ## docs/taishanpi-1m/app-development/sqlite3.md
 
@@ -1124,7 +1212,7 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 |---|---|
 | Whole page (steps, commands, paths) | LCKFB wiki, SPI to CAN: https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/spi-to-can.html (English: https://wiki.lckfb.com/en/tspi-rk3566/documentation/spi-to-can.html) |
 | Header pin numbers (wiki pin diagram) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/spi-to-can/spi-to-can_20240830_045210.png |
-| `cansend` command and received data (wiki terminal screenshots) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/spi-to-can/spi-to-can_20240830_075908.png, https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/spi-to-can/spi-to-can_20240830_224248.png |
+| `cansend` command (wiki terminal screenshot) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/spi-to-can/spi-to-can_20240830_075908.png |
 
 ## docs/taishanpi-1m/app-development/ssd1315-oled.md
 
@@ -1210,7 +1298,7 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 
 | Item | Conflict |
 |---|---|
-| Toolchain archive name | wiki text: `gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz`; wiki command unpacks `...aarch64-linux-gnu.tar` (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html); command kept verbatim |
+| Toolchain archive name and its `tar` command | wiki text: `gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz`; wiki command unpacks `...aarch64-linux-gnu.tar` (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html) |
 | Location of `qt5base-5.15.2` | wiki section 6: `/buildroot/output/build`; wiki sections 9 and gj-rk3566-buildroot-add-qt: `buildroot/output/rockchip_rk3566/build/qt5base-5.15.2` (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html, https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rk3566-buildroot-add-qt.html) |
 
 ### Left out of docs/taishanpi-1m/app-development/opencv-face-recognition.md (sources disagree)
@@ -1228,34 +1316,95 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 | Build directory name | wiki: `mkdir bulid` while calling it the build directory (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html) |
 | Number of files to download | wiki: "四个文件", lists three archives (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html) |
 
+### Left out of docs/taishanpi-1m/app-development/opencv-face-recognition-lbph.md (dead link)
+
+| Item | Reason |
+|---|---|
+| Application source, prebuilt `face-test`, prebuilt Qt/OpenCV/font archives, the "Quick start" section and every step that used them | https://gitee.com/LJ96324/rk3566 returns 404 (checked 2026-12-03); the author's Gitee account (https://gitee.com/LJ96324) has no replacement repository |
+| `sudo apt install build-essential libgtk2.0-dev ... libjpeg.dev libtiff4.dev ... libjasper-dev` | package names `libjpeg.dev` and `libtiff4.dev` are not certain from the wiki page (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html); snippet left out, the page points to the linked guides |
+
+### Left out of docs/taishanpi-1m/app-development/opencv-face-recognition.md (unclear)
+
+| Item | Reason |
+|---|---|
+| Path `opencv_contrib/module/face` (now "the `face` module of opencv_contrib") | the opencv_contrib repository has no `module` directory (it is `modules`), correct form not stated on the wiki page (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html) |
+
+### Code fixes and link replacements (follow-up 2)
+
+| Page | Change | Basis |
+|---|---|---|
+| opencv-face-recognition.md | `INCLUDEPATH += />home/...` -> `/home/...` | the same path is written `/home/book/for_arm/...` twice on the same wiki page (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html) |
+| opencv-face-recognition-lbph.md | `rm -rf /dev/video\*` -> `rm -rf /dev/video*` | the same wiki page says the step deletes all of the board's video nodes (https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html) |
+| buildroot-ffmpeg.md | `git clone https://gitclone.com/github.com/nyanmisaka/ffmpeg-rockchip.git` -> `git clone https://github.com/nyanmisaka/ffmpeg-rockchip.git` | gitclone.com mirror returns 502; it mirrors https://github.com/nyanmisaka/ffmpeg-rockchip (200) |
+| buildroot-ffmpeg.md (EN only) | the two `autoConfig.sh` scripts shortened: Chinese progress messages and error checks removed, comments translated; full scripts stay on the wiki and in the zh page | https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/buildroot-add-ffmpeg.html |
+| several EN pages | Chinese code comments and program messages translated (sqlite3, ssd1315-oled, opencv-ubuntu, spi-to-can DTS comment `jingzhenpinlv` = crystal frequency); Chinese link titles replaced by English descriptions; Chinese menuconfig note block in buildroot-qt removed (its content is in the English text) | wiki pages as above |
+
+Links not verifiable by script: blog.csdn.net articles answer 521 to curl (blog.csdn.net root answers 200, so treated as bot blocking, kept); opencv.org/releases answers 403 to curl (kept).
+
 ## docs/taishanpi-1m/app-development/projects/linux-phone/index.md
 
 | Fact | Source |
 |---|---|
-| Whole page (steps, commands, paths) | LCKFB wiki, 【胖妞手机】实战项目资料: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/ (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/) |
+| Whole page (project description, contents, video link) | LCKFB wiki, 【胖妞手机】实战项目资料: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/ (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/) |
 | System overview table (parts and connections) | block diagram on the same wiki page: https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/index/index_20240830_154230.png |
 
-| Image | Source |
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/index.md
+
+| Item | Reason |
 |---|---|
-| `static/img/taishanpi-1m/projects/linux-phone/phone-project-2.webp` (shared with phone-project/index.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/index/index_20240830_154127.png |
+| Photo of two finished phones (was `phone-project-2.webp`, from https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/index/index_20240830_154127.png) | staged product shot (AGENTS.md rule 7); image deleted |
+| Block diagram image | Chinese labels; content given as a table |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/environment-setup.md
 
 | Fact | Source |
 |---|---|
-| Whole page (steps, commands, paths) | LCKFB wiki, 第一部分：环境搭建: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/programming-environment-setup.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/programming-environment-setup.html) |
+| Whole page (PC requirements, VM options, SSH, Samba commands and config) | LCKFB wiki, 第一部分：环境搭建: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/programming-environment-setup.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/programming-environment-setup.html) |
+| VMware Workstation link | the wiki's link https://www.vmware.com/products/workstation-pro/workstation-pro-evaluation.html now redirects to https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion (checked 2026-12-03); the page links the target |
+
+| Code change | Basis |
+|---|---|
+| Comment in the `ssh start` block translated; the Chinese line "安装完成后执行" inside the Samba install block moved to prose, `samba -V` in its own block | same wiki page; text, not code |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/sdk-build.md
 
 | Fact | Source |
 |---|---|
-| Whole page (steps, commands, paths) | LCKFB wiki, 第二部分：SDK编译: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html) |
+| Whole page (Linux board config, Buildroot, Debian, kernel builds, flashing, Android 11 SDK, module build) | LCKFB wiki, 第二部分：SDK编译: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html) |
+| Getting, unpacking and syncing the Linux SDK, its build dependencies and the Debian mirror fix: pointers only | docs/taishanpi-1m/low-level-dev/linux-sdk.md (LCKFB wiki: https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html) |
+
+| Code change | Basis |
+|---|---|
+| `$设置 python2.7` / `$设置 python3.6` lines become `# set python2.7` / `# set python3.6`; the Makefile comment translated (en page only) | translation |
+
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/sdk-build.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| Linux SDK package `tspi_linux_sdk_repo_20240131.tar.gz` (file list, md5 `a30f1d0fdb97ca994a82689fa26ba429`, tar command, directory listing) and its download, verify, unpack and sync steps; replaced by a pointer to low-level-dev/linux-sdk.md | wiki https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html uses the 20240131 package; the site keeps only `tspi_linux_sdk_repo_20261116.tar.gz` (docs/taishanpi-1m/low-level-dev/linux-sdk.md, from https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html) |
+| Prefetched `buildroot_dl_4c7c9df616fb.tar.gz` and its replace step | belongs to the 20240131 package; linux-sdk.md (20261116 package) does not use it |
+| Linux build dependency list | the 20261116 package adds `time` (linux-sdk.md); now points to linux-sdk.md |
+| Debian mirror fix (`mirrors.163.com` options in `buster-desktop-arm64`) | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html switches to 163; linux-sdk.md says the 163 and other mirrors return 404 for Debian 10 and the 20261116 package has the fix built in; now points to linux-sdk.md#fix-for-older-sdk-packages |
+| Linux config file name | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html calls it `Tspi_linux_config.cfg` in the info block and `Tspi_Linux_config.cfg` in the drive path; page now names only the folder |
+| Android SDK folder name `【【SDK】Android` | doubled bracket in https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html (obvious typo); page now says "the Android SDK folder" |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/linux-commands.md
 
 | Fact | Source |
 |---|---|
-| Whole page (steps, commands, paths) | LCKFB wiki, 第三部分：Linux常用命令: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html) |
+| Whole page (commands, options, Git, patches) | LCKFB wiki, 第三部分：Linux常用命令: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html) |
+
+| Code change | Basis |
+|---|---|
+| `ls -lh组合选项，` becomes `ls -lh` | the same wiki page names the command as "ls -lh组合选项" (the `ls -lh` combined option) |
+| `sudo filenam.txt` becomes `sudo vim filename.txt` | the same page opens files with `vim filename.txt`, says to put sudo in front for root files, and uses `sudo vim /etc/apt/sources.list` |
+| Chinese placeholders translated (`[选项/可为空]` -> `[options]`, `你的用户名` -> `your-name`, etc.); `压缩：`/`解压缩：` prefixes moved to prose | translation |
+
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/linux-commands.md
+
+| Item | Reason |
+|---|---|
+| Link "Linux命令大全 (linuxcool.com)" https://www.linuxcool.com/ | dead: HTTPS refuses connections, HTTP serves the Apache default page (checked 2026-12-03) |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/device-tree/index.md
 
@@ -1273,62 +1422,92 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 | Fact | Source |
 |---|---|
 | Whole page (syntax, nodes, labels, aliases, properties, code examples, exercises) | LCKFB wiki, 4. Linux设备树: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html) |
+| Code fix: ASCII comma in `compatible = "rockchip_headset", "rockchip_headset2";` (wiki listing has a full-width `，`) | same wiki page, property table example `compatible = "lckfb,tspi-v10", "rockchip,rk3566";`: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html |
+| Code fix: opening `/*` added to the comment in `cpu@0` of the `reg` example (wiki listing lacks it) | same wiki page, same listing: the `ethernet@fe010000` comment opens with `/*` and both close with `*/`: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html |
+| English code comments and placeholders | translated from the Chinese comments of the wiki listings: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html |
+
+Links checked 2026-12-03: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html (200), https://www.bilibili.com/video/BV1ax4y1C7x3/ (200). No dead links.
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/index.md
 
 | Fact | Source |
 |---|---|
-| Whole page (timing terms, interface limits, HDMI device tree switch) | LCKFB wiki, 屏幕选型与调试: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) |
+| Whole page (timing terms, interface limits, HDMI device tree switch) | LCKFB wiki, 第五部分：屏幕选型与调试: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) |
 
-| Image | Source |
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/index.md (sources disagree)
+
+| Item | Conflict |
 |---|---|
-| `static/img/taishanpi-1m/projects/linux-phone/screen-bring-up-1.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_052546.png |
-| `static/img/taishanpi-1m/projects/linux-phone/screen-bring-up-2.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_060543.png |
+| Camera model in the `tspi-rk3566-user-v10-linux.dts` code comment (comment now reads "[on/off] camera" in English, "【开/关】摄像头" in Chinese) | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html: one listing's comment says ov5695, the others say ov5659 |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/edp.md
 
 | Fact | Source |
 |---|---|
-| Whole page (eDP pinout, example panel, device tree, timings, symptoms) | LCKFB wiki, 屏幕选型与调试: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) |
+| Whole page (eDP pinout, example panel, device tree, timings, symptoms) | LCKFB wiki, 第五部分：屏幕选型与调试: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) |
 | eDP interface summary (1 eDP 1.3, 4 lanes 2.7 Gbps, PSR, 2560x1600@60Hz) | datasheet excerpt shown on the same wiki page |
+
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/edp.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| "Ver Blanking = 22" and the mapping `vback-porch` = Ver Blanking | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html maps Ver Blanking (22) to `vback-porch` but its own device tree sets `vback-porch = <32>` |
+| Camera model in the `tspi-rk3566-user-v10-linux.dts` code comment | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html: ov5695 in one listing, ov5659 in others |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/mipi.md
 
 | Fact | Source |
 |---|---|
-| Whole page (MIPI pinout, lanes, backlight current, DSI device tree, sequence format) | LCKFB wiki, 屏幕选型与调试: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) |
+| Whole page (MIPI pinout, lanes, backlight current, DSI device tree, sequence format) | LCKFB wiki, 第五部分：屏幕选型与调试: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) |
 | MIPI DSI TX summary (2 channels, 4 lanes, 2.5 Gbps, 1920x1080 / 2560x1440@60Hz) | RK3566 datasheet excerpt shown on the same wiki page |
 
 | Image | Source |
 |---|---|
-| `static/img/taishanpi-1m/projects/linux-phone/screen-bring-up-3.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_080742.png |
 | `static/img/taishanpi-1m/projects/linux-phone/screen-bring-up-4.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_141301.png |
+
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/mipi.md (dead link)
+
+| Item | Conflict |
+|---|---|
+| Community adapter board link https://oshwhub.com/erzhuzi/6cun-ping-mu-zhuan-jie-ban | listed on https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html; returns 404 on 2026-12-03 (the author's profile https://oshwhub.com/erzhuzi has no project under that name to substitute); the other six adapter-board links stay |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/mipi-panel-example.md
 
 | Fact | Source |
 |---|---|
-| Whole page (example panel, vendor and converted init sequence, timings, patches, ILI9881C experiments) | LCKFB wiki, 屏幕选型与调试: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) |
+| Whole page (example panel, vendor and converted init sequence, timings, patches, ILI9881C experiments) | LCKFB wiki, 第五部分：屏幕选型与调试: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) |
 | Panel model CC10128007-31C, 800x1280, driver IC ILI9881C; pin 29/27 voltage notes | panel datasheet excerpts shown on the same wiki page |
 
 | Image | Source |
 |---|---|
-| `static/img/taishanpi-1m/projects/linux-phone/screen-bring-up-5.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_195132.png |
 | `static/img/taishanpi-1m/projects/linux-phone/screen-bring-up-6.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_082028.png |
+
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/mipi-panel-example.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| Claim that the seller's and the converted sequences have the same content, and the note on PAGE4 | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html: seller line `{0x21,1,{0x30}}` vs converted `15 00 02 21 09`; both listings kept verbatim |
+| Camera model in the `tspi-rk3566-user-v10-linux.dts` code comment | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html: ov5695 in one listing, ov5659 in others |
+
+### Images removed from the screen-bring-up pages (no screenshots, no product shots, no Chinese text)
+
+| Image | Reason |
+|---|---|
+| `screen-bring-up-1.webp` (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_052546.png) | board render with Chinese silkscreen text |
+| `screen-bring-up-2.webp` (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_060543.png) | stock product shot of HDMI adapters |
+| `screen-bring-up-3.webp` (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_080742.png) | board render with a Chinese slogan |
+| `screen-bring-up-5.webp` (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging/screen-selection-debugging_20240902_195132.png) | PCB editor screenshot |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/touch-driver/index.md
 
 | Fact | Source |
 |---|---|
-| Whole page (pin order, panel files, adapter board steps, kernel config, device tree) | LCKFB wiki, 第六部分：触摸驱动: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html) |
+| Whole page (pin order, panel files, adapter board steps, kernel config, device tree); TP connector location and pin table (from the wiki's board render and PCB screenshot, not published) | LCKFB wiki, 第六部分：触摸驱动: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html) |
 
 | Image | Source |
 |---|---|
-| `static/img/taishanpi-1m/projects/linux-phone/touch-driver-1.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive/touch-drive_20240902_103954.png |
-| `static/img/taishanpi-1m/projects/linux-phone/touch-driver-2.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive/touch-drive_20240902_071429.png |
 | `static/img/taishanpi-1m/projects/linux-phone/touch-driver-3.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive/touch-drive_20240902_183351.png |
 | `static/img/taishanpi-1m/projects/linux-phone/touch-driver-4.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive/touch-drive_20240902_151134.png |
-| `static/img/taishanpi-1m/projects/linux-phone/touch-driver-5.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive/touch-drive_20240902_114243.png |
 | `static/img/taishanpi-1m/projects/linux-phone/touch-driver-6.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive/touch-drive_20240902_082431.png |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/touch-driver/write-a-driver.md
@@ -1344,17 +1523,53 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 |---|---|
 | Whole page (GT9271 driver code, patch path, i2cdetect, getevent) | LCKFB wiki, 第六部分：触摸驱动: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html) |
 
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/touch-driver/index.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| Board render with the TP connector marked (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive/touch-drive_20240902_103954.png), PCB screenshot (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive/touch-drive_20240902_071429.png), pin-table crop of the drawing (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive/touch-drive_20240902_114243.png) | not conflicts: removed under the no-screenshot rule (EDA screenshot, drawing crop, render with Chinese silkscreen); facts kept as text |
+| Wiki comment on `max-y` ("屏幕最小值", screen minimum) | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html: the same node comments `max-x` as 屏幕最大值 and the driver reads `max-y` as the maximum; comment replaced by "maximum Y" in both locales |
+
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/touch-driver/write-a-driver.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| Load-sequence listing and its note | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html sequence shows `my_ts_init` calling `i2c_del_driver`; the same page's code calls `i2c_add_driver` |
+| Timer period in the callback comment ("2 秒后再次触发") and the 200 ms vs 2 s sentence | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html comment says 2 seconds, code uses `msecs_to_jiffies(200)`; comment now says only "re-arm the timer" |
+| Range in the comment for random `y` ("[0, 1279]") | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html code uses `y %= 800`; comment now says only "random y" |
+| "touch area, touch width" in the position-report comment | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html code reports only X and Y; comment now says "x, y" |
+
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/touch-driver/gt9271-driver.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| Comment on `point_data[1+8*1]` ("1 status + 10 touch points") | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html: the array holds one status byte and one 8-byte point; comment removed |
+| Comment "toggle isDown to simulate press and release" above `MY_SWAP` | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html: copied from the simulated driver, does not describe the code; removed |
+| "touch area, touch width" in the position-report comment | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html: code reports only X and Y; comment now says "x, y" |
+
+### External links checked 2026-12-03
+
+| Link | Result |
+|---|---|
+| https://item.szlcsc.com/3058237.html | HTTP 405 to curl (LCSC refuses bots), kept |
+| https://pro.lceda.cn/editor | HTTP 418 to curl (refuses bots), kept |
+| Taobao listing, Bilibili video and channel | 200 |
+
+
 ## docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/index.md
 
 | Fact | Source |
 |---|---|
 | Whole page (circuit, design rules, ordering settings, soldering checks) | LCKFB wiki, 7. 手机综合项目: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html) |
+| Bilibili lesson videos 7 and 9 | linked from the wiki page |
 | SY7201ABC datasheet link | https://atta.szlcsc.com/upload/public/pdf/source/20160903/1472896628181.pdf (linked from the wiki) |
 
-| Image | Source |
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/index.md (sources disagree)
+
+| Item | Conflict |
 |---|---|
-| `static/img/taishanpi-1m/projects/linux-phone/phone-project-1.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project/mobile-phone-integrated-project_20240902_111609.png |
-| `static/img/taishanpi-1m/projects/linux-phone/phone-project-2.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project/mobile-phone-integrated-project_20240902_103821.png |
+| Two staged product shots of the finished phone (`phone-project-1.webp`, `phone-project-2.webp`, from https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html images `mobile-phone-integrated-project_20240902_111609.png` and `_103821.png`) | removed: staged product shots are not allowed (AGENTS.md rule 7), not a source conflict |
+| Wiki project name in step 1 | not needed to follow the steps; dropped to keep the English page English |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/drivers.md
 
@@ -1362,17 +1577,37 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 |---|---|
 | Whole page (GP7101 driver, device tree, screen init sequence and timing, patch names) | LCKFB wiki, 7. 手机综合项目: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html) |
 
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/drivers.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| Note on full-width `；` in the `dsi1` snippet | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html listing ends with `}；`; corrected to `};` (DTS syntax, same form as every other node on the page); note removed |
+
 ## docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/touch.md
 
 | Fact | Source |
 |---|---|
 | Whole page (touch driver, register layout, boot logo, patch names) | LCKFB wiki, 7. 手机综合项目: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html) |
 
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/touch.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| Note on the missing `}` before `else if(event_flag == 1)` | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html IRQ handler listing; fixed from the same page: the landscape diff on that page shows `}else if(event_flag == 1){` |
+| `event_flag = touch_data0 >> 6;` | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html register section; fixed to `touch_data[0]` as in the full handler on the same page |
+| "Each touch point takes 6 bytes" and "read length 1 + 6 x 5" | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html says 6 bytes per point but names 5 registers |
+
 ## docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/android.md
 
 | Fact | Source |
 |---|---|
 | Whole page (mk settings, rotation diffs, boot animation, build command, patch names) | LCKFB wiki, 7. 手机综合项目: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html) |
+
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/android.md (sources disagree)
+
+| Item | Conflict |
+|---|---|
+| File name `mytouch.c` | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html edits `my_touch/mytouch.c`; the same page's driver file is `my_touch.c`; page names only the `my_touch` directory |
 
 ## docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/enclosure.md
 
@@ -1390,68 +1625,11 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 | `static/img/taishanpi-1m/projects/linux-phone/phone-project-8.webp` (cropped: caption removed) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project/mobile-phone-integrated-project_20240902_001224.png |
 | `static/img/taishanpi-1m/projects/linux-phone/phone-project-9.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project/mobile-phone-integrated-project_20240902_150018.png |
 
-
-### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/sdk-build.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| Linux SDK package `tspi_linux_sdk_repo_20240131.tar.gz` (file list, md5 `a30f1d0fdb97ca994a82689fa26ba429`, tar command, directory listing) and its download, verify, unpack and sync steps; replaced by a pointer to low-level-dev/linux-sdk.md | wiki https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html uses the 20240131 package; the site keeps only `tspi_linux_sdk_repo_20261116.tar.gz` (docs/taishanpi-1m/low-level-dev/linux-sdk.md, from https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html) |
-| Prefetched `buildroot_dl_4c7c9df616fb.tar.gz` and its replace step | belongs to the 20240131 package; linux-sdk.md (20261116 package) does not use it |
-| Linux build dependency list | the 20261116 package adds `time` (linux-sdk.md); now points to linux-sdk.md |
-| Debian mirror fix (`mirrors.163.com` options in `buster-desktop-arm64`) | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html switches to 163; linux-sdk.md says the 163 and other mirrors return 404 for Debian 10 and the 20261116 package has the fix built in; now points to linux-sdk.md#fix-for-older-sdk-packages |
-| Linux config file name | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html calls it `Tspi_linux_config.cfg` in the info block and `Tspi_Linux_config.cfg` in the drive path; page now names only the folder |
-| Android SDK folder name `【【SDK】Android` | doubled bracket in https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html (obvious typo); page now says "the Android SDK folder" |
-
-### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/linux-commands.md (sources disagree)
+### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/enclosure.md (sources disagree)
 
 | Item | Conflict |
 |---|---|
-| Note that the vim example misses `vim` (`sudo filenam.txt`) | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html shows `sudo filenam.txt` under "add sudo for root files"; listing kept verbatim, commentary removed |
-
-### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/device-tree/syntax.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| Note on the full-width comma in `compatible = "rockchip_headset"，"rockchip_headset2";` | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html listing uses `，`; dts syntax needs `,`; listing kept verbatim |
-| Note that the `cpu@0` comment lacks its opening `/*` | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html `reg` example; listing kept verbatim |
-
-### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/edp.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| "Ver Blanking = 22" and the mapping `vback-porch` = Ver Blanking (and the note) | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html maps Ver Blanking (22) to `vback-porch` but its own device tree sets `vback-porch = <32>` |
-
-### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/screen-bring-up/mipi-panel-example.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| Claim that the seller's and the converted sequences have the same content, and the note on PAGE4 | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html: seller line `{0x21,1,{0x30}}` vs converted `15 00 02 21 09`; both listings kept verbatim |
-
-### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/drivers.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| Note on full-width `；` at the end of the `dsi1` snippet | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html listing uses `；`; dts needs `;`; listing kept verbatim |
-
-### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/touch.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| Note on the missing `}` before `else if(event_flag == 1)` | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html IRQ handler listing; listing kept verbatim |
-| "Each touch point takes 6 bytes" and "read length 1 + 6 x 5" | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html says 6 bytes per point but names 5 registers |
-
-### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/phone-project/android.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| File name `mytouch.c` | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html edits `my_touch/mytouch.c`; the same page's driver file is `my_touch.c`; page now names the `my_touch` directory only |
-
-### Left out of docs/taishanpi-1m/app-development/projects/linux-phone/touch-driver/write-a-driver.md (sources disagree)
-
-| Item | Conflict |
-|---|---|
-| Load-sequence listing and its note | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html sequence shows `my_ts_init` calling `i2c_del_driver`; the same page's code calls `i2c_add_driver` |
-| Timer period sentence (200 ms vs 2 s) | https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html comment says 2 seconds, code uses `msecs_to_jiffies(200)`; code kept verbatim, sentence removed |
+| JLC 3D model library link `https://www.jlc-3dp.cn/model/modelDetail/43a38eb6f0724145b1c57a5c4f0d1ded.html` and ordering the case from it | dead link (HTTP 404 on 2026-12-03); no public equivalent found; the model files remain available from the cloud drive and the 3D printing order page |
 
 ## docs/taishanpi-1m/app-development/projects/index.md
 
@@ -1473,9 +1651,6 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 |---|---|
 | Whole page (steps, commands, paths) | LCKFB wiki, 第2章 物料清单: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/material-purchase.html (English: https://wiki.lckfb.com/en/tspi-rk3566/project-case/microduck/material-purchase.html) |
 
-| Image | Source |
-|---|---|
-| `static/img/taishanpi-1m/projects/microduck/materials-1.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/microduck/assembly/assembly_20261026_191004.png |
 
 ## docs/taishanpi-1m/app-development/projects/microduck/image.md
 
@@ -1562,6 +1737,18 @@ Images: buildroot-5 to buildroot-13 (sources listed under buildroot/gpio-header.
 | Item | Conflict |
 |---|---|
 | PS button function ("turns the torque off" and "turn on the gamepad" table row) | The text of https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/start-robot.html says the PS key cuts servo torque (PS 键会断力); the labeled gamepad drawing on the same page (https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/microduck/start-robot/start-robot_20261030_202811.png) labels it 开手柄 (turn on gamepad) |
+
+### Left out of docs/taishanpi-1m/app-development/projects/microduck/materials.md (review)
+
+| Item | Reason |
+|---|---|
+| Expansion board render (`materials-1.webp`, from https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/project-case/microduck/assembly/assembly_20261026_191004.png) | Staged product shot (AGENTS.md rule 7); image file deleted |
+
+### Left out of docs/taishanpi-1m/app-development/projects/microduck/image.md (versions typed by hand)
+
+| Item | Reason |
+|---|---|
+| Version numbers of the image contents: Debian point release 12.15, kernel 6.1.141, systemd 252.39, Python 3.11.2, glibc 2.36, ONNX Runtime 1.28.0, NetworkManager 1.42.4, BlueZ 5.66, OpenSSH 9.2p1, alsa-utils 1.2.8 | Change with each image release (the wiki says to use the newest image) and have no machine-readable source (AGENTS.md rule 9); component names kept. Source: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/image.html |
 
 ## docs/taishanpi-4m/index.md
 

@@ -6,7 +6,7 @@ description: Touch driver for the 3.1-inch screen and boot logo replacement in t
 
 # Phone project touch driver and boot logo
 
-Applies to: the LCKFB Android 11 and Linux SDKs (vendor kernel). From the LCKFB wiki: [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html), "软件开发" section.
+**Applies to:** the LCKFB Android 11 and Linux SDKs (vendor kernel), not tested on Armbian · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 Touch driver of the 3.1-inch screen expansion board in the Linux phone project on the JLCLab TaishanPi 1M, and the boot logo. Backlight driver and screen parameters: [Drivers](./drivers.md). Hardware: [Phone project](./index.md).
 
@@ -16,18 +16,18 @@ The touch controller shares I2C1 with the GP7101. Add a `myts@38` node:
 
 ```
 &i2c1 {
-    status = "okay";             // 表示这个i2c1设备是可用的
-    clock-frequency = <400000>;  // 设置i2c1的时钟频率为400kHz
-    myts@38 {                    // 定义一个i2c设备，设备地址为0x38，设备名称为myts
-        compatible = "my,touch"; // 表示这个设备是触摸屏设备，驱动名称为my,touch
-        reg = <0x38>;            // i2c设备地址
-        tp-size = <89>;          // 触摸屏的大小
-        max-x = <480>;           // 触摸屏支持的最大X坐标值
-        max-y = <800>;           // 触摸屏支持的最大Y坐标值
-        touch-gpio = <&gpio1 RK_PA0 IRQ_TYPE_LEVEL_LOW>; // 触摸屏的触摸中断引脚，连接到gpio1的第0个引脚，触发方式为低电平触发
-        reset-gpio = <&gpio1 RK_PA1 GPIO_ACTIVE_HIGH>;   // 触摸屏的复位引脚，连接到gpio1的第1个引脚，有效电平为高电平
+    status = "okay";             // this i2c1 device is enabled
+    clock-frequency = <400000>;  // i2c1 clock frequency 400 kHz
+    myts@38 {                    // an i2c device at address 0x38, named myts
+        compatible = "my,touch"; // touch screen device, matched by the my,touch driver
+        reg = <0x38>;            // i2c device address
+        tp-size = <89>;          // touch screen size
+        max-x = <480>;           // maximum X coordinate of the touch screen
+        max-y = <800>;           // maximum Y coordinate of the touch screen
+        touch-gpio = <&gpio1 RK_PA0 IRQ_TYPE_LEVEL_LOW>; // touch interrupt pin: gpio1 pin 0, triggered on low level
+        reset-gpio = <&gpio1 RK_PA1 GPIO_ACTIVE_HIGH>;   // touch reset pin: gpio1 pin 1, active high
     };
-   /****省略****/
+   /****omitted****/
 };
 ```
 
@@ -92,15 +92,15 @@ MODULE_AUTHOR("wucaicheng@qq.com");
 ## Driver data structure
 
 ```
-// 定义一个表示触摸设备的结构体
+// structure that represents the touch device
 struct my_touch_dev {
-    struct i2c_client *client; // 指向与触摸设备通信的 I2C 客户端结构体的指针
-    struct input_dev *input_dev; // 指向与输入设备关联的 input_dev 结构体的指针，用于处理输入事件
-    int rst_pin; // 触摸设备的复位引脚编号
-    int irq_pin; // 触摸设备的中断引脚编号
-    u32 abs_x_max; // 触摸设备在 X 轴上的最大绝对值
-    u32 abs_y_max; // 触摸设备在 Y 轴上的最大绝对值
-    int irq; // 触摸设备的中断号
+    struct i2c_client *client; // I2C client used to talk to the touch device
+    struct input_dev *input_dev; // input_dev of the associated input device, used to report input events
+    int rst_pin; // reset pin number of the touch device
+    int irq_pin; // interrupt pin number of the touch device
+    u32 abs_x_max; // maximum absolute X value of the touch device
+    u32 abs_y_max; // maximum absolute Y value of the touch device
+    int irq; // interrupt number of the touch device
 };
 ```
 
@@ -112,103 +112,103 @@ Runs when `of_match_table = of_match_ptr(my_touch_of_match)` matches. The functi
 static int my_touch_ts_probe(struct i2c_client *client,
             const struct i2c_device_id *id)
 {
-    int ret; // 定义一个返回值变量
-    struct my_touch_dev *ts; // 定义一个结构体指针，用来指向my_touch_dev结构体
-    struct device_node *np = client->dev.of_node; // 获取设备节点
-    // 打印调试信息
-    MY_DEBUG("locat"); // 调用MY_DEBUG函数打印调试信息，此处打印"locat"
+    int ret; // return value
+    struct my_touch_dev *ts; // pointer to the my_touch_dev structure
+    struct device_node *np = client->dev.of_node; // device tree node
+    // print debug information
+    MY_DEBUG("locat"); // print debug information, here "locat"
 
-    ts = devm_kzalloc(&client->dev, sizeof(*ts), GFP_KERNEL); // 使用devm_kzalloc分配内存，减少内存申请操作
-    if (ts == NULL){ // 检查内存分配是否成功
-        dev_err(&client->dev, "Alloc GFP_KERNEL memory failed."); // 内存分配失败，打印错误信息
-        return -ENOMEM; // 返回内存申请错误的码
+    ts = devm_kzalloc(&client->dev, sizeof(*ts), GFP_KERNEL); // allocate memory with devm_kzalloc (freed automatically)
+    if (ts == NULL){ // check the allocation
+        dev_err(&client->dev, "Alloc GFP_KERNEL memory failed."); // allocation failed, print an error
+        return -ENOMEM; // return the out-of-memory error code
     }
-    ts->client = client; // 触摸屏设备的客户端指针指向i2c_client结构体
-    i2c_set_clientdata(client, ts); // 将my_touch_dev结构体的指针设置为i2c客户端的数据
+    ts->client = client; // store the i2c_client in the device structure
+    i2c_set_clientdata(client, ts); // set my_touch_dev as the i2c client data
 
-    // 从设备树中读取触摸屏的最大X和Y值
+    // read the maximum X and Y values from the device tree
     if (of_property_read_u32(np, "max-x", &ts->abs_x_max)) {
-        dev_err(&client->dev, "no max-x defined\n"); // 如果读取最大X值失败，打印错误信息
-        return -EINVAL; // 返回参数无效的错误码
+        dev_err(&client->dev, "no max-x defined\n"); // reading max X failed, print an error
+        return -EINVAL; // return the invalid-argument error code
     }
-    MY_DEBUG("abs_x_max:%d",ts->abs_x_max); // 打印X值
+    MY_DEBUG("abs_x_max:%d",ts->abs_x_max); // print the X value
 
     if (of_property_read_u32(np, "max-y", &ts->abs_y_max)) {
-        dev_err(&client->dev, "no max-y defined\n"); // 如果读取最大Y值失败，打印错误信息
-        return -EINVAL; // 返回参数无效的错误码
+        dev_err(&client->dev, "no max-y defined\n"); // reading max Y failed, print an error
+        return -EINVAL; // return the invalid-argument error code
     }
-    MY_DEBUG("abs_x_max:%d",ts->abs_y_max); // 打印Y值
+    MY_DEBUG("abs_x_max:%d",ts->abs_y_max); // print the Y value
 
-    // 获取并请求复位GPIO管脚
-    ts->rst_pin = of_get_named_gpio(np, "reset-gpio", 0); // 从设备树中获取复位管脚
-    ret = devm_gpio_request(&client->dev,ts->rst_pin,"my touch touch gpio"); // 请求使用复位管脚
-    if (ret < 0){ // 如果请求失败
-        dev_err(&client->dev, "gpio request failed."); // 打印错误信息
-        return -ENOMEM;                                 // 返回内存申请错误的码
+    // get and request the reset GPIO
+    ts->rst_pin = of_get_named_gpio(np, "reset-gpio", 0); // reset pin from the device tree
+    ret = devm_gpio_request(&client->dev,ts->rst_pin,"my touch touch gpio"); // request the reset pin
+    if (ret < 0){ // request failed
+        dev_err(&client->dev, "gpio request failed."); // print an error
+        return -ENOMEM;                                 // return the out-of-memory error code
     }
 
-    ts->irq_pin = of_get_named_gpio(np, "touch-gpio", 0); // 从设备树中获取中断管脚
-    ret = devm_gpio_request_one(&client->dev, ts->irq_pin, // 请求使用中断管脚
+    ts->irq_pin = of_get_named_gpio(np, "touch-gpio", 0); // interrupt pin from the device tree
+    ret = devm_gpio_request_one(&client->dev, ts->irq_pin, // request the interrupt pin
                 GPIOF_IN, "my touch touch gpio");
     if (ret < 0)
-        return ret; // 如果请求失败，直接返回错误码
+        return ret; // request failed, return the error code
 
-    // 复位触摸屏设备
-    gpio_direction_output(ts->rst_pin,0); // 设置复位管脚输出低电平
-    msleep(20); // 等待20毫秒
-    gpio_direction_output(ts->irq_pin,0); // 设置中断管脚输出低电平
-    msleep(2); // 等待2毫秒
-    gpio_direction_output(ts->rst_pin,1); // 设置复位管脚输出高电平
-    msleep(6); // 等待6毫秒
-    gpio_direction_output(ts->irq_pin, 0); // 设置中断管脚输出低电平
-    msleep(50); // 等待50毫秒
+    // reset the touch device
+    gpio_direction_output(ts->rst_pin,0); // drive the reset pin low
+    msleep(20); // wait 20 ms
+    gpio_direction_output(ts->irq_pin,0); // drive the interrupt pin low
+    msleep(2); // wait 2 ms
+    gpio_direction_output(ts->rst_pin,1); // drive the reset pin high
+    msleep(6); // wait 6 ms
+    gpio_direction_output(ts->irq_pin, 0); // drive the interrupt pin low
+    msleep(50); // wait 50 ms
 
-    // 申请中断服务
-    ts->irq = gpio_to_irq(ts->irq_pin); // 将GPIO管脚转换为中断号
-    if(ts->irq){ // 检查中断号是否有效
-        ret = devm_request_threaded_irq(&(client->dev), ts->irq, // 请求线程化中断
-                NULL, my_touch_irq_handler,                      // 中断服务函数
-                IRQF_TRIGGER_FALLING | IRQF_ONESHOT,             // 中断触发方式为下降沿触发，且只触发一次
+    // request the interrupt
+    ts->irq = gpio_to_irq(ts->irq_pin); // convert the GPIO to an interrupt number
+    if(ts->irq){ // check the interrupt number
+        ret = devm_request_threaded_irq(&(client->dev), ts->irq, // request a threaded interrupt
+                NULL, my_touch_irq_handler,                      // interrupt handler
+                IRQF_TRIGGER_FALLING | IRQF_ONESHOT,             // trigger on falling edge, one shot
                 client->name, ts);
         if (ret != 0) {
-            MY_DEBUG("Cannot allocate ts INT!ERRNO:%d\n", ret); // 如果中断请求失败，打印错误信息
-            return ret; // 返回错误码
+            MY_DEBUG("Cannot allocate ts INT!ERRNO:%d\n", ret); // interrupt request failed, print an error
+            return ret; // return the error code
         }
     }
 
-    // 使用devm_input_allocate_device分配输入设备对象
+    // allocate the input device with devm_input_allocate_device
     ts->input_dev = devm_input_allocate_device(&client->dev);
-    if (!ts->input_dev) { // 检查输入设备对象是否分配成功
-        dev_err(&client->dev, "Failed to allocate input device.\n"); // 打印错误信息
-        return -ENOMEM; // 返回内存申请错误的码
+    if (!ts->input_dev) { // check the input device allocation
+        dev_err(&client->dev, "Failed to allocate input device.\n"); // print an error
+        return -ENOMEM; // return the out-of-memory error code
     }
 
-    // 设置输入设备的名称
+    // input device name
     ts->input_dev->name = "my touch screen";
-    // 设置输入设备的总线类型为I2C
+    // input device bus type: I2C
     ts->input_dev->id.bustype = BUS_I2C;
 
-    // 设置X轴的最大值为480
+    // X axis maximum 480
     input_set_abs_params(ts->input_dev, ABS_MT_POSITION_X, 0, 480, 0, 0);
-    // 设置Y轴的最大值为800
+    // Y axis maximum 800
     input_set_abs_params(ts->input_dev, ABS_MT_POSITION_Y, 0, 800, 0, 0);
 
-    // 初始化5个多点触摸槽位，直接模式
+    // initialize 5 multi-touch slots, direct mode
     ret = input_mt_init_slots(ts->input_dev, 5, INPUT_MT_DIRECT);
     if (ret) {
-        dev_err(&client->dev, "Input mt init error\n"); // 打印错误信息
-        return ret; // 返回错误码
+        dev_err(&client->dev, "Input mt init error\n"); // print an error
+        return ret; // return the error code
     }
 
-    // 注册输入设备
-    ret = input_register_device(ts->input_dev); // 注册输入设备
+    // register the input device
+    ret = input_register_device(ts->input_dev); // register the input device
     if (ret)
-        return ret; // 返回错误码
+        return ret; // return the error code
 
-    // 读取版本号
+    // read the version
     gt9271_read_version(client);
 
-    return 0; // 如果一切顺利，返回0
+    return 0; // success, return 0
 }
 ```
 
@@ -217,9 +217,9 @@ static int my_touch_ts_probe(struct i2c_client *client,
 Polling would be wasteful, so the driver reads touch data on the interrupt the screen raises on the IRQ pin when touched:
 
 ```
-devm_request_threaded_irq(&(client->dev), ts->irq,   // 请求线程化中断
-                NULL, my_touch_irq_handler,          // 中断服务函数
-                IRQF_TRIGGER_FALLING | IRQF_ONESHOT, // 中断触发方式为下降沿触发，且只触发一次
+devm_request_threaded_irq(&(client->dev), ts->irq,   // request a threaded interrupt
+                NULL, my_touch_irq_handler,          // interrupt handler
+                IRQF_TRIGGER_FALLING | IRQF_ONESHOT, // trigger on falling edge, one shot
                 client->name, ts);
 ```
 
@@ -230,67 +230,67 @@ devm_request_threaded_irq(&(client->dev), ts->irq,   // 请求线程化中断
 ```
 static irqreturn_t my_touch_irq_handler(int irq, void *dev_id)
 {
-    s32 ret = -1;                        // 定义一个返回值，初始化为-1
-    struct my_touch_dev *ts = dev_id;    // 获取指向设备数据的指针
-    u8 addr[1] = {0x02};                 // 定义一个寄存器地址数组对应数据手册TD_STATUS
-    u8 point_data[1+6*5]={0};            // 定义一个点数据数组，预留足够空间 for 5 touch points
-    u8 touch_num = 0;                    // 定义一个变量来存储触摸点的数量
-    u8 *touch_data;                       // 定义一个指针用于指向点数据
-    int i = 0;                           // 定义一个循环变量
-    int event_flag, touch_id, input_x, input_y; // 定义一些用于存储事件信息的变量
+    s32 ret = -1;                        // return value, initialized to -1
+    struct my_touch_dev *ts = dev_id;    // device data
+    u8 addr[1] = {0x02};                 // register address, TD_STATUS in the datasheet
+    u8 point_data[1+6*5]={0};            // point data buffer with room for 5 touch points
+    u8 touch_num = 0;                    // number of touch points
+    u8 *touch_data;                       // pointer into the point data
+    int i = 0;                           // loop counter
+    int event_flag, touch_id, input_x, input_y; // event information
 
-    MY_DEBUG("irq");                    // 打印中断信息
+    MY_DEBUG("irq");                    // print interrupt information
 
-    ret = my_touch_i2c_read(ts->client, addr, sizeof(addr), point_data, sizeof(point_data)); // 尝试读取触摸屏设备的数据
-    if (ret < 0){                        // 如果读取失败
-        MY_DEBUG("I2C write end_cmd error!"); // 打印错误信息
+    ret = my_touch_i2c_read(ts->client, addr, sizeof(addr), point_data, sizeof(point_data)); // read the touch data
+    if (ret < 0){                        // read failed
+        MY_DEBUG("I2C write end_cmd error!"); // print an error
     }
-    touch_num = point_data[0]&0x0f;     // 获取触摸点的数量
-    MY_DEBUG("touch_num:%d",touch_num); // 打印触摸点数量
+    touch_num = point_data[0]&0x0f;     // get the number of touch points
+    MY_DEBUG("touch_num:%d",touch_num); // print the number of touch points
 
-    // 遍历触摸点数据
+    // walk through the touch points
     for(i=0; i<5; i++){
-        // 获取触摸点数据
+        // data of this touch point
         touch_data = &point_data[1+6*i];
         /*
-        解析触摸点的事件标志位
-        00b: 按下
-        01b: 抬起
-        10b: 接触
-        11b: 保留
+        event flag of the touch point
+        00b: press
+        01b: release
+        10b: contact
+        11b: reserved
         */
         event_flag = touch_data[0] >> 6;
-        if(event_flag == 0x03)continue; // 如果事件标志位不是按下或抬起，则跳过此循环
-        touch_id = touch_data[2] >> 4;    // 获取触摸点ID
+        if(event_flag == 0x03)continue; // reserved flag, skip this point
+        touch_id = touch_data[2] >> 4;    // get the touch point ID
 
-        MY_DEBUG("i:%d touch_id:%d event_flag:%d",i,touch_id,event_flag); // 打印调试信息
-        input_x  = ((touch_data[0]&0x0f)<<8) | touch_data[1]; // 计算X坐标
-        input_y  = ((touch_data[2]&0x0f)<<8) | touch_data[3]; // 计算Y坐标
+        MY_DEBUG("i:%d touch_id:%d event_flag:%d",i,touch_id,event_flag); // print debug information
+        input_x  = ((touch_data[0]&0x0f)<<8) | touch_data[1]; // compute X
+        input_y  = ((touch_data[2]&0x0f)<<8) | touch_data[3]; // compute Y
 
-        // MY_SWAP(input_x,input_y); // 如果需要交换X和Y坐标，可以取消注释此行
-        MY_DEBUG("i:%d,x:%d,y:%d",i,input_x,input_y); // 打印调试信息
-        // 设置输入设备的触摸槽位
+        // MY_SWAP(input_x,input_y); // uncomment to swap X and Y
+        MY_DEBUG("i:%d,x:%d,y:%d",i,input_x,input_y); // print debug information
+        // select the touch slot of the input device
         input_mt_slot(ts->input_dev, touch_id);
 
-        if(event_flag == 0){ // 如果是按下
-            // 上报按下事件和坐标
-            input_mt_report_slot_state(ts->input_dev, MT_TOOL_FINGER, true); // 设置为按下状态
-            input_report_abs(ts->input_dev, ABS_MT_POSITION_X, 480-input_x); // 报告X坐标
-            input_report_abs(ts->input_dev, ABS_MT_POSITION_Y, input_y); // 报告Y坐标
-        }else if (event_flag == 2){ // 如果是长按
-            // 直接上报数据
-            input_report_abs(ts->input_dev, ABS_MT_POSITION_X, 480-input_x); // 报告X坐标
-            input_report_abs(ts->input_dev, ABS_MT_POSITION_Y, input_y); // 报告Y坐标
-        else if(event_flag == 1){ // 如果是触摸抬起
-            // 上报事件
-            input_mt_report_slot_state(ts->input_dev, MT_TOOL_FINGER, false); // 设置为抬起状态
+        if(event_flag == 0){ // press
+            // report the press and the coordinates
+            input_mt_report_slot_state(ts->input_dev, MT_TOOL_FINGER, true); // set to pressed
+            input_report_abs(ts->input_dev, ABS_MT_POSITION_X, 480-input_x); // report X
+            input_report_abs(ts->input_dev, ABS_MT_POSITION_Y, input_y); // report Y
+        }else if (event_flag == 2){ // held
+            // report the data directly
+            input_report_abs(ts->input_dev, ABS_MT_POSITION_X, 480-input_x); // report X
+            input_report_abs(ts->input_dev, ABS_MT_POSITION_Y, input_y); // report Y
+        }else if(event_flag == 1){ // release
+            // report the event
+            input_mt_report_slot_state(ts->input_dev, MT_TOOL_FINGER, false); // set to released
         }
     }
-    // 报告输入设备的指针仿真信息
+    // report pointer emulation
     input_mt_report_pointer_emulation(ts->input_dev, true);
-    // 同步输入事件
+    // sync the input events
     input_sync(ts->input_dev);
-    // 返回IRQ_HANDLED，表示中断已经被处理
+    // IRQ_HANDLED: the interrupt was handled
     return IRQ_HANDLED;
 }
 ```
@@ -306,13 +306,13 @@ ret = my_touch_i2c_read(ts->client, addr, sizeof(addr), point_data, sizeof(point
 The low four bits of `TD_STATUS` (mask `0x0f`) hold the number of touch points:
 
 ```
-touch_num = point_data[0]&0x0f;     // 获取触摸点的数量
+touch_num = point_data[0]&0x0f;     // get the number of touch points
 ```
 
 **TOUCHn_XH / TOUCHn_XL.** Bits [7:6] of `TOUCHn_XH` are the event flag: 00b press, 01b release, 10b contact (held), 11b reserved.
 
 ```
-event_flag = touch_data0 >> 6;
+event_flag = touch_data[0] >> 6;
 ```
 
 Bits [3:0] of `TOUCHn_XH` are X bits [11:8]; combine with `TOUCHn_XL` [7:0]:
@@ -324,13 +324,13 @@ input_x  = ((touch_data[0]&0x0f)<<8) | touch_data[1];
 **TOUCHn_YH / TOUCHn_YL.** Bits [7:4] of `TOUCHn_YH` are the touch ID:
 
 ```
-touch_id = touch_data[2] >> 4;    // 获取触摸点ID
+touch_id = touch_data[2] >> 4;    // get the touch point ID
 ```
 
 Bits [3:0] of `TOUCHn_YH` are Y bits [11:8]; combine with `TOUCHn_YL` [7:0]:
 
 ```
-input_y  = ((touch_data[2]&0x0f)<<8) | touch_data[3]; // 计算Y坐标
+input_y  = ((touch_data[2]&0x0f)<<8) | touch_data[3]; // compute Y
 ```
 
 The handler then reports the data through the input subsystem calls shown above.

@@ -6,7 +6,7 @@ description: Cross-compile Qt 5.12.10 for the vendor Ubuntu image, or add Qt5 to
 
 # Qt5 on the TaishanPi 1M
 
-Applies to: the LCKFB vendor Ubuntu image and the LCKFB Linux SDK with Buildroot, with an Ubuntu 18.04.6 PC or virtual machine as the build host. Not tested on Armbian. From the LCKFB wiki: [Qt5 porting](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html).
+**Applies to:** LCKFB Ubuntu image and LCKFB Linux SDK with Buildroot, Ubuntu 18.04.6 build host; not tested on Armbian · **Source:** [LCKFB wiki: Qt5 porting](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html)
 
 The demo project was written with Qt 5.12.10 on Windows. The example program is called `ClockTop`.
 
@@ -16,13 +16,7 @@ Qt and the project are cross-compiled on the PC; the result runs on the JLCLab T
 
 ### 1. Install the cross compiler {#install-the-cross-compiler}
 
-Download the Linaro toolchain from [https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/](https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/). Copy the downloaded archive to `/opt` and unpack it there:
-
-```
-sudo tar -xvf gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar -C /opt/
-```
-
-Rename the folder to **gcc-aarch64-linux-gnu**:
+Download the Linaro toolchain from [https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/](https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/). Copy the downloaded archive to `/opt` and unpack it there. Rename the folder to **gcc-aarch64-linux-gnu**:
 
 ```
 sudo mv gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu gcc-aarch64-linux-gnu

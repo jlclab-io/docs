@@ -6,7 +6,7 @@ description: Download the prepared MicroDuck image, flash it to the TaishanPi 1M
 
 # Flash the MicroDuck system image
 
-Applies to: the LCKFB MicroDuck robot image (Debian 12), flashed from a Windows 10 PC. From the LCKFB wiki: [System flashing](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/image.html).
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12), flashed from a Windows 10 PC; not tested on Armbian · **Source:** [LCKFB wiki: System flashing](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/image.html)
 
 The prepared image already contains everything the robot needs. After flashing it to the JLCLab TaishanPi 1M, the robot software runs without installing anything else.
 
@@ -47,18 +47,15 @@ After a successful flash, the RGB LED on the board keeps changing color.
 |---|---|
 | Board | TaishanPi 1M, Rockchip RK3566 |
 | Operating system | Debian 12 (Bookworm) |
-| Point release | `/etc/debian_version`: 12.15 |
-| Linux kernel | 6.1.141, a project kernel with UART3 half-duplex control support |
+| Linux kernel | A project kernel with UART3 half-duplex control support |
 | Architecture | ARM64 / aarch64 |
 | Host name | `taishanpi` |
-| Service manager | systemd 252.39 |
-| Python | 3.11.2 |
-| C library | glibc 2.36 |
-| Policy inference runtime | ONNX Runtime 1.28.0 |
-| Wi-Fi management | NetworkManager 1.42.4, configured with nmcli |
-| Bluetooth | BlueZ 5.66, for the PS5 gamepad |
-| SSH server | OpenSSH 9.2p1 |
-| Audio | ALSA, alsa-utils 1.2.8 |
+| Service manager | systemd |
+| Policy inference runtime | ONNX Runtime |
+| Wi-Fi management | NetworkManager, configured with nmcli |
+| Bluetooth | BlueZ, for the PS5 gamepad |
+| SSH server | OpenSSH |
+| Audio | ALSA, alsa-utils |
 
 ## Software and hardware interfaces
 

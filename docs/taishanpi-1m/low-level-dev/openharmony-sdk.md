@@ -6,7 +6,7 @@ description: Fetch OpenHarmony 4.0 Release, apply the LCKFB TaishanPi patch, bui
 
 # Build OpenHarmony 4.0
 
-Applies to: OpenHarmony 4.0 Release with the LCKFB patch, on a Linux PC (build host). From the LCKFB wiki: [OpenHarmony 4.0 SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/openharmony-sdk-compilation.html).
+**Applies to:** OpenHarmony 4.0 Release with the LCKFB patch, built in Docker on an Ubuntu 20.04 host · **Source:** [LCKFB wiki: OpenHarmony 4.0 SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/openharmony-sdk-compilation.html)
 
 This page builds OpenHarmony 4.0 for the JLCLab TaishanPi 1M. The wiki page is version 1.0 of 2024-08-20. Release notes of OpenHarmony 4.0: [OpenHarmony-v4.0-release.md](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v4.0-release.md).
 
@@ -30,9 +30,9 @@ These commands fetch exactly the released sources. Other revisions make the patc
 3. Unpack it and copy it over the OpenHarmony tree:
 
 ```
-# 解压安装包
+# Unpack the patch
 tar zxvf OpenHarmony-v4.0-Release-xxxx.tar.gz
-# 将补丁拷贝到OpenHarmony-v4.0-Release
+# Copy it over OpenHarmony-v4.0-Release
 cp -arfP OpenHarmony-v4.0-Release-xxx/* /home/test/OpenHarmony-v4.0-Release/
 ```
 
@@ -90,20 +90,20 @@ sudo docker run -it -v /work/OpenHamrony-v4.0-Release:/home/openharmony swr.cn-s
 In the container:
 
 ```
-# 移动到容器内OpenHarmony主目录
+# Go to the OpenHarmony directory in the container
 cd /home/openharmony
-# 下载编译工具
+# Download the build tools
 ./build/prebuilts_download.sh
 ```
 
 Install the `hb` tool:
 
 ```
-# 跳转到容器内OpenHarmony源代码主目录
+# Go to the OpenHarmony directory in the container
 cd /home/openharmony
-# 安装hb等工具
+# Install hb and related tools
 pip3 install build/hb
-# 如果上述pip3 install build/hb无效，则运行如下命令（同样是安装hb工具）
+# If pip3 install build/hb has no effect, run this instead (also installs hb)
 python3 -m pip install --user build/lite
 ```
 
@@ -112,9 +112,9 @@ Run the last command only if `pip3 install build/hb` has no effect.
 ### Select the product
 
 ```
-# 移动到容器内OpenHarmony主目录
+# Go to the OpenHarmony directory in the container
 cd /home/openharmony
-# 设置OpenHarmony主目录
+# Set the OpenHarmony root directory
 hb set -root .
 ```
 
@@ -139,11 +139,11 @@ The first build takes 2 to 6 hours. The images are in `out/tspi_rk3566/packages/
 ### Re-enter the container
 
 ```
-# 列出所有的容器
+# List all containers
 docker container ls --all
-# 根据列出的容器，选择对应的containerID
+# Pick the containerID from the list
 docker container start [containerID]
-# 接入到容器中
+# Attach to the container
 docker container attach [containerID]
 ```
 
@@ -243,24 +243,24 @@ See the [40-pin header](../hardware/index.md#40-pin-header) for the board's pino
 Edit `/kernel/linux/patches/linux-5.10/tspi_rk3566_patch/kernel.patch`:
 
 ```
-+//【开/关】mipi 显示屏幕配置，用户可以基于此复制自己的屏幕，注意EDP与MIPI屏幕互斥，因为共用了VOP如果需要同显自行修改
++// [on/off] MIPI screen configuration; copy it for your own screen. eDP and MIPI screens are mutually exclusive because they share the VOP; change this yourself if both should show the same picture.
 +#include "tspi-rk3566-dsi-v10.dtsi"
 +
-+//【开/关】HDMI 显示屏幕配置，里面内容几乎可以不用动，如果不需要hdmi显示直接注释掉即可
++// [on/off] HDMI screen configuration; comment out the line below if HDMI is not needed.
 +//#include "tspi-rk3566-hdmi-v10.dtsi"
 ```
 
-The `tspi-rk3566-dsi-v10.dtsi` line starts with `+` only; the `tspi-rk3566-hdmi-v10.dtsi` line starts with `+//`. The comments say that eDP and MIPI screens share the VOP and exclude each other.
+The `tspi-rk3566-dsi-v10.dtsi` line starts with `+` only; the `tspi-rk3566-hdmi-v10.dtsi` line starts with `+//`. The comment lines in the file are in Chinese; they are translated here.
 
 ### Enable the HDMI display
 
 Edit the same file the other way round:
 
 ```
-+//【开/关】mipi 显示屏幕配置，用户可以基于此复制自己的屏幕，注意EDP与MIPI屏幕互斥，因为共用了VOP如果需要同显自行修改
++// [on/off] MIPI screen configuration; copy it for your own screen. eDP and MIPI screens are mutually exclusive because they share the VOP; change this yourself if both should show the same picture.
 +//#include "tspi-rk3566-dsi-v10.dtsi"
 +
-+//【开/关】HDMI 显示屏幕配置，里面内容几乎可以不用动，如果不需要hdmi显示直接注释掉即可
++// [on/off] HDMI screen configuration; comment out the line below if HDMI is not needed.
 +#include "tspi-rk3566-hdmi-v10.dtsi"
 ```
 

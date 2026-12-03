@@ -95,14 +95,6 @@
     "message": "其他系统",
     "description": "The label for category '1m-other-systems' in sidebar 'docs'"
   },
-  "sidebar.docs.category.1m-buildroot": {
-    "message": "Buildroot",
-    "description": "The label for category '1m-buildroot' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.1m-android": {
-    "message": "Android",
-    "description": "The label for category '1m-android' in sidebar 'docs'"
-  },
   "sidebar.docs.category.3m-getting-started": {
     "message": "快速上手",
     "description": "The label for category '3m-getting-started' in sidebar 'docs'"

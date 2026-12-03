@@ -6,7 +6,7 @@ description: 用 Adafruit CircuitPython 在 TaishanPi 1M 上驱动 0.96 寸 SSD1
 
 # 0.96 寸 SSD1315 OLED 模块 {#096-inch-ssd1315-oled-module}
 
-适用于：移植到板上的树莓派系统（见[树莓派系统与 OpenCV](./opencv-from-raspberry-pi.md)），配合 Adafruit Blinka。未在 Armbian 上公开测试。来源：LCKFB wiki [0.96寸 OELD单色模块移植](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ssd1315-oled-module.html)。
+**适用于：** 移植到板上的树莓派系统，配合 Adafruit Blinka；未在 Armbian 上测试 · **来源：** [LCKFB wiki：0.96寸 OELD单色模块移植](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ssd1315-oled-module.html)
 
 由 PY学习笔记 贡献到 LCKFB wiki。
 

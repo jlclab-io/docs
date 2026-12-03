@@ -6,7 +6,7 @@ description: Cross-compile OpenCV with the opencv_contrib face module for the Ta
 
 # OpenCV face recognition build environment
 
-Applies to: the LCKFB Linux SDK with Buildroot, with an Ubuntu 18.04 virtual machine as the build host. From the LCKFB wiki: [OpenCV face recognition](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html).
+**Applies to:** LCKFB Linux SDK with Buildroot, Ubuntu 18.04 build host · **Source:** [LCKFB wiki: OpenCV face recognition](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html)
 
 Contributed to the LCKFB wiki by Khalilduboa.
 
@@ -30,7 +30,7 @@ In the CMake GUI, set the source directory and the build directory (where the `M
 5. **BUILD_SHARED_LIBS**: enabled builds shared libraries, disabled builds static libraries.
 6. **BUILD_opencv_world**: builds all modules into one library; optional but convenient.
 7. **WITH_V4L**: enable, for the camera.
-8. **MODULES_PATH**: the extra modules. For face recognition the wiki uses `opencv_contrib/module/face`.
+8. **MODULES_PATH**: the extra modules. For face recognition the wiki uses the `face` module of opencv_contrib.
 9. **make**: Generate, then run `make` in the build directory. With `make -j8` it takes about half an hour. Finish with `make install`.
 
 ## Use the library {#use-the-library}
@@ -44,7 +44,7 @@ Generate the Makefile with `sudo {qmake_path} ./*.pro`. Add the OpenCV paths to 
 ```
 LIBS += -L/home/book/for_arm/opencv4-arm/lib -lopencv_world \
 
-INCLUDEPATH += />home/book/for_arm/opencv4-arm/include/opencv4
+INCLUDEPATH += /home/book/for_arm/opencv4-arm/include/opencv4
 INCLUDEPATH += /home/book/for_arm/opencv4-arm/include/opencv4/opencv2
 ```
 

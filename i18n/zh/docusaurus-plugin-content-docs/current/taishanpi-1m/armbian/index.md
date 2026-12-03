@@ -8,7 +8,9 @@ import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/compo
 
 # TaishanPi 1M 上的 Armbian {#armbian-on-the-taishanpi-1m}
 
-自 2024 年 6 月起，Armbian 以社区支持板卡（community）的形式支持 JLCLab TaishanPi 1M。安装方法见[快速上手](../getting-started/quick-start.md)；
+**适用于：** Armbian
+
+Armbian 以社区支持板卡（community）的形式支持 JLCLab TaishanPi 1M。安装方法见[快速上手](../getting-started/quick-start.md)；
 使用方法（首次登录、armbian-config、网络、SSH、更新）见[系统使用](/system-usage)。
 
 <ArmbianBoard slug="lckfb-taishanpi" />
@@ -27,11 +29,10 @@ NPU：在 vendor 内核上通过 Rockchip 的 RKNPU 驱动可用；vendor 设备
 
 ## 硬件实测 {#test-status}
 
-公开报告给 Armbian 的硬件实测：
-
-| 测试 | vendor | current | edge |
-|---|---|---|---|
-| 镜像能构建并启动 | 是 | 是 | 是 |
+这块板的启动测试记录在 Armbian 的 pull request
+[#6767](https://github.com/armbian/build/pull/6767)、
+[#8428](https://github.com/armbian/build/pull/8428) 和
+[#11066](https://github.com/armbian/build/pull/11066) 里。
 
 Armbian 的 U-Boot 把 NPU 供电（RK809 BUCK4）提高到 900 mV。停在 0.5 V 时，vendor 内核给 NPU 上电会崩溃。
 

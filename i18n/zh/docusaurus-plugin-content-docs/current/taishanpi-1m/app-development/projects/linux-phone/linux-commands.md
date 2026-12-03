@@ -6,13 +6,13 @@ description: TaishanPi 1M Linux 小手机项目中用到的基本 shell、vim、
 
 # Linux 与 Git 常用命令 {#common-linux-and-git-commands}
 
-适用于：Linux 电脑（编译主机）及 LCKFB 官方镜像。来源：LCKFB wiki [第三部分：Linux常用命令](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html)。
+**适用于：** Ubuntu 编译主机及 LCKFB 官方镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：第三部分：Linux常用命令](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html)
 
 JLCLab TaishanPi 1M [Linux 小手机项目](./index.md)的第 3 部分。视频课程（Bilibili）：[立创·泰山派RK3566 Linux开发板训练营第二课](https://www.bilibili.com/video/BV1bx421f7HW/)。
 
 wiki 的建议：掌握几个基础命令，其余用到再查；多上手操作，不必死记硬背；会用 `--help`，善用搜索。参考资料：
 
-- Linux：[Linux 常用命令学习 (runoob.com)](https://www.runoob.com/w3cnote/linux-common-command-2.html)、[Linux命令大全 (linuxcool.com)](https://www.linuxcool.com/)
+- Linux：[Linux 常用命令学习 (runoob.com)](https://www.runoob.com/w3cnote/linux-common-command-2.html)
 - Git：[Git教程 (yiibai.com)](https://www.yiibai.com/git)、[Learn Git Branching](https://learngitbranching.js.org/?locale=zh_CN)
 
 ## Linux 常用命令 {#linux-commands}
@@ -43,7 +43,7 @@ ls [选项/可为空] [文件/目录/可为空]
   ```
 - 以易读方式显示大小（组合选项）：
   ```
-  ls -lh组合选项，
+  ls -lh
   ```
 
 ### mkdir：创建目录 {#mkdir-create-directories}
@@ -224,11 +224,13 @@ sudo apt-get install vim
 
 ```
 vim filename.txt
-如果是root权限文件需要在前面加sudo
-sudo filenam.txt
 ```
 
-root 权限的文件需要在前面加 `sudo`。
+root 权限的文件需要在前面加 `sudo`：
+
+```
+sudo vim filename.txt
+```
 
 模式：
 

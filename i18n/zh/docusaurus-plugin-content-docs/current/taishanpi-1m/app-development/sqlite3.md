@@ -6,7 +6,7 @@ description: 交叉编译 SQLite3 库，并在 TaishanPi 1M 上的 C 程序中�
 
 # SQLite3 开发环境 {#sqlite3-development-environment}
 
-适用于：LCKFB 官方 Buildroot 镜像，编译主机为 Ubuntu PC。未在 Armbian 上公开测试。来源：LCKFB wiki [SQLite3数据库环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html)。
+**适用于：** LCKFB Buildroot 镜像，编译主机为 Ubuntu；未在 Armbian 上测试 · **来源：** [LCKFB wiki：SQLite3数据库环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html)
 
 由 斜杠花括号 贡献到 LCKFB wiki。
 

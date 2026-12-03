@@ -6,7 +6,9 @@ description: 社区录制的 TaishanPi 1M Linux 驱动开发 Bilibili 视频系�
 
 # 驱动开发视频教程 {#driver-development-video-tutorials}
 
-适用于：LCKFB Linux SDK。来源：LCKFB wiki [【共建】驱动开发视频教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-tspi-driver-video-tutorial.html)。由李Sir贡献到 LCKFB wiki。
+**适用于：** LCKFB Linux SDK；未在 Armbian 上测试 · **来源：** [LCKFB wiki：【共建】驱动开发视频教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-tspi-driver-video-tutorial.html)
+
+由李Sir贡献到 LCKFB wiki。
 
 基于 JLCLab TaishanPi 1M 的 Linux 驱动开发中文视频系列。完整合集在 [Bilibili](https://space.bilibili.com/1975084617/channel/collectiondetail?sid=2274154)，wiki 列出了以下几集：
 
@@ -22,4 +24,4 @@ description: 社区录制的 TaishanPi 1M Linux 驱动开发 Bilibili 视频系�
 | 3-1 | device_tree | [BV15i42127YJ](https://www.bilibili.com/video/BV15i42127YJ/) |
 | 3-2 | gpio_subsystem | [BV1VM4m1r7nG](https://www.bilibili.com/video/BV1VM4m1r7nG/) |
 
-该系列仍在更新，新的几集请到合集中查看。
+更新的几集请到合集中查看。

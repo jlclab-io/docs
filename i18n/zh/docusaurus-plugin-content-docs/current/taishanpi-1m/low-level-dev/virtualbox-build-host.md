@@ -6,7 +6,7 @@ description: 在 Windows 上用 VirtualBox 搭建 Ubuntu 18.04 虚拟机，用�
 
 # VirtualBox 编译主机 {#virtualbox-build-host}
 
-适用于：Windows 电脑（编译主机）。来源：LCKFB wiki [VirtualBox编译环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/virtualBox-ubuntu-compiling-environment.html)。
+**适用于：** 用作 LCKFB SDK 编译主机的 Windows 电脑 · **来源：** [LCKFB wiki：VirtualBox编译环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/virtualBox-ubuntu-compiling-environment.html)
 
 本页在 VirtualBox 中搭建 Ubuntu 18.04 虚拟机，用于编译 JLCLab TaishanPi 1M 的厂商 SDK。
 

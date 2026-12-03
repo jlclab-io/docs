@@ -6,9 +6,7 @@ description: Put the JLCLab TaishanPi 1M into Loader or MaskROM mode to write fi
 
 # MaskROM and Loader mode
 
-Applies to: any system; these are modes of the RK3566 boot ROM and boot
-loader. From the LCKFB wiki:
-[image flashing guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html).
+**Applies to:** any system · **Source:** [LCKFB wiki: image flashing guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html), [FAQ](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/)
 
 The JLCLab TaishanPi 1M takes firmware over its USB-C port in two modes.
 Both need the Rockchip USB driver and a flashing tool on the PC; see

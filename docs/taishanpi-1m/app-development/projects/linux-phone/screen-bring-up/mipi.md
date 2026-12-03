@@ -6,11 +6,9 @@ description: Choosing a 31-pin MIPI DSI panel for the TaishanPi 1M, the backligh
 
 # MIPI DSI panel bring-up
 
-Applies to: the LCKFB Linux SDK (kernel device tree). From the LCKFB wiki: [Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html), MIPI section.
+**Applies to:** LCKFB Linux SDK (kernel device tree) · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 Most phones and tablets use MIPI DSI panels. The protocol is complex, but the SoC vendor's driver handles it; bringing up a panel is a device tree change. MIPI panels are harder than eDP or HDMI: besides the timings, the panel needs an init sequence. The JLCLab TaishanPi 1M has one MIPI DSI connector on the back of the board, a 31-pin 0.3 mm pitch FPC connector (contacts at the bottom).
-
-![Back of the TaishanPi 1M with the DSI connector highlighted](/img/taishanpi-1m/projects/linux-phone/screen-bring-up-3.webp)
 
 Goals: choose a panel, and set the MIPI panel parameters in the device tree. A worked example follows in [MIPI example: 10.1 inch 800x1280 panel](./mipi-panel-example.md).
 
@@ -93,7 +91,6 @@ Community adapter boards and bring-up projects:
 - [https://oshwhub.com/leefei/taishan-pie-6-inch-display-screen-adapter-board](https://oshwhub.com/leefei/taishan-pie-6-inch-display-screen-adapter-board)
 - [https://oshwhub.com/fengmoxi/taishan-pie-6-inch-screen-adapter-board-moat-version](https://oshwhub.com/fengmoxi/taishan-pie-6-inch-screen-adapter-board-moat-version)
 - [https://oshwhub.com/fengmoxi/taishan-pie-4-inch-86-screen-adapter-plate](https://oshwhub.com/fengmoxi/taishan-pie-4-inch-86-screen-adapter-plate)
-- [https://oshwhub.com/erzhuzi/6cun-ping-mu-zhuan-jie-ban](https://oshwhub.com/erzhuzi/6cun-ping-mu-zhuan-jie-ban)
 - [https://oshwhub.com/sakuraneko/tai-shan-pai-6-cun-ping-mu-zhuan-jie-ban](https://oshwhub.com/sakuraneko/tai-shan-pai-6-cun-ping-mu-zhuan-jie-ban)
 - [https://oshwhub.com/okll/tspi-mipidsi-to-rgb-adapter](https://oshwhub.com/okll/tspi-mipidsi-to-rgb-adapter)
 
@@ -108,61 +105,61 @@ The MIPI device tree is `tspisdk/kernel/arch/arm64/boot/dts/rockchip/tspi-rk3566
         backlight: backlight {
                 compatible = "pwm-backlight";
                 pwms = <&pwm5 0 25000 0>;
-                brightness-levels = <...>; // 亮度级别
-                default-brightness-level = <255>; // 默认亮度级别
+                brightness-levels = <...>; // brightness levels
+                default-brightness-level = <255>; // default brightness level
         };
 };
 
 &pwm5 {
-        status = "okay"; // PWM控制器状态
+        status = "okay"; // PWM controller status
 };
 
 &pinctrl {
         dsi1 {
                 dsi1_rst_gpio: dsi1-rst-gpio {
-                        rockchip,pins = <3 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>; // DSI1复位引脚配置
+                        rockchip,pins = <3 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>; // DSI1 reset pin
                 };
         };
 };
 /*
- * video_phy1 需要在启用 dsi1 时启用
+ * video_phy1 must be enabled when dsi1 is enabled
  */
 &dsi1 {
-        status = "okay"; // DSI1控制器状态
+        status = "okay"; // DSI1 controller status
 };
-//注意我们前面有讲到rk3566有两个vop，我们这里就是来链接vop的，你可以选择1或者0这里我们选择0
+// the RK3566 has two VOP ports; this connects one. Either 0 or 1 works; 0 is used here
 &dsi1_in_vp0 {
-        status = "okay"; // 0状态
+        status = "okay"; // status
 };
 
 &dsi1_in_vp1 {
-        status = "disabled"; // DSI1输入虚拟通道1状态
+        status = "disabled"; // DSI1 input from VP1 status
 };
 
 &video_phy1 {
-        status = "okay"; // 视频 PHY1状态
+        status = "okay"; // video PHY1 status
 };
 
 &route_dsi1 {
-        status = "okay"; // 路由 DSI1状态
-        connect = <&vp0_out_dsi1>; // 连接到 DSI1输入虚拟通道0
+        status = "okay"; // DSI1 route status
+        connect = <&vp0_out_dsi1>; // connect DSI1 to VP0
 };
 
-// 默认 8 寸 800x1280 分辨率
+// default: 8 inch, 800x1280
 &dsi1 {
-        status = "okay"; // DSI1控制器状态
-        rockchip,lane-rate = <480>; // DSI1通道速率
+        status = "okay"; // DSI1 controller status
+        rockchip,lane-rate = <480>; // DSI1 lane rate
 
         dsi1_panel: panel@0 {
-                status = "okay"; // DSI1面板状态
+                status = "okay"; // DSI1 panel status
                 compatible = "simple-panel-dsi";
 
-                reset-gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_LOW>; // 复位GPIO引脚配置
+                reset-gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_LOW>; // reset GPIO
                 pinctrl-names = "default";
                 pinctrl-0 = <&dsi1_rst_gpio>;
 
                 reg = <0>;
-                backlight = <&backlight>; // 关联背光控制节点
+                backlight = <&backlight>; // backlight node
 
                 reset-delay-ms = <10>;
                 enable-delay-ms = <120>;
@@ -171,9 +168,9 @@ The MIPI device tree is `tspisdk/kernel/arch/arm64/boot/dts/rockchip/tspi-rk3566
                 disable-delay-ms = <50>;
 
                 dsi,flags = <(MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-                        MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_EOT_PACKET)>; // DSI模式标志
-                dsi,format = <MIPI_DSI_FMT_RGB888>; // DSI格式
-                dsi,lanes  = <4>; // DSI通道数
+                        MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_EOT_PACKET)>; // DSI mode flags
+                dsi,format = <MIPI_DSI_FMT_RGB888>; // DSI format
+                dsi,lanes  = <4>; // number of DSI lanes
 
                 panel-init-sequence = [
                         15 00 02 E0 00
@@ -181,30 +178,30 @@ The MIPI device tree is `tspisdk/kernel/arch/arm64/boot/dts/rockchip/tspi-rk3566
                         //.............
                         05 fa 01 11
                         05 32 01 29
-                ]; // 面板初始化序列
+                ]; // panel init sequence
 
                 panel-exit-sequence = [
                         05 00 01 28
                         05 00 01 10
-                ]; // 面板退出序列
+                ]; // panel exit sequence
 
                 disp_timings1: display-timings {
                         native-mode = <&dsi1_timing0>;
 
                         dsi1_timing0: timing0 {
-                                clock-frequency = <66000000>; // 时钟频率
-                                hactive = <800>; // 水平像素
-                                vactive = <1280>; // 垂直像素
-                                hfront-porch = <18>; // 水平前廊
-                                hsync-len = <12>; // 水平同步长度
-                                hback-porch = <18>; // 水平后廊
-                                vfront-porch = <24>; // 垂直前廊
-                                vsync-len = <4>; // 垂直同步长度
-                                vback-porch = <12>; // 垂直后廊
-                                hsync-active = <0>; // 水平同步极性激活
-                                vsync-active = <0>; // 垂直同步极性激活
-                                de-active = <0>; // 数据使能极性激活
-                                pixelclk-active = <1>; // 像素时钟极性激活
+                                clock-frequency = <66000000>; // clock frequency
+                                hactive = <800>; // horizontal pixels
+                                vactive = <1280>; // vertical pixels
+                                hfront-porch = <18>; // horizontal front porch
+                                hsync-len = <12>; // hsync length
+                                hback-porch = <18>; // horizontal back porch
+                                vfront-porch = <24>; // vertical front porch
+                                vsync-len = <4>; // vsync length
+                                vback-porch = <12>; // vertical back porch
+                                hsync-active = <0>; // hsync polarity
+                                vsync-active = <0>; // vsync polarity
+                                de-active = <0>; // data enable polarity
+                                pixelclk-active = <1>; // pixel clock polarity
                         };
                 };
 
@@ -244,18 +241,18 @@ The backlight node uses PWM5 and enables the PWM5 controller; the panel node ref
         backlight: backlight {
                 compatible = "pwm-backlight";
                 pwms = <&pwm5 0 25000 0>;
-                brightness-levels = <...>; // 亮度级别
-                default-brightness-level = <255>; // 默认亮度级别
+                brightness-levels = <...>; // brightness levels
+                default-brightness-level = <255>; // default brightness level
         };
 };
 &pwm5 {
-        status = "okay"; // PWM控制器状态
+        status = "okay"; // PWM controller status
 };
 &dsi1 {
         //...........
         dsi1_panel: panel@0 {
                 //...........
-                backlight = <&backlight>; // 关联背光控制节点
+                backlight = <&backlight>; // backlight node
                 //...........
         };
         //...........
@@ -272,17 +269,17 @@ This configures the reset GPIO, assigns it to the panel and sets the reset delay
 &pinctrl {
         dsi1 {
                 dsi1_rst_gpio: dsi1-rst-gpio {
-                        rockchip,pins = <3 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>; // DSI1复位引脚配置
+                        rockchip,pins = <3 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>; // DSI1 reset pin
                 };
         };
 };
-// 默认 8 寸 800x1280 分辨率
+// default: 8 inch, 800x1280
 &dsi1 {
         dsi1_panel: panel@0 {
-                reset-gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_LOW>; // 复位GPIO引脚配置
+                reset-gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_LOW>; // reset GPIO
                 pinctrl-names = "default";
                 pinctrl-0 = <&dsi1_rst_gpio>;
-                reset-delay-ms = <10>;    //设置复位延时，这个一般可以在屏幕数据手册里面找到，一般容差都很宽
+                reset-delay-ms = <10>;    // reset delay; usually given in the panel datasheet, with wide tolerance
         };
 };
 ```
@@ -295,31 +292,31 @@ The RK3566 has two MIPI DSI interfaces, dsi0 and dsi1. The board only brings out
 
 ```
 /*
- * video_phy1 需要在启用 dsi1 时启用
+ * video_phy1 must be enabled when dsi1 is enabled
  */
 &dsi1 {
-        status = "okay"; // DSI1控制器状态
+        status = "okay"; // DSI1 controller status
 };
-//注意我们前面有讲到rk3566有两个vop，我们这里就是来链接vop的，你可以选择1或者0这里我们选择0
-//mipi接口也是有两个的我们这里选择dis1，链接到vp0
+// the RK3566 has two VOP ports; this connects one. Either 0 or 1 works; 0 is used here
+// there are also two MIPI interfaces; dsi1 is used here, connected to vp0
 &dsi1_in_vp0 {
-        status = "okay"; // 0状态
+        status = "okay"; // status
 };
 
 &dsi1_in_vp1 {
-        status = "disabled"; // DSI1输入虚拟通道1状态
+        status = "disabled"; // DSI1 input from VP1 status
 };
 
 &video_phy1 {
-        status = "okay"; // 视频 PHY1状态
+        status = "okay"; // video PHY1 status
 };
 
 &route_dsi1 {
-        status = "okay"; // 路由 DSI1状态
-        connect = <&vp0_out_dsi1>; // 连接到 DSI1输入虚拟通道0
+        status = "okay"; // DSI1 route status
+        connect = <&vp0_out_dsi1>; // connect DSI1 to VP0
 };
 
-// 默认 8 寸 800x1280 分辨率
+// default: 8 inch, 800x1280
 &dsi1 {
 };
 ```
@@ -330,7 +327,7 @@ The lane rate can be fixed, but it is usually commented out so the driver comput
 
 ```
 &dsi1
-        //rockchip,lane-rate = <480>; // DSI1通道速率
+        //rockchip,lane-rate = <480>; // DSI1 lane rate
 };
 ```
 
@@ -353,7 +350,7 @@ The init sequence configures the panel's driver IC (display mode, hardware optio
 ```
 &dsi1 {
     dsi1_panel: panel@0 {
-        /*初始化序列*/
+        /* init sequence */
         panel-init-sequence = [
             15 00 02 E0 00
             15 00 02 E1 93
@@ -361,7 +358,7 @@ The init sequence configures the panel's driver IC (display mode, hardware optio
             05 fa 01 11
             05 32 01 29
         ];
-        /*退出序列*/
+        /* exit sequence */
         panel-exit-sequence = [
             05 00 01 28
             05 00 01 10
@@ -375,8 +372,8 @@ The init sequence configures the panel's driver IC (display mode, hardware optio
 Rockchip's format is below. Panel makers often supply reference code in other formats with the same content; once the format is clear, it can be converted.
 
 ```
-[包类型][发送延时][数据长度][MIPI屏初始化数据*n个]
-例如：
+[packet type][delay][data length][n bytes of MIPI panel init data]
+For example:
 39 00 06 FF 77 01 00 00 11
 15 00 02 E0 00
 05 00 01 28
@@ -391,21 +388,21 @@ That is: `[packet type] [delay after sending, ms] [data length] [data bytes]`.
 **0x39, DCS Long Write / write_LUT Command Packet.** Example `39 00 06 FF 77 01 00 00 11`: `39` long write, `00` no delay, `06` six data bytes follow, `FF 77 01 00 00 11` the data.
 
 ```
-[DCS指令][发送延时][描述数据长度受DCS指令影响][MIPI屏初始化数据个数由前面的数据长度决定]
+[DCS command][delay][data length, depends on the DCS command][MIPI panel init data, count given by the data length]
    39       00              06                    FF 77 01 00 00 11
 ```
 
 **0x15, DCS Short WRITE, 1 parameter.** Example `15 00 02 E0 00`: `15` short write, `00` no delay, `02` two bytes (command plus one parameter), `E0 00` the data.
 
 ```
-[DCS指令][发送延时][描述数据长度受DCS指令影响][MIPI屏初始化数据个数由前面的数据长度决定]
+[DCS command][delay][data length, depends on the DCS command][MIPI panel init data, count given by the data length]
    15       00              02                    E0 00
 ```
 
 **0x05, DCS Short WRITE, no parameters.** Example `05 00 01 28`: `05` short write, `00` no delay, `01` one byte, `28` the command.
 
 ```
-[DCS指令][发送延时][描述数据长度受DCS指令影响][MIPI屏初始化数据个数由前面的数据长度决定]
+[DCS command][delay][data length, depends on the DCS command][MIPI panel init data, count given by the data length]
    05       00              01                    28
 ```
 

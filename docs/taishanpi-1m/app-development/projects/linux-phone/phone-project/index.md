@@ -6,13 +6,9 @@ description: Hardware of the Linux phone project, a 3.1-inch screen expansion bo
 
 # Phone project and expansion board hardware
 
-Applies to: the expansion board hardware and the LCKFB Android 11 and Linux SDKs. From the LCKFB wiki: [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html) (English: [7. Build the Phone](https://wiki.lckfb.com/en/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)).
+**Applies to:** the expansion board hardware, any system; software parts on the LCKFB Android 11 and Linux SDKs · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 The last part of the Linux phone project combines the earlier parts into a small desk phone built from a JLCLab TaishanPi 1M, a 3.1-inch MIPI touch screen and an expansion board. The finished device measures 82 x 50 x 17 mm. The work covers hardware design, soldering and bring-up, driver writing, system customization and the enclosure.
-
-![The finished phone on a desk, showing a clock](/img/taishanpi-1m/projects/linux-phone/phone-project-1.webp)
-
-![Two finished phones, landscape and portrait](/img/taishanpi-1m/projects/linux-phone/phone-project-2.webp)
 
 This page covers the hardware. The rest is split into:
 
@@ -27,7 +23,7 @@ Offline project files: [Downloads](../../../../downloads.md), Baidu cloud drive 
 
 ## Video
 
-[【Linux手机硬件设计】立创·泰山派RK3566 Linux开发板训练营第七课](https://www.bilibili.com/video/BV1Br421378c/) (Bilibili, hardware design lesson).
+[Linux phone hardware design, training camp lesson 7](https://www.bilibili.com/video/BV1Br421378c/) (Bilibili, Chinese).
 
 ## Circuit
 
@@ -73,7 +69,7 @@ The wiki walks through the design in JLCEDA Pro ([pro.lceda.cn/editor](https://p
 
 ### Schematic
 
-1. Create a project (the wiki names it `【泰山派RK3566】胖妞手机扩展板设计`). Draw the schematic on the `Schematic1` sheet first, then the PCB on `PCB1`.
+1. Create a project. Draw the schematic on the `Schematic1` sheet first, then the PCB on `PCB1`.
 2. Place parts from the common library, from the Place menu (Shift+F) or from the library panel at the bottom (S), searching by the part numbers in the BOM `泰山派RK3566胖妞手机扩展板物料BOM.xlsx`: [Downloads](../../../../downloads.md), `第09章.【立创·泰山派】项目案例` > `【智能小手机】项目资料` > `7.手机综合项目` > `物流BOM` > `泰山派RK3566胖妞手机扩展板物料BOM.xlsx`.
 3. Connect parts; net labels with the same name replace wires. Group each circuit block in a rectangle with a text label, then run Design > Check DRC.
 
@@ -141,7 +137,7 @@ Route the MIPI lines as differential pairs, guard each pair with ground, and use
 
 ## Soldering
 
-Video: [【Linux手机焊接调试】立创·泰山派RK3566 Linux开发板训练营第九课](https://www.bilibili.com/video/BV19i421y7Hv/) (Bilibili).
+Video: [Linux phone soldering and debugging, training camp lesson 9](https://www.bilibili.com/video/BV19i421y7Hv/) (Bilibili, Chinese).
 
 Tools: soldering iron (or station), solder wire, solder paste, tweezers, solder wick, flux, cleaning sponge, desoldering pump, rosin, board cleaner, hot air gun. Iron and solder wire are the minimum. Lead-free solder is suggested. Wet the sponge and wring it out before use. JLCEDA Pro has a soldering assistant (Tools > Soldering assistant) that shows each part's position in 3D; solder from the lowest parts to the tallest.
 

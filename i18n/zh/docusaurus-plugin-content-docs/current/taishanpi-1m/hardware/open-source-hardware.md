@@ -6,8 +6,7 @@ description: JLCLab TaishanPi 1M、配套小板和外壳的开源设计文件，
 
 # 开源硬件 {#open-source-hardware}
 
-来源：LCKFB wiki [开源硬件](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open-source-hardware/)
-和[开发板工程文件打开说明](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open-source-hardware/jlceda-project-file-opening.html)。
+**适用于：** 任何系统 · **来源：** [LCKFB wiki：开源硬件](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open-source-hardware/)、[开发板工程文件打开说明](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open-source-hardware/jlceda-project-file-opening.html)
 
 LCKFB 把 JLCLab TaishanPi 1M 和几款配套设计作为开源硬件发布。网盘里的文件见[资料下载](../downloads.md)的
 `第02章.【立创·泰山派】开源硬件` 文件夹。

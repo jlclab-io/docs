@@ -6,7 +6,7 @@ description: 把 I2C 触摸屏接到 TaishanPi 1M，启用汇顶 gt9xx 驱动，
 
 # 触摸驱动 {#touch-driver}
 
-适用于：LCKFB Linux 与 Android SDK（内核）。来源：LCKFB wiki [第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)。
+**适用于：** LCKFB Linux 与 Android SDK（内核） · **来源：** [LCKFB wiki：第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
 
 [Linux 小手机项目](../index.md)第六部分。前面几部分已经在 JLCLab TaishanPi 1M 上点亮了 HDMI、eDP 和 MIPI 屏幕，这一部分加上触摸输入。触摸涉及 GPIO、中断、I2C 和 input 驱动。常用的触摸芯片（汇顶、敦泰）在内核里已有驱动，所以这里的目标是理解框架，学会配置和调试。
 
@@ -16,7 +16,7 @@ description: 把 I2C 触摸屏接到 TaishanPi 1M，启用汇顶 gt9xx 驱动，
 2. [编写模拟触摸驱动](./write-a-driver.md)：一个随机上报触摸点的最小驱动，以及它用到的 input 接口。
 3. [GT9271 驱动与调试](./gt9271-driver.md)：通过 I2C 读取真实触摸屏的驱动，以及 `i2cdetect` 和 `getevent`。
 
-视频：[立创·泰山派RK3566 Linux开发板训练营第六课（Bilibili）](https://www.bilibili.com/video/BV1qK421h72E/?spm_id_from=333.1350.jump_directly&vd_source=1ac9d6436bdaecdfe1708669fb8483d4)
+视频课程（Bilibili）：[立创·泰山派RK3566 Linux开发板训练营第六课](https://www.bilibili.com/video/BV1qK421h72E/)
 
 ## 学习目标 {#learning-goals}
 
@@ -36,13 +36,7 @@ description: 把 I2C 触摸屏接到 TaishanPi 1M，启用汇顶 gt9xx 驱动，
 
 TaishanPi 1M 通过 6P 0.5 mm FPC 座引出触摸接口。触摸屏都是 6 根线，但各厂家的线序和座子并不统一。线序不同时需要画一块转接板（量大也可以找屏厂定制排线）。
 
-触摸座位于板子背面（红框处）：
-
-![TaishanPi 1M 背面，标出 TP 座](/img/taishanpi-1m/projects/linux-phone/touch-driver-1.webp)
-
-原理图页为 "LCM_MIPI_DSI AND TP"（连接器 FPC3）。PCB 位置及焊盘网络：
-
-![TP 座的 PCB 视图及网络](/img/taishanpi-1m/projects/linux-phone/touch-driver-2.webp)
+触摸座位于板子背面，丝印为 TP。原理图页为 "LCM_MIPI_DSI AND TP"（连接器 FPC3）。
 
 #### 线序 {#pin-order}
 
@@ -75,8 +69,6 @@ TaishanPi 1M 通过 6P 0.5 mm FPC 座引出触摸接口。触摸屏都是 6 根�
 触摸屏线序印在触摸屏排线上，`FH-101054-V5(6PIN) 全贴合工程图-1028.pdf` 中也有说明：
 
 ![触摸屏排线上的线序：1 VCC、2 INT、3 RST、4 SCL、5 SDA、6 GND](/img/taishanpi-1m/projects/linux-phone/touch-driver-4.webp)
-
-![工程图中的引脚表](/img/taishanpi-1m/projects/linux-phone/touch-driver-5.webp)
 
 #### 用嘉立创 EDA 专业版画转接板 {#drawing-the-board-in-jlceda-pro}
 
@@ -267,7 +259,7 @@ static struct i2c_driver goodix_ts_driver = {
         reg = <0x5d>;
         tp-size = <89>; //触摸大小
         max-x = <1280>; //屏幕最大值
-        max-y = <800>;  //屏幕最小值
+        max-y = <800>;  //屏幕Y最大值
      };
 };
 ```

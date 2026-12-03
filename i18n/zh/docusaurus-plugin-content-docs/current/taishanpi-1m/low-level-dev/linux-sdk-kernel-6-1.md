@@ -6,7 +6,7 @@ description: 为 TaishanPi 1M 解压、同步并编译 6.1 内核的 LCKFB Linux
 
 # 编译 Linux SDK（6.1 内核） {#build-the-linux-sdk-kernel-61}
 
-适用于：LCKFB 6.1 内核 Linux SDK，Linux 电脑（编译主机）。来源：LCKFB wiki [Kernel6.1 Linux系统编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/kernel6-1-linux-compilation.html)。
+**适用于：** Ubuntu 22.04 编译主机上的 LCKFB Linux SDK（6.1 内核） · **来源：** [LCKFB wiki：Kernel6.1 Linux系统编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/kernel6-1-linux-compilation.html)
 
 JLCLab TaishanPi 1M 的 6.1 内核 SDK 可以编译 Buildroot、Debian 和 Ubuntu 镜像。与 [4.19 内核 SDK](./linux-sdk.md) 相比，它使用更新的构建脚本和工具链。wiki 页面为 2026-04-02 的 v1.0 版本。
 
@@ -72,7 +72,7 @@ SDK 在厂商网盘（见[下载](../downloads.md)）：`百度网盘` -> `第05
 解压到指定目录（例如 `./extract_sdk.sh /home/liguoyi/Desktop`）：
 
 ```
-./extract_sdk.sh 要解压的目录
+./extract_sdk.sh <要解压的目录>
 ```
 
 wiki 解压到上一层目录的 `tspi_1m_linux_kernel6.1_sdk`，目录不存在时会自动创建：
@@ -110,9 +110,9 @@ sudo apt-get install python3
 注册两个 Python 版本，因为有些步骤用 Python 2，有些用 Python 3：
 
 ```
- $设置 python2.7
+ # python2.7
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python2.7 1
- $设置 python3.6
+ # python3.6
  sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 2
 ```
 

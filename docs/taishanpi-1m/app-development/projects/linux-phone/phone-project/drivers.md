@@ -6,11 +6,11 @@ description: GP7101 I2C backlight driver and 3.1-inch MIPI screen parameters for
 
 # Phone project drivers
 
-Applies to: the LCKFB Android 11 and Linux SDKs (vendor kernel). From the LCKFB wiki: [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html), "软件开发" section.
+**Applies to:** the LCKFB Android 11 and Linux SDKs (vendor kernel), not tested on Armbian · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 Backlight driver and screen parameters for the 3.1-inch screen expansion board of the Linux phone project on the JLCLab TaishanPi 1M. Touch driver and boot logo: [Touch driver and logo](./touch.md). Hardware: [Phone project](./index.md).
 
-Video: [【Linux手机驱动调试】立创·泰山派RK3566 Linux开发板训练营第八课](https://www.bilibili.com/video/BV1mJ4m1J7jh/) (Bilibili).
+Video: [Linux phone driver debugging, training camp lesson 8](https://www.bilibili.com/video/BV1mJ4m1J7jh/) (Bilibili, Chinese).
 
 ## Enable the MIPI device tree
 
@@ -27,13 +27,13 @@ The GP7101 shares I2C1 with the touch controller. Its datasheet address `0xB0` i
 In `tspi-rk3566-dsi-v10.dtsi`, add a GP7101 child node to I2C1 with the address, maximum and default brightness:
 
 ```
-&i2c1 {              // 引用名为i2c1的节点
-    status = "okay"; // 状态为"okay"，表示此节点是可用和配置正确的
-    GP7101@58 {      // 定义一个子节点，名字为GP7101，地址为58
-        compatible = "gp7101-backlight";   // 该节点与"gp7101-backlight"兼容，
-        reg = <0x58>;                      // GP7101地址0x58
-        max-brightness-levels = <255>;     // 背光亮度的最大级别是255
-        default-brightness-level = <100>;  // 默认的背光亮度级别是100
+&i2c1 {              // reference the node named i2c1
+    status = "okay"; // "okay": the node is enabled
+    GP7101@58 {      // child node GP7101 at address 58
+        compatible = "gp7101-backlight";   // compatible with "gp7101-backlight"
+        reg = <0x58>;                      // GP7101 address 0x58
+        max-brightness-levels = <255>;     // maximum backlight level 255
+        default-brightness-level = <100>;  // default backlight level 100
     };
 };
 ```
@@ -138,11 +138,11 @@ MODULE_AUTHOR("wucaicheng@qq.com");
 ### Driver data structure
 
 ```
-/* 背光控制器设备数据结构 */
+/* backlight controller device data */
 struct gp7101_backlight_data {
-    /* 指向一个i2c_client结构体的指针*/
+    /* pointer to the i2c_client */
     struct i2c_client *client;
-    /*......其他成员后面有用到再添加........*/
+    /*......more members added later when needed........*/
 };
 ```
 
@@ -151,36 +151,36 @@ struct gp7101_backlight_data {
 Runs when `of_match_table = of_match_ptr(gp7101_bl_of_match)` matches the device tree node. It reads the brightness levels from the device tree and registers the backlight device.
 
 ```
-// gp7101_bl_probe - 探测函数，当I2C总线上的设备与驱动匹配时会被调用
+// gp7101_bl_probe - probe function, called when a device on the I2C bus matches the driver
 static int gp7101_bl_probe(struct i2c_client *client,
             const struct i2c_device_id *id)
 {
-    struct backlight_device *bl; // backlight_device结构用于表示背光设备
-    struct gp7101_backlight_data *data; // 自定义的背光数据结构
-    struct backlight_properties props; // 背光设备的属性
-    struct device_node *np = client->dev.of_node; // 设备树中的节点
+    struct backlight_device *bl; // the backlight device
+    struct gp7101_backlight_data *data; // driver backlight data
+    struct backlight_properties props; // backlight device properties
+    struct device_node *np = client->dev.of_node; // device tree node
 
-    MY_DEBUG("locat"); // 打印调试信息
+    MY_DEBUG("locat"); // print debug information
 
-    // 为背光数据结构动态分配内存
+    // allocate the backlight data
     data = devm_kzalloc(&client->dev, sizeof(struct gp7101_backlight_data), GFP_KERNEL);
     if (data == NULL){
-        dev_err(&client->dev, "Alloc GFP_KERNEL memory failed."); // 内存分配失败，打印错误信息
-        return -ENOMEM; // 返回内存分配错误码
+        dev_err(&client->dev, "Alloc GFP_KERNEL memory failed."); // allocation failed, print an error
+        return -ENOMEM; // return the out-of-memory error code
     }
 
-    // 初始化背光属性结构
+    // initialize the backlight properties
     memset(&props, 0, sizeof(props));
-    props.type = BACKLIGHT_RAW; // 设置背光类型为原始类型
-    props.max_brightness = 255; // 设置最大亮度为255
+    props.type = BACKLIGHT_RAW; // backlight type: raw
+    props.max_brightness = 255; // maximum brightness 255
 
-    // 从设备树中读取最大亮度级别
+    // read the maximum brightness level from the device tree
     of_property_read_u32(np, "max-brightness-levels", &props.max_brightness);
 
-    // 从设备树中读取默认亮度级别
+    // read the default brightness level from the device tree
     of_property_read_u32(np, "default-brightness-level", &props.brightness);
 
-    // 确保亮度值在有效范围内
+    // keep the brightness values in range
     if(props.max_brightness>255 || props.max_brightness<0){
         props.max_brightness = 255;
     }
@@ -188,19 +188,19 @@ static int gp7101_bl_probe(struct i2c_client *client,
         props.brightness = props.max_brightness;
     }
 
-    // 注册背光设备
+    // register the backlight device
     bl = devm_backlight_device_register(&client->dev, "backlight", &client->dev, data, &gp7101_backlight_ops,&props);
     if (IS_ERR(bl)) {
-        dev_err(&client->dev, "failed to register backlight device\n"); // 注册失败，打印错误信息
-        return PTR_ERR(bl); // 返回错误码
+        dev_err(&client->dev, "failed to register backlight device\n"); // registration failed, print an error
+        return PTR_ERR(bl); // return the error code
     }
-    data->client = client; // 保存i2c_client指针
-    i2c_set_clientdata(client, data); // 设置i2c_client的客户端数据
+    data->client = client; // store the i2c_client
+    i2c_set_clientdata(client, data); // set the i2c client data
 
-    MY_DEBUG("max_brightness:%d brightness:%d",props.max_brightness, props.brightness); // 打印最大亮度和当前亮度
-    backlight_update_status(bl); // 更新背光设备的状态
+    MY_DEBUG("max_brightness:%d brightness:%d",props.max_brightness, props.brightness); // print maximum and current brightness
+    backlight_update_status(bl); // update the backlight state
 
-    return 0; // 返回成功
+    return 0; // success
 }
 ```
 
@@ -256,23 +256,23 @@ static struct backlight_ops gp7101_backlight_ops = {
 Called on every brightness change; writes the GP7101 over I2C1. The GP7101 has an 8-bit PWM mode (register `0x03`) and a 16-bit mode (register `0x02`). Brightness runs 0 to 255, so the driver uses 8-bit mode.
 
 ```
-/* I2C 背光控制器寄存器定义 */
+/* I2C backlight controller registers */
 #define BACKLIGHT_REG_CTRL_8  0x03
 #define BACKLIGHT_REG_CTRL_16 0x02
-/* 设置背光亮度 */
+/* set the backlight brightness */
 static int gp7101_backlight_set(struct backlight_device *bl)
 {
-    struct gp7101_backlight_data *data = bl_get_data(bl);  // 获取背光数据结构指针
-    struct i2c_client *client = data->client;  // 获取I2C设备指针
-    u8 addr[1] = {BACKLIGHT_REG_CTRL_8};  // 定义I2C地址数组
-    u8 buf[1] = {bl->props.brightness};  // 定义数据缓冲区，用于存储背光亮度值
+    struct gp7101_backlight_data *data = bl_get_data(bl);  // backlight data
+    struct i2c_client *client = data->client;  // I2C device
+    u8 addr[1] = {BACKLIGHT_REG_CTRL_8};  // register address
+    u8 buf[1] = {bl->props.brightness};  // data buffer holding the brightness
 
-    MY_DEBUG("pwm:%d", bl->props.brightness);  // 输出背光亮度值
+    MY_DEBUG("pwm:%d", bl->props.brightness);  // print the brightness
 
-    // 将背光亮度值写入设备
+    // write the brightness to the device
     i2c_write(client, addr, sizeof(addr), buf, sizeof(buf));
 
-    return 0;  // 返回成功
+    return 0;  // success
 }
 ```
 
@@ -283,44 +283,44 @@ Same as the I2C write function of the touch driver:
 ```
 s32 i2c_write(struct i2c_client *client, u8 *addr, u8 addr_len, u8 *buf, s32 len)
 {
-    struct i2c_msg msg; // 定义i2c消息结构，用于传输数据
-    s32 ret = -1; // 初始化返回值为-1，表示失败
-    u8 *temp_buf; // 定义临时缓冲区指针
+    struct i2c_msg msg; // i2c message used for the transfer
+    s32 ret = -1; // return value, -1 means failure
+    u8 *temp_buf; // temporary buffer
 
-    msg.flags = !I2C_M_RD; // 标志位，表示写操作
-    msg.addr = client->addr; // 设备地址
-    msg.len = len + addr_len; // 写入数据的总长度（地址长度+数据长度）
+    msg.flags = !I2C_M_RD; // flags: write
+    msg.addr = client->addr; // device address
+    msg.len = len + addr_len; // total length (address length + data length)
 
-    // 分配临时缓冲区
+    // allocate the temporary buffer
     temp_buf = kzalloc(msg.len, GFP_KERNEL);
     if (!temp_buf) {
-        goto error; // 如果分配失败，跳转到错误处理
+        goto error; // allocation failed, go to error handling
     }
 
-    // 装填地址到临时缓冲区
+    // copy the address into the buffer
     memcpy(temp_buf, addr, addr_len);
-    // 装填数据到临时缓冲区（紧随地址之后）
+    // copy the data into the buffer (after the address)
     memcpy(temp_buf + addr_len, buf, len);
-    msg.buf = temp_buf; // 设置消息的缓冲区为临时缓冲区
+    msg.buf = temp_buf; // use the temporary buffer for the message
 
-    // 发送消息并写入数据
+    // send the message
     ret = i2c_transfer(client->adapter, &msg, 1);
     if (ret == 1) {
-        kfree(temp_buf); // 释放临时缓冲区
-        return 0; // 如果消息成功传输，返回0表示成功
+        kfree(temp_buf); // free the temporary buffer
+        return 0; // message sent, return 0 for success
     }
 
 error:
-    // 如果写入失败，打印错误信息
+    // write failed, print an error
     if (addr_len == 2) {
         MY_DEBUG("I2C Write: 0x%04X, %d bytes failed, errcode: %d! Process reset.", (((u16)(addr[0] << 8)) | addr[1]), len, ret);
     } else {
         MY_DEBUG("I2C Write: 0x%02X, %d bytes failed, errcode: %d! Process reset.", addr[0], len, ret);
     }
     if (temp_buf) {
-        kfree(temp_buf); // 释放临时缓冲区
+        kfree(temp_buf); // free the temporary buffer
     }
-    return -1; // 返回-1表示失败
+    return -1; // return -1 for failure
 }
 ```
 
@@ -380,11 +380,11 @@ Also comment out the reference in `dsi1`, or the build fails on the missing node
     status = "okay";
     rockchip,lane-rate = <1000>;
     dsi1_panel: panel@0 {
-        /*省略*/
+        /*omitted*/
         // backlight = <&backlight>;
-        /*省略*/
-    }；
-}；
+        /*omitted*/
+    };
+};
 ```
 
 ### Patches
@@ -400,11 +400,9 @@ Most of `tspi-rk3566-dsi-v10.dtsi` stays as it is. For the 3.1-inch screen chang
 
 ### Lane count
 
-The screen uses 2 data lanes; the default is 4.
+The screen uses 2 data lanes; the default is 4. Change `dsi,lanes  = <4>;` to:
 
 ```
-dsi,lanes  = <4>;
-改为
 dsi,lanes  = <2>;
 ```
 
@@ -467,14 +465,14 @@ disp_timings1: display-timings {
     native-mode = <&dsi1_timing0>;
     dsi1_timing0: timing0 {
         clock-frequency = <27000000>;
-        hactive = <480>;       //与 LCDTiming.LCDH 对应
-        vactive = <800>;       //与 LCDTiming.LCDV 对应
-        hfront-porch = <32>;   //与 LCDTiming.HFPD 对应
-        hsync-len = <4>;       //与 LCDTiming.HSPW 对应
-        hback-porch = <32>;    //与 LCDTiming.HBPD 对应
-        vfront-porch = <9>;    //与 LCDTiming.VEPD 对应
-        vsync-len = <4>;       //与 LCDTiming.VsPW 对应
-        vback-porch = <3>;     //与 LCDTiming.VBPD 对应
+        hactive = <480>;       //LCDTiming.LCDH
+        vactive = <800>;       //LCDTiming.LCDV
+        hfront-porch = <32>;   //LCDTiming.HFPD
+        hsync-len = <4>;       //LCDTiming.HSPW
+        hback-porch = <32>;    //LCDTiming.HBPD
+        vfront-porch = <9>;    //LCDTiming.VEPD
+        vsync-len = <4>;       //LCDTiming.VsPW
+        vback-porch = <3>;     //LCDTiming.VBPD
         hsync-active = <0>;
         vsync-active = <0>;
         de-active = <0>;

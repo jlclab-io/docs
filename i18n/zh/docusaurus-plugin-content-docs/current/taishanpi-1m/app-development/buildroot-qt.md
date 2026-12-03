@@ -6,9 +6,9 @@ description: 在 LCKFB Linux SDK 的 Buildroot 配置中启用 Qt5，并编译 Q
 
 # 在 Buildroot 镜像中添加 Qt {#add-qt-to-the-buildroot-image}
 
-适用于：使用 Buildroot 的 LCKFB Linux SDK，编译主机为 Ubuntu 22.04。来源：LCKFB wiki [RK3566配置buildroot添加QT](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rk3566-buildroot-add-qt.html)。
+**适用于：** 使用 Buildroot 的 LCKFB Linux SDK，编译主机为 Ubuntu 22.04 · **来源：** [LCKFB wiki：RK3566配置buildroot添加QT](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rk3566-buildroot-add-qt.html)
 
-由 今天敲代码了吗 >< 贡献到 LCKFB wiki。
+由 今天敲代码了吗 &gt;&lt; 贡献到 LCKFB wiki。
 
 [TaishanPi 1M 上的 Qt5](./qt5.md#buildroot) 对同样的步骤有更详细的说明。
 

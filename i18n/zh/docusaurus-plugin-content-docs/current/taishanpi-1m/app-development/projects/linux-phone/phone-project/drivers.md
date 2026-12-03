@@ -6,7 +6,7 @@ description: Linux 小手机项目在 TaishanPi 1M 上的 GP7101 I2C 背光驱�
 
 # 手机综合项目驱动 {#phone-project-drivers}
 
-适用于：LCKFB Android 11 和 Linux SDK（厂商内核）。来源：LCKFB wiki [7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)“软件开发”部分。
+**适用于：** LCKFB Android 11 和 Linux SDK（厂商内核），未在 Armbian 上测试 · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 JLCLab TaishanPi 1M 上 Linux 小手机项目 3.1 寸屏幕扩展板的背光驱动和屏幕参数。触摸驱动和开机 logo 见[触摸驱动与 logo](./touch.md)，硬件见[手机综合项目](./index.md)。
 
@@ -383,8 +383,8 @@ error:
         /*省略*/
         // backlight = <&backlight>;
         /*省略*/
-    }；
-}；
+    };
+};
 ```
 
 ### 补丁 {#patches}
@@ -400,11 +400,9 @@ error:
 
 ### lanes 数 {#lane-count}
 
-屏幕只用了 2 lanes，默认配置是 4。
+屏幕只用了 2 lanes，默认配置是 4。把 `dsi,lanes  = <4>;` 改为：
 
 ```
-dsi,lanes  = <4>;
-改为
 dsi,lanes  = <2>;
 ```
 

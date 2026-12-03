@@ -6,7 +6,7 @@ description: Install ADB on a Windows PC and use it to work with the TaishanPi 1
 
 # ADB {#adb}
 
-Applies to: the LCKFB vendor Android image, with a Windows 10 PC. ADB also works on the LCKFB Buildroot, Debian and Ubuntu images. From the LCKFB wiki: [ADB installation and usage guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html).
+**Applies to:** LCKFB Android image with a Windows 10 PC; ADB also runs on the LCKFB Buildroot, Debian and Ubuntu images · **Source:** [LCKFB wiki: ADB installation and usage guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html)
 
 ADB (Android Debug Bridge) is Google's command-line tool for talking to Android devices. It is part of the Android SDK and can:
 

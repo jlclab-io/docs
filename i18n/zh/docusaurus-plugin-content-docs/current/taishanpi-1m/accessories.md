@@ -74,9 +74,7 @@ LCKFB 还在[开源硬件页面](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open
 
 ## 4G HUB 2.0 扩展板 {#4g-hub-20-expansion-board}
 
-来源：LCKFB wiki
-[【底部39脚】4G_HUB2.0_ET100_HS扩展板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)。
-适用于：LCKFB 官方镜像（Buildroot、Ubuntu、Debian、Android）。未在 Armbian 上公开测试。
+**适用于：** LCKFB 官方镜像（Buildroot、Ubuntu、Debian、Android）；未在 Armbian 上公开测试 · **来源：** [LCKFB wiki：【底部39脚】4G_HUB2.0_ET100_HS扩展板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)
 
 接在背面 39-pin 接口上的这块扩展板需要更新内核才能用：新内核加入了网口自动延时和 USB HUB 供电使能。
 
@@ -91,9 +89,7 @@ LCKFB 还在[开源硬件页面](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open
 
 ## 4 寸 MIPI 屏幕转接板 {#4-inch-mipi-screen-adapter-board}
 
-来源：LCKFB wiki（社区用户 flyn 贡献）
-[MIPI 4寸长屏转接板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html)。
-适用于：LCKFB 官方 Android 镜像。未在 Armbian 上公开测试。
+**适用于：** LCKFB Android 镜像；未在 Armbian 上公开测试 · **来源：** [LCKFB wiki：MIPI 4寸长屏转接板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html)，社区用户 flyn 贡献
 
 ![TaishanPi 1M 通过转接板点亮 4 寸长条屏](/img/taishanpi-1m/accessories/mipi-4inch-adapter.webp)
 
@@ -127,7 +123,7 @@ zf@zf-VirtualBox:~/tspi/android/kernel$ make ARCH=arm64 BOOT_IMG=../rockdev/Imag
 
 ### 烧录 boot 镜像 {#write-the-boot-image}
 
-1. 打开 `RKDevTool_Release_v2.92`，导入配置文件 `Android_Tspi_Kernel.cfg`（和工程文件在同一个文件夹）。
+1. 打开 RKDevTool，导入配置文件 `Android_Tspi_Kernel.cfg`（和工程文件在同一个文件夹）。
 2. 只勾选 Boot，选择该文件夹里的 `boot.img`。
 3. 让板子进入 [Loader 模式](./getting-started/maskrom.md#loader-mode)，执行升级。
 

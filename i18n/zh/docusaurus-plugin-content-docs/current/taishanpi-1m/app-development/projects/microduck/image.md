@@ -6,7 +6,7 @@ description: 下载预制的 MicroDuck 镜像，烧录到 TaishanPi 1M 的 eMMC�
 
 # 烧录 MicroDuck 系统镜像 {#flash-the-microduck-system-image}
 
-适用于：LCKFB MicroDuck 机器人镜像（Debian 12），在 Windows 10 电脑上烧录。来源：LCKFB wiki [系统烧录](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/image.html)。
+**适用于：** LCKFB MicroDuck 机器人镜像（Debian 12），在 Windows 10 电脑上烧录；未在 Armbian 上测试 · **来源：** [LCKFB wiki：系统烧录](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/image.html)
 
 预制镜像已集成机器人运行所需的全部环境。烧录到 JLCLab TaishanPi 1M 之后即可直接使用，无需再手动安装依赖。
 
@@ -47,18 +47,15 @@ TaishanPi 1M 必须带有板载 eMMC。烧录可以用 Loader 升级模式或 Ma
 |---|---|
 | 开发板 | TaishanPi 1M，Rockchip RK3566 |
 | 操作系统 | Debian 12（Bookworm） |
-| 系统更新版本 | `/etc/debian_version`：12.15 |
-| Linux 内核 | 6.1.141，项目定制内核，包含 UART3 半双工控制支持 |
+| Linux 内核 | 项目定制内核，包含 UART3 半双工控制支持 |
 | 系统架构 | ARM64 / aarch64，64 位 |
 | 主机名 | `taishanpi` |
-| 服务管理 | systemd 252.39 |
-| Python | 3.11.2 |
-| C 运行库 | glibc 2.36 |
-| 策略推理运行库 | ONNX Runtime 1.28.0 |
-| Wi-Fi 管理 | NetworkManager 1.42.4，通过 nmcli 配网 |
-| 蓝牙管理 | BlueZ 5.66，用于 PS5 手柄连接 |
-| SSH 服务 | OpenSSH 9.2p1 |
-| 音频 | ALSA，alsa-utils 1.2.8 |
+| 服务管理 | systemd |
+| 策略推理运行库 | ONNX Runtime |
+| Wi-Fi 管理 | NetworkManager，通过 nmcli 配网 |
+| 蓝牙管理 | BlueZ，用于 PS5 手柄连接 |
+| SSH 服务 | OpenSSH |
+| 音频 | ALSA，alsa-utils |
 
 ## 软件与硬件接口 {#software-and-hardware-interfaces}
 

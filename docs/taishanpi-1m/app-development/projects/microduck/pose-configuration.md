@@ -6,7 +6,7 @@ description: Calibrate the mounting direction and resting offset of the MicroDuc
 
 # MicroDuck IMU calibration
 
-Applies to: the LCKFB MicroDuck robot image (Debian 12) on the TaishanPi 1M. From the LCKFB wiki: [Pose calibration](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/pose-configuration.html).
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12); not tested on Armbian · **Source:** [LCKFB wiki: Pose calibration](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/pose-configuration.html)
 
 After the joints are calibrated ([Servo calibration](./servo-configuration.md)), this step teaches the robot its front and back, left and right, and tilt. Mount the IMU firmly first and do not change its position during calibration. The calibration runs on the JLCLab TaishanPi 1M calibration bench; button names are translated, with the Chinese label in quotes.
 

@@ -6,7 +6,9 @@ description: Community notes for building the TaishanPi 1M Android 11 and Linux 
 
 # Ubuntu 22.04 build host
 
-Applies to: the LCKFB Android 11 and Linux (kernel 4.19) SDKs on an Ubuntu 22.04 PC (build host). From the LCKFB wiki: [Ubuntu 22.04 LTS compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-22-04-lts-compile.html). Contributed to the LCKFB wiki by Petercode.
+**Applies to:** LCKFB Android 11 and Linux (kernel 4.19) SDKs on an Ubuntu 22.04 build host · **Source:** [LCKFB wiki: Ubuntu 22.04 LTS compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-22-04-lts-compile.html)
+
+Contributed to the LCKFB wiki by Petercode.
 
 The [Android SDK](./android-sdk.md) and [Linux SDK](./linux-sdk.md) pages for the JLCLab TaishanPi 1M use Ubuntu 18.04, which is out of support. These notes cover building on Ubuntu 22.04, which has better driver support on recent PCs and more answers online for build problems.
 
@@ -30,7 +32,7 @@ Most problems are about the Python version. On 18.04, `sudo apt install python` 
 Android build dependencies for 22.04:
 
 ```
-#安卓编译 环境安装
+# Android build environment
 sudo apt install -y git python2.7 make openjdk-8-jdk git-core gnupg flex bison gperf build-essential zip curl zlib1g-dev libgl1-mesa-dev gcc-multilib g++-multilib libc6-dev-i386 lib32ncurses5-dev x11proto-core-dev libx11-dev lib32z1-dev libxml2-utils xsltproc unzip python2.7 bc imagemagick ccache schedtool libssl-dev libncurses5-dev clang
 ```
 
@@ -55,4 +57,4 @@ The Linux build can fail with multiple-definition errors in mksquashfs (see [thi
 
 ## Video
 
-A video walkthrough by 朗朗上口有上头: [Bilibili BV1mx4y187XT](https://www.bilibili.com/video/BV1mx4y187XT/).
+A video walkthrough linked from the wiki page: [Bilibili BV1mx4y187XT](https://www.bilibili.com/video/BV1mx4y187XT/).

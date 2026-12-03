@@ -6,7 +6,7 @@ description: 在 Windows 电脑上用 scrcpy 显示并控制 TaishanPi 1M 的 An
 
 # Scrcpy 投屏 {#scrcpy-screen-mirroring}
 
-适用于：LCKFB 官方 Android 镜像，电脑为 Windows 10。scrcpy 需要 Android，LCKFB 的 Linux 镜像不支持。来源：LCKFB wiki [Scrcpy同屏工具使用手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use.html)。
+**适用于：** LCKFB Android 镜像，电脑为 Windows 10；不适用于 LCKFB 的 Linux 镜像 · **来源：** [LCKFB wiki：Scrcpy同屏工具使用手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use.html)
 
 [scrcpy](https://github.com/Genymobile/scrcpy) 通过 USB 或 TCP/IP 把 Android 设备的画面和声音镜像到电脑上，并允许用电脑的键盘鼠标控制设备。它不需要 root，支持 Linux、Windows 和 macOS，设备上不用装任何软件，免费开源。有了它，JLCLab TaishanPi 1M 不接屏幕、触摸、鼠标、键盘，只用一根 USB-C 线也能操作。
 

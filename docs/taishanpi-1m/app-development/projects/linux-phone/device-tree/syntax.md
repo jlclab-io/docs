@@ -6,7 +6,7 @@ description: Device tree versions, comments, includes, nodes, labels, aliases an
 
 # Device tree syntax
 
-Applies to: the LCKFB Linux SDK and a Linux PC (build host). From the LCKFB wiki: [Part 4: Linux device tree](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html).
+**Applies to:** LCKFB Linux SDK on a Linux build host · **Source:** [LCKFB wiki: Part 4: Linux device tree](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)
 
 Second page of part 4 of the [Linux phone project](../index.md) for the JLCLab TaishanPi 1M. The first page, [Linux device tree basics](./index.md), covers the file structure and the dtc compiler used in the examples below.
 
@@ -17,7 +17,7 @@ A device tree is made of nodes and properties. A node is a logical unit of the h
 `/dts-v1/;` declares the syntax version and is normally the first line of a DTS. Without it, dtc may misread the file, causing build errors or a device tree that fails to load.
 
 ```
-/dts-v1/; // 指定这是一个设备树文件的版本（v1）
+/dts-v1/; // device tree file version (v1)
 ```
 
 ## Comments
@@ -25,8 +25,8 @@ A device tree is made of nodes and properties. A node is a logical unit of the h
 As in C:
 
 ```
-/* 这是一个注释 */
-// 这是一个注释
+/* this is a comment */
+// this is a comment
 ```
 
 ## Include files
@@ -36,7 +36,7 @@ There are two ways to include a `.dtsi`.
 ### Method 1: device tree syntax
 
 ```
-/include/ "xxxx.dtsi" //xxxx是你要包含的文件名称
+/include/ "xxxx.dtsi" // xxxx is the name of the file to include
 ```
 
 Try it. Create `device_tree.dtsi`:
@@ -52,7 +52,7 @@ Create `device_tree.dts`:
 
 ```
 /dts-v1/;
-/include/ "device_tree.dtsi"  //这里去包含上面的头文件
+/include/ "device_tree.dtsi"  // include the header file above
 ```
 
 Compile:
@@ -78,9 +78,9 @@ cat backdevice_tree.dts
 This can include `.dtsi` and also `.h` files:
 
 ```
-#include "xxxx.dtsi" //xxxx是你要包含的dtsi文件名称
-或者
-#include "xxxx.h" //xxxx是你要包含的.h文件名称
+#include "xxxx.dtsi" // xxxx is the name of the dtsi file to include
+or
+#include "xxxx.h" // xxxx is the name of the .h file to include
 ```
 
 `#include` is C syntax, not device tree syntax, so dtc alone reports an error. Run `cpp` first to produce a preprocessed file, then compile that with dtc. The Rockchip build does the same.
@@ -105,7 +105,7 @@ Try it. Create `device_tree.h`:
 Create `device_tree.dtsi`:
 
 ```
-#include "device_tree.h" //这里去包含上面的头文件
+#include "device_tree.h" // include the header file above
 /{
         model = LCKFB;
 };
@@ -115,7 +115,7 @@ Create `device_tree.dts`:
 
 ```
 /dts-v1/;
-#include "device_tree.dtsi"  //这里去包含上面的头文件
+#include "device_tree.dtsi"  // include the header file above
 ```
 
 Preprocess:
@@ -155,12 +155,12 @@ cat backdevice_tree.dts
 The root node is the top of the tree and its entry point. Its name is `/`.
 
 ```
-/dts-v1/; // 指定这是一个设备树文件的版本（v1）
+/dts-v1/; // device tree file version (v1)
 
-/ {// 根节点定义开始
-    /* 这里是根节点，它代表整个设备树的基础。
-       在这里可以定义一些全局属性或者包含更多的子节点。 */
-}; // 根节点定义结束
+/ {// start of the root node
+    /* This is the root node, the base of the whole device tree.
+       Global properties and more child nodes can be defined here. */
+}; // end of the root node
 ```
 
 ### Child nodes
@@ -173,13 +173,13 @@ A child node has:
 - **child nodes**, which can have properties and children of their own.
 
 ```
-标签: 节点名[@单元地址] { // 标签: 和 @单元地址不是必须
-    子节点名1 {
-        子节点1的子节点 {
+label: node-name[@unit-address] { // "label:" and "@unit-address" are optional
+    child-node-1 {
+        child-of-child-node-1 {
         };
     };
 
-    子节点名2 {
+    child-node-2 {
     };
 };
 ```
@@ -187,17 +187,17 @@ A child node has:
 Example:
 
 ```
-/dts-v1/;  // 设备树编译器版本信息
+/dts-v1/;  // device tree syntax version
 
-/ {  // 根节点
-    node1 {  // 第一个子节点
-        child_node {  // node1 的子节点
-            // 空节点，没有定义任何属性或子节点
+/ {  // root node
+    node1 {  // first child node
+        child_node {  // child node of node1
+            // empty node, no properties or child nodes
         };
     };
 
-    node2 {  // 第二个子节点
-        // 空节点，没有定义任何属性或子节点
+    node2 {  // second child node
+        // empty node, no properties or child nodes
     };
 };
 ```
@@ -211,15 +211,15 @@ These apply to all nodes except the root, whose name is always `/`.
 ```
 /dts-v1/;
 / {
-    // 串口设备
+    // serial device
     serial {
     };
 
-    // I2C 控制器及设备
+    // I2C controller and devices
     i2c {
     };
 
-    // USB 控制器
+    // USB controller
     usb {
     };
 }
@@ -230,9 +230,9 @@ These apply to all nodes except the root, whose name is always `/`.
 ```
 /dts-v1/;
 / {
-    serial_port {//比如我们看这个就知道是串口端口的意思
+    serial_port {// the name says this is a serial port
     };
-    gpio-controller {//比如我们看这个就知道是gpio控制器的意思
+    gpio-controller {// the name says this is a GPIO controller
     };
 }
 ```
@@ -240,11 +240,11 @@ These apply to all nodes except the root, whose name is always `/`.
 **Follow existing conventions (convention).** If the hardware is already described somewhere, copy the vendor's naming instead of inventing one:
 
 ```
-//绑定文档
+// binding documents
 SDK/kernel/Documentation/devicetree/bindings
-//64位设备树
+// 64-bit device trees
 SDK/linux/kernel/arch/arm64/boot/dts
-//32位设备树
+// 32-bit device trees
 SDK/linux/kernel/arch/arm/boot/dts
 ```
 
@@ -254,7 +254,7 @@ SDK/linux/kernel/arch/arm/boot/dts
 /dts-v1/;
 
 /{
-        node1\1{ //这里有一个特殊字符
+        node1\1{ // this name contains a special character
                 child_node{
                 };
         };
@@ -270,11 +270,11 @@ SDK/linux/kernel/arch/arm/boot/dts
 /dts-v1/;
 
 /{
-        node1{ //节点命相同
+        node1{ // same node name
                 child_node{
                 };
         };
-        node1{//节点命相同
+        node1{// same node name
         };
 };
 ```
@@ -286,11 +286,11 @@ The same name at different levels is fine; this compiles:
 
 /{
         node1{
-                child_node{//节点命相同
+                child_node{// same node name
                 };
         };
         node2{
-                child_node{//节点命相同
+                child_node{// same node name
                 };
         };
 };
@@ -302,16 +302,16 @@ The same name at different levels is fine; this compiles:
 /dts-v1/;
 
 / {
-    // 串口设备示例，地址不同
+    // serial device example, different address
     serial@80000000 {
     };
-    // 串口设备示例，地址不同
+    // serial device example, different address
     serial@90000000 {
     };
-    // I2C 控制器及设备示例
+    // I2C controller and device example
     i2c@91000000 {
     };
-    // USB 控制器示例
+    // USB controller example
     usb@92000000 {
     };
 };
@@ -327,23 +327,23 @@ A label is optional but makes nodes easier to refer to, and the TaishanPi device
 /dts-v1/;
 
 / {
-    // 串口设备示例，地址不同，uart1是标签
+    // serial device example, different address, uart1 is the label
     uart1: serial@80000000 {
         node_add1{
         };
     };
-    // 串口设备示例，地址不同，uart2是标签
+    // serial device example, different address, uart2 is the label
     uart2: serial@90000000 {
     };
-    // I2C 控制器及设备示例，i2c1是标签
+    // I2C controller and device example, i2c1 is the label
     i2c1: i2c@91000000 {
     };
-    // USB 控制器示例，USB是标签
+    // USB controller example, USB is the label
     usb1: usb@92000000 {
     };
 };
 
-&uart1{ // 通过引用标签的方式往 serial@80000000 中追加一个节点非覆盖。
+&uart1{ // append a node to serial@80000000 by referencing its label; nothing is overwritten.
     node_add2{
     };
 };
@@ -374,11 +374,11 @@ cat backdevice_tree.dts
 `aliases` gives short names to nodes. A label names a node for use inside the device tree; an alias names a node path, so kernel code can find a node by alias instead of its full path.
 
 ```
-//通过aliases来定义别名
+// define aliases with aliases
 aliases{
-    //这里面描述的都是别名
-    [别名]=[标签]
-    [别名]=[节点路径]
+    // everything in here is an alias
+    [alias]=[label]
+    [alias]=[node path]
 };
 ```
 
@@ -386,26 +386,26 @@ aliases{
 /dts-v1/;
 
 / {
-    // 别名定义
+    // alias definitions
     aliases {
-        uart1 = &uart1; // uart1 别名指向名为 uart1 的设备节点
-        uart2 = &uart2; // uart2 别名指向名为 uart2 的设备节点
-        uart3 = "/serial@10000000"; // uart3 别名指向路径为 /serial@10000000 的设备节点,这里的/表示根目录
+        uart1 = &uart1; // alias uart1 points to the device node labelled uart1
+        uart2 = &uart2; // alias uart2 points to the device node labelled uart2
+        uart3 = "/serial@10000000"; // alias uart3 points to the device node at path /serial@10000000; / is the root
     };
 
-    // 串口设备示例，地址不同，uart1 是标签
+    // serial device example, different address, uart1 is the label
     uart1: serial@80000000 {
-        // 可在此处添加串口设备的配置信息
+        // serial device configuration goes here
     };
 
-    // 串口设备示例，地址不同，uart2 是标签
+    // serial device example, different address, uart2 is the label
     uart2: serial@90000000 {
-        // 可在此处添加串口设备的配置信息
+        // serial device configuration goes here
     };
 
-    // 串口设备示例，地址不同，uart3 是标签，通过路径方式定义
+    // serial device example, different address, uart3 is the label, defined by path
     serial@10000000 {
-        // 可在此处添加串口设备的配置信息
+        // serial device configuration goes here
     };
 };
 ```
@@ -439,7 +439,7 @@ One of the most important properties: the operating system matches devices to dr
 
 ```
 rk_headset: rk-headset {
-    compatible = "rockchip_headset"，"rockchip_headset2";
+    compatible = "rockchip_headset", "rockchip_headset2";
 };
 ```
 
@@ -448,20 +448,20 @@ The headset detection driver `kernel/drivers/headset_observe/rockchip_headset_co
 ```
 .......
 static const struct of_device_id rockchip_headset_of_match[] = {
-    { .compatible = "rockchip_headset", },  // 定义设备树匹配项，指定兼容性字符串，与上面的设备树匹配
-    {},                                     // 结束符号
+    { .compatible = "rockchip_headset", },  // match entry: compatible string matching the device tree above
+    {},                                     // end marker
 };
-MODULE_DEVICE_TABLE(of, rockchip_headset_of_match);  // 定义设备树匹配表供内核使用
+MODULE_DEVICE_TABLE(of, rockchip_headset_of_match);  // match table for the kernel
 
 static struct platform_driver rockchip_headset_driver = {
-    .probe  = rockchip_headset_probe,   // 注册设备探测函数
-    .remove = rockchip_headset_remove,  // 注册设备移除函数
-    .resume = rockchip_headset_resume,  // 注册设备恢复函数
-    .suspend =  rockchip_headset_suspend, // 注册设备挂起函数
+    .probe  = rockchip_headset_probe,   // probe function
+    .remove = rockchip_headset_remove,  // remove function
+    .resume = rockchip_headset_resume,  // resume function
+    .suspend =  rockchip_headset_suspend, // suspend function
     .driver = {
-        .name   = "rockchip_headset",   // 设备名称
-        .owner  = THIS_MODULE,          // 持有模块的指针
-        .of_match_table = of_match_ptr(rockchip_headset_of_match),  // 设备树匹配表指针
+        .name   = "rockchip_headset",   // device name
+        .owner  = THIS_MODULE,          // owning module
+        .of_match_table = of_match_ptr(rockchip_headset_of_match),  // device tree match table
     },
 };
 .........
@@ -510,20 +510,21 @@ Example:
         #address-cells = <2>;
         #size-cells = <0>;
         cpu0: cpu@0 {
-            受cpus节点的影响
+            /*
+            governed by the cpus node
             #address-cells = <2>;
             #size-cells = <0>;
-            所以地址就是0x0，大小就是 0x0
+            so the address is 0x0 and the size is 0x0
             */
             reg = <0x0 0x0>;
         };
     };
     gmac1: ethernet@fe010000 {
         /*
-        受根节点的影响
+        governed by the root node
         #address-cells = <2>;
         #size-cells = <2>;
-        所以地址就是0xfe010000 ，大小就是 0x10000
+        so the address is 0xfe010000 and the size is 0x10000
         */
         reg = <0x0 0xfe010000 0x0 0x10000>;
     };
@@ -544,11 +545,11 @@ The most common device tree change is turning a node on or off with `status`. Va
 `okay` and `disabled` are the ones normally used:
 
 ```
-//用户三色灯
+// user RGB LED
 &leds {
     status = "okay";
 };
-//耳机插入检测，不使用扩展板情况需关闭，否则默认会检测到耳机插入
+// headset detection: disable without the expansion board, otherwise a headset is detected as plugged in
 &rk_headset {
     status = "disabled";
 };
@@ -570,10 +571,10 @@ Custom properties must not clash with standard ones and should have clear names.
 
 ```
 / {
-   my_custom_node { /* 自定节点 */
-       compatible = "myvendor,my-custom-device"; /* 兼容性属性 */
-       my_custom_property = <1>; /* 自定义属性，假设为整数类型 */
-       my_custom_string_property = "My custom value"; /* 自定义字符串属性 */
+   my_custom_node { /* custom node */
+       compatible = "myvendor,my-custom-device"; /* compatible property */
+       my_custom_property = <1>; /* custom property, an integer here */
+       my_custom_string_property = "My custom value"; /* custom string property */
    };
 };
 ```

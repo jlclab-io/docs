@@ -6,7 +6,7 @@ description: 基于 TaishanPi 1M 的完整项目、扩展板，以及社区开�
 
 # 项目案例 {#project-cases}
 
-适用于：LCKFB 官方镜像与 SDK，视具体项目而定。来源：LCKFB wiki [项目案例](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/) 与 [开源项目推荐](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/open-source-project-recommendations.html)。
+**适用于：** LCKFB 官方镜像与 SDK，视具体项目而定 · **来源：** [LCKFB wiki：项目案例](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/)，[LCKFB wiki：开源项目推荐](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/open-source-project-recommendations.html)
 
 基于 JLCLab TaishanPi 1M 的完整项目，每个项目由一组页面组成，从环境准备一直做到成品。
 

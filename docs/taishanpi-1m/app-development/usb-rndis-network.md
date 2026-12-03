@@ -6,7 +6,7 @@ description: Share a Windows PC's internet connection with the TaishanPi 1M over
 
 # USB network sharing (RNDIS) {#usb-network-sharing-rndis}
 
-Applies to: the LCKFB vendor Ubuntu 20.04.6 image, with a Windows 10 Pro PC. Not tested on Armbian. From the LCKFB wiki: [USB network sharing tutorial (RNDIS)](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis.html).
+**Applies to:** LCKFB Ubuntu 20.04 image with a Windows 10 Pro PC, not tested on Armbian · **Source:** [LCKFB wiki: USB network sharing tutorial (RNDIS)](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis.html)
 
 The JLCLab TaishanPi 1M can act as a USB network adapter (RNDIS) on its USB-C port, and Windows can share its internet connection over that link. Windows 10 includes the RNDIS driver, so nothing needs installing on the PC. On the board the kernel must support it; other LCKFB images than Ubuntu were not tested.
 

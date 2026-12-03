@@ -6,7 +6,7 @@ description: The LCKFB vendor images for the TaishanPi 1M and their usage guides
 
 # Other systems {#other-systems}
 
-Applies to: the LCKFB vendor images (Buildroot, Ubuntu, Debian, Android). From the LCKFB wiki: [System user guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/).
+**Applies to:** LCKFB Buildroot, Ubuntu, Debian and Android images · **Source:** [LCKFB wiki: System user guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/), [LCKFB wiki: Download center](https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html), [LCKFB wiki: Image flashing tutorial](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
 
 LCKFB publishes four system images for the JLCLab TaishanPi 1M. They are in the LCKFB cloud drive under `第06章.【立创·泰山派】系统镜像`, one folder each (see [Downloads](../downloads.md)):
 
@@ -21,8 +21,10 @@ The Android image does not boot from a microSD card; it needs the on-board eMMC.
 
 The LCKFB wiki has board usage guides for two of these images:
 
-- [Buildroot](./buildroot/index.md): power, debug console, system status, on-board peripherals and 40-pin header tests.
-- [Android](./android/index.md): the same topics for Android 11, plus updating display panel parameters from a USB drive or microSD card.
+- [Buildroot](./buildroot/index.md): flashing, connecting, memory, frequencies, temperatures and storage.
+- [Android](./android/index.md): the same for Android 11, plus updating display panel parameters from a USB drive or microSD card.
+
+How to use each interface (displays, audio, camera, Wi-Fi, 40-pin header and more) on these images is under [Interfaces](../getting-started/interfaces/power.md).
 
 Related tools:
 

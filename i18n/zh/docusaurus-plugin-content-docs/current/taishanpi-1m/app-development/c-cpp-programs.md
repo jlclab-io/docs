@@ -6,7 +6,7 @@ description: 在 Ubuntu PC 上交叉编译 C 和 C++ 程序，在 TaishanPi 1M �
 
 # 运行 C 和 C++ 程序 {#run-c-and-c-programs}
 
-适用于：板上运行 LCKFB 官方 Ubuntu 镜像（Ubuntu 20.04），编译主机为 Ubuntu 18.04.6 PC 或虚拟机。未在 Armbian 上公开测试。来源：LCKFB wiki [运行C和C++程序](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-run-c-c-plus-program.html)。
+**适用于：** 板上为 LCKFB Ubuntu 20.04 镜像，编译主机为 Ubuntu 18.04.6；未在 Armbian 上测试 · **来源：** [LCKFB wiki：运行C和C++程序](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-run-c-c-plus-program.html)
 
 由 唐厉 贡献到 LCKFB wiki。
 

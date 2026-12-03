@@ -4,26 +4,30 @@ sidebar_label: 快速上手
 description: 把 Armbian 写进 microSD 卡，启动 JLCLab TaishanPi 1M。
 ---
 
+import {ArmbianBoardId, ArmbianKernels} from '@site/src/components/Generated';
+
 # TaishanPi 1M 快速上手 {#getting-started-with-the-taishanpi-1m}
 
-适用于：Armbian。LCKFB 官方镜像（Buildroot、Ubuntu、Debian、Android）见[安装系统](./install-system.md)。
+**适用于：** Armbian，不带 eMMC 的版本（1 GB 内存 + 0 GB）
 
-本页带你在 JLCLab TaishanPi 1M 上跑起 Armbian。
+本页带你在不带 eMMC 的 JLCLab TaishanPi 1M 上，从 microSD 卡跑起 Armbian。对于带 eMMC 的版本
+（例如 2 GB 内存 + 16 GB eMMC），LCKFB 的资料说明了如何用 RKDevTool
+把它自己的镜像写进 eMMC（见[安装系统](./install-system.md)）。TODO(source needed)：带 eMMC 的版本如何启动 Armbian。
 
 ## 准备 {#what-you-need}
 
 - 板子。
-- USB-C 电源，5 V 3 A。
+- USB-C 电源。
 - microSD 卡和读卡器。
 - 带 HDMI 输入的屏幕，以及 micro HDMI 线或转接头。
 - USB 键盘。板子本身没有网口，以太网需要在 39-pin 接口上接扩展板。
-- 可选：3.3 V USB 转串口模块，用于[串口调试](./interfaces/debug-uart.md)（1500000 波特率，8N1）。
+- 可选：USB 转串口模块，用于[串口调试](./interfaces/debug-uart.md)（1500000 波特率，8N1）。
 
 ## 下载镜像 {#get-the-image}
 
 到 [armbian.com/lckfb-taishanpi](https://www.armbian.com/lckfb-taishanpi/) 下载这块板的 Armbian。
-Armbian 里它的板卡 ID 仍是 `lckfb-taishanpi`。构建了三个内核分支：vendor、current 和 edge
-（[测试情况](../armbian/index.md)）。
+板卡 ID <ArmbianBoardId soc="rk3566" />，内核分支 <ArmbianKernels slug="lckfb-taishanpi" />
+（见 [TaishanPi 1M 上的 Armbian](../armbian/index.md)）。
 
 ## 把镜像写进 microSD 卡 {#write-the-image-to-a-microsd-card}
 
@@ -37,11 +41,6 @@ Armbian 里它的板卡 ID 仍是 `lckfb-taishanpi`。构建了三个内核分�
 2. 接好屏幕和键盘，最后接电源。
 3. Armbian 第一次启动会让你设置 root 密码、创建用户并选择时区
    （见[首次启动和登录](../../system-usage/first-boot.md)）。
-
-:::note 带 eMMC 的版本
-LCKFB 的资料只说明了不带 eMMC 的版本可以从 microSD 卡启动。
-TODO(source needed)：eMMC 上有系统时能否从卡启动，以及如何把 Armbian 装进 eMMC。
-:::
 
 ## 接下来 {#next}
 

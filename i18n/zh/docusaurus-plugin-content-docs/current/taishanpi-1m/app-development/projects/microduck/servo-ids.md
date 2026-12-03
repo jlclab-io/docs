@@ -6,7 +6,7 @@ description: 在标定网页中逐只给 MicroDuck 的 15 个舵机分配各自�
 
 # MicroDuck 舵机 ID 分配 {#microduck-servo-id-assignment}
 
-适用于：TaishanPi 1M 上的 LCKFB MicroDuck 机器人镜像（Debian 12）。来源：LCKFB wiki [ID 分配](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/id-assignment.html)。
+**适用于：** LCKFB MicroDuck 机器人镜像（Debian 12）；未在 Armbian 上测试 · **来源：** [LCKFB wiki：ID 分配](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/id-assignment.html)
 
 完成网络配置（[首次配置](./first-configuration.md)）后，就可以通过网页给舵机分配 ID。ID 可以理解为舵机在通信总线上的“门牌号”：JLCLab TaishanPi 1M 根据这个号码找到需要控制的关节。
 

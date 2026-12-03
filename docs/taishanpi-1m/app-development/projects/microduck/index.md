@@ -6,7 +6,7 @@ description: A desk-sized two-legged duck robot replicated from the XgoDuck desi
 
 # MicroDuck biped robot
 
-Applies to: the LCKFB MicroDuck robot image (Debian 12) on the TaishanPi 1M. From the LCKFB wiki: [Project introduction](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/).
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12); not tested on Armbian · **Source:** [LCKFB wiki: Project introduction](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/)
 
 This project builds a desk-sized two-legged robot, about 25 cm tall and shaped like a duck, with the JLCLab TaishanPi 1M (Rockchip RK3566) as its controller. The TaishanPi 1M drives 15 serial bus servos, reads an IMU, and runs a walking model trained with reinforcement learning. The guide replicates the open XgoDuck design: you buy the parts, assemble the robot, flash the prepared image, configure and calibrate the robot from a web page, and then drive it.
 

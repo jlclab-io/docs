@@ -1,22 +1,25 @@
 ---
-title: Buildroot 40-pin header tests
+title: 40-pin header on the TaishanPi 1M
 sidebar_label: 40-pin header
-description: Test GPIO, UART, infrared, I2C, SPI and PWM on the 40-pin header of the TaishanPi 1M with the LCKFB Buildroot image.
+description: Test GPIO, UART, infrared, I2C, SPI and PWM on the 40-pin header of the JLCLab TaishanPi 1M with the LCKFB Buildroot and Android images.
 ---
 
-# Buildroot 40-pin header tests {#buildroot-40-pin-header-tests}
+# 40-pin header {#40-pin-header}
 
-Applies to: the LCKFB vendor Buildroot image. Not tested on Armbian. From the LCKFB wiki: [Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html).
+**Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
-The JLCLab TaishanPi 1M has a 40-pin, 2.54 mm pitch SMD header. Its default pin functions follow the Raspberry Pi layout, and the GPIO driver in the default image is set up to match. Many pins also support other functions (UART, PWM, audio and more); those need your own driver changes. The default functions and the alternative functions are listed in [Hardware: 40-pin header](../../hardware/index.md#40-pin-header).
+The JLCLab TaishanPi 1M has a 40-pin, 2.54 mm pitch SMD header. Its default pin functions follow the Raspberry Pi layout, and the GPIO driver in the LCKFB images is set up to match. Many pins also support other functions (UART, PWM, audio and more); those need your own driver changes. The pinout, with default and alternative functions, is in [Hardware: 40-pin header](../../hardware/index.md#40-pin-header).
 
 ![Schematic of the TaishanPi 1M 40-pin header with default signal names](/img/taishanpi-1m/other-systems/buildroot-5.webp)
 
-The tests below use the default functions. Write an LCKFB Buildroot, Ubuntu or Debian image first (cloud drive: `第06章.【立创·泰山派】系统镜像`, see [Downloads](../../downloads.md)).
+The tests below use the default functions. They use the same sysfs and device nodes on Buildroot and Android:
+
+- **Buildroot**: run the commands as root on the serial console or in `adb shell`.
+- **Android**: run them in `adb shell` (see [ADB](../../app-development/adb.md)) and get root first with `su`.
 
 ## GPIO {#gpio}
 
-Besides 12 power pins, the header has 28 I/O pins. All 28 can work as plain GPIO, but some are already assigned to other functions by the drivers, which leaves 14 pins free for GPIO tests (marked in red in the wiki's pin table). The example uses GPIO0_B7 (pin 37); the others work the same way.
+Besides 12 power pins, the header has 28 I/O pins. All 28 can work as plain GPIO, but some are already assigned to other functions by the drivers, which leaves 14 pins free for GPIO tests. The example uses GPIO0_B7 (pin 37); the others work the same way.
 
 :::warning
 For the input test, put a 10 kΩ resistor in series and connect only to GND or 3.3 V. Never connect a GPIO to 5 V.
@@ -47,24 +50,22 @@ Number = 32 x bank + 8 x port + pin. For GPIO0_B7: 32 x 0 + 1 x 8 + 7 = 15.
 ### Output {#gpio-output}
 
 ```
-rk3566_tspi:/ # su
-rk3566_tspi:/ # echo 15 > /sys/class/gpio/export
-rk3566_tspi:/ # echo out > /sys/class/gpio/gpio15/direction
-rk3566_tspi:/ # echo 1 > /sys/class/gpio/gpio15/value
-rk3566_tspi:/ # echo 0 > /sys/class/gpio/gpio15/value
-rk3566_tspi:/ # echo 15> /sys/class/gpio/unexport
+echo 15 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio15/direction
+echo 1 > /sys/class/gpio/gpio15/value
+echo 0 > /sys/class/gpio/gpio15/value
+echo 15 > /sys/class/gpio/unexport
 ```
 
-In order: get root, export pin 15, set it as output, drive it high, drive it low, release it. The logic analyzer shows the level change.
+In order: export pin 15, set it as output, drive it high, drive it low, release it. The logic analyzer shows the level change.
 
 ### Input {#gpio-input}
 
 ```
-rk3566_tspi:/ # su
-rk3566_tspi:/ # echo 15 > /sys/class/gpio/export
-rk3566_tspi:/ # echo in > /sys/class/gpio/gpio15/direction
-rk3566_tspi:/ # cat /sys/class/gpio/gpio15/value
-rk3566_tspi:/ # echo 15> /sys/class/gpio/unexport
+echo 15 > /sys/class/gpio/export
+echo in > /sys/class/gpio/gpio15/direction
+cat /sys/class/gpio/gpio15/value
+echo 15 > /sys/class/gpio/unexport
 ```
 
 `value` reads 1 or 0, following the level on the pin.
@@ -73,7 +74,7 @@ If a pin is already used by a device driver, `export` fails and no `gpioN` direc
 
 ## UART {#uart}
 
-Many header pins can be muxed to UART (see the pin table); with the default functions, UART3 is on the header.
+Many header pins can be muxed to UART; with the default functions, UART3 is on the header.
 
 ### Wiring {#uart-wiring}
 
@@ -81,14 +82,39 @@ Use a USB to TTL adapter such as a CH340: UART3_TX_M1 to the adapter's RXD, UART
 
 ![CH340 USB to TTL adapter wired to UART3 on the 40-pin header](/img/taishanpi-1m/other-systems/buildroot-9.webp)
 
-When the CH340 is plugged in, Device Manager on the PC shows a new serial port. Open it in a serial terminal (the wiki uses electerm, on COM34) at 9600 baud, other settings default.
+When the CH340 is plugged in, Device Manager on the PC shows a new serial port. Open it in a serial terminal (the wiki uses electerm) at 9600 baud, other settings default.
 
 ### Test {#uart-test}
 
-UART3 is `/dev/ttyS3`:
+UART3 is `/dev/ttyS3`. The port settings must match the terminal on the PC, or the data is garbled or missing. The general form:
+
+```
+stty -F /dev/ttyS3 <baud> cs<data bits> <parity> <stop bits> <flow control>
+```
+
+- baud: commonly 9600 or 115200.
+- data bits: 5, 6, 7 or 8; usually 8.
+- parity: `-parity` (none), `even` or `odd`.
+- stop bits: `-cstopb` for 1, `cstopb` for 2.
+- flow control: `crtscts` enables RTS/CTS, `-crtscts` disables it.
+
+Only the baud rate needs setting here. Then send `lckfb-tspi`; it appears in the PC terminal:
+
+```
+stty -F /dev/ttyS3 9600
+echo "lckfb-tspi" > /dev/ttyS3
+```
+
+Receive: run `cat` on the board, then type text in the PC terminal and press Enter. The text appears on the board.
+
+```
+cat /dev/ttyS3
+```
+
+On Android, `ls /dev/` lists `ttyS3`:
 
 <details>
-<summary><code>ls /dev/</code> output</summary>
+<summary><code>ls /dev/</code> output on Android</summary>
 
 ```
 rk3566_tspi:/ # ls /dev/
@@ -116,36 +142,6 @@ fd                                          ion          rfkill              ura
 
 </details>
 
-The port settings must match the terminal on the PC, or the data is garbled or missing. The general form:
-
-```
-stty -F /dev/ttyS3 <baud> cs<data bits> <parity> <stop bits> <flow control>
-```
-
-- baud: commonly 9600 or 115200.
-- data bits: 5, 6, 7 or 8; usually 8.
-- parity: `-parity` (none), `even` or `odd`.
-- stop bits: `-cstopb` for 1, `cstopb` for 2.
-- flow control: `crtscts` enables RTS/CTS, `-crtscts` disables it.
-
-Only the baud rate needs setting here:
-
-```
-rk3566_tspi:/ # stty -F /dev/ttyS3 9600
-```
-
-Send `lckfb-tspi`; it appears in the PC terminal:
-
-```
-rk3566_tspi:/ # echo "lckfb-tspi" > /dev/ttyS3
-```
-
-Receive: run `cat` on the board, then type text in the PC terminal (the wiki sends `abcdefg1234567`) and press Enter. The text appears on the board.
-
-```
-rk3566_tspi:/ # cat /dev/ttyS3
-```
-
 ## Infrared receiver {#infrared-receiver}
 
 Pin 32 (PWM15_IR_M0) works as an infrared remote receiver input. You need an IR remote and a receiver such as the [IRM-56384](https://item.szlcsc.com/73157.html).
@@ -162,11 +158,11 @@ Do not reverse or misplace the wires.
 
 ![IRM-56384 infrared receiver wired to pins 1, 32 and 39](/img/taishanpi-1m/other-systems/buildroot-10.webp)
 
-### Test {#ir-test}
+The key codes in the LCKFB images are not fixed; they can be changed in the driver. Point the remote at the domed face of the receiver.
 
-The key codes in the default image are not fixed; they can be changed in the driver. Point the remote at the domed face of the receiver.
+### Buildroot {#ir-buildroot}
 
-Open a shell (`adb shell` from the PC, or the serial console) and run `evtest`. The receiver is `fe700030.pwm`, here `event0`:
+Run `evtest`. The receiver is `fe700030.pwm`, here `event0`:
 
 ```
 root@RK356X:/# evtest
@@ -290,6 +286,22 @@ Event: time 1501837323.905869, -------------- SYN_REPORT ------------
 
 </details>
 
+### Android {#ir-android}
+
+```
+rk3566_tspi:/ # getevent
+add device 1: /dev/input/event2
+  name:     "adc-keys"
+add device 2: /dev/input/event0
+  name:     "fe700030.pwm"
+add device 3: /dev/input/event1
+  name:     "rk805 pwrkey"
+/dev/input/event0: 0001 0002 00000001
+....................................
+```
+
+Each line has the form `/dev/input/eventX: EV_TYPE CODE VALUE`: the device that reported the event, the event type, the event code (which key or event), and the value (the state, for example pressed or released). `getevent` reports all input events, including touch and mouse, so disconnect those devices for a clean test.
+
 ## I2C {#i2c}
 
 The header carries two I2C buses, I2C2 and I2C3. A proper test needs a device on the bus, pull-up resistors and a device driver. The wiki does a crude test instead: the board has no pull-up resistors on these pins, so only I2C2 can be tested, because its pins are pulled up by default. In the schematic, GPIO0_B5/6_u has `u` for pull-up, while GPIO3_B5/6_d (I2C3) has `d` for pull-down.
@@ -306,17 +318,11 @@ The header carries two I2C buses, I2C2 and I2C3. A proper test needs a device on
 
 ### Test {#i2c-test}
 
-List the I2C buses:
+List the I2C buses, then write any data to bus 2; the logic analyzer captures the waveform:
 
 ```
-rk3566_tspi:/ # ls /sys/class/i2c-dev/
-i2c-0/  i2c-2/  i2c-3/  i2c-4/  i2c-6/
-```
-
-Write any data to bus 2; the logic analyzer captures the waveform:
-
-```
-rk3566_tspi:/ # echo -n " " > /dev/i2c-2
+ls /sys/class/i2c-dev/
+echo -n " " > /dev/i2c-2
 ```
 
 ## SPI {#spi}
@@ -350,12 +356,12 @@ echo setspeed 0 1000000 > /dev/spi_misc_test
 Write test: start sampling on the logic analyzer, then write bytes 0 to 255 once to ID 0. The analyzer captures the data.
 
 ```
-rk3566_tspi:/ # echo write 0 1 255 > /dev/spi_misc_test
+echo write 0 1 255 > /dev/spi_misc_test
 ```
 
 ## PWM {#pwm}
 
-Many header pins can be muxed to PWM (see the pin table). With the default functions, pins 12, 33 and 35 carry PWM.
+Many header pins can be muxed to PWM. With the default functions, pins 12, 33 and 35 carry PWM.
 
 ### Wiring {#pwm-wiring}
 
@@ -373,47 +379,29 @@ Many header pins can be muxed to PWM (see the pin table). With the default funct
 Find the PWM devices. pwm4 (`fe6e0000`) drives the eDP backlight; pwm14 is `fe700020`, pwm9 `fe6f0010`, pwm8 `fe6f0000`:
 
 ```
-rk3566_tspi:/ # find . -name "pwm"
-./sys/devices/platform/fe6e0000.pwm/pwm
-./sys/devices/platform/fe700020.pwm/pwm
-./sys/devices/platform/fe6f0010.pwm/pwm
-./sys/devices/platform/fe6f0000.pwm/pwm
+find / -name "pwm"
 ```
 
-The example uses pwm8:
+The example uses pwm8, `/sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/`. Export channel 0; channels start at 0 and match the `mx` in `pwmx_mx` in the schematic, so pwm8_m0 is channel 0. A `pwm0` directory appears:
 
 ```
-rk3566_tspi:/ # ls /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/
-device  export  npwm  power  subsystem  uevent  unexport
-```
-
-Export the channel. Channels start at 0 and match the `mx` in `pwmx_mx` in the schematic; pwm8_m0 is channel 0. A `pwm0` directory appears:
-
-```
-rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/export
-rk3566_tspi:/ # ls /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/
-device  export  npwm  power  pwm0  subsystem  uevent  unexport
+echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/export
 ```
 
 Set the period (in ns; 1000000000 is one second), the duty cycle (50 % here) and the polarity. With `normal`, the high level is the active part of the duty cycle; `inverted` is the reverse.
 
 ```
-rk3566_tspi:/ # echo 1000000000> /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/period
-rk3566_tspi:/ # echo 500000000> /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/duty_cycle
-rk3566_tspi:/ # echo 'normal' > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/polarity
+echo 1000000000 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/period
+echo 500000000 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/duty_cycle
+echo 'normal' > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/polarity
 ```
 
-Start and stop:
+Start, stop, and release the channel:
 
 ```
-rk3566_tspi:/ # echo 1 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/enable
-rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/enable
-```
-
-Release the channel:
-
-```
-rk3566_tspi:/ # echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/unexport
+echo 1 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/enable
+echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/enable
+echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/unexport
 ```
 
 ### Test {#pwm-test}
@@ -424,7 +412,7 @@ Three channels at once, captured with the logic analyzer:
 echo 0 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/export
 echo 0 > /sys/devices/platform/fe6f0010.pwm/pwm/pwmchip2/export
 echo 0 > /sys/devices/platform/fe700020.pwm/pwm/pwmchip3/export
-echo 1000000000> /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/period
+echo 1000000000 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/period
 echo 1000000000 > /sys/devices/platform/fe6f0010.pwm/pwm/pwmchip2/pwm0/period
 echo 1000000000 > /sys/devices/platform/fe700020.pwm/pwm/pwmchip3/pwm0/period
 echo 500000000 > /sys/devices/platform/fe6f0000.pwm/pwm/pwmchip1/pwm0/duty_cycle

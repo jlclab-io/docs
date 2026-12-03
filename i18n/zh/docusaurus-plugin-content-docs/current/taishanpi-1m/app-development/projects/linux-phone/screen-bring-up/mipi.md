@@ -6,11 +6,9 @@ description: 为 TaishanPi 1M 选择 31 Pin MIPI DSI 屏、背光电流限制、
 
 # MIPI DSI 屏调试 {#mipi-dsi-panel-bring-up}
 
-适用于：LCKFB Linux SDK（内核设备树）。来源：LCKFB wiki [屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html) 中的 MIPI 部分。
+**适用于：** LCKFB Linux SDK（内核设备树） · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 智能手机和平板基本都用 MIPI DSI 接口的屏幕。协议很复杂，但芯片原厂的驱动已经实现了底层，点屏只需改设备树。MIPI 屏比 eDP、HDMI 都复杂：除了屏参，还要发送初始化序列。JLCLab TaishanPi 1M 板载一个 MIPI DSI 接口，位于板子背面，为 31 Pin 0.3 mm 间距的下接 FPC 座。
-
-![TaishanPi 1M 背面，标出 DSI 接口](/img/taishanpi-1m/projects/linux-phone/screen-bring-up-3.webp)
 
 学习目标：掌握屏幕选型，掌握设备树中 MIPI 屏参数的调试。实例见 [MIPI 实例：10.1 寸 800x1280 屏](./mipi-panel-example.md)。
 
@@ -93,7 +91,6 @@ MIPI 屏的玩法很多，各种形状、尺寸、接口都可以选，甚至可
 - [https://oshwhub.com/leefei/taishan-pie-6-inch-display-screen-adapter-board](https://oshwhub.com/leefei/taishan-pie-6-inch-display-screen-adapter-board)
 - [https://oshwhub.com/fengmoxi/taishan-pie-6-inch-screen-adapter-board-moat-version](https://oshwhub.com/fengmoxi/taishan-pie-6-inch-screen-adapter-board-moat-version)
 - [https://oshwhub.com/fengmoxi/taishan-pie-4-inch-86-screen-adapter-plate](https://oshwhub.com/fengmoxi/taishan-pie-4-inch-86-screen-adapter-plate)
-- [https://oshwhub.com/erzhuzi/6cun-ping-mu-zhuan-jie-ban](https://oshwhub.com/erzhuzi/6cun-ping-mu-zhuan-jie-ban)
 - [https://oshwhub.com/sakuraneko/tai-shan-pai-6-cun-ping-mu-zhuan-jie-ban](https://oshwhub.com/sakuraneko/tai-shan-pai-6-cun-ping-mu-zhuan-jie-ban)
 - [https://oshwhub.com/okll/tspi-mipidsi-to-rgb-adapter](https://oshwhub.com/okll/tspi-mipidsi-to-rgb-adapter)
 

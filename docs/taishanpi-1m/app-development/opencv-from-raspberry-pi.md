@@ -6,7 +6,7 @@ description: Flash a community port of Raspberry Pi OS to the TaishanPi 1M and i
 
 # Raspberry Pi OS and OpenCV
 
-Applies to: a community port of Raspberry Pi OS to the JLCLab TaishanPi 1M, flashed from a Linux PC (Ubuntu 22.04 in the wiki). Not tested on Armbian. From the LCKFB wiki: [Porting Raspberry Pi system to run OpenCV](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-porting-raspberrypi-to-opencv.html).
+**Applies to:** a community port of Raspberry Pi OS, flashed from a Linux PC; not tested on Armbian · **Source:** [LCKFB wiki: Porting Raspberry Pi system to run OpenCV](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-porting-raspberrypi-to-opencv.html)
 
 Contributed to the LCKFB wiki by 春初陳陳, with files and method from the Bilibili uploader 搞linux的旺仔.
 

@@ -6,10 +6,10 @@ description: Build the TaishanPi kernel 5.10 SDK and an openKylin 2.0 root file 
 
 # Build openKylin 2.0
 
-Applies to: the TaishanPi kernel 5.10 SDK from GitHub and openKylin 2.0, on a Linux PC (build host). From the LCKFB wiki: [openKylin 2.0 SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/openkylin-sdk-compilation.html).
+**Applies to:** TaishanPi kernel 5.10 SDK and openKylin 2.0 on an Ubuntu 22.04 build host · **Source:** [LCKFB wiki: openKylin 2.0 SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/openkylin-sdk-compilation.html)
 
 :::warning
-LCKFB publishes a prebuilt example image on the vendor cloud drive (see [Downloads](../downloads.md)): `立创·泰山派开发板资料` -> `第06章.【立创·泰山派】系统镜像` -> `【镜像】OpenKylin`. Building openKylin requires solid system knowledge, and LCKFB does not currently provide support for build problems.
+LCKFB publishes a prebuilt example image on the vendor cloud drive (see [Downloads](../downloads.md)): `立创·泰山派开发板资料` -> `第06章.【立创·泰山派】系统镜像` -> `【镜像】OpenKylin`. Building openKylin requires solid system knowledge; the wiki states that LCKFB does not provide support for build problems.
 :::
 
 This page builds openKylin 2.0 for the JLCLab TaishanPi 1M. The wiki page is version 1.0 of 2025-07-07.
@@ -73,7 +73,7 @@ sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plu
 ```
 sudo docker -v
 
-# 打印出版本号
+# prints the version number
 Docker version 28.0.2, build 0442a73
 ```
 
@@ -108,18 +108,17 @@ vim dockerfile
 ```
 
 ```dockerfile
-# 基础镜像
+# Base image
 FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 
-# 备份源列表文件
+# Back up the package source list
 RUN cp -a /etc/apt/sources.list /etc/apt/sources.list.bak
 
-# 配置https://help.mirrors.cernet.edu.cn/ubuntu/
-# APT镜像源（加速下载）
-# 清理apt旧文件
+# APT mirror from https://help.mirrors.cernet.edu.cn/ubuntu/ (faster downloads)
+# then clean old apt files
 RUN cat <<'EOF' > /etc/apt/sources.list
-# 默认注释了源码镜像以提高 apt update 速度，如有需要可自行取消注释
+# Source mirrors (deb-src) can be commented out to speed up apt update
 deb http://mirrors.cernet.edu.cn/ubuntu/ jammy main restricted universe multiverse
 deb-src http://mirrors.cernet.edu.cn/ubuntu/ jammy main restricted universe multiverse
 deb http://mirrors.cernet.edu.cn/ubuntu/ jammy-updates main restricted universe multiverse
@@ -127,7 +126,7 @@ deb-src http://mirrors.cernet.edu.cn/ubuntu/ jammy-updates main restricted unive
 deb http://mirrors.cernet.edu.cn/ubuntu/ jammy-backports main restricted universe multiverse
 deb-src http://mirrors.cernet.edu.cn/ubuntu/ jammy-backports main restricted universe multiverse
 
-# 以下安全更新软件源包含了官方源与镜像站配置，如有需要可自行修改注释切换
+# Security updates: mirror and official source; comment out either one as needed
 deb http://mirrors.cernet.edu.cn/ubuntu/ jammy-security main restricted universe multiverse
 deb-src http://mirrors.cernet.edu.cn/ubuntu/ jammy-security main restricted universe multiverse
 
@@ -142,11 +141,11 @@ RUN apt-get autoremove -y && \
 
 RUN apt-get update && apt-get install -f -y
 
-# 安装基本的工具和依赖
+# Basic tools and dependencies
 RUN apt-get update && apt install -y --fix-missing mount util-linux build-essential crossbuild-essential-arm64 \
     bash-completion vim sudo locales time rsync bc python3 python2 whiptail zfs-fuse
 
-# 安装完整工具链
+# Full toolchain
 RUN apt-get update && apt-get install -y --fix-missing \
     git ssh make gcc-9 g++-9 libssl-dev liblz4-tool expect \
     patchelf chrpath gawk texinfo diffstat binfmt-support \
@@ -171,48 +170,48 @@ RUN apt-get update && \
         devscripts \
         equivs
 
-# 交叉编译工具链
+# Cross toolchain
 RUN apt-get update && apt-get install -y --fix-missing \
     gcc-aarch64-linux-gnu \
     g++-aarch64-linux-gnu \
     libc6-dev-arm64-cross \
     libgcc-11-dev-arm64-cross
 
-# Openkylin 额外依赖安装
+# Extra openKylin dependencies
 RUN apt-get update && apt-get install -y --fix-missing debootstrap coreutils
 # RUN apt-get install -y --fix-missing qemu-system-arm
 
-# 可自动添加 PPA 源并处理密钥
+# Adds PPA sources and their keys
 RUN apt-get install -y --fix-missing software-properties-common
 
-# QEMU配置
+# QEMU setup
 RUN update-binfmts --enable qemu-aarch64
 
-# Python依赖
+# Python dependencies
 RUN pip3 install pyelftools
 
-# 将python命令指向python3
+# Point python to python3
 RUN ln -s /usr/bin/python3 /usr/bin/python
 
-# 内核头文件
+# Kernel headers
 RUN apt install -y linux-headers-generic
 
-# 时区配置
+# Time zone
 RUN ln -fs /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 
-# 创建开发板用户
+# Create the board user
 RUN useradd -c 'lckfb user' -m -d /home/lckfb -s /bin/bash lckfb
 
-# sudo免密登录
+# sudo without password
 RUN sed -i -e '/\%sudo/ c \%sudo ALL=(ALL) NOPASSWD: ALL' /etc/sudoers
 RUN usermod -a -G sudo lckfb
 
-# 设置openkulin的环境
+# debootstrap version for openKylin
 RUN wget https://launchpad.net/ubuntu/+archive/primary/+files/debootstrap_1.0.118ubuntu1.11_all.deb \
 	-P /home/lckfb/
 RUN dpkg -i /home/lckfb/debootstrap_1.0.118ubuntu1.11_all.deb
 
-# 解决SSH连接错误等问题：Connection closed by 198.18.0.65 port 22
+# Work around SSH errors such as: Connection closed by 198.18.0.65 port 22
 RUN mkdir -p /home/lckfb/.ssh/
 RUN touch /home/lckfb/.ssh/config
 RUN cat <<'EOF' > /home/lckfb/.ssh/config
@@ -221,12 +220,12 @@ Host github.com
   Port 443
 EOF
 
-# 登录lckfb用户
+# Switch to user lckfb
 USER lckfb
 
 RUN mkdir -p /home/lckfb/sdk
 
-# 工作目录
+# Working directory
 WORKDIR /home/lckfb/sdk
 VOLUME ["/home/lckfb/sdk"]
 ```
@@ -389,7 +388,7 @@ In the SDK root:
 ./build.sh lunch && ./build.sh extboot-dpkg && ./build.sh extboot
 ```
 
-Select configuration `5` when asked (the wiki notes this choice is a known issue to be fixed). The build writes several `.deb` packages to the SDK root (for kernel upgrades) and the kernel image `boot.img` to `kernel/`.
+Select configuration `5` when asked. The build writes several `.deb` packages to the SDK root (for kernel upgrades) and the kernel image `boot.img` to `kernel/`.
 
 ## Fetch the openKylin builder
 
@@ -403,20 +402,20 @@ git clone -b nile https://gitee.com/openkylin/openkylin-embedded-builder.git
 cd openkylin-embedded-builder/
 ```
 
-Check out these revisions. The wiki says this works around a problem in the TaishanPi kernel on GitHub that a later release will fix.
+Check out these revisions, as the wiki instructs:
 
 ```
-# 切换指定节点
+# Check out the given commit
 git checkout 7ff84ba7bc1de884da3624f37bc88fd2ff33b454
 
-# 切换软件源的版本，单文件切换版本
+# Check out these two files at another commit
 git checkout b57223f5f0209535a13fb23b413095965fe70912 -- config/openkylin/apt_source-arm64.sh
 git checkout b57223f5f0209535a13fb23b413095965fe70912 -- functions.sh
 
-# 查看当前 HEAD 对应的提交哈希是不是已经切换
+# Check the commit hash of HEAD
 git rev-parse HEAD
 
-# 查看单文件切换的状态
+# Check the state of the two files
 git status
 ```
 
@@ -428,12 +427,7 @@ In `openkylin-embedded-builder/`:
 sudo ./check-env.sh && sudo ./okbuild.sh -p prop_tspi
 ```
 
-The result is an `.img` root file system image in `openkylin-embedded-builder/`:
-
-```
-lipeng@lipeng:~/openkylin-sdk/host/openkylin-embedded-builder$ ls -l *.img
--rw-r--r-- 1 root root 6220152832  7月  7 14:09 openKylin-Embedded-V2.0-rc-tspi-arm64.img
-```
+The result is an `.img` root file system image in `openkylin-embedded-builder/`.
 
 ## Generate the firmware
 

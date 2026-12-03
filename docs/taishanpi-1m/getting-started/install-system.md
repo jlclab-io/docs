@@ -6,10 +6,7 @@ description: Write an LCKFB vendor image to the eMMC of the JLCLab TaishanPi 1M 
 
 # Installing a system
 
-Applies to: the LCKFB vendor images (Buildroot, Ubuntu, Debian, Android).
-For Armbian, write the image to a microSD card as in the
-[quick start](./quick-start.md). From the LCKFB wiki:
-[image flashing guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html).
+**Applies to:** LCKFB vendor images (Buildroot, Ubuntu, Debian, Android); Armbian is written to microSD instead, see the [quick start](./quick-start.md) · **Source:** [LCKFB wiki: image flashing guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
 
 The JLCLab TaishanPi 1M boots from its eMMC or from a microSD card. Variants
 with eMMC (for example 2 GB RAM + 16 GB eMMC) are usually written over USB;
@@ -21,8 +18,9 @@ variants without eMMC (1 GB RAM + 0 GB) boot from a microSD card.
   test other versions; tools for macOS and Linux are listed at the end.
 - A USB-C cable that carries data, not a charge-only cable.
 - From the [download center](../downloads.md), folder
-  `第07章.【立创·泰山派】开发工具`: the driver `DriverAssitant_v5.11.zip`,
-  the flashing tool `RKDevTool_Release_v2.92.zip` and, for microSD cards, `SDDiskTool_v1.7.zip`.
+  `第07章.【立创·泰山派】开发工具`: the Rockchip USB driver (DriverAssitant),
+  the flashing tool RKDevTool and, for microSD cards, SDDiskTool, each
+  a zip archive.
 - An image, from folder `第06章.【立创·泰山派】系统镜像` of the download
   center.
 
@@ -35,7 +33,7 @@ tests.
 
 ### Install the driver
 
-1. Unpack `DriverAssitant_v5.11.zip`.
+1. Unpack the DriverAssitant archive.
 2. Run `DriverInstall.exe`, with administrator rights if Windows asks.
 3. If a driver was installed before, uninstall the old one first, then
    install. A dialog confirms the installation.
@@ -44,8 +42,8 @@ Without the driver, the flashing tool does not see the board.
 
 ### Install the flashing tool
 
-Unpack `RKDevTool_Release_v2.92.zip` and run
-`RKDevTool_Release_v2.92.exe`. It needs no installation.
+Unpack the RKDevTool archive and run the `RKDevTool_Release` executable
+in it. It needs no installation.
 
 ### Write the image
 
@@ -61,7 +59,7 @@ Unpack `RKDevTool_Release_v2.92.zip` and run
 
 ## microSD card {#microsd-card}
 
-Install `SDDiskTool_v1.7.zip`: unpack it and run `SD_Firmware_Tool.exe`
+Install SDDiskTool: unpack the archive and run `SD_Firmware_Tool.exe`
 as administrator.
 
 ### Boot from a microSD card
