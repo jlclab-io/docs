@@ -15,7 +15,7 @@ LCKFB 为 JLCLab TaishanPi 4M 发布了四个系统，成品镜像放在[下载�
 | Android 14 | 6.1.99 | [Android 14 SDK](../low-level-dev/android-sdk.md) |
 | Buildroot | 6.1.141 | [Linux SDK](../low-level-dev/linux-sdk.md) |
 | Debian 12 | 6.1.141 | [Linux SDK](../low-level-dev/linux-sdk.md) |
-| Ubuntu 24 | TODO(source needed) | TODO(source needed) |
+| Ubuntu 24 | TODO(source needed) | [Linux SDK](../low-level-dev/linux-sdk.md) |
 
 Ubuntu 24 目录里有 GNOME 桌面镜像和一个 server 目录。Buildroot 目录里还单独提供了 `boot.img`，可以按分散镜像烧录。
 

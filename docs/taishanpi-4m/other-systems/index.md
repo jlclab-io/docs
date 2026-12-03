@@ -17,7 +17,7 @@ images in the system images folder of the
 | Android 14 | 6.1.99 | [Android 14 SDK](../low-level-dev/android-sdk.md) |
 | Buildroot | 6.1.141 | [Linux SDK](../low-level-dev/linux-sdk.md) |
 | Debian 12 | 6.1.141 | [Linux SDK](../low-level-dev/linux-sdk.md) |
-| Ubuntu 24 | TODO(source needed) | TODO(source needed) |
+| Ubuntu 24 | TODO(source needed) | [Linux SDK](../low-level-dev/linux-sdk.md) |
 
 The Ubuntu 24 folder has a GNOME desktop image and a server folder. The
 Buildroot folder also holds `boot.img` files on their own, for flashing as

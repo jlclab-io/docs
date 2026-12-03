@@ -21,9 +21,10 @@ To boot from the card, erase the eMMC first: put the board in
 
 ## Write the card
 
-1. Get Rockchip's SDDiskTool and unpack it.
-   TODO(source needed): where to get it; the TaishanPi 4M download center
-   does not have it.
+1. Get Rockchip's SDDiskTool, which is not specific to the board, from
+   the development tools folder of the
+   [TaishanPi 3M download center](../../taishanpi-3m/downloads.md), and
+   unpack it.
 2. Connect the microSD card to the PC with a card reader.
 3. Run `SD_Firmware_Tool.exe`. It detects the card.
 4. Select the card, tick **SD Boot**, click **Firmware** and choose the

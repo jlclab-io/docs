@@ -17,8 +17,7 @@ LCKFB 给 JLCLab TaishanPi 4M 的镜像有两种形式：
 
 ## 安装 Rockchip 驱动 {#install-the-rockchip-driver}
 
-LCKFB wiki 安装的是 Rockchip 的 DriverAssistant（`DriverInstall.exe`）。
-TODO(source needed)：从哪里获取；TaishanPi 4M 的下载中心里没有这个工具。
+Rockchip 的 USB 驱动安装程序 DriverAssistant 不分板子。LCKFB 把它放在 [TaishanPi 3M 下载中心](../../taishanpi-3m/downloads.md)的开发工具目录里。解压后运行 `DriverInstall.exe`。
 
 ## 获取 RKDevTool {#get-rkdevtool}
 

@@ -20,9 +20,10 @@ Both are flashed from Windows with RKDevTool over the USB-C port marked OTG.
 
 ## Install the Rockchip driver
 
-The LCKFB wiki installs Rockchip's DriverAssistant (`DriverInstall.exe`).
-TODO(source needed): where to get it; the TaishanPi 4M download center
-does not have it.
+Rockchip's USB driver installer, DriverAssistant, is not specific to the
+board. LCKFB publishes it in the development tools folder of the
+[TaishanPi 3M download center](../../taishanpi-3m/downloads.md). Unpack it
+and run `DriverInstall.exe`.
 
 ## Get RKDevTool
 

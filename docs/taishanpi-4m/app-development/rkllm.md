@@ -19,19 +19,21 @@ From Rockchip's model zoo share
 password `rkllm`), download:
 
 - the whole folder `Quickstart/demo_Linux_aarch64/` of `rkllm_model_zoo`;
-- from `rkllm_model_zoo/1.3.0/RK3588/Qwen3.5-0.8B/`, the two files
+- from `rkllm_model_zoo/<version>/RK3588/Qwen3.5-0.8B/`, the two files
   `Qwen3.5-0.8B_w8a8_rk3588.rkllm` and
   `Qwen3.5-0.8B_vision_rk3588.rknn`.
 
 ## Copy to the board
 
-LCKFB copies the files over [ADB](../getting-started/interfaces/adb.md):
+LCKFB copies the files over [ADB](../getting-started/interfaces/adb.md).
+Replace `<user>` with the login user of the image (`lckfb` on LCKFB's
+Debian image):
 
 ```bash
-adb shell mkdir -p /home/lckfb/rkllm_demo
-adb push demo_Linux_aarch64 /home/lckfb/rkllm_demo
-adb push Qwen3.5-0.8B/Qwen3.5-0.8B_vision_rk3588.rknn /home/lckfb/rkllm_demo
-adb push Qwen3.5-0.8B/Qwen3.5-0.8B_w8a8_rk3588.rkllm /home/lckfb/rkllm_demo
+adb shell mkdir -p /home/<user>/rkllm_demo
+adb push demo_Linux_aarch64 /home/<user>/rkllm_demo
+adb push Qwen3.5-0.8B/Qwen3.5-0.8B_vision_rk3588.rknn /home/<user>/rkllm_demo
+adb push Qwen3.5-0.8B/Qwen3.5-0.8B_w8a8_rk3588.rkllm /home/<user>/rkllm_demo
 ```
 
 ## Run
@@ -39,7 +41,7 @@ adb push Qwen3.5-0.8B/Qwen3.5-0.8B_w8a8_rk3588.rkllm /home/lckfb/rkllm_demo
 On the board:
 
 ```bash
-cd /home/lckfb/rkllm_demo/demo_Linux_aarch64/
+cd /home/<user>/rkllm_demo/demo_Linux_aarch64/
 export LD_LIBRARY_PATH=./lib:$LD_LIBRARY_PATH
 sudo chmod +x demo
 ```

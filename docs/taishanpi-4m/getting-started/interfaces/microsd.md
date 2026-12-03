@@ -20,6 +20,6 @@ The card is mounted at boot:
 |---|---|
 | Buildroot | `/mnt/sdcard/` |
 | Debian | `/media/mmcblk1p1-1` |
-| Ubuntu | `/media/lckfb/` followed by the volume ID |
+| Ubuntu | `/media/<user>/` followed by the volume ID |
 
 On Android the card shows up in the storage settings.

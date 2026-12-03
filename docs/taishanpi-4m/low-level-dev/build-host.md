@@ -19,9 +19,8 @@ this host.
 1. Get VMware Workstation Pro, either from
    [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion)
    (needs an account) or from the `VMwareWorkstation` folder in the
-   development tools folder of the [download center](../downloads.md). LCKFB recommends the
-   `25H2 for Windows` version; the `README.md` there explains the
-   others.
+   development tools folder of the [download center](../downloads.md).
+   The `README.md` in that folder says which version LCKFB recommends.
 2. Install it.
 3. Get the Ubuntu 22.04 desktop image (`64-bit PC (AMD64) desktop image`)
    from [releases.ubuntu.com](https://releases.ubuntu.com/jammy/) or from
@@ -51,20 +50,19 @@ mkdir -p ~/share
 chmod -R 0777 ~/share
 ```
 
-Append a share to `/etc/samba/smb.conf`. The example uses the user
-`lckfb`; replace it with your user name and path:
+Append a share to `/etc/samba/smb.conf`. Replace `<user>` with your user name:
 
 ```bash
 echo "
 [ubuntu22-share-folder]
 	comment = share folder
 	browseable = yes
-	path = /home/lckfb/share
-	valid users = lckfb, lckfb
-	write list = lckfb, lckfb
+	path = /home/<user>/share
+	valid users = <user>
+	write list = <user>
 	inherit owner = yes
 	browsable = yes
-	admin users = lckfb, lckfb
+	admin users = <user>
 	public = yes
 	writable = yes
 	create mask = 0755
@@ -80,7 +78,7 @@ the user you log in as.
 Set a Samba password for the user and restart the service:
 
 ```bash
-sudo smbpasswd -a lckfb
+sudo smbpasswd -a <user>
 sudo systemctl restart smbd
 ```
 

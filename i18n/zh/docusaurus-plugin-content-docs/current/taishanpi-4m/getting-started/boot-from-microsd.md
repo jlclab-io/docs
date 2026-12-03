@@ -16,8 +16,7 @@ RK3588 先尝试 eMMC，再尝试 microSD 卡。eMMC 里有有效的启动镜像
 
 ## 制作启动卡 {#write-the-card}
 
-1. 获取 Rockchip 的 SDDiskTool 并解压。
-   TODO(source needed)：从哪里获取；TaishanPi 4M 的下载中心里没有这个工具。
+1. 从 [TaishanPi 3M 下载中心](../../taishanpi-3m/downloads.md)的开发工具目录获取 Rockchip 的 SDDiskTool（不分板子）并解压。
 2. 用读卡器把 microSD 卡接到电脑。
 3. 运行 `SD_Firmware_Tool.exe`，它会自动识别卡。
 4. 选中这张卡，勾选 **SD启动**，点 **固件** 选择镜像。必须是成品镜像（`update.img` 这种），不能是分散镜像。

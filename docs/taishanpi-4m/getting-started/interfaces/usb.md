@@ -26,7 +26,7 @@ df -h
 |---|---|
 | Buildroot | `/mnt/udisk` |
 | Debian | `/media/sda1` |
-| Ubuntu | `/media/lckfb/` followed by the volume ID |
+| Ubuntu | `/media/<user>/` followed by the volume ID |
 
 Show the negotiated speed of each USB device:
 

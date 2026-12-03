@@ -12,7 +12,7 @@ LCKFB 在 Ubuntu 22.04 上编译 JLCLab TaishanPi 4M 的 Android、Debian 和 Bu
 
 ## VMware 里的 Ubuntu 22.04 {#ubuntu-2204-in-vmware}
 
-1. 获取 VMware Workstation Pro：从 [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) 下载（需要注册账号），或从[下载中心](../downloads.md)开发工具目录下的 `VMwareWorkstation` 目录下载。LCKFB 推荐 `25H2 for Windows` 版本，其他版本的区别见目录里的 `README.md`。
+1. 获取 VMware Workstation Pro：从 [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) 下载（需要注册账号），或从[下载中心](../downloads.md)开发工具目录下的 `VMwareWorkstation` 目录下载。LCKFB 推荐哪个版本见目录里的 `README.md`。
 2. 安装。
 3. 获取 Ubuntu 22.04 桌面版镜像（`64-bit PC (AMD64) desktop image`）：从 [releases.ubuntu.com](https://releases.ubuntu.com/jammy/) 下载，或从同一开发工具目录下的 `Ubuntu22-ISO` 目录下载。
 4. 在 VMware 里用这个镜像新建虚拟机（**File** > **New Virtual Machine...**），启动并完成 Ubuntu 安装。
@@ -33,19 +33,19 @@ mkdir -p ~/share
 chmod -R 0777 ~/share
 ```
 
-在 `/etc/samba/smb.conf` 末尾追加一个共享。示例用户是 `lckfb`，换成你自己的用户名和路径：
+在 `/etc/samba/smb.conf` 末尾追加一个共享。把 `<user>` 换成你自己的用户名：
 
 ```bash
 echo "
 [ubuntu22-share-folder]
 	comment = share folder
 	browseable = yes
-	path = /home/lckfb/share
-	valid users = lckfb, lckfb
-	write list = lckfb, lckfb
+	path = /home/<user>/share
+	valid users = <user>
+	write list = <user>
 	inherit owner = yes
 	browsable = yes
-	admin users = lckfb, lckfb
+	admin users = <user>
 	public = yes
 	writable = yes
 	create mask = 0755
@@ -59,7 +59,7 @@ echo "
 为用户设置 Samba 密码并重启服务：
 
 ```bash
-sudo smbpasswd -a lckfb
+sudo smbpasswd -a <user>
 sudo systemctl restart smbd
 ```
 

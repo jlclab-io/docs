@@ -18,6 +18,6 @@ microSD 卡槽在 JLCLab TaishanPi 4M 背面，LCKFB 的所有镜像都支持。
 |---|---|
 | Buildroot | `/mnt/sdcard/` |
 | Debian | `/media/mmcblk1p1-1` |
-| Ubuntu | `/media/lckfb/` 加卷标 ID |
+| Ubuntu | `/media/<user>/` 加卷标 ID |
 
 Android 上可以在存储设置里看到这张卡。

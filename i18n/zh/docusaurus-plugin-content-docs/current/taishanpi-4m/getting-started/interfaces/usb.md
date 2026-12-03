@@ -24,7 +24,7 @@ df -h
 |---|---|
 | Buildroot | `/mnt/udisk` |
 | Debian | `/media/sda1` |
-| Ubuntu | `/media/lckfb/` 加卷标 ID |
+| Ubuntu | `/media/<user>/` 加卷标 ID |
 
 查看每个 USB 设备识别出的速率：
 

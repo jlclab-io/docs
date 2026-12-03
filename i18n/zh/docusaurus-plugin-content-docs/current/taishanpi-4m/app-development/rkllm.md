@@ -15,17 +15,17 @@ description: 在 JLCLab TaishanPi 4M 的 NPU 上用 Rockchip RKLLM 运行预转�
 从 Rockchip 的 Model Zoo 分享（[console.box.lenovo.com](https://console.box.lenovo.com/l/l0tXb8)，提取密码 `rkllm`）下载：
 
 - `rkllm_model_zoo` 里的整个 `Quickstart/demo_Linux_aarch64/` 目录；
-- `rkllm_model_zoo/1.3.0/RK3588/Qwen3.5-0.8B/` 下的两个文件：`Qwen3.5-0.8B_w8a8_rk3588.rkllm` 和 `Qwen3.5-0.8B_vision_rk3588.rknn`。
+- `rkllm_model_zoo/<version>/RK3588/Qwen3.5-0.8B/` 下的两个文件：`Qwen3.5-0.8B_w8a8_rk3588.rkllm` 和 `Qwen3.5-0.8B_vision_rk3588.rknn`。
 
 ## 推送到开发板 {#copy-to-the-board}
 
-LCKFB 用 [ADB](../getting-started/interfaces/adb.md) 推送：
+LCKFB 用 [ADB](../getting-started/interfaces/adb.md) 推送。把 `<user>` 换成镜像的登录用户（LCKFB 的 Debian 镜像上是 `lckfb`）：
 
 ```bash
-adb shell mkdir -p /home/lckfb/rkllm_demo
-adb push demo_Linux_aarch64 /home/lckfb/rkllm_demo
-adb push Qwen3.5-0.8B/Qwen3.5-0.8B_vision_rk3588.rknn /home/lckfb/rkllm_demo
-adb push Qwen3.5-0.8B/Qwen3.5-0.8B_w8a8_rk3588.rkllm /home/lckfb/rkllm_demo
+adb shell mkdir -p /home/<user>/rkllm_demo
+adb push demo_Linux_aarch64 /home/<user>/rkllm_demo
+adb push Qwen3.5-0.8B/Qwen3.5-0.8B_vision_rk3588.rknn /home/<user>/rkllm_demo
+adb push Qwen3.5-0.8B/Qwen3.5-0.8B_w8a8_rk3588.rkllm /home/<user>/rkllm_demo
 ```
 
 ## 运行 {#run}
@@ -33,7 +33,7 @@ adb push Qwen3.5-0.8B/Qwen3.5-0.8B_w8a8_rk3588.rkllm /home/lckfb/rkllm_demo
 在开发板上：
 
 ```bash
-cd /home/lckfb/rkllm_demo/demo_Linux_aarch64/
+cd /home/<user>/rkllm_demo/demo_Linux_aarch64/
 export LD_LIBRARY_PATH=./lib:$LD_LIBRARY_PATH
 sudo chmod +x demo
 ```

@@ -39,6 +39,6 @@ umount /mnt/msata
 
 ```bash
 lsblk
-mkdir -p /media/lckfb/mSATA
-mount /dev/sda2 /media/lckfb/mSATA
+mkdir -p /media/<user>/mSATA
+mount /dev/sda2 /media/<user>/mSATA
 ```

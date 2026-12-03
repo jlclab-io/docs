@@ -6,9 +6,9 @@ description: 获取 JLCLab TaishanPi 4M 的 LCKFB Linux SDK，编译 Buildroot �
 
 # Linux SDK {#linux-sdk}
 
-**适用于：** LCKFB Linux SDK（Buildroot、Debian 12），不适用于 Armbian · **来源：** [LCKFB wiki：Buildroot SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/sdk-setup.html)、[LCKFB wiki：Buildroot 镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/image-compilation.html)、[LCKFB wiki：Buildroot 内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/kernel-compilation.html)、[LCKFB wiki：Debian 12 SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/sdk-setup.html)、[LCKFB wiki：Debian 12 镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/image-compilation.html)、[LCKFB wiki：Debian 12 内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/kernel-compilation.html)
+**适用于：** LCKFB Linux SDK（Buildroot、Debian 12、Ubuntu 24），不适用于 Armbian · **来源：** [LCKFB wiki：Buildroot SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/sdk-setup.html)、[LCKFB wiki：Buildroot 镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/image-compilation.html)、[LCKFB wiki：Buildroot 内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/kernel-compilation.html)、[LCKFB wiki：Debian 12 SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/sdk-setup.html)、[LCKFB wiki：Debian 12 镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/image-compilation.html)、[LCKFB wiki：Debian 12 内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/kernel-compilation.html)
 
-JLCLab TaishanPi 4M 的 Buildroot、Debian 和 Ubuntu 镜像由同一个 Linux SDK 编译，选择的配置决定编译哪个系统。主机是 Ubuntu 22.04（[编译主机](./build-host.md)）。本页介绍 Buildroot 和 Debian。
+JLCLab TaishanPi 4M 的 Buildroot、Debian 和 Ubuntu 镜像由同一个 Linux SDK 编译，选择的配置决定编译哪个系统。主机是 Ubuntu 22.04（[编译主机](./build-host.md)）。下面 wiki 的编译步骤给出的是 Buildroot 和 Debian 的配置。
 
 ## 主机配置要求 {#host-requirements}
 

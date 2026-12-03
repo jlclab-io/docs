@@ -1763,7 +1763,8 @@ Links checked 2026-12-03: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-cas
 |---|---|
 | Complete and partition images, driver and tool file names, RKDevTool tabs, Erase All, partition files, RK3566 display bug, Loader sequence | W4-FLASH |
 | eMMC boots before microSD, SDDiskTool steps | W4-FLASH (tf-card-launch) |
-| Left out: `DriverAssitant_v5.14.zip`, `SDDiskTool_v1.78.zip` and the `系统镜像/分区结构文件` .cfg files "from the download center" | W4-SHARE has none of them (TODO on the pages); the wiki's `RKDevTool_v3.32` differs from the share's RKDevTool version, so no tool version is named |
+| DriverAssistant and SDDiskTool linked from the 3M downloads page (not board-specific tools) | W3-DL, W3-FLASH |
+| Left out: the `系统镜像/分区结构文件` .cfg files "from the download center" | W4-SHARE does not have them; the wiki's `RKDevTool_v3.32` differs from the share's RKDevTool version, so no tool version is named |
 | 12 V, 5.5 x 2.5 mm, at least 3 A | W4-POSTER |
 
 ## docs/taishanpi-4m/getting-started/interfaces/
