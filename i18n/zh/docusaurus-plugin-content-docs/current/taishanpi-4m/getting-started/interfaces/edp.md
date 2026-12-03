@@ -4,9 +4,13 @@ sidebar_label: eDP
 description: LCKFB 镜像上 JLCLab TaishanPi 4M 的 eDP 屏幕接口。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # eDP {#edp}
 
 **适用于：** LCKFB Android 14 和 Buildroot 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 eDP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/edp.html)、[LCKFB wiki：Buildroot eDP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/edp.html)
+
+<InterfaceLocator board="4m" side="rear" n={23} label="eDP" />
 
 eDP 屏幕和触摸接口在 JLCLab TaishanPi 4M 背面，microSD 卡槽旁边。
 

@@ -4,9 +4,13 @@ sidebar_label: MIPI DSI 屏幕
 description: JLCLab TaishanPi 4M 的两个 MIPI DSI 屏幕接口及对应的 LCKFB 镜像。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # MIPI DSI 屏幕 {#mipi-dsi-screens}
 
 **适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 MIPI 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/mipi.html)、[LCKFB wiki：Buildroot MIPI 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/mipi-display.html)、[LCKFB wiki：Debian 12 MIPI 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/mipi-display.html)、[LCKFB wiki：Ubuntu 24 MIPI 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/mipi-display.html)
+
+<InterfaceLocator board="4m" side="front" n={[6, 10]} label="MIPI DSI" />
 
 JLCLab TaishanPi 4M 左右两侧各有一个 MIPI DSI 接口（DSI0 和 DSI1），旁边各有一个触摸接口（TP0 和 TP1）。
 

@@ -4,9 +4,13 @@ sidebar_label: USB
 description: The USB host ports of the JLCLab TaishanPi 4M on the LCKFB images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # USB
 
 **Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/usb.html), [LCKFB wiki: Buildroot USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/usb.html), [LCKFB wiki: Debian 12 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/usb.html), [LCKFB wiki: Ubuntu 24 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/usb.html)
+
+<InterfaceLocator board="4m" side="front" n={[4, 5]} label="USB" />
 
 The JLCLab TaishanPi 4M has four USB host ports: two USB 3.0 (blue) and
 two USB 2.0. Use them for a mouse, a keyboard, USB drives and other

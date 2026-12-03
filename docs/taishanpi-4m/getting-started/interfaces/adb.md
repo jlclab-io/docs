@@ -4,9 +4,13 @@ sidebar_label: ADB
 description: Connect to the JLCLab TaishanPi 4M over ADB from a Windows PC, and mirror the Android screen with scrcpy.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # ADB
 
 **Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/adb.html), [LCKFB wiki: Buildroot ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/adb.html), [LCKFB wiki: Debian 12 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/adb.html), [LCKFB wiki: Ubuntu 24 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/adb.html)
+
+<InterfaceLocator board="4m" side="front" n={20} label="OTG" />
 
 ADB (Android Debug Bridge) is Google's command-line tool for talking to an
 Android device: shell access, file transfer, app install, logs, port

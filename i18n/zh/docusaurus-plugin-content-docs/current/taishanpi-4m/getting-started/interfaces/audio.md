@@ -4,15 +4,26 @@ sidebar_label: 音频
 description: LCKFB 镜像上 JLCLab TaishanPi 4M 的耳机口、板载麦克风和喇叭接口。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # 音频 {#audio}
 
 **适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html)、[LCKFB wiki：Buildroot 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html)、[LCKFB wiki：Debian 12 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html)、[LCKFB wiki：Ubuntu 24 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)
+
+<InterfaceLocator board="4m" side="front" n={[14, 15, 16]} label="音频" />
 
 JLCLab TaishanPi 4M 上有：
 
 - 3.5 mm 耳机口，支持耳机和耳麦麦克风；
 - 板载麦克风；
 - 喇叭接口（MX1.25 2P），板子背面留有 2.54 mm 2P 焊盘。
+
+![TaishanPi 4M 正面下边沿，音频相关部件已编号](/img/taishanpi-4m/audio-connectors.webp)
+
+1. 板载麦克风（MIC）。
+2. 3.5 mm 耳机口（AUDIO）。
+3. 音频输出控制的 AUTO/MAN 跳线帽（[CAN 与音频](../../low-level-dev/device-tree-options.md#can-and-audio)）。
+4. 喇叭接口 ROUT 和 LOUT。
 
 音频编解码芯片是 ES8388（声卡 `rockchip-es8388`）。所有镜像都打开了全部音频接口。
 

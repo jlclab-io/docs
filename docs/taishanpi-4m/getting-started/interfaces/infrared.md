@@ -4,9 +4,13 @@ sidebar_label: Infrared receiver
 description: Read the IR receiver of the JLCLab TaishanPi 4M on the LCKFB images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Infrared receiver
 
 **Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/Infrared.html), [LCKFB wiki: Buildroot infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/Infrared.html), [LCKFB wiki: Debian 12 infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/Infrared.html), [LCKFB wiki: Ubuntu 24 infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/Infrared.html)
+
+<InterfaceLocator board="4m" side="front" n={17} label="IR" />
 
 The JLCLab TaishanPi 4M has an IR receiver for remote controls. All
 images enable it. It cannot wake the board from the low-power state in

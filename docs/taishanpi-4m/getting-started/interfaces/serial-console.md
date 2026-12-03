@@ -4,9 +4,13 @@ sidebar_label: Serial console
 description: Connect to the debug UART of the JLCLab TaishanPi 4M at 1500000 baud.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Serial console
 
 **Applies to:** any system · **Source:** [LCKFB wiki: Buildroot debug log](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/serial-debug.html), [LCKFB wiki: Debian 12 debug log](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/serial-debug.html), [LCKFB wiki: Ubuntu 24 debug log](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/serial-debug.html), [LCKFB wiki: product overview (board photo with silkscreen)](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/)
+
+<InterfaceLocator board="4m" side="front" n={18} label="Debug UART" />
 
 The debug UART of the JLCLab TaishanPi 4M is a three-pin connector on the
 bottom edge of the top side, between the IR receiver and the LEDs. Connect
@@ -25,6 +29,8 @@ Ethernet ports at the top:
 | R | RX | TX |
 | T | TX | RX |
 | G | GND | GND |
+
+![Debug UART connector with the R, T, G silkscreen](/img/taishanpi-4m/serial-connector.webp)
 
 ## Settings
 

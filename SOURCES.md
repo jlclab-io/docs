@@ -1806,6 +1806,7 @@ Each page links the wiki pages it comes from at the top (W4-Q). Notes:
 | USB 3.0 blue, mount points, speed loop | W4-Q usb |
 | microSD mount points | W4-Q tf |
 | RTC commands | W4-Q buildroot/rtc |
+| RTC connector position, `+` silkscreen on the left pin; button, audio part and debug connector silkscreens | board photo `quick/ubuntu/camera/camera_20261117_175058.png` |
 | IR receiver, no VDD_LOGIC wake-up, `evtest` | W4-Q Infrared |
 | ADB install, scrcpy | W4-Q adb |
 | Serial header, 1500000 baud, MobaXterm | W4-Q serial-debug |
@@ -1868,6 +1869,11 @@ Base URL `https://wiki.lckfb.com/storage/images/zh-hans/tspi-4-rk3588/`.
 | `static/img/taishanpi-4m/wifi-mini-pcie.webp` | `quick/android14/pcie/pcie_20261202_162502.png` | android14/pcie |
 | `static/img/taishanpi-4m/wifi-m2-e-key.webp` | `quick/android14/pcie/pcie_20261202_162524.png` | android14/pcie |
 | `static/img/taishanpi-4m/microsd.webp` | `quick/android14/tf/tf_20261202_154154.png` | android14/tf |
+| `static/img/taishanpi-4m/audio-connectors.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | camera pages; cropped to the bottom edge, enlarged, re-annotated with numbered markers (the wiki's audio photos carry Chinese labels) |
+| `static/img/taishanpi-4m/serial-connector.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | cropped to the debug connector and its R, T, G silkscreen, enlarged |
+| `static/img/taishanpi-4m/rtc-connector.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | cropped to the RTC connector and its + silkscreen, enlarged |
+| `static/img/taishanpi-4m/buttons.webp` | `quick/ubuntu/camera/camera_20261117_175058.png` | cropped to the RST, REC, MSK, PWR buttons, enlarged |
+| `static/img/taishanpi-4m/4g-install.webp` | `quick/android14/pcie/pcie_20261202_151458.png` | android14/pcie; cropped to remove the Chinese caption, re-annotated with markers 1 (screw post) and 2 (SIM holder) |
 | `static/img/accessories/rtl8852ce-m2-c56508642.webp` | `quick/android14/pcie/pcie_20261127_193020.png` | android14/pcie, shell |
 | `static/img/accessories/rtl8852be-m2-c56508643.webp` | `quick/android14/pcie/pcie_20261127_193039.png` | android14/pcie, shell |
 | `static/img/accessories/rtl8852be-mini-pcie-c56508644.webp` | `quick/android14/pcie/pcie_20261127_191859.png` | android14/pcie, shell |

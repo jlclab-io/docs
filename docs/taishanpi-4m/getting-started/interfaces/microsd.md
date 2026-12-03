@@ -4,9 +4,13 @@ sidebar_label: microSD card
 description: Use a microSD card as storage on the JLCLab TaishanPi 4M with the LCKFB images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # microSD card
 
 **Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 TF card](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/tf.html), [LCKFB wiki: Buildroot TF card](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/tf.html), [LCKFB wiki: Debian 12 TF card](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/tf.html), [LCKFB wiki: Ubuntu 24 TF card](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/tf.html)
+
+<InterfaceLocator board="4m" side="rear" n={22} label="microSD" />
 
 The microSD slot is on the bottom of the JLCLab TaishanPi 4M. All LCKFB
 images support it. To boot a system from the card instead, see

@@ -4,9 +4,13 @@ sidebar_label: Cameras
 description: The four MIPI CSI camera connectors of the JLCLab TaishanPi 4M on the LCKFB images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Cameras
 
 **Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/camera.html), [LCKFB wiki: Buildroot camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/camera.html), [LCKFB wiki: Debian 12 camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/camera.html), [LCKFB wiki: Ubuntu 24 camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/camera.html)
+
+<InterfaceLocator board="4m" side="front" n={[7, 11]} label="MIPI CSI" />
 
 The JLCLab TaishanPi 4M has four MIPI CSI connectors, two on each side:
 CSI0 and CSI1 on the right, CSI2 and CSI3 on the left.

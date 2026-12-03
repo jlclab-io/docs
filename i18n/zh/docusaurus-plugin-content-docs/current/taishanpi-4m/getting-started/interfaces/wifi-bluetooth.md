@@ -4,9 +4,15 @@ sidebar_label: Wi-Fi 和蓝牙
 description: 在 LCKFB 镜像上使用 JLCLab TaishanPi 4M 的 RTL8852BE 和 RTL8852CE Wi-Fi 蓝牙模组。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Wi-Fi 和蓝牙 {#wi-fi-and-bluetooth}
 
 **适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html)、[LCKFB wiki：Buildroot PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html)、[LCKFB wiki：Debian 12 PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html)、[LCKFB wiki：Ubuntu 24 PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html)
+
+<InterfaceLocator board="4m" side="front" n={8} label="M.2 E-KEY" />
+
+<InterfaceLocator board="4m" side="rear" n={25} label="MINI PCIe" />
 
 JLCLab TaishanPi 4M 板上没有无线模块。LCKFB 为它出了三款 Wi-Fi 蓝牙模组，都带天线（[配件](../../accessories.md)）：
 

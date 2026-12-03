@@ -4,9 +4,13 @@ sidebar_label: Audio
 description: Headphone jack, onboard microphone and speaker connectors of the JLCLab TaishanPi 4M on the LCKFB images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Audio
 
 **Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html), [LCKFB wiki: Buildroot audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html), [LCKFB wiki: Debian 12 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html), [LCKFB wiki: Ubuntu 24 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)
+
+<InterfaceLocator board="4m" side="front" n={[14, 15, 16]} label="Audio" />
 
 The JLCLab TaishanPi 4M has:
 
@@ -14,6 +18,14 @@ The JLCLab TaishanPi 4M has:
 - an onboard microphone;
 - speaker connectors (MX1.25 2-pin), with 2.54 mm 2-pin pads on the
   bottom of the board.
+
+![Bottom edge of the TaishanPi 4M with the audio parts numbered](/img/taishanpi-4m/audio-connectors.webp)
+
+1. Onboard microphone (MIC).
+2. 3.5 mm headphone jack (AUDIO).
+3. AUTO/MAN jumper for the audio output control
+   ([CAN and audio](../../low-level-dev/device-tree-options.md#can-and-audio)).
+4. Speaker connectors ROUT and LOUT.
 
 The codec is an ES8388 (sound card `rockchip-es8388`). All images enable
 every audio interface.

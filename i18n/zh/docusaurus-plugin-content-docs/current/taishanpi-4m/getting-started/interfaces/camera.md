@@ -4,9 +4,13 @@ sidebar_label: 摄像头
 description: LCKFB 镜像上 JLCLab TaishanPi 4M 的四个 MIPI CSI 摄像头接口。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # 摄像头 {#cameras}
 
 **适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/camera.html)、[LCKFB wiki：Buildroot 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/camera.html)、[LCKFB wiki：Debian 12 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/camera.html)、[LCKFB wiki：Ubuntu 24 摄像头使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/camera.html)
+
+<InterfaceLocator board="4m" side="front" n={[7, 11]} label="MIPI CSI" />
 
 JLCLab TaishanPi 4M 有四个 MIPI CSI 接口，两侧各两个：右侧是 CSI0 和 CSI1，左侧是 CSI2 和 CSI3。
 

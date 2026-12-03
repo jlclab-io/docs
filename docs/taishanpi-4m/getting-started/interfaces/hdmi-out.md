@@ -4,9 +4,13 @@ sidebar_label: HDMI output
 description: The two HDMI outputs of the JLCLab TaishanPi 4M on the LCKFB images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # HDMI output
 
 **Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-TX.html), [LCKFB wiki: Buildroot HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/HDMI-TX.html), [LCKFB wiki: Debian 12 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-TX.html), [LCKFB wiki: Ubuntu 24 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-TX.html)
+
+<InterfaceLocator board="4m" side="front" n={2} label="HDMI TX0, TX1" />
 
 The JLCLab TaishanPi 4M has two HDMI outputs on the top edge. Seen from
 the top with the Ethernet ports on the left, the left one is HDMI TX1 and

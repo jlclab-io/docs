@@ -4,9 +4,13 @@ sidebar_label: ADB
 description: 从 Windows 电脑通过 ADB 连接 JLCLab TaishanPi 4M，并用 scrcpy 投屏 Android 画面。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # ADB {#adb}
 
 **适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/adb.html)、[LCKFB wiki：Buildroot ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/adb.html)、[LCKFB wiki：Debian 12 ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/adb.html)、[LCKFB wiki：Ubuntu 24 ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/adb.html)
+
+<InterfaceLocator board="4m" side="front" n={20} label="OTG" />
 
 ADB（Android Debug Bridge）是 Google 的命令行工具，用来和 Android 设备通信：Shell、文件传输、安装应用、查看日志、端口转发、截图和重启等。在 Android 上，LCKFB 推荐用 ADB 而不是串口来调试和看日志。Buildroot、Debian 和 Ubuntu 镜像在串口和 SSH 之外也集成了 ADB 服务。
 
