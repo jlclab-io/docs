@@ -54,7 +54,10 @@ organization on GitHub.
    record. A schematic is linked only where the vendor published it.
 3. **Conflicting or unclear sources:** leave the fact out. Do not show
    the conflict on the page and do not pick one side; record what was
-   dropped and why in `SOURCES.md`.
+   dropped and why in `SOURCES.md`. One exception: where a community
+   project's public documentation records a hardware test that
+   contradicts the wiki (the 3M BootROM not booting microSD), the page
+   states the tested result and `SOURCES.md` cites that test.
 4. **Scope:** Armbian, the UEFI firmware on the TaishanPi 3M, and the
    content of the LCKFB wiki for each board, including the vendor SDK,
    Buildroot, Debian, Ubuntu and Android guides, placed by topic in the
@@ -81,7 +84,13 @@ organization on GitHub.
    Chinese comments is linked, not copied. Code copied from the wiki is
    checked: fix a typo only where the correct form is certain from the
    same page, otherwise leave the snippet out. Dead external links are
-   replaced or the steps that need them are removed.
+   replaced or the steps that need them are removed. Tool versions are
+   not written on pages (they change and the wiki and cloud drive often
+   disagree); name the tool and link the downloads page. Text and code
+   blocks carry no personal data: replace user names, host names, home
+   paths, SSIDs, BSSIDs and MAC addresses (including MAC-derived
+   interface names such as `enx...`) with placeholders like
+   `user@host`, `~/workspace`, `<ssid>`, `XX:XX:XX:XX:XX:XX`.
 9. **Generated, not copied.** Anything with an external source (release
    names and files, versions, kernel versions, Armbian IDs and
    maintainers, status tables of other repos, LCSC model names) is rendered from `src/data/generated/`; never type it into a
