@@ -781,6 +781,15 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 |---|---|
 | `static/img/taishanpi-1m/getting-started/maskrom-pads.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/img-download/img-download_20240829_090938.png (cropped) |
 | `static/img/taishanpi-1m/accessories/mipi-4inch-adapter.webp` | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board/mipi-4inch-long-screen-adapter-board_20240830_134420.png |
+| `static/img/taishanpi-1m/interfaces/power-on-leds.webp` (getting-started/interfaces/power.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_021835.png |
+| `static/img/taishanpi-1m/interfaces/led-location.webp` (getting-started/interfaces/led.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_062023.png |
+| `static/img/taishanpi-1m/interfaces/buttons.webp` (getting-started/interfaces/buttons.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_112323.png |
+| `static/img/taishanpi-1m/interfaces/hdmi-cable.webp` (getting-started/interfaces/hdmi.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_171029.png |
+| `static/img/taishanpi-1m/interfaces/microsd-inserted.webp` (getting-started/interfaces/microsd.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_023752.png |
+| `static/img/taishanpi-1m/interfaces/4g-hub-setup.webp` (getting-started/interfaces/4g.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_173805.png |
+| `static/img/taishanpi-1m/interfaces/debug-uart-wiring.webp` (getting-started/interfaces/debug-uart.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_141501.png |
+| `static/img/taishanpi-1m/interfaces/audio-mic-speaker.webp` (getting-started/interfaces/audio.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_230615.png (re-annotated: the Chinese labels for microphone, speaker and cable are covered and redrawn in English) |
+| `static/img/taishanpi-1m/interfaces/rtc-battery.webp` (getting-started/interfaces/rtc.md) | https://wiki.lckfb.com/storage/images/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage/buildroot-system-usage_20240829_094418.png (cropped to the pads and the cell, re-annotated: the Chinese wire labels are covered and redrawn in English) |
 
 ## docs/taishanpi-1m/low-level-dev/index.md
 

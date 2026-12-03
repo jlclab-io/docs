@@ -4,9 +4,13 @@ sidebar_label: Power input
 description: Power the JLCLab TaishanPi 1M from USB-C or the 12 V external connector, and handle the board safely.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Power input {#power-input}
 
 **Applies to:** any system · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="front" n={[3, 4]} label="Power input" />
 
 The JLCLab TaishanPi 1M takes power from its USB-C port or from an external power connector.
 
@@ -27,6 +31,8 @@ USB-C carries both power and USB data (flashing, ADB). A PC USB port often canno
 ## Boot indication {#boot-indication}
 
 With working hardware, the power LED lights when power is applied, then the work LED next to the USB port blinks in alternating colors. A connected screen shows the LCKFB logo while the board boots.
+
+![TaishanPi 1M after power-on: the power LED and the work LED are lit](/img/taishanpi-1m/interfaces/power-on-leds.webp)
 
 ## Handling precautions {#handling-precautions}
 

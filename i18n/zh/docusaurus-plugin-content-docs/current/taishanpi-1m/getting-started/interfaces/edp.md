@@ -4,9 +4,13 @@ sidebar_label: eDP
 description: 给 JLCLab TaishanPi 1M 接 eDP 屏，并在 LCKFB Buildroot 和 Android 镜像上使用。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # eDP {#edp}
 
 **适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="front" n={1} label="eDP" />
 
 eDP 接口在 JLCLab TaishanPi 1M 顶部：30 针、0.5 mm 间距、下接 FPC 座。这种 30 针定义在行业里比较通用，调好屏参后可以接其他同定义的 eDP 屏。引脚定义见[开源硬件工程](../../hardware/open-source-hardware.md)。
 

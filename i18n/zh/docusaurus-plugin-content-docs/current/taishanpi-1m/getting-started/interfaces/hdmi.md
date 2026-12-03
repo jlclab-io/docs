@@ -4,11 +4,17 @@ sidebar_label: HDMI
 description: 在 LCKFB Buildroot 和 Android 镜像上使用 JLCLab TaishanPi 1M 的 Micro HDMI 输出。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # HDMI {#hdmi}
 
 **适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
+<InterfaceLocator board="1m" side="front" n={6} label="Micro HDMI" />
+
 JLCLab TaishanPi 1M 板载 Micro HDMI 接口。显示器用标准 HDMI 线时，加一个 Micro HDMI 转 HDMI 转接头，或换 Micro HDMI 线。
+
+![HDMI 线接到板子的 Micro HDMI 口](/img/taishanpi-1m/interfaces/hdmi-cable.webp)
 
 用 DRM 调试信息查看 HDMI 状态。`Connector: HDMI-A-1` 表示 HDMI 正常；没有 HDMI 说明接入失败，检查驱动、连线和固件。
 

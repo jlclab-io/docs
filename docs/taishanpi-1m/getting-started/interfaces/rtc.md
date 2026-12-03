@@ -10,6 +10,8 @@ description: Add a coin cell to the RTC pads of the JLCLab TaishanPi 1M and set 
 
 The RTC built into the RK809 is brought out on 2.54 mm pads on the back of the JLCLab TaishanPi 1M. There is no coin cell holder. To use the RTC, solder a coin cell with enough charge (about 3 V on a multimeter) to the pads: the black (negative) wire to GND, the red (positive) wire to RTC. Battery used by LCKFB: [LCSC part](https://item.szlcsc.com/5782992.html).
 
+![Coin cell on the back pads: red wire to RTC, black wire to GND](/img/taishanpi-1m/interfaces/rtc-battery.webp)
+
 The system has a system clock and the hardware clock (RTC). `hwclock -f /dev/rtc0` reads the RTC, and `hwclock -f /dev/rtc0 -w` writes the system time to it.
 
 ## Buildroot {#buildroot}

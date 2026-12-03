@@ -4,14 +4,20 @@ sidebar_label: 音频
 description: JLCLab TaishanPi 1M 的咪头和喇叭接口，以及在 LCKFB Buildroot 镜像上录音和放音。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # 音频 {#audio}
 
 **适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="front" n={5} label="音频" />
 
 JLCLab TaishanPi 1M 正面的 GH1.25 4P 座和背面的 2.54 mm 焊盘引出了咪头和喇叭接口。
 
 - 音频由 RK809 实现，它集成了扬声器功放、耳机输出和 I2S。扬声器功放是立体声 Class-D，5 V 供电下可向 8 Ω BTL 负载输出 1.3 W，带过流保护。功率小，只够基本发声；要好音质请用扩展板配更好的功放。
 - GH1.25 4P 座：1 脚 MIC1P（咪头正极），2 脚咪头 GND，3、4 脚接喇叭。
+
+![咪头和喇叭模块通过 4P 线接到 GH1.25 音频座](/img/taishanpi-1m/interfaces/audio-mic-speaker.webp)
 
 用音频扩展模块测试前注意：
 

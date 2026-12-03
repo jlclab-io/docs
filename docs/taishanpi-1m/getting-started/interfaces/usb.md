@@ -4,9 +4,13 @@ sidebar_label: USB
 description: The USB 2.0 host port and the USB-C port of the JLCLab TaishanPi 1M on the LCKFB Buildroot and Android images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # USB {#usb}
 
 **Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="front" n={[3, 8]} label="USB" />
 
 The JLCLab TaishanPi 1M has one USB 2.0 host port for a USB hub, mouse, keyboard, USB drive and other devices. The USB-C port carries power and USB device data (flashing, [ADB](../../app-development/adb.md), [USB network sharing](../../app-development/usb-rndis-network.md)).
 

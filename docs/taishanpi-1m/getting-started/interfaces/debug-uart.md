@@ -4,9 +4,13 @@ sidebar_label: Debug UART
 description: Connect a USB-serial adapter to the debug UART of the JLCLab TaishanPi 1M and open a serial terminal at 1500000 baud.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Debug UART
 
 **Applies to:** any system · **Source:** [LCKFB wiki: debugging tools](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/debug-tools-use.html)
+
+<InterfaceLocator board="1m" side="front" n={7} label="Debug UART" />
 
 ## Connector and cable
 
@@ -18,6 +22,8 @@ Only TX, RX and GND go to the USB-serial adapter.
 
 A practical cable is a GH1.25 4-pin lead with a plug on one end only; the
 free wires take Dupont connectors for the adapter.
+
+![USB to TTL adapter wired to the debug connector (TX, RX and GND)](/img/taishanpi-1m/interfaces/debug-uart-wiring.webp)
 
 :::warning Baud rate
 The console runs at **1500000 baud**, 8N1. Check that the USB-serial

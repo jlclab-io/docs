@@ -4,13 +4,19 @@ sidebar_label: TF 卡
 description: 在 LCKFB Buildroot 和 Android 镜像上用 JLCLab TaishanPi 1M 的 TF 卡座存储文件。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # TF 卡 {#microsd-card}
 
 **适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
+<InterfaceLocator board="1m" side="rear" n={14} label="microSD" />
+
 JLCLab TaishanPi 1M 背面有一个 MicroSD（TF）卡座，可以存文件或做系统启动卡；本页讲存文件。用 TF 卡启动见[安装系统](../install-system.md)。
 
 金属触点朝下（朝 PCB）对准卡槽插入，轻按到听见咔嗒一声锁定。取卡时再往里按一下，卡会弹出。
+
+![插在板子背面卡座里的 microSD 卡](/img/taishanpi-1m/interfaces/microsd-inserted.webp)
 
 ## Buildroot {#buildroot}
 

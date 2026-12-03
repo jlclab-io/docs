@@ -4,13 +4,19 @@ sidebar_label: microSD card
 description: Use the microSD card slot of the JLCLab TaishanPi 1M for storage on the LCKFB Buildroot and Android images.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # microSD card {#microsd-card}
 
 **Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
+<InterfaceLocator board="1m" side="rear" n={14} label="microSD" />
+
 The microSD (TF) slot is on the back of the JLCLab TaishanPi 1M. It can hold files or a boot system; this page covers file storage. To boot from microSD, see [Install a system](../install-system.md).
 
 Insert the card with the metal contacts facing down (toward the PCB), aligned with the slot, and press gently until it clicks and locks. To remove it, press it in again and it springs out.
+
+![microSD card inserted in the slot on the back of the board](/img/taishanpi-1m/interfaces/microsd-inserted.webp)
 
 ## Buildroot {#buildroot}
 

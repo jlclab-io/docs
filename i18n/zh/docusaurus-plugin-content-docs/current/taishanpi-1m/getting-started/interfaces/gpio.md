@@ -4,9 +4,13 @@ sidebar_label: 40 针排针
 description: 在 LCKFB Buildroot 和 Android 镜像上测试 JLCLab TaishanPi 1M 40 针排针的 GPIO、串口、红外、I2C、SPI 和 PWM。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # 40 针排针 {#40-pin-header}
 
 **适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="front" n={10} label="40-pin 排针" />
 
 JLCLab TaishanPi 1M 板载一个 40 针、2.54 mm 间距的贴片排针。默认引脚功能按树莓派排列，LCKFB 镜像中的 GPIO 驱动也按此分配。很多引脚还支持其他复用功能（串口、PWM、音频等），需要自己改驱动。引脚定义（含默认功能和复用功能）见[硬件信息：40 针排针](../../hardware/index.md#40-pin-header)。
 

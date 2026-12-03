@@ -10,6 +10,8 @@ description: 给 JLCLab TaishanPi 1M 的 RTC 焊盘接纽扣电池，并在 LCKF
 
 RK809 内部集成的 RTC 通过 JLCLab TaishanPi 1M 背面的 2.54 mm 焊盘引出，板上没有纽扣电池座。使用 RTC 需焊一颗电量充足的纽扣电池（万用表测约 3 V）：黑线（负极）焊到 GND，红线（正极）焊到 RTC。LCKFB 使用的电池：[立创商城](https://item.szlcsc.com/5782992.html)。
 
+![背面焊盘接纽扣电池：红线接 RTC，黑线接 GND](/img/taishanpi-1m/interfaces/rtc-battery.webp)
+
 系统有系统时钟和硬件时钟（RTC）两种。`hwclock -f /dev/rtc0` 读取 RTC，`hwclock -f /dev/rtc0 -w` 把系统时间写入 RTC。
 
 ## Buildroot {#buildroot}

@@ -10,6 +10,8 @@ description: 在 LCKFB Buildroot 和 Android 镜像上通过 sysfs 控制 JLCLab
 
 JLCLab TaishanPi 1M 右下方有一颗 [RGB 三色灯](https://item.szlcsc.com/347869.html)，上电一会儿后开始闪烁，表示系统已正常运行。每种颜色是一个 LED 节点：`rgb-led-b`（蓝）、`rgb-led-g`（绿）、`rgb-led-r`（红）。
 
+![RGB 三色灯（箭头处）](/img/taishanpi-1m/interfaces/led-location.webp)
+
 各节点的属性：
 
 - `brightness`：亮度，取值 0 到 `max_brightness`。

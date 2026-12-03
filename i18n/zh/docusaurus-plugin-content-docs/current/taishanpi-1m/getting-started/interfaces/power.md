@@ -4,9 +4,13 @@ sidebar_label: 供电
 description: 通过 USB-C 或 12 V 外接电源座给 JLCLab TaishanPi 1M 供电，以及使用注意事项。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # 供电 {#power-input}
 
 **适用于：** 任意系统 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="front" n={[3, 4]} label="电源输入" />
 
 JLCLab TaishanPi 1M 可以通过 USB-C 口或外接电源座供电。
 
@@ -27,6 +31,8 @@ USB-C 同时负责供电和 USB 数据（烧录、ADB）。板上资源用多了
 ## 启动指示 {#boot-indication}
 
 硬件正常时，上电后电源指示灯亮，接着 USB 旁边的工作指示灯交替变色闪烁。接了屏幕时，启动过程中显示 LCKFB logo。
+
+![上电后的 TaishanPi 1M：电源灯和工作灯亮起](/img/taishanpi-1m/interfaces/power-on-leds.webp)
 
 ## 注意事项 {#handling-precautions}
 

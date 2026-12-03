@@ -10,6 +10,8 @@ description: Control the RGB LED of the JLCLab TaishanPi 1M through sysfs on the
 
 The JLCLab TaishanPi 1M has one [RGB LED](https://item.szlcsc.com/347869.html) at the lower right. It starts blinking shortly after power-on to show that the system is running. Each color is a separate LED node: `rgb-led-b` (blue), `rgb-led-g` (green), `rgb-led-r` (red).
 
+![The RGB LED (arrow)](/img/taishanpi-1m/interfaces/led-location.webp)
+
 The attributes of each node:
 
 - `brightness`: LED brightness, from 0 to `max_brightness`.

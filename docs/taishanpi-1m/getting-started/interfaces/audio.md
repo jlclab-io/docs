@@ -4,14 +4,20 @@ sidebar_label: Audio
 description: The microphone and speaker connector of the JLCLab TaishanPi 1M and recording and playback on the LCKFB Buildroot image.
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # Audio {#audio}
 
 **Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+
+<InterfaceLocator board="1m" side="front" n={5} label="Audio" />
 
 A 4-pin GH1.25 connector on the front of the JLCLab TaishanPi 1M, and 2.54 mm pads on the back, carry the microphone and speaker.
 
 - Audio is handled by the RK809, which integrates a speaker amplifier, headphone output and I2S. The speaker amplifier is a stereo Class-D type that delivers 1.3 W into an 8 Ω BTL load from 5 V, with overcurrent protection. It is meant for basic sound; for better quality use an expansion board with a separate amplifier.
 - GH1.25 4-pin connector: pin 1 MIC1P (microphone positive), pin 2 microphone GND, pins 3 and 4 speaker.
+
+![Microphone and speaker module connected to the GH1.25 audio connector with a 4-pin cable](/img/taishanpi-1m/interfaces/audio-mic-speaker.webp)
 
 Before testing with the audio expansion module:
 

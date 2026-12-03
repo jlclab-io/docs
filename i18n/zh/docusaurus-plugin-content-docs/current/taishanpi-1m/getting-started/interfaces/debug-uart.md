@@ -4,9 +4,13 @@ sidebar_label: 调试串口
 description: 给 JLCLab TaishanPi 1M 的调试串口接 USB 转串口模块，用 1500000 波特率打开串口终端。
 ---
 
+import {InterfaceLocator} from '@site/src/components/BoardCallouts';
+
 # 调试串口 {#debug-uart}
 
 **适用于：** 任何系统 · **来源：** [LCKFB wiki：调试工具使用教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/debug-tools-use.html)
+
+<InterfaceLocator board="1m" side="front" n={7} label="调试串口" />
 
 ## 接口和线材 {#connector-and-cable}
 
@@ -16,6 +20,8 @@ GND、TX、RX 和 VCC。
 这个接口的 VCC 直接连到板子的 5 V，所以不要接。只把 TX、RX 和 GND 接到 USB 转串口模块。
 
 比较方便的做法是买 GH1.25 4P 单头端子线，另一端的线头压上杜邦端子接模块。
+
+![USB 转 TTL 模块接到调试接口（TX、RX、GND）](/img/taishanpi-1m/interfaces/debug-uart-wiring.webp)
 
 :::warning 波特率
 串口参数为 **1500000 波特率**、8N1。先确认 USB 转串口模块支持 1500000 或更高的波特率，很多模块不支持。
