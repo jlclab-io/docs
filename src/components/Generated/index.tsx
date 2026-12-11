@@ -615,7 +615,7 @@ function Md({text}: {text: string}): ReactNode {
 
 type L2 = {en: string; zh: string};
 
-/** Windows on Arm hardware status on the TaishanPi 3M (woa-rk3576 README). */
+/** Windows on Arm hardware status on the TaishanPi 3M (woa-rockchip README). */
 export function WindowsStatus(): ReactNode {
   const lang = useLang();
   const h = lang === 'zh' ? ['功能', '驱动', 'TaishanPi 3M', '备注'] : ['Feature', 'Driver', 'TaishanPi 3M', 'Note'];

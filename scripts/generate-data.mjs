@@ -24,7 +24,7 @@ import {fileURLToPath} from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'src', 'data', 'generated');
 
-const RELEASE_REPOS = ['gahingwoo/edk2-rk3576', 'gahingwoo/maskrom-studio', 'gahingwoo/woa-rk3576', 'gahingwoo/charsiu', 'gahingwoo/charsiu-desktop'];
+const RELEASE_REPOS = ['gahingwoo/edk2-rk3576', 'gahingwoo/maskrom-studio', 'gahingwoo/woa-rockchip', 'gahingwoo/charsiu', 'gahingwoo/charsiu-desktop'];
 const ARMBIAN_BOARDS = [
   {slug: 'lckfb-taishanpi', file: 'lckfb-taishanpi.csc'},
   {slug: 'lckfb-taishanpi-3m', file: 'lckfb-taishanpi-3m.csc'},
@@ -262,10 +262,10 @@ async function readme(repo, file) {
   return fetchText(`https://raw.githubusercontent.com/${repo}/HEAD/${file}`);
 }
 
-// Windows on Arm hardware status, TaishanPi 3M column of the woa-rk3576
+// Windows on Arm hardware status, TaishanPi 3M column of the woa-rockchip
 // README (English and Chinese, rows in the same order).
 async function woaStatus() {
-  const repo = 'gahingwoo/woa-rk3576';
+  const repo = 'gahingwoo/woa-rockchip';
   const [en, zh] = [await readme(repo, 'README.md'), await readme(repo, 'README.zh-CN.md')];
   const te = mdTable(en, /^## Status/);
   const tz = mdTable(zh, /^## (状态|现状|Status)/);

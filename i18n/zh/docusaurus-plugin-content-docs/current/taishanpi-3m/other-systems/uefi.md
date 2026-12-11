@@ -182,17 +182,17 @@ Armbian 安装的状态：<MaskromStatus row="Armbian onto the eMMC" />。
 - **最高只能运行 Windows 11 23H2。** 24H2 及之后的版本需要 ARMv8.1 原子指令，RK3576 的
   ARMv8.0 核心不支持。
 - **驱动是测试签名的**，所以 Windows 运行在测试模式下，桌面上会显示 "Test Mode"。
-- **28 GB 以上任何容量的 eMMC 都能安装**，需要 edk2-rk3576 0.6.2、woa-rk3576 0.6.3 和
+- **28 GB 以上任何容量的 eMMC 都能安装**，需要 edk2-rk3576 0.6.2、woa-rockchip 0.6.3 和
   Maskrom Studio 0.2.6 或更新版本；更早的版本会拒绝部分容量。
-- 驱动和安装器：[woa-rk3576](https://github.com/gahingwoo/woa-rk3576)，最新版本
-  <LatestRelease repo="woa-rk3576" />。
-- GPU 和显示驱动：[wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52)。
+- 驱动和安装器：[woa-rockchip](https://github.com/gahingwoo/woa-rockchip)，最新版本
+  <LatestRelease repo="woa-rockchip" />。
+- GPU 和显示驱动：[wddm-mali](https://github.com/gahingwoo/wddm-mali)。
 - NPU 驱动：[woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)。
 - Maskrom Studio 可以直接从电脑安装 Windows，不需要 U 盘。Windows 镜像和授权需自备。
 
 ### Windows 下能用什么 {#what-works-under-windows}
 
-woa-rk3576 状态表里 TaishanPi 3M 这一列：
+woa-rockchip 状态表里 TaishanPi 3M 这一列：
 
 <WindowsStatus />
 

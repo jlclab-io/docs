@@ -222,18 +222,18 @@ The main operating system on this site is Armbian. In short, for Windows:
 - **The drivers are test-signed**, so Windows runs in Test Mode and shows
   "Test Mode" on the desktop.
 - **Any eMMC size from 28 GB** installs with edk2-rk3576 0.6.2,
-  woa-rk3576 0.6.3 and Maskrom Studio 0.2.6 or later; older releases refuse
+  woa-rockchip 0.6.3 and Maskrom Studio 0.2.6 or later; older releases refuse
   some sizes.
-- Drivers and the installer: [woa-rk3576](https://github.com/gahingwoo/woa-rk3576),
-  latest release <LatestRelease repo="woa-rk3576" />.
-- GPU and display driver: [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52).
+- Drivers and the installer: [woa-rockchip](https://github.com/gahingwoo/woa-rockchip),
+  latest release <LatestRelease repo="woa-rockchip" />.
+- GPU and display driver: [wddm-mali](https://github.com/gahingwoo/wddm-mali).
 - NPU driver: [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu).
 - Maskrom Studio can install Windows from a PC without a USB stick. You
   bring the Windows image and the licence.
 
 ### What works under Windows
 
-The TaishanPi 3M column of the woa-rk3576 status table:
+The TaishanPi 3M column of the woa-rockchip status table:
 
 <WindowsStatus />
 

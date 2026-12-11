@@ -23,13 +23,13 @@
       "en": [
         "HDMI",
         "works, mode from EDID",
-        "works; hot-plug and HDMI audio with [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52)",
+        "works; hot-plug and HDMI audio with [wddm-mali](https://github.com/gahingwoo/wddm-mali)",
         "not tried with \"Force UEFI GOP Display\" off"
       ],
       "zh": [
         "HDMI",
         "可用，分辨率取自 EDID",
-        "可用；配合 [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52) 支持热插拔和 HDMI 音频",
+        "可用；配合 [wddm-mali](https://github.com/gahingwoo/wddm-mali) 支持热插拔和 HDMI 音频",
         "关掉\"Force UEFI GOP Display\"时未试过"
       ]
     },
@@ -37,13 +37,13 @@
       "en": [
         "DSI screen (LCKFB 800x1280)",
         "works, with touch",
-        "works, landscape and touch with wddm-mali-g52 and gt9271",
+        "works, landscape and touch with wddm-mali and gt9271",
         "works (Armbian's panel driver)"
       ],
       "zh": [
         "DSI 屏（立创 800x1280）",
         "可用，带触摸",
-        "配合 wddm-mali-g52 和 gt9271 可横屏、可触摸",
+        "配合 wddm-mali 和 gt9271 可横屏、可触摸",
         "可用（Armbian 的屏驱动）"
       ]
     },
@@ -163,13 +163,13 @@
       "en": [
         "GPU",
         "powered for the OS",
-        "wddm-mali-g52, up to 702 MHz",
+        "wddm-mali, up to 702 MHz",
         "disabled in the firmware's device tree"
       ],
       "zh": [
         "GPU",
         "为系统上电",
-        "wddm-mali-g52，最高 702 MHz",
+        "wddm-mali，最高 702 MHz",
         "固件设备树里关掉了"
       ]
     },

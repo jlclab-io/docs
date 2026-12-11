@@ -34,7 +34,7 @@ SDK 的下载在[底层开发](./low-level-dev/buildroot-sdk.md)各页中说明�
 
 - UEFI 固件：[edk2-rk3576 发布页](https://github.com/gahingwoo/edk2-rk3576/releases)，最新版 <LatestRelease repo="edk2-rk3576" />（见 [UEFI 固件](./other-systems/uefi.md)）。
 - Maskrom Studio：[发布页](https://github.com/gahingwoo/maskrom-studio/releases)，最新版 <LatestRelease repo="maskrom-studio" />。
-- Windows on Arm 驱动：[woa-rk3576 发布页](https://github.com/gahingwoo/woa-rk3576/releases)，最新版 <LatestRelease repo="woa-rk3576" />。
+- Windows on Arm 驱动：[woa-rockchip 发布页](https://github.com/gahingwoo/woa-rockchip/releases)，最新版 <LatestRelease repo="woa-rockchip" />。
 
 ## 原理图和 PCB {#schematic}
 

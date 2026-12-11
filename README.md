@@ -43,10 +43,10 @@ then rebuilds and publishes the site.
 
 | What | Source | Shown on |
 |---|---|---|
-| Latest releases and their files | GitHub releases of edk2-rk3576, maskrom-studio, woa-rk3576, charsiu, charsiu-desktop | 3M overview, UEFI and NPU pages |
+| Latest releases and their files | GitHub releases of edk2-rk3576, maskrom-studio, woa-rockchip, charsiu, charsiu-desktop | 3M overview, UEFI and NPU pages |
 | Firmware features and setup options | `FEATURES.json` of the latest edk2-rk3576 release | 3M UEFI page |
 | Firmware "What works" table and board notes | edk2-rk3576 `docs/boards/tspi3m.md` (and `.zh-CN.md`) | 3M UEFI page |
-| Windows status, TaishanPi 3M column | woa-rk3576 README status table (and `README.zh-CN.md`) | 3M UEFI page |
+| Windows status, TaishanPi 3M column | woa-rockchip README status table (and `README.zh-CN.md`) | 3M UEFI page |
 | Maskrom Studio feature status | maskrom-studio README status table (and `README.zh-CN.md`) | 3M UEFI and Getting started pages |
 | charsiu speed figures | charsiu README, "Against the vendor" | 3M NPU page |
 | Armbian board facts, board IDs, kernels, maintainers | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews, contact, 4M Armbian page |

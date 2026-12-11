@@ -2,7 +2,7 @@
   "sources": [
     "https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest",
     "https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest",
-    "https://api.github.com/repos/gahingwoo/woa-rk3576/releases/latest",
+    "https://api.github.com/repos/gahingwoo/woa-rockchip/releases/latest",
     "https://api.github.com/repos/gahingwoo/charsiu/releases/latest",
     "https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest"
   ],
@@ -150,32 +150,32 @@
         }
       ]
     },
-    "woa-rk3576": {
-      "repo": "gahingwoo/woa-rk3576",
+    "woa-rockchip": {
+      "repo": "gahingwoo/woa-rockchip",
       "tag": "0.6.3",
       "name": "0.6.3",
       "publishedAt": "2026-12-02T08:57:20Z",
-      "url": "https://github.com/gahingwoo/woa-rk3576/releases/tag/0.6.3",
+      "url": "https://github.com/gahingwoo/woa-rockchip/releases/tag/0.6.3",
       "assets": [
         {
           "name": "rk3576-drivers-arm64-0.6.3.zip",
           "size": 79627794,
-          "url": "https://github.com/gahingwoo/woa-rk3576/releases/download/0.6.3/rk3576-drivers-arm64-0.6.3.zip"
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.6.3/rk3576-drivers-arm64-0.6.3.zip"
         },
         {
           "name": "rk3576-tools-arm64-0.6.3.zip",
           "size": 1612747,
-          "url": "https://github.com/gahingwoo/woa-rk3576/releases/download/0.6.3/rk3576-tools-arm64-0.6.3.zip"
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.6.3/rk3576-tools-arm64-0.6.3.zip"
         },
         {
           "name": "SHA256SUMS.txt",
           "size": 288,
-          "url": "https://github.com/gahingwoo/woa-rk3576/releases/download/0.6.3/SHA256SUMS.txt"
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.6.3/SHA256SUMS.txt"
         },
         {
           "name": "woa-rk3576-winpe-0.6.3.img.xz",
           "size": 351401748,
-          "url": "https://github.com/gahingwoo/woa-rk3576/releases/download/0.6.3/woa-rk3576-winpe-0.6.3.img.xz"
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.6.3/woa-rk3576-winpe-0.6.3.img.xz"
         }
       ]
     },

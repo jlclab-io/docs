@@ -42,7 +42,7 @@ Use the projects' issue trackers:
   The firmware's Debug Report (setup, Device Manager) writes a folder to
   attach.
 - Maskrom Studio: [maskrom-studio issues](https://github.com/gahingwoo/maskrom-studio/issues).
-- Windows drivers: [woa-rk3576 issues](https://github.com/gahingwoo/woa-rk3576/issues).
+- Windows drivers: [woa-rockchip issues](https://github.com/gahingwoo/woa-rockchip/issues).
 
 Author: Ga Hing Woo, [gahingwoo.com](https://gahingwoo.com),
 [gahing@gahingwoo.com](mailto:gahing@gahingwoo.com).

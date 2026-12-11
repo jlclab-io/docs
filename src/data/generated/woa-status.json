@@ -1,9 +1,9 @@
 {
   "sources": [
-    "https://github.com/gahingwoo/woa-rk3576/blob/main/README.md#status",
-    "https://github.com/gahingwoo/woa-rk3576/blob/main/README.zh-CN.md"
+    "https://github.com/gahingwoo/woa-rockchip/blob/main/README.md#status",
+    "https://github.com/gahingwoo/woa-rockchip/blob/main/README.zh-CN.md"
   ],
-  "url": "https://github.com/gahingwoo/woa-rk3576#status",
+  "url": "https://github.com/gahingwoo/woa-rockchip#status",
   "rows": [
     {
       "feature": {
@@ -106,8 +106,8 @@
         "zh": "仅 CI"
       },
       "note": {
-        "en": "off by default in firmware; [40-pin header](https://github.com/gahingwoo/woa-rk3576/blob/main/docs/pin40.md)",
-        "zh": "固件里默认关闭；[40 针排针](https://github.com/gahingwoo/woa-rk3576/blob/main/docs/pin40.zh-CN.md)"
+        "en": "off by default in firmware; [40-pin header](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/pin40.md)",
+        "zh": "固件里默认关闭；[40 针排针](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/pin40.zh-CN.md)"
       }
     },
     {
@@ -130,7 +130,7 @@
         "en": "Display, GPU",
         "zh": "显示，GPU"
       },
-      "driver": "[wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52)",
+      "driver": "[wddm-mali](https://github.com/gahingwoo/wddm-mali)",
       "status": {
         "en": "board-tested",
         "zh": "板测"
@@ -181,8 +181,8 @@
         "zh": "板测"
       },
       "note": {
-        "en": "with wddm-mali-g52",
-        "zh": "配合 wddm-mali-g52"
+        "en": "with wddm-mali",
+        "zh": "配合 wddm-mali"
       }
     },
     {
@@ -211,8 +211,8 @@
         "zh": "板测"
       },
       "note": {
-        "en": "2.4 GHz; 5 GHz fails on one router on channel 36. ROCK 4D: no driver for its AIC8800. [wireless](https://github.com/gahingwoo/woa-rk3576/blob/main/docs/dev/wireless.md)",
-        "zh": "2.4 GHz；5 GHz 连不上某台用 36 信道的路由器。ROCK 4D：它的 AIC8800 没有驱动。[无线](https://github.com/gahingwoo/woa-rk3576/blob/main/docs/dev/wireless.zh-CN.md)"
+        "en": "2.4 GHz; 5 GHz fails on one router on channel 36. ROCK 4D: no driver for its AIC8800. [wireless](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/dev/wireless.md)",
+        "zh": "2.4 GHz；5 GHz 连不上某台用 36 信道的路由器。ROCK 4D：它的 AIC8800 没有驱动。[无线](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/dev/wireless.zh-CN.md)"
       }
     },
     {
@@ -250,7 +250,7 @@
         "en": "ADC keys",
         "zh": "ADC 按键"
       },
-      "driver": "[rk3xsaradc](https://github.com/gahingwoo/woa-rk3576/blob/main/drivers/adc/rk3xsaradc)",
+      "driver": "[rk3xsaradc](https://github.com/gahingwoo/woa-rockchip/blob/main/drivers/adc/rk3xsaradc)",
       "status": {
         "en": "CI only",
         "zh": "仅 CI"
@@ -265,7 +265,7 @@
         "en": "Board LEDs",
         "zh": "板载指示灯"
       },
-      "driver": "[rkled](https://github.com/gahingwoo/woa-rk3576/blob/main/drivers/leds/rkled)",
+      "driver": "[rkled](https://github.com/gahingwoo/woa-rockchip/blob/main/drivers/leds/rkled)",
       "status": {
         "en": "CI only",
         "zh": "仅 CI"
@@ -286,8 +286,8 @@
         "zh": "仅 CI"
       },
       "note": {
-        "en": "test with [wdthang](https://github.com/gahingwoo/woa-rk3576/blob/main/tools/wdthang)",
-        "zh": "用 [wdthang](https://github.com/gahingwoo/woa-rk3576/blob/main/tools/wdthang) 测试"
+        "en": "test with [wdthang](https://github.com/gahingwoo/woa-rockchip/blob/main/tools/wdthang)",
+        "zh": "用 [wdthang](https://github.com/gahingwoo/woa-rockchip/blob/main/tools/wdthang) 测试"
       }
     },
     {
@@ -295,7 +295,7 @@
         "en": "RTC, PMIC, pin controller",
         "zh": "RTC、PMIC、引脚控制器"
       },
-      "driver": "[null](https://github.com/gahingwoo/woa-rk3576/blob/main/drivers/null)",
+      "driver": "[null](https://github.com/gahingwoo/woa-rockchip/blob/main/drivers/null)",
       "status": {
         "en": "board-tested",
         "zh": "板测"

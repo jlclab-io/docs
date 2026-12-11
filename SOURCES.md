@@ -16,7 +16,7 @@ snapshot.
 
 | Data file | Source | Rendered on |
 |---|---|---|
-| `releases.json` | https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest , https://api.github.com/repos/gahingwoo/woa-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/charsiu/releases/latest , https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest | 3M overview (hero, community projects), 3M UEFI page (release files, latest versions), 3M NPU page (charsiu and Charsiu Desktop versions) |
+| `releases.json` | https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest , https://api.github.com/repos/gahingwoo/woa-rockchip/releases/latest , https://api.github.com/repos/gahingwoo/charsiu/releases/latest , https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest | 3M overview (hero, community projects), 3M UEFI page (release files, latest versions), 3M NPU page (charsiu and Charsiu Desktop versions) |
 | `edk2-features.json` | `FEATURES.json` asset of the latest edk2-rk3576 release (board `TaishanPi3M`) | 3M UEFI page: "What the firmware supports", "Setup options" |
 | `sbc-mainline.json` | https://sbc-mainline.gahingwoo.com/data/boards.json (entries `rk3566-lckfb-tspi`, `rk3576-lckfb-tspi-3m`, plus `levels` and feature names); board pages https://sbc-mainline.gahingwoo.com/board/rk3566-lckfb-tspi/ and https://sbc-mainline.gahingwoo.com/board/rk3576-lckfb-tspi-3m/ | "Device tree status in Armbian's kernels" on both Armbian pages: level per feature and branch, problems, kernel version per branch |
 
@@ -27,7 +27,7 @@ The device tree section also renders, from the same file: "not comparable" for a
 Armbian pull requests behind the hand-written Armbian facts (cited here, not on the pages): armbian/build#11324 (3M support and hardware results), #11486 (UEFI boots), #6767, #8428 and #11066 (1M boots; NPU supply in U-Boot), #11627 (names and vendor).
 | `armbian-docs.json` and `docs/system-usage/*.md` | https://github.com/armbian/documentation at the newest commit of its default branch (recorded in `armbian-docs.json`; 9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f on 2026-12-02), files listed under "docs/system-usage" below | The System usage section, English and Chinese |
 | `edk2-board.json` | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md and `tspi3m.zh-CN.md`: table under "What works", list under "Board notes" | 3M UEFI page |
-| `woa-status.json` | https://github.com/gahingwoo/woa-rk3576 `README.md` and `README.zh-CN.md`, status table, "TaishanPi 3M" column (rows marked n/a dropped) | 3M UEFI page, "What works under Windows" |
+| `woa-status.json` | https://github.com/gahingwoo/woa-rockchip `README.md` and `README.zh-CN.md`, status table, "TaishanPi 3M" column (rows marked n/a dropped) | 3M UEFI page, "What works under Windows" |
 | `maskrom-status.json` | https://github.com/gahingwoo/maskrom-studio `README.md` and `README.zh-CN.md`, status table | 3M UEFI and Getting started pages, inline status of the firmware writes and Armbian installs |
 | `charsiu-speed.json` | https://github.com/gahingwoo/charsiu `README.md`, setup paragraph and figures block under "Against the vendor" | 3M NPU page, "Speed" |
 | `lcsc.json` | https://www.lcsc.com/product-detail/<part>.html for every part linked from `docs/`: `productModel` of the embedded product data (prices and stock are not shown) | Where to buy (model), accessories (name), board overview tips (model) |
@@ -38,7 +38,7 @@ One source per Armbian fact: board name, vendor, support level, kernel branches,
 Not generated: Armbian's image list (https://github.armbian.com/all-images.json)
 changed its field names and contents between two fetches minutes apart, so
 the pages link to each board's Armbian download page instead. The
-woa-rk3576 hardware status has no machine-readable source; the UEFI page
+woa-rockchip hardware status has no machine-readable source; the UEFI page
 links its README table.
 
 Abbreviations used below:
@@ -109,8 +109,8 @@ Abbreviations used below:
 | MS-INSTALL | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md |
 | MS-DESIGN | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/design.md , section "Armbian or the firmware onto an SD card or USB drive" |
 | MS-CHANGELOG | https://github.com/gahingwoo/maskrom-studio/blob/main/CHANGELOG.md (0.2.4, 0.2.5) |
-| WOA | https://github.com/gahingwoo/woa-rk3576 README and docs/pin40.md |
-| WDDM | https://github.com/gahingwoo/wddm-mali-g52 README |
+| WOA | https://github.com/gahingwoo/woa-rockchip README and docs/pin40.md |
+| WDDM | https://github.com/gahingwoo/wddm-mali README |
 | NPU | https://github.com/gahingwoo/woa-rk3576-npu README |
 
 ## Site-wide
@@ -223,7 +223,7 @@ Abbreviations used below:
 
 ## docs/taishanpi-3m/other-systems/uefi.md
 
-- eMMC from 28 GB, minimum releases: https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2, https://github.com/gahingwoo/woa-rk3576/releases/tag/0.6.3, https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.2.6 (release notes).
+- eMMC from 28 GB, minimum releases: https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2, https://github.com/gahingwoo/woa-rockchip/releases/tag/0.6.3, https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.2.6 (release notes).
 
 | Fact | Source |
 |---|---|

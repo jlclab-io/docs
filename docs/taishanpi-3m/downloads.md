@@ -45,8 +45,8 @@ See [Armbian](./armbian/index.md).
   [releases](https://github.com/gahingwoo/maskrom-studio/releases),
   latest <LatestRelease repo="maskrom-studio" />.
 - Windows on Arm drivers:
-  [woa-rk3576 releases](https://github.com/gahingwoo/woa-rk3576/releases),
-  latest <LatestRelease repo="woa-rk3576" />.
+  [woa-rockchip releases](https://github.com/gahingwoo/woa-rockchip/releases),
+  latest <LatestRelease repo="woa-rockchip" />.
 
 ## Schematic and PCB {#schematic}
 

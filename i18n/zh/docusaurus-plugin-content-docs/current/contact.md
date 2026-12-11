@@ -41,7 +41,7 @@ Android、Debian、Buildroot 镜像。
 - UEFI 固件：[edk2-rk3576 issues](https://github.com/gahingwoo/edk2-rk3576/issues)。
   固件设置里的 Debug Report（Device Manager 下）会生成一个文件夹，可以附在 issue 里。
 - Maskrom Studio：[maskrom-studio issues](https://github.com/gahingwoo/maskrom-studio/issues)。
-- Windows 驱动：[woa-rk3576 issues](https://github.com/gahingwoo/woa-rk3576/issues)。
+- Windows 驱动：[woa-rockchip issues](https://github.com/gahingwoo/woa-rockchip/issues)。
 
 作者：Ga Hing Woo，[gahingwoo.com](https://gahingwoo.com)，
 [gahing@gahingwoo.com](mailto:gahing@gahingwoo.com)。
