@@ -21,7 +21,7 @@ organization on GitHub.
   | `app-development/` | Application development (应用开发) | NPU, GPIO, camera, media, other application guides |
   | `hardware/` | Hardware information (硬件信息) | front and rear views, pinout, schematic, BOM |
   | `low-level-dev/` | Low-level development (底层开发) | vendor SDK build, U-Boot, kernel, flashing tools |
-  | `other-systems/` | Other systems (其他系统) | UEFI and Windows (3M only), the vendor Debian, Ubuntu, Android and Buildroot images |
+  | `other-systems/` | Other systems (其他系统) | UEFI and Windows (3M and 1M), the vendor Debian, Ubuntu, Android and Buildroot images |
   | `accessories.md`, `downloads.md`, `faq.md`, `where-to-buy.md` | Accessories, Downloads, FAQ, Where to buy | |
 
   Sidebar order inside a board: introduction, Getting started, Hardware
@@ -68,10 +68,10 @@ organization on GitHub.
    project's public documentation records a hardware test that
    contradicts the wiki (the 3M BootROM not booting microSD), the page
    states the tested result and `SOURCES.md` cites that test.
-4. **Scope:** Armbian, the UEFI firmware on the TaishanPi 3M, and the
-   content of the LCKFB wiki for each board, including the vendor SDK,
+4. **Scope:** Armbian, the UEFI firmware on the TaishanPi 3M and 1M, and
+   the content of the LCKFB wiki for each board, including the vendor SDK,
    Buildroot, Debian, Ubuntu and Android guides, placed by topic in the
-   groups above. Windows stays on the 3M UEFI page only.
+   groups above. Windows stays on the UEFI pages only.
 5. **Status words:** "yes" only with a public test result. Anything else is
    "not tested". Keep a project's own caveats ("CI only", "not tested on a
    board") when describing it.
@@ -123,7 +123,7 @@ then rebuilds and publishes the site.
 
 | What | Source | Shown on |
 |---|---|---|
-| Latest releases and their files | GitHub releases of edk2-rk3576, maskrom-studio, woa-rockchip, charsiu, charsiu-desktop | 3M overview, UEFI and NPU pages |
+| Latest releases and their files | GitHub releases of edk2-rk3576, maskrom-studio, woa-rockchip, charsiu, charsiu-desktop, quartz64_uefi (1M firmware) | 3M overview, UEFI and NPU pages; 1M UEFI and downloads pages |
 | Firmware features and setup options | `FEATURES.json` of the latest edk2-rk3576 release | 3M UEFI page |
 | Firmware "What works" table and board notes | edk2-rk3576 `docs/boards/tspi3m.md` (and `.zh-CN.md`) | 3M UEFI page |
 | Windows status, TaishanPi 3M column | woa-rockchip README status table (and `README.zh-CN.md`) | 3M UEFI page |

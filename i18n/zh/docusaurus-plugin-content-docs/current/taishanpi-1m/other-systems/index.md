@@ -1,7 +1,7 @@
 ---
 title: 其他系统
 sidebar_label: 其他系统
-description: LCKFB 为 TaishanPi 1M 发布的官方镜像及其使用文档。
+description: LCKFB 为 TaishanPi 1M 发布的官方镜像及其使用文档，以及社区 UEFI 固件。
 ---
 
 # 其他系统 {#other-systems}
@@ -25,6 +25,8 @@ LCKFB wiki 为其中两个镜像写了板卡使用文档：
 - [Android](./android/index.md)：Android 11 下的同类内容，另加通过 U 盘或 TF 卡更新屏参。
 
 各接口（显示屏、音频、摄像头、Wi-Fi、40 针排针等）在这些镜像上的用法见[接口](../getting-started/interfaces/power.md)。
+
+此外，eMMC 上也可以安装社区的 [UEFI 固件](./uefi.md)，用它启动 Windows 11 on Arm。
 
 相关工具：
 

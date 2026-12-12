@@ -11,6 +11,8 @@ description: Write an LCKFB vendor image to the eMMC of the JLCLab TaishanPi 1M 
 The JLCLab TaishanPi 1M boots from its eMMC or from a microSD card. Variants
 with eMMC (for example 2 GB RAM + 16 GB eMMC) are usually written over USB;
 variants without eMMC (1 GB RAM + 0 GB) boot from a microSD card.
+The community UEFI firmware is written differently, see
+[UEFI firmware](../other-systems/uefi.md#install-the-firmware).
 
 ## What you need
 

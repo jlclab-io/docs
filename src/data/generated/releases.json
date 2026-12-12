@@ -4,7 +4,8 @@
     "https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest",
     "https://api.github.com/repos/gahingwoo/woa-rockchip/releases/latest",
     "https://api.github.com/repos/gahingwoo/charsiu/releases/latest",
-    "https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest"
+    "https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest",
+    "https://api.github.com/repos/gahingwoo/quartz64_uefi/releases/latest"
   ],
   "repos": {
     "edk2-rk3576": {
@@ -78,75 +79,75 @@
     },
     "maskrom-studio": {
       "repo": "gahingwoo/maskrom-studio",
-      "tag": "v0.2.6",
-      "name": "v0.2.6",
-      "publishedAt": "2026-12-02T08:55:59Z",
-      "url": "https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.2.6",
+      "tag": "v0.2.8",
+      "name": "v0.2.8",
+      "publishedAt": "2026-12-10T13:36:15Z",
+      "url": "https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.2.8",
       "assets": [
         {
-          "name": "maskrom-studio-0.2.6-1.aarch64.rpm",
-          "size": 175780121,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-1.aarch64.rpm"
+          "name": "maskrom-studio-0.2.8-1.aarch64.rpm",
+          "size": 175980012,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-1.aarch64.rpm"
         },
         {
-          "name": "maskrom-studio-0.2.6-1.x86_64.rpm",
-          "size": 171880392,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-1.x86_64.rpm"
+          "name": "maskrom-studio-0.2.8-1.x86_64.rpm",
+          "size": 172099285,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-1.x86_64.rpm"
         },
         {
-          "name": "maskrom-studio-0.2.6-linux-arm64.AppImage",
-          "size": 168913179,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-linux-arm64.AppImage"
+          "name": "maskrom-studio-0.2.8-linux-arm64.AppImage",
+          "size": 169138866,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-linux-arm64.AppImage"
         },
         {
-          "name": "maskrom-studio-0.2.6-linux-x86_64.AppImage",
-          "size": 165776536,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-linux-x86_64.AppImage"
+          "name": "maskrom-studio-0.2.8-linux-x86_64.AppImage",
+          "size": 166010460,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-linux-x86_64.AppImage"
         },
         {
-          "name": "maskrom-studio-0.2.6-macos-arm64.dmg",
-          "size": 126759826,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-macos-arm64.dmg"
+          "name": "maskrom-studio-0.2.8-macos-arm64.dmg",
+          "size": 126981906,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-macos-arm64.dmg"
         },
         {
-          "name": "maskrom-studio-0.2.6-macos-x86_64.dmg",
-          "size": 132593649,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-macos-x86_64.dmg"
+          "name": "maskrom-studio-0.2.8-macos-x86_64.dmg",
+          "size": 132809069,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-macos-x86_64.dmg"
         },
         {
-          "name": "maskrom-studio-0.2.6-windows-arm64-setup.exe",
-          "size": 163484796,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-windows-arm64-setup.exe"
+          "name": "maskrom-studio-0.2.8-windows-arm64-setup.exe",
+          "size": 163699080,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-windows-arm64-setup.exe"
         },
         {
-          "name": "maskrom-studio-0.2.6-windows-arm64.zip",
-          "size": 215538386,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-windows-arm64.zip"
+          "name": "maskrom-studio-0.2.8-windows-arm64.zip",
+          "size": 215750698,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-windows-arm64.zip"
         },
         {
-          "name": "maskrom-studio-0.2.6-windows-x64-setup.exe",
-          "size": 161004876,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-windows-x64-setup.exe"
+          "name": "maskrom-studio-0.2.8-windows-x64-setup.exe",
+          "size": 161238078,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-windows-x64-setup.exe"
         },
         {
-          "name": "maskrom-studio-0.2.6-windows-x64.zip",
-          "size": 214055128,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio-0.2.6-windows-x64.zip"
+          "name": "maskrom-studio-0.2.8-windows-x64.zip",
+          "size": 214316760,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio-0.2.8-windows-x64.zip"
         },
         {
-          "name": "maskrom-studio_0.2.6_amd64.deb",
-          "size": 167263894,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio_0.2.6_amd64.deb"
+          "name": "maskrom-studio_0.2.8_amd64.deb",
+          "size": 167491412,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio_0.2.8_amd64.deb"
         },
         {
-          "name": "maskrom-studio_0.2.6_arm64.deb",
-          "size": 172495778,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/maskrom-studio_0.2.6_arm64.deb"
+          "name": "maskrom-studio_0.2.8_arm64.deb",
+          "size": 172718726,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/maskrom-studio_0.2.8_arm64.deb"
         },
         {
           "name": "SHA256SUMS",
           "size": 1247,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.6/SHA256SUMS"
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.2.8/SHA256SUMS"
         }
       ]
     },
@@ -221,7 +222,21 @@
           "url": "https://github.com/gahingwoo/charsiu-desktop/releases/download/v0.3.1/SHA256SUMS.txt"
         }
       ]
+    },
+    "quartz64_uefi": {
+      "repo": "gahingwoo/quartz64_uefi",
+      "tag": "v2.3-tspi1m.2",
+      "name": "v2.3-tspi1m.2",
+      "publishedAt": "2026-12-12T06:12:49Z",
+      "url": "https://github.com/gahingwoo/quartz64_uefi/releases/tag/v2.3-tspi1m.2",
+      "assets": [
+        {
+          "name": "TAISHANPI-1M_EFI.img.gz",
+          "size": 1841086,
+          "url": "https://github.com/gahingwoo/quartz64_uefi/releases/download/v2.3-tspi1m.2/TAISHANPI-1M_EFI.img.gz"
+        }
+      ]
     }
   },
-  "generatedAt": "2026-12-02T09:50:49.674Z"
+  "generatedAt": "2026-12-12T06:19:52.732Z"
 }

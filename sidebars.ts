@@ -372,6 +372,7 @@ const sidebars: SidebarsConfig = {
           label: 'Other systems',
           link: {type: 'doc', id: 'taishanpi-1m/other-systems/index'},
           items: [
+            'taishanpi-1m/other-systems/uefi',
             'taishanpi-1m/other-systems/buildroot/index',
             'taishanpi-1m/other-systems/android/index',
           ],

@@ -1,8 +1,10 @@
 ---
 title: TaishanPi 1M 资料下载
 sidebar_label: 下载
-description: LCKFB 发布 JLCLab TaishanPi 1M 镜像、SDK、工具和硬件文件的位置。
+description: LCKFB 发布 JLCLab TaishanPi 1M 镜像、SDK、工具和硬件文件的位置，以及社区 UEFI 固件的发布位置。
 ---
+
+import {LatestRelease} from '@site/src/components/Generated';
 
 # TaishanPi 1M 资料下载 {#taishanpi-1m-downloads}
 
@@ -58,6 +60,10 @@ JLCLab TaishanPi 1M 的 Armbian 镜像在
 | RKDevTool | 镜像烧录工具 |
 | ADB platform tools | 见 [ADB](./app-development/adb.md) |
 | MobaXterm | 终端软件（见[调试串口](./getting-started/interfaces/debug-uart.md)） |
+
+## 社区固件 {#community}
+
+- UEFI 固件：[quartz64_uefi 发布页](https://github.com/gahingwoo/quartz64_uefi/releases)，最新版 <LatestRelease repo="quartz64_uefi" />（见 [UEFI 固件](./other-systems/uefi.md)）。
 
 ## 其他文件 {#other-files}
 

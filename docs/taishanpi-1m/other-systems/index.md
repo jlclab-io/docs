@@ -1,7 +1,7 @@
 ---
 title: Other systems
 sidebar_label: Other systems
-description: The LCKFB vendor images for the TaishanPi 1M and their usage guides.
+description: The LCKFB vendor images for the TaishanPi 1M and their usage guides, and the community UEFI firmware.
 ---
 
 # Other systems {#other-systems}
@@ -25,6 +25,8 @@ The LCKFB wiki has board usage guides for two of these images:
 - [Android](./android/index.md): the same for Android 11, plus updating display panel parameters from a USB drive or microSD card.
 
 How to use each interface (displays, audio, camera, Wi-Fi, 40-pin header and more) on these images is under [Interfaces](../getting-started/interfaces/power.md).
+
+A community [UEFI firmware](./uefi.md) can also be installed on the eMMC; it starts Windows 11 on Arm.
 
 Related tools:
 

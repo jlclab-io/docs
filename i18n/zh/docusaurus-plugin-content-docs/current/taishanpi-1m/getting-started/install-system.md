@@ -10,6 +10,7 @@ description: 在 Windows、macOS 或 Linux 上，通过 USB-C 把 LCKFB 官方�
 
 JLCLab TaishanPi 1M 可以从 eMMC 或 microSD 卡启动。带 eMMC 的版本（例如 2 GB 内存 + 16 GB eMMC）
 通常通过 USB 烧录；不带 eMMC 的版本（1 GB 内存 + 0 GB）从 microSD 卡启动。
+社区 UEFI 固件的写入方法不同，见 [UEFI 固件](../other-systems/uefi.md#install-the-firmware)。
 
 ## 准备工作 {#what-you-need}
 

@@ -1,8 +1,10 @@
 ---
 title: TaishanPi 1M downloads
 sidebar_label: Downloads
-description: Where LCKFB publishes the images, SDKs, tools and hardware files for the JLCLab TaishanPi 1M.
+description: Where LCKFB publishes the images, SDKs, tools and hardware files for the JLCLab TaishanPi 1M, and where the community UEFI firmware is released.
 ---
+
+import {LatestRelease} from '@site/src/components/Generated';
 
 # TaishanPi 1M downloads
 
@@ -62,6 +64,13 @@ folder holds more):
 | RKDevTool | image flashing tool |
 | ADB platform tools | [ADB](./app-development/adb.md) |
 | MobaXterm | terminal ([debug UART](./getting-started/interfaces/debug-uart.md)) |
+
+## Community firmware {#community}
+
+- UEFI firmware:
+  [quartz64_uefi releases](https://github.com/gahingwoo/quartz64_uefi/releases),
+  latest <LatestRelease repo="quartz64_uefi" />
+  ([UEFI firmware](./other-systems/uefi.md)).
 
 ## Other files
 

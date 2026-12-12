@@ -24,7 +24,7 @@ import {fileURLToPath} from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'src', 'data', 'generated');
 
-const RELEASE_REPOS = ['gahingwoo/edk2-rk3576', 'gahingwoo/maskrom-studio', 'gahingwoo/woa-rockchip', 'gahingwoo/charsiu', 'gahingwoo/charsiu-desktop'];
+const RELEASE_REPOS = ['gahingwoo/edk2-rk3576', 'gahingwoo/maskrom-studio', 'gahingwoo/woa-rockchip', 'gahingwoo/charsiu', 'gahingwoo/charsiu-desktop', 'gahingwoo/quartz64_uefi'];
 const ARMBIAN_BOARDS = [
   {slug: 'lckfb-taishanpi', file: 'lckfb-taishanpi.csc'},
   {slug: 'lckfb-taishanpi-3m', file: 'lckfb-taishanpi-3m.csc'},

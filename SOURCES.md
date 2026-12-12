@@ -16,7 +16,7 @@ snapshot.
 
 | Data file | Source | Rendered on |
 |---|---|---|
-| `releases.json` | https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest , https://api.github.com/repos/gahingwoo/woa-rockchip/releases/latest , https://api.github.com/repos/gahingwoo/charsiu/releases/latest , https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest | 3M overview (hero, community projects), 3M UEFI page (release files, latest versions), 3M NPU page (charsiu and Charsiu Desktop versions) |
+| `releases.json` | https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest , https://api.github.com/repos/gahingwoo/woa-rockchip/releases/latest , https://api.github.com/repos/gahingwoo/charsiu/releases/latest , https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest , https://api.github.com/repos/gahingwoo/quartz64_uefi/releases/latest | 3M overview (hero, community projects), 3M UEFI page (release files, latest versions), 3M NPU page (charsiu and Charsiu Desktop versions), 1M UEFI page (release files), 1M downloads (latest firmware version) |
 | `edk2-features.json` | `FEATURES.json` asset of the latest edk2-rk3576 release (board `TaishanPi3M`) | 3M UEFI page: "What the firmware supports", "Setup options" |
 | `sbc-mainline.json` | https://sbc-mainline.gahingwoo.com/data/boards.json (entries `rk3566-lckfb-tspi`, `rk3576-lckfb-tspi-3m`, plus `levels` and feature names); board pages https://sbc-mainline.gahingwoo.com/board/rk3566-lckfb-tspi/ and https://sbc-mainline.gahingwoo.com/board/rk3576-lckfb-tspi-3m/ | "Device tree status in Armbian's kernels" on both Armbian pages: level per feature and branch, problems, kernel version per branch |
 
@@ -749,10 +749,41 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 |---|---|
 | GH1.25 4P, pins GND TX RX VCC, VCC tied to 5 V, 1500000 baud, electerm and MobaXterm steps | W1-UART |
 
+## docs/taishanpi-1m/other-systems/uefi.md
+
+Retrieved 2026-12-12.
+
+| Key | Source |
+|---|---|
+| Q-BOARD | quartz64_uefi board page, branch tspi1m-v2: https://github.com/gahingwoo/quartz64_uefi/blob/tspi1m-v2/docs/taishanpi-1m.md |
+| Q-REL1 | release notes of v2.3-tspi1m.1: https://github.com/gahingwoo/quartz64_uefi/releases/tag/v2.3-tspi1m.1 |
+| Q-REL2 | release notes of v2.3-tspi1m.2: https://github.com/gahingwoo/quartz64_uefi/releases/tag/v2.3-tspi1m.2 |
+| WOA-1M | woa-rockchip, Windows on the TaishanPi 1M: https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.md |
+
+| Fact | Source |
+|---|---|
+| Firmware repository and branch, release file name | Q-BOARD, Q-REL2; release files from `releases.json` (generated) |
+| Write to the eMMC with EDK2 Webflash or Maskrom Studio, or to a microSD card from sector 0; eMMC boots first | Q-BOARD, Q-REL2 |
+| 3.1in DSI picture, backlight, touch, on-screen keyboard, Simplified Chinese UI, Boot Manager entry to MaskROM | Q-REL1 |
+| Thermal shutdown | Q-REL2 |
+| Windows 11 22631 installed to the eMMC from the woa-rockchip deploy stick | Q-BOARD, Q-REL2 (tested on the board), WOA-1M (steps) |
+| CPU Clock 1416 MHz, heatsink, no CPU frequency scaling | Q-BOARD, Q-REL2, WOA-1M |
+| Only high-speed devices on the onboard USB-A port, keyboards and mice through a USB 2.0 hub | Q-REL2, WOA-1M |
+| No GPU driver | Q-REL2, WOA-1M |
+| Linux through the firmware: no picture on the 3.1in screen until mainline panel support | Q-REL1 |
+
+Left out:
+
+- Windows 11 24H2: Q-BOARD says 23H2 and 24H2 install, Q-REL2 adds ACPI tables for both but lists only 22631 as tested on the board, and WOA-1M asks for a 24H2 or later image. No public board test of 24H2, and the sources disagree on the minimum version.
+- The list of devices that work under Windows (touch, backlight, Ethernet, Wi-Fi, speaker, power key, USB-A): it changes between releases and has no machine-readable source, so the page links the release notes. WOA-1M also still says Wi-Fi has not run under Windows, while Q-REL2 lists it as tested.
+- HDMI: not tried (Q-REL1, Q-REL2).
+- Ventoy menu, hardware watchdog and overheat notice: left out to keep the page short.
+
 ## docs/taishanpi-1m/downloads.md
 
 | Fact | Source |
 |---|---|
+| Community firmware: quartz64_uefi releases, latest version | `releases.json` (generated) |
 | Cloud drive link, folder structure, SDK and tool files | W1-DL |
 | Linux SDK repo version (named on the Linux SDK page) | https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html |
 | oshwhub links | W1-OSHW-ZH |
