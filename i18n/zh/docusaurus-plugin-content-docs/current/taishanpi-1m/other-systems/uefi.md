@@ -29,6 +29,7 @@ JLCLab TaishanPi 1M 的社区 UEFI 固件（EDK2 / TianoCore）由
 - 3.1 英寸 DSI 屏：显示、背光和触摸，带屏幕键盘。
 - 简体中文界面。
 - Boot Manager 里有一项可以让板子重启进入 MaskROM，之后再写入就不用短接焊盘。
+- "Armbian (U-Boot)"：用 Armbian 自己的 U-Boot 启动 Armbian（v2.3-tspi1m.3 起）。见 [Linux](#linux)。
 - 过热关机。
 
 ## 安装固件 {#install-the-firmware}
@@ -56,9 +57,14 @@ Windows 11 23H2（版本 22631）装到了 eMMC 上。步骤见
 - 在固件设置里把 **CPU Clock** 设为 1416 MHz，并装上散热片。这块板在 Windows 下没有 CPU 调频。
 - 板载 USB-A 口只能用高速 USB 设备。键盘和鼠标要通过 USB 2.0 Hub 连接。
 
-Windows 下哪些能用、哪些还不能用（目前没有 GPU 驱动），见固件的
-[发布说明](https://github.com/gahingwoo/quartz64_uefi/releases)。
+[woa-rockchip 0.7.0](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.7.0)
+的驱动包包含 1M 的驱动，也包括 GPU 驱动：3.1 英寸屏和 HDMI 可以作为两个显示器使用。测试过的内容和已知限制见它的发布说明。
 
 ## Linux {#linux}
 
-通过这个固件启动的 Linux 在 3.1 英寸屏上没有画面，要等主线 Linux 支持这块屏。
+在 Boot Manager 里选 **Armbian (U-Boot)**，会用 Armbian 自己的 U-Boot 启动一次 Armbian；也可以把 **Platform Configuration > Default boot** 设成它。这样 Armbian 的设备树和 `armbianEnv.txt` 里的 overlay 都会生效。已在 eMMC 上和固件并存的 Armbian edge 上测试过：扩展板的网口和 3.1 英寸屏都能用。固件怎么找 Armbian 的 U-Boot，见
+[ARMBIAN-ONCE.md](https://github.com/gahingwoo/quartz64_uefi/blob/tspi1m-v2/docs/ARMBIAN-ONCE.md)。
+
+:::warning
+不要让 Armbian 写入它自己的引导程序（`armbian-install`，或 `FORCE_UBOOT_UPDATE=yes`）：它会覆盖固件。
+:::

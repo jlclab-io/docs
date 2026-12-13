@@ -34,6 +34,8 @@ the known limits:
 - Simplified Chinese user interface.
 - A Boot Manager entry that restarts the board into MaskROM, so later
   writes need no pad shorting.
+- "Armbian (U-Boot)": starts Armbian with Armbian's own U-Boot (from
+  v2.3-tspi1m.3). See [Linux](#linux).
 - Thermal shutdown.
 
 ## Install the firmware
@@ -67,11 +69,22 @@ Before installing:
 - Only high-speed USB devices work on the onboard USB-A port. Connect
   keyboards and mice through a USB 2.0 hub.
 
-What works under Windows, and what does not yet (there is no GPU driver),
-is listed in the firmware's
-[release notes](https://github.com/gahingwoo/quartz64_uefi/releases).
+The [woa-rockchip 0.7.0](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.7.0)
+driver package has the 1M drivers, the GPU driver included: the 3.1in
+screen and HDMI work as two displays. Its release notes list what was
+tested and the known limits.
 
 ## Linux
 
-Linux started through this firmware has no picture on the 3.1in screen
-until the panel is supported in mainline Linux.
+Choose **Armbian (U-Boot)** in the Boot Manager to start Armbian once with
+Armbian's own U-Boot, or set **Platform Configuration > Default boot** to
+it. Armbian's device tree and the overlays in `armbianEnv.txt` then apply.
+Tested with Armbian edge on the eMMC next to the firmware: the expansion
+board's Ethernet and the 3.1in screen work. How the firmware finds
+Armbian's U-Boot:
+[ARMBIAN-ONCE.md](https://github.com/gahingwoo/quartz64_uefi/blob/tspi1m-v2/docs/ARMBIAN-ONCE.md).
+
+:::warning
+Do not let Armbian write its own boot loader (`armbian-install`, or
+`FORCE_UBOOT_UPDATE=yes`): it overwrites the firmware.
+:::
