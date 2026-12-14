@@ -58,7 +58,7 @@ Windows 11 23H2（版本 22631）装到了 eMMC 上。步骤见
 - 板载 USB-A 口只能用高速 USB 设备。键盘和鼠标要通过 USB 2.0 Hub 连接。
 
 [woa-rockchip 0.7.0](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.7.0)
-的驱动包包含 1M 的驱动，也包括 GPU 驱动：3.1 英寸屏和 HDMI 可以作为两个显示器使用。测试过的内容和已知限制见它的发布说明。
+的驱动包包含 1M 的驱动，也包括 GPU 驱动：3.1 英寸屏和 HDMI 可以作为两个显示器使用（HDMI 需要 v2.3-tspi1m.4 或更新的固件）。测试过的内容和已知限制见它的发布说明。
 
 ## Linux {#linux}
 

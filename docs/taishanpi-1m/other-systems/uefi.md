@@ -71,7 +71,8 @@ Before installing:
 
 The [woa-rockchip 0.7.0](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.7.0)
 driver package has the 1M drivers, the GPU driver included: the 3.1in
-screen and HDMI work as two displays. Its release notes list what was
+screen and HDMI work as two displays (HDMI needs firmware v2.3-tspi1m.4
+or later). Its release notes list what was
 tested and the known limits.
 
 ## Linux
