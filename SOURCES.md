@@ -111,7 +111,7 @@ Abbreviations used below:
 | MS-CHANGELOG | https://github.com/gahingwoo/maskrom-studio/blob/main/CHANGELOG.md (0.2.4, 0.2.5) |
 | WOA | https://github.com/gahingwoo/woa-rockchip README and docs/pin40.md |
 | WDDM | https://github.com/gahingwoo/wddm-mali README |
-| NPU | https://github.com/gahingwoo/woa-rk3576-npu README |
+| NPU | https://github.com/gahingwoo/woa-rockchip-npu README |
 
 ## Site-wide
 
@@ -2041,7 +2041,7 @@ C42388918/C42388919 (no board named).
 | `dmesg \| grep -i rknpu`; `librknnrt.so` path and copy to `/usr/lib`; `rknn_mobilenet_demo`, cross compile | https://github.com/airockchip/rknn-toolkit2/blob/master/doc/EN/01_RKNN2_SDK_QuickStart_V2.5.0.pdf and the repository tree `rknpu2/` |
 | RKLLM lists RK3576, not RK3566; `librkllmrt.so` path; `examples/rkllm_api_demo` | https://github.com/airockchip/rknn-llm (README, v1.3.1, repository tree) |
 | LCKFB AI guides for RK3576 (now migrated to app-development/ai/) | https://wiki.lckfb.com/en/tspi-3-rk3576/ai/chat-model/rkllm-quick-start.html |
-| Windows NPU driver | https://github.com/gahingwoo/woa-rk3576-npu (README) |
+| Windows NPU driver | https://github.com/gahingwoo/woa-rockchip-npu (README) |
 
 C-README: https://github.com/gahingwoo/charsiu/blob/main/README.md (release v0.2.0).
 

@@ -220,7 +220,7 @@
         "en": "NPU",
         "zh": "NPU"
       },
-      "driver": "[woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)",
+      "driver": "[woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu)",
       "status": {
         "en": "board-tested",
         "zh": "板测"

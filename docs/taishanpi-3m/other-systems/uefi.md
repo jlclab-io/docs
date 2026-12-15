@@ -227,7 +227,7 @@ The main operating system on this site is Armbian. In short, for Windows:
 - Drivers and the installer: [woa-rockchip](https://github.com/gahingwoo/woa-rockchip),
   latest release <LatestRelease repo="woa-rockchip" />.
 - GPU and display driver: [wddm-mali](https://github.com/gahingwoo/wddm-mali).
-- NPU driver: [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu).
+- NPU driver: [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu).
 - Maskrom Studio can install Windows from a PC without a USB stick. You
   bring the Windows image and the licence.
 

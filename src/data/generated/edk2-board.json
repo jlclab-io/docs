@@ -177,13 +177,13 @@
       "en": [
         "NPU",
         "powered when the setup option is on",
-        "[woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)",
+        "[woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu)",
         "disabled in the firmware's device tree"
       ],
       "zh": [
         "NPU",
         "打开设置项时上电",
-        "[woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)",
+        "[woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu)",
         "固件设备树里关掉了"
       ]
     },

@@ -91,5 +91,5 @@ LCKFB wiki 上有这套软件栈的 RK3576 教程，已迁移到本站的 [AI �
 
 ## Windows {#windows}
 
-Windows on Arm 下由 [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu) 驱动 NPU，
+Windows on Arm 下由 [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu) 驱动 NPU，
 它也能运行 charsiu（见 [UEFI 固件，Windows on Arm](../other-systems/uefi.md#windows-on-arm)）。

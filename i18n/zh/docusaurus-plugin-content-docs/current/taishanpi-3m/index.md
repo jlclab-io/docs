@@ -87,5 +87,5 @@ LCSC 编号 [C54110287](https://www.lcsc.com/product-detail/C54110287.html)，�
   最新版本：<LatestRelease repo="charsiu-desktop" />。
 - [wddm-mali](https://github.com/gahingwoo/wddm-mali)：Mali-G52 的 Windows
   显示和 GPU 驱动。
-- [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)：Windows 下的 NPU 驱动，
+- [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu)：Windows 下的 NPU 驱动，
   以及移植的大模型推理运行时。

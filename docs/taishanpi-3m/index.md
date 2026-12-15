@@ -96,5 +96,5 @@ The box holds the board and a 2.4 GHz antenna.
   <LatestRelease repo="charsiu-desktop" />.
 - [wddm-mali](https://github.com/gahingwoo/wddm-mali): Windows
   display and GPU driver for the Mali-G52.
-- [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu): Windows
+- [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu): Windows
   NPU driver and an LLM runtime port.

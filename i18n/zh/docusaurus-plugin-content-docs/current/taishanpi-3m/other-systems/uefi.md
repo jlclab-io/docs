@@ -187,7 +187,7 @@ Armbian 安装的状态：<MaskromStatus row="Armbian onto the eMMC" />。
 - 驱动和安装器：[woa-rockchip](https://github.com/gahingwoo/woa-rockchip)，最新版本
   <LatestRelease repo="woa-rockchip" />。
 - GPU 和显示驱动：[wddm-mali](https://github.com/gahingwoo/wddm-mali)。
-- NPU 驱动：[woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)。
+- NPU 驱动：[woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu)。
 - Maskrom Studio 可以直接从电脑安装 Windows，不需要 U 盘。Windows 镜像和授权需自备。
 
 ### Windows 下能用什么 {#what-works-under-windows}

@@ -108,5 +108,5 @@ images.
 ## Windows
 
 Under Windows on Arm the NPU is driven by
-[woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu), which also
+[woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu), which also
 runs charsiu ([UEFI firmware, Windows on Arm](../other-systems/uefi.md#windows-on-arm)).
