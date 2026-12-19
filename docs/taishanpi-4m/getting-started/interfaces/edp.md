@@ -1,14 +1,14 @@
 ---
 title: eDP on the TaishanPi 4M
 sidebar_label: eDP
-description: The eDP screen connector of the JLCLab TaishanPi 4M on the LCKFB images.
+description: The eDP screen connector of the JLCLab TaishanPi 4M on the vendor images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # eDP
 
-**Applies to:** LCKFB Android 14 and Buildroot images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/edp.html), [LCKFB wiki: Buildroot eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/edp.html)
+**Applies to:** vendor Android 14 and Buildroot images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/edp.html), [LCKFB wiki: Buildroot eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/edp.html)
 
 <InterfaceLocator board="4m" side="rear" n={23} label="eDP" />
 

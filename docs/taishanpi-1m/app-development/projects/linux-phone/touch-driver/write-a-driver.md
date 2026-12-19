@@ -6,7 +6,7 @@ description: Build a minimal I2C input driver for the TaishanPi 1M that reports 
 
 # Write a simulated touch driver
 
-**Applies to:** LCKFB Linux and Android SDKs (kernel); the module test uses the LCKFB Android image · **Source:** [LCKFB wiki: Part 6, touch driver](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
+**Applies to:** vendor Linux and Android SDKs (kernel); the module test uses the vendor Android image · **Source:** [LCKFB wiki: Part 6, touch driver](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
 
 Second page of the [touch driver](./index.md) part of the Linux phone project for the JLCLab TaishanPi 1M. `gt9xx.c` is cluttered by compatibility code and macros, so instead of reading it, write a touch driver from scratch: first a simulated driver that reports random touches on a timer (this page), then one that reads the GT9271 panel ([next page](./gt9271-driver.md)).
 

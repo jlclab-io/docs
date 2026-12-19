@@ -1,14 +1,14 @@
 ---
 title: 编译 Android 13 SDK
 sidebar_label: Android 13 SDK
-description: 为 TaishanPi 1M 解压、同步并编译 LCKFB Android 13 SDK（5.10 内核）。
+description: 为 TaishanPi 1M 解压、同步并编译原厂 Android 13 SDK（5.10 内核）。
 ---
 
 # 编译 Android 13 SDK {#build-the-android-13-sdk}
 
-**适用于：** Ubuntu 22.04 编译主机上的 LCKFB Android 13 SDK（5.10 内核） · **来源：** [LCKFB wiki：Android13 SDK编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-13-sdk-compilation.html)
+**适用于：** Ubuntu 22.04 编译主机上的原厂 Android 13 SDK（5.10 内核） · **来源：** [LCKFB wiki：Android13 SDK编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-13-sdk-compilation.html)
 
-本页编译 JLCLab TaishanPi 1M 的 LCKFB Android 13 SDK。
+本页编译 JLCLab TaishanPi 1M 的原厂 Android 13 SDK。
 
 ## 编译主机 {#build-host}
 

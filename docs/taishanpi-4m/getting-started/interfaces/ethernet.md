@@ -1,14 +1,14 @@
 ---
 title: Ethernet on the TaishanPi 4M
 sidebar_label: Ethernet
-description: The two Gigabit Ethernet ports of the JLCLab TaishanPi 4M on the LCKFB images.
+description: The two Gigabit Ethernet ports of the JLCLab TaishanPi 4M on the vendor images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Ethernet
 
-**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/ethernet.html), [LCKFB wiki: Buildroot Ethernet](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/ethernet.html), [LCKFB wiki: Debian 12 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/ethernet.html), [LCKFB wiki: Ubuntu 24 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/ethernet.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/ethernet.html), [LCKFB wiki: Buildroot Ethernet](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/ethernet.html), [LCKFB wiki: Debian 12 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/ethernet.html), [LCKFB wiki: Ubuntu 24 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/ethernet.html)
 
 <InterfaceLocator board="4m" side="front" n={1} label="Ethernet" />
 

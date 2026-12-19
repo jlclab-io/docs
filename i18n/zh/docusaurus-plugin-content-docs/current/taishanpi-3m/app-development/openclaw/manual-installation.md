@@ -1,12 +1,12 @@
 ---
 title: 手动安装 OpenClaw
 sidebar_label: 手动安装
-description: 在 TaishanPi 3M 的 LCKFB Ubuntu 24 镜像上用安装脚本安装 OpenClaw，完成新手引导，并从局域网访问 Web 界面。
+description: 在 TaishanPi 3M 的原厂 Ubuntu 24 镜像上用安装脚本安装 OpenClaw，完成新手引导，并从局域网访问 Web 界面。
 ---
 
 # 手动安装 OpenClaw {#installing-openclaw-manually}
 
-**适用于：** LCKFB Debian 12、Ubuntu 24 镜像（示例使用 Ubuntu 24），未在 Armbian 上测试 · **来源：**[LCKFB wiki：OpenClaw手动安装教程](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation.html)
+**适用于：** 原厂 Debian 12、Ubuntu 24 镜像（示例使用 Ubuntu 24），未在 Armbian 上测试 · **来源：**[LCKFB wiki：OpenClaw手动安装教程](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation.html)
 
 本文在 JLCLab TaishanPi 3M 上用官方安装脚本安装 OpenClaw，完成新手引导，并让局域网可以访问 Web 界面。
 

@@ -1,14 +1,14 @@
 ---
 title: 编译 Linux SDK（4.19 内核）
 sidebar_label: Linux SDK
-description: 为 TaishanPi 1M 下载、同步并编译 4.19 内核的 LCKFB Linux SDK，生成 Buildroot、Debian 或手工制作的 Ubuntu 根文件系统。
+description: 为 TaishanPi 1M 下载、同步并编译 4.19 内核的原厂 Linux SDK，生成 Buildroot、Debian 或手工制作的 Ubuntu 根文件系统。
 ---
 
 # 编译 Linux SDK（4.19 内核） {#build-the-linux-sdk-kernel-419}
 
-**适用于：** Ubuntu 18.04 编译主机上的 LCKFB Linux SDK（4.19 内核） · **来源：** [LCKFB wiki：Linux系统编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html)
+**适用于：** Ubuntu 18.04 编译主机上的原厂 Linux SDK（4.19 内核） · **来源：** [LCKFB wiki：Linux系统编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html)
 
-本页编译 JLCLab TaishanPi 1M 的 LCKFB Linux SDK。瑞芯微官方的 `Rockchip_Developer_Guide_Linux_Software_CN.pdf` 对 SDK 有详细说明，可在厂商网盘下载（见[下载](../downloads.md)）：`百度网盘` -> `第04章.【立创·泰山派】参考资料` -> `【瑞芯微】官方资料` -> `Linux`。新手可以先跟着更详细的[胖妞手机项目](../app-development/projects/linux-phone/index.md)。
+本页编译 JLCLab TaishanPi 1M 的原厂 Linux SDK。瑞芯微官方的 `Rockchip_Developer_Guide_Linux_Software_CN.pdf` 对 SDK 有详细说明，可在厂商网盘下载（见[下载](../downloads.md)）：`百度网盘` -> `第04章.【立创·泰山派】参考资料` -> `【瑞芯微】官方资料` -> `Linux`。新手可以先跟着更详细的[胖妞手机项目](../app-development/projects/linux-phone/index.md)。
 
 ## SDK 版本 {#sdk-versions}
 

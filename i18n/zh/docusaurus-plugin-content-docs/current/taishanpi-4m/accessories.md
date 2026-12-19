@@ -19,7 +19,7 @@ LCKFB 为这块板出了三款 Realtek Wi-Fi 蓝牙模组，都是带天线的�
   alt="RTL8852CE Wi-Fi 模组，M.2 E-KEY"
   code="C56508642">
 
-Realtek RTL8852CE，M.2 E-KEY 插槽。所有 LCKFB 镜像都支持。
+Realtek RTL8852CE，M.2 E-KEY 插槽。所有原厂镜像都支持。
 
 </Accessory>
 
@@ -28,7 +28,7 @@ Realtek RTL8852CE，M.2 E-KEY 插槽。所有 LCKFB 镜像都支持。
   alt="RTL8852BE Wi-Fi 模组，M.2 E-KEY"
   code="C56508643">
 
-Realtek RTL8852BE，M.2 E-KEY 插槽。所有 LCKFB 镜像都支持。
+Realtek RTL8852BE，M.2 E-KEY 插槽。所有原厂镜像都支持。
 
 </Accessory>
 
@@ -37,7 +37,7 @@ Realtek RTL8852BE，M.2 E-KEY 插槽。所有 LCKFB 镜像都支持。
   alt="RTL8852BE Wi-Fi 模组，MINI PCIe"
   code="C56508644">
 
-Realtek RTL8852BE，MINI PCIe 插槽，TaishanPi 3M 也能用。需要对应的 LCKFB 镜像。
+Realtek RTL8852BE，MINI PCIe 插槽，TaishanPi 3M 也能用。需要对应的原厂镜像。
 
 </Accessory>
 
@@ -56,7 +56,7 @@ TODO(source needed)：各模组的 Wi-Fi 标准和频段。
 
 ## 屏幕 {#screens}
 
-LCKFB 的镜像支持两款 MIPI DSI 触摸屏，每个镜像对应一款（[MIPI DSI 屏幕](./getting-started/interfaces/mipi-dsi.md)）。
+原厂镜像支持两款 MIPI DSI 触摸屏，每个镜像对应一款（[MIPI DSI 屏幕](./getting-started/interfaces/mipi-dsi.md)）。
 
 <Accessory
   photo={require('@site/static/img/accessories/screen-10-1in-c41409463.webp').default}
@@ -80,6 +80,6 @@ eDP 方面，LCKFB 调通的是一块在淘宝买的 11.6 寸、1366 x 768、30p
 
 ## 摄像头 {#cameras}
 
-板上有四个 4-lane MIPI CSI 接口。LCKFB 的产品页展示了四个 IMX415 摄像头同时以 4K 30 fps 采集。LCKFB 用的是淘宝上的 IMX415 模块；TaishanPi 1M 的 OV5695 摄像头也能在 CSI0 上使用（[摄像头](./getting-started/interfaces/camera.md)）。
+板上有四个 4-lane MIPI CSI 接口。原厂产品页展示了四个 IMX415 摄像头同时以 4K 30 fps 采集。LCKFB 用的是淘宝上的 IMX415 模块；TaishanPi 1M 的 OV5695 摄像头也能在 CSI0 上使用（[摄像头](./getting-started/interfaces/camera.md)）。
 
 TODO(source needed)：官方摄像头模组的 LCSC 编号。

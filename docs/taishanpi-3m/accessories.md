@@ -45,7 +45,7 @@ Armbian has an overlay for it, `dsi-1200x1920-10-1inch`, with Goodix touch
   code="C42388916">
 
 - 3.1 inch, 480 x 800, 2-lane MIPI DSI; Hynitron CST128 touch; board 75.3 x 43.4 mm
-- LCKFB's product brief describes it for the TaishanPi 1M and the LCKFB Lushan Pi K230 board
+- The vendor's product brief describes it for the TaishanPi 1M and the LCKFB Lushan Pi K230 board
 - Armbian: overlay `dsi-c42388916` ([test status](./armbian/index.md#what-works))
 
 </Accessory>
@@ -68,7 +68,7 @@ kernel, and enables the GC05A2 sensor driver for an official accessory
   name="Quectel EC20CEHDLG-MINIPCIE-C"
   code="C2916192">
 
-The EC20 module LCKFB's 3M guide uses. Goes in the mini PCIe slot; the SIM card goes in the lower position of the
+The EC20 module the vendor's 3M guide uses. Goes in the mini PCIe slot; the SIM card goes in the lower position of the
 combined microSD and SIM holder. Armbian supports data, voice calls and SMS
 on both kernels ([details](./armbian/index.md#ec20-4g-module)).
 

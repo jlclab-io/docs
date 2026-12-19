@@ -6,7 +6,7 @@ description: 社区共建：在只有 8 GB 内存的主机上编译 TaishanPi 1M
 
 # 8 GB 内存编译 Android {#android-build-with-8-gb-of-ram}
 
-**适用于：** 8 GB 内存 Linux 编译主机上的 LCKFB Android 11 SDK · **来源：** [LCKFB wiki：【共建】8G内存编译Android固件](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-8g-memory-compiling-android-firmware.html)
+**适用于：** 8 GB 内存 Linux 编译主机上的原厂 Android 11 SDK · **来源：** [LCKFB wiki：【共建】8G内存编译Android固件](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-8g-memory-compiling-android-firmware.html)
 
 由来之贾青葱贡献到 LCKFB wiki。
 

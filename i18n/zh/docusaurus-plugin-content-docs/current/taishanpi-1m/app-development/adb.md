@@ -1,12 +1,12 @@
 ---
 title: ADB
 sidebar_label: ADB
-description: 在 Windows 电脑上安装 ADB，并用它操作运行 LCKFB 官方镜像的 TaishanPi 1M。
+description: 在 Windows 电脑上安装 ADB，并用它操作运行原厂镜像的 TaishanPi 1M。
 ---
 
 # ADB {#adb}
 
-**适用于：** LCKFB Android 镜像，电脑为 Windows 10；ADB 在 LCKFB 的 Buildroot、Debian、Ubuntu 镜像上同样可用 · **来源：** [LCKFB wiki：ADB安装与使用教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html)
+**适用于：** 原厂 Android 镜像，电脑为 Windows 10；ADB 在原厂 Buildroot、Debian、Ubuntu 镜像上同样可用 · **来源：** [LCKFB wiki：ADB安装与使用教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html)
 
 ADB（Android Debug Bridge）是 Google 开发的命令行工具，用于和 Android 设备通信、调试，是 Android SDK 的一部分。它可以：
 
@@ -18,7 +18,7 @@ ADB（Android Debug Bridge）是 Google 开发的命令行工具，用于和 And
 - 在设备和电脑之间转发端口；
 - 重启、关机、进入恢复模式。
 
-ADB 是为 Android 开发的，但 JLCLab TaishanPi 1M 的 LCKFB Buildroot、Debian、Ubuntu 镜像也带有 ADB。
+ADB 是为 Android 开发的，但 JLCLab TaishanPi 1M 的原厂 Buildroot、Debian、Ubuntu 镜像也带有 ADB。
 
 ## 准备工作 {#what-you-need}
 
@@ -44,7 +44,7 @@ ADB 是为 Android 开发的，但 JLCLab TaishanPi 1M 的 LCKFB Buildroot、Deb
 ## 连接板子 {#connect-the-board}
 
 1. 用 USB-C 数据线把板子连到电脑。线必须带数据功能，不能是纯充电线。电脑 USB 口供电不足时，用 PD 诱骗电源小板补电。
-2. Android 中需打开 USB 调试，LCKFB 镜像默认已打开。手动打开方法：Settings -> About tablet -> 连续点击 Build number 打开开发者模式 -> 返回进入 System -> Advanced -> 打开 USB debugging。
+2. Android 中需打开 USB 调试，原厂镜像默认已打开。手动打开方法：Settings -> About tablet -> 连续点击 Build number 打开开发者模式 -> 返回进入 System -> Advanced -> 打开 USB debugging。
 3. 电脑设备管理器中能找到 `Android ADB Interface` 设备。
 
 ## 常用命令 {#commands}

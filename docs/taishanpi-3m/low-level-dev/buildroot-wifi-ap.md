@@ -1,12 +1,12 @@
 ---
 title: Wi-Fi access point on Buildroot
 sidebar_label: Buildroot Wi-Fi AP
-description: Configure the AP6256 Wi-Fi module of the TaishanPi 3M as an access point in the LCKFB Buildroot SDK, with DHCP and optional NAT, started at boot.
+description: Configure the AP6256 Wi-Fi module of the TaishanPi 3M as an access point in the vendor Buildroot SDK, with DHCP and optional NAT, started at boot.
 ---
 
 # Wi-Fi access point on Buildroot
 
-**Applies to:** LCKFB Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Buildroot enable Wi-Fi AP mode (AP6256)](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/wifi-ap-enable.html)
+**Applies to:** vendor Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Buildroot enable Wi-Fi AP mode (AP6256)](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/wifi-ap-enable.html)
 
 How to configure the `AP6256` Wi-Fi module of the JLCLab TaishanPi 3M as an access point (hotspot) in Buildroot: the hotspot starts at boot, hands out IP addresses over `DHCP`, and can optionally forward traffic with `NAT`.
 

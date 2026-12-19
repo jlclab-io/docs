@@ -1,14 +1,14 @@
 ---
 title: TaishanPi 4M 的 USB
 sidebar_label: USB
-description: LCKFB 镜像上 JLCLab TaishanPi 4M 的 USB Host 接口。
+description: 原厂镜像上 JLCLab TaishanPi 4M 的 USB Host 接口。
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # USB {#usb}
 
-**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 USB 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/usb.html)、[LCKFB wiki：Buildroot USB 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/usb.html)、[LCKFB wiki：Debian 12 USB 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/usb.html)、[LCKFB wiki：Ubuntu 24 USB 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/usb.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 USB 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/usb.html)、[LCKFB wiki：Buildroot USB 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/usb.html)、[LCKFB wiki：Debian 12 USB 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/usb.html)、[LCKFB wiki：Ubuntu 24 USB 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/usb.html)
 
 <InterfaceLocator board="4m" side="front" n={[4, 5]} label="USB" />
 

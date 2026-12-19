@@ -1,14 +1,14 @@
 ---
 title: TaishanPi 1M RTC
 sidebar_label: RTC
-description: 给 JLCLab TaishanPi 1M 的 RTC 焊盘接纽扣电池，并在 LCKFB Buildroot 和 Android 镜像上设置 RK809 实时时钟。
+description: 给 JLCLab TaishanPi 1M 的 RTC 焊盘接纽扣电池，并在原厂 Buildroot 和 Android 镜像上设置 RK809 实时时钟。
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # RTC {#rtc}
 
-**适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**适用于：** 原厂 Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="rear" n={15} label="RTC 焊盘" />
 

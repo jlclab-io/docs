@@ -63,7 +63,7 @@ reboot
 
 ### Ubuntu 下 OV5695 录像卡顿 {#the-ov5695-video-stutters-under-ubuntu}
 
-录像时大约每秒 2 帧。LCKFB 的解决办法是修改 `etc/profile.d/gst.sh`，只保留其中一行，这一行在 wiki 上只有截图，
+录像时大约每秒 2 帧。原厂解决办法是修改 `etc/profile.d/gst.sh`，只保留其中一行，这一行在 wiki 上只有截图，
 见 [wiki 原文](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/)。改完后重启。
 
 ### 烧录工具提示 Boot 超过 Flash 大小 {#the-flashing-tool-says-the-boot-image-exceeds-the-flash-size}
@@ -138,7 +138,7 @@ apt-cache policy gcc-*
    ```
 
    LCKFB 给出的参考：内存不超过 4 GB，swap 至少 4 GB；4 到 16 GB，至少 8 GB；16 到 64 GB，至少 16 GB；
-   64 到 256 GB，至少 32 GB。内存大于 16 GB 时一般取内存的 0.5 到 1 倍；LCKFB 的示例给 128 GB 内存设了
+   64 到 256 GB，至少 32 GB。内存大于 16 GB 时一般取内存的 0.5 到 1 倍；原厂示例给 128 GB 内存设了
    64 GB swap（`sudo fallocate -l 64G /swapfile`）。
 
 另见[用 8 GB 内存编译 Android](./low-level-dev/android-build-8gb-ram.md)。

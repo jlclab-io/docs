@@ -1,14 +1,14 @@
 ---
 title: Android image
 sidebar_label: Android
-description: Flash the LCKFB Android 11 image on the TaishanPi 1M, connect to it, read its system status, and update display panel parameters from a USB drive or microSD card.
+description: Flash the vendor Android 11 image on the TaishanPi 1M, connect to it, read its system status, and update display panel parameters from a USB drive or microSD card.
 ---
 
 # Android image {#android-image}
 
-**Applies to:** LCKFB Android image · **Source:** [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**Applies to:** vendor Android image · **Source:** [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
-The LCKFB Android image is standard Android 11. This page covers what is specific to it on the JLCLab TaishanPi 1M: flashing, connecting, system status, and updating display panel parameters without rebuilding the SDK.
+The vendor Android image is standard Android 11. This page covers what is specific to it on the JLCLab TaishanPi 1M: flashing, connecting, system status, and updating display panel parameters without rebuilding the SDK.
 
 ## What you need {#what-you-need}
 
@@ -23,7 +23,7 @@ The Android images are in the LCKFB cloud drive ([Downloads](../../downloads.md)
 ## Connect {#connect}
 
 - **Serial console**: see [Debug UART](../../getting-started/interfaces/debug-uart.md).
-- **ADB over USB**: ADB debugging is on by default in the LCKFB Android image. Connect USB-C to the PC and make sure the board has booted. When ADB is connected, the Android notification shade shows an ADB notification and Device Manager on the PC shows the ADB device. Run `adb shell` in a Windows command prompt. See [ADB](../../app-development/adb.md), and [Scrcpy](../../app-development/scrcpy.md) to mirror the screen.
+- **ADB over USB**: ADB debugging is on by default in the vendor Android image. Connect USB-C to the PC and make sure the board has booted. When ADB is connected, the Android notification shade shows an ADB notification and Device Manager on the PC shows the ADB device. Run `adb shell` in a Windows command prompt. See [ADB](../../app-development/adb.md), and [Scrcpy](../../app-development/scrcpy.md) to mirror the screen.
 
 ## Interfaces {#interfaces}
 
@@ -165,7 +165,7 @@ rk3566_tspi:/ # cat /sys/class/thermal/thermal_zone0/temp
 ```
 ## Update panel parameters from a USB drive or microSD card {#update-panel-parameters}
 
-The board supports HDMI, eDP and MIPI displays. eDP and MIPI panels need panel parameters; without the right ones the panel stays dark or shows tearing, splitting, flicker or ripples. Normally each new panel means building the whole Android SDK, tuning the parameters in the kernel and flashing again. The LCKFB image below instead reads a parameter file from a USB drive or microSD card and restarts with the new parameters.
+The board supports HDMI, eDP and MIPI displays. eDP and MIPI panels need panel parameters; without the right ones the panel stays dark or shows tearing, splitting, flicker or ripples. Normally each new panel means building the whole Android SDK, tuning the parameters in the kernel and flashing again. The vendor image below instead reads a parameter file from a USB drive or microSD card and restarts with the new parameters.
 
 ### Use it {#use-it}
 

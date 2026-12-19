@@ -14,7 +14,7 @@ A community UEFI firmware (EDK2 / TianoCore) for the JLCLab TaishanPi 1M is
 built from the `tspi1m-v2` branch of
 [gahingwoo/quartz64_uefi](https://github.com/gahingwoo/quartz64_uefi/tree/tspi1m-v2).
 With it the board boots operating systems the way a PC does. You do not
-need it to run Armbian or the LCKFB images.
+need it to run Armbian or the vendor images.
 
 Project board page:
 [TaishanPi 1M](https://github.com/gahingwoo/quartz64_uefi/blob/tspi1m-v2/docs/taishanpi-1m.md).

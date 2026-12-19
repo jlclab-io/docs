@@ -6,7 +6,7 @@ description: Display timing basics, the display interfaces of the TaishanPi 1M, 
 
 # Screen selection and bring-up
 
-**Applies to:** LCKFB Linux SDK (kernel device tree) · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
+**Applies to:** vendor Linux SDK (kernel device tree) · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 The JLCLab TaishanPi 1M has three display interfaces: HDMI, eDP and MIPI DSI. This part of the Linux phone project explains the panel timing parameters and how to bring up each kind of screen. The display drivers are already in the SDK; bringing up a panel means entering the panel's parameters (and, for MIPI, its init sequence) in the device tree.
 

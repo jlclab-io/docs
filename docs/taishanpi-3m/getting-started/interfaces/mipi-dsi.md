@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # MIPI DSI screens
 
-**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display.html), [LCKFB wiki: Ubuntu 24 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-display.html), [LCKFB wiki: Debian 12 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-display.html), [LCKFB wiki: Buildroot MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-display.html)
+**Applies to:** vendor Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-display.html), [LCKFB wiki: Ubuntu 24 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-display.html), [LCKFB wiki: Debian 12 MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-display.html), [LCKFB wiki: Buildroot MIPI screen display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-display.html)
 
 <InterfaceLocator board="3m" side="rear" n={[20, 22]} label="MIPI DSI and touch panel" />
 

@@ -11,7 +11,7 @@ import {BoardHero} from '@site/src/components/BoardHome';
 
 The JLCLab TaishanPi 4M is a 120 x 85 mm board built around the Rockchip
 RK3588. LCKFB publishes Android 14, Buildroot, Debian 12 and Ubuntu 24
-images for it ([LCKFB images](./other-systems/index.md),
+images for it ([vendor images](./other-systems/index.md),
 [Armbian status](./armbian/index.md)).
 
 [Install a system](./getting-started/install-system.md) ·

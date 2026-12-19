@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # 以太网
 
-**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html)、[LCKFB wiki：Ubuntu24 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html)、[LCKFB wiki：Debian12 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html)、[LCKFB wiki：Buildroot 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html)
+**适用于：** 原厂 Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html)、[LCKFB wiki：Ubuntu24 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html)、[LCKFB wiki：Debian12 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html)、[LCKFB wiki：Buildroot 网口上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html)
 
 <InterfaceLocator board="3m" side="front" n={2} label="以太网" />
 

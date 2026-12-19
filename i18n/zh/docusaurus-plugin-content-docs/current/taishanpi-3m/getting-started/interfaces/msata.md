@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # mSATA 固态硬盘
 
-**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html)、[LCKFB wiki：Ubuntu24 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html)、[LCKFB wiki：Debian12 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html)、[LCKFB wiki：Buildroot mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
+**适用于：** 原厂 Debian 12、Ubuntu 24、Buildroot、Android 14 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Android14 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html)、[LCKFB wiki：Ubuntu24 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html)、[LCKFB wiki：Debian12 mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html)、[LCKFB wiki：Buildroot mSATA 硬盘使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
 
 <InterfaceLocator board="3m" side="rear" n={19} label="Mini PCIe 插槽" />
 
@@ -64,7 +64,7 @@ sudo mkdir -p /media/lckfb/mSATA
 sudo mount /dev/sda2 /media/lckfb/mSATA
 ```
 
-进入挂载目录即可访问其中的文件。在 LCKFB 镜像上的完整操作过程：
+进入挂载目录即可访问其中的文件。在原厂镜像上的完整操作过程：
 
 ```text
 lckfb@localhost:~$ lsblk

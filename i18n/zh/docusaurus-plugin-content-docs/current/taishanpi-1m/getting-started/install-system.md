@@ -1,12 +1,12 @@
 ---
 title: 给 TaishanPi 1M 安装系统
 sidebar_label: 安装系统
-description: 在 Windows、macOS 或 Linux 上，通过 USB-C 把 LCKFB 官方镜像烧进 JLCLab TaishanPi 1M 的 eMMC，或写入 microSD 卡。
+description: 在 Windows、macOS 或 Linux 上，通过 USB-C 把原厂镜像烧进 JLCLab TaishanPi 1M 的 eMMC，或写入 microSD 卡。
 ---
 
 # 安装系统 {#installing-a-system}
 
-**适用于：** LCKFB 官方镜像（Buildroot、Ubuntu、Debian、Android）；Armbian 改为写入 microSD 卡，见[快速上手](./quick-start.md) · **来源：** [LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
+**适用于：** 原厂镜像（Buildroot、Ubuntu、Debian、Android）；Armbian 改为写入 microSD 卡，见[快速上手](./quick-start.md) · **来源：** [LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
 
 JLCLab TaishanPi 1M 可以从 eMMC 或 microSD 卡启动。带 eMMC 的版本（例如 2 GB 内存 + 16 GB eMMC）
 通常通过 USB 烧录；不带 eMMC 的版本（1 GB 内存 + 0 GB）从 microSD 卡启动。
@@ -14,7 +14,7 @@ JLCLab TaishanPi 1M 可以从 eMMC 或 microSD 卡启动。带 eMMC 的版本（
 
 ## 准备工作 {#what-you-need}
 
-- 一台 Windows 10 电脑。LCKFB 的 Windows 步骤是在 Windows 10 上写的，其他版本没有测试；
+- 一台 Windows 10 电脑。原厂 Windows 步骤是在 Windows 10 上写的，其他版本没有测试；
   macOS 和 Linux 的工具见文末。
 - 一根支持数据传输的 USB-C 线，不能是只能充电的线。
 - [资料下载中心](../downloads.md)的 `第07章.【立创·泰山派】开发工具` 文件夹里的：Rockchip USB 驱动（DriverAssitant）、
@@ -71,7 +71,7 @@ LCKFB 对 Rockchip 工具的建议：用 Windows 10；安装路径里不要有�
 2. 点"开始创建"。完成后弹窗提示成功，卡里会出现升级文件；否则检查选项后重做。
 3. 安全弹出卡，插到板子上，复位板子。板子会把镜像写进 eMMC，需要一段时间。
 
-LCKFB 的常见问题里也推荐用这张卡救回烧了自己编译的镜像后 USB 烧不进去的板子。
+原厂常见问题里也推荐用这张卡救回烧了自己编译的镜像后 USB 烧不进去的板子。
 
 ## macOS {#macos}
 

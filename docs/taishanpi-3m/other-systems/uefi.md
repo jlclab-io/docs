@@ -66,7 +66,7 @@ latest release. Open a menu to see its options.
 
 :::warning
 Writing the whole image replaces the partition table and everything on
-the eMMC, including LCKFB's preinstalled system and any Armbian install.
+the eMMC, including the vendor's preinstalled system and any Armbian install.
 :::
 
 First put the board in [MaskROM mode](../getting-started/maskrom.md):

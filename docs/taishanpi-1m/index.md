@@ -11,7 +11,7 @@ import {ArmbianBoardId, ArmbianKernels, LcscModel} from '@site/src/components/Ge
 
 The JLCLab TaishanPi 1M is a 70 x 45 mm board built around the Rockchip
 RK3566, with a 40-pin header and a 39-pin expansion connector on the
-bottom. LCKFB's English pages call it the "LCSC Taishan-RK3566-Linux Dev
+bottom. The vendor's English pages call it the "LCSC Taishan-RK3566-Linux Dev
 Board".
 
 <BoardHero

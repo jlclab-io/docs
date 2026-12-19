@@ -1,12 +1,12 @@
 ---
 title: Debian 12 SDK
 sidebar_label: Debian 12 SDK
-description: Get the LCKFB Linux SDK for the TaishanPi 3M, build the Debian 12 update.img and rebuild only the kernel boot.img.
+description: Get the vendor Linux SDK for the TaishanPi 3M, build the Debian 12 update.img and rebuild only the kernel boot.img.
 ---
 
 # Debian 12 SDK
 
-**Applies to:** LCKFB Debian 12 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Debian 12 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/sdk-setup.html), [LCKFB wiki: Debian 12 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation.html), [LCKFB wiki: Debian 12 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/kernel-compilation.html)
+**Applies to:** vendor Debian 12 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Debian 12 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/sdk-setup.html), [LCKFB wiki: Debian 12 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation.html), [LCKFB wiki: Debian 12 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/kernel-compilation.html)
 
 How to get the Linux SDK for the JLCLab TaishanPi 3M, build a complete Debian 12 image, and rebuild only the kernel.
 

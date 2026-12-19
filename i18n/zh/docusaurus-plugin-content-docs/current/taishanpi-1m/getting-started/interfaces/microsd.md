@@ -1,14 +1,14 @@
 ---
 title: TaishanPi 1M TF 卡
 sidebar_label: TF 卡
-description: 在 LCKFB Buildroot 和 Android 镜像上用 JLCLab TaishanPi 1M 的 TF 卡座存储文件。
+description: 在原厂 Buildroot 和 Android 镜像上用 JLCLab TaishanPi 1M 的 TF 卡座存储文件。
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # TF 卡 {#microsd-card}
 
-**适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**适用于：** 原厂 Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="rear" n={14} label="microSD" />
 

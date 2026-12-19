@@ -6,7 +6,7 @@ description: Run a prebuilt Qwen3.5 vision language model with Rockchip RKLLM on
 
 # RKLLM quick start
 
-**Applies to:** LCKFB Debian 12 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: RKLLM quick start](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/ai/rkllm-quick-start.html)
+**Applies to:** vendor Debian 12 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: RKLLM quick start](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/ai/rkllm-quick-start.html)
 
 This runs a prebuilt model from Rockchip's RKLLM model zoo on the NPU of the
 JLCLab TaishanPi 4M: the Qwen3.5-0.8B vision language model describes an
@@ -26,7 +26,7 @@ password `rkllm`), download:
 ## Copy to the board
 
 LCKFB copies the files over [ADB](../getting-started/interfaces/adb.md).
-Replace `<user>` with the login user of the image (`lckfb` on LCKFB's
+Replace `<user>` with the login user of the image (`lckfb` on the vendor's
 Debian image):
 
 ```bash

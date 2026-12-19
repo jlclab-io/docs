@@ -32,7 +32,7 @@ JLCLab 推出了三款 TaishanPi 开发板。LCKFB（立创开发板）是此前
 ## 用什么系统 {#which-operating-system}
 
 本站介绍 [Armbian](https://www.armbian.com/)（面向 Arm 开发板、基于 Debian 和 Ubuntu
-的发行版），TaishanPi 3M 另外介绍 UEFI 固件。LCKFB 官方的 Android、Buildroot、Debian
+的发行版），TaishanPi 3M 另外介绍 UEFI 固件。原厂的 Android、Buildroot、Debian
 镜像和 SDK 请看[立创开发板 wiki](https://wiki.lckfb.com/)。
 
 Armbian 里两块板子仍沿用原来的 ID：<ArmbianBoardId soc="rk3566" /> 和 <ArmbianBoardId soc="rk3576" />。显示名称已改为

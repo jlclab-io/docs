@@ -1,14 +1,14 @@
 ---
 title: 编译 Android 11 SDK
 sidebar_label: Android SDK
-description: 为 TaishanPi 1M 解压并编译 LCKFB Android 11 SDK，并烧录编译结果。
+description: 为 TaishanPi 1M 解压并编译原厂 Android 11 SDK，并烧录编译结果。
 ---
 
 # 编译 Android 11 SDK {#build-the-android-11-sdk}
 
-**适用于：** Ubuntu 18.04 编译主机上的 LCKFB Android 11 SDK · **来源：** [LCKFB wiki：Android系统SDK编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-sdk-compilation.html)
+**适用于：** Ubuntu 18.04 编译主机上的原厂 Android 11 SDK · **来源：** [LCKFB wiki：Android系统SDK编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-sdk-compilation.html)
 
-本页编译 JLCLab TaishanPi 1M 的 LCKFB Android SDK，之后就可以定制自己的镜像。新手可以参考更详细的厂商[训练营教程](https://lceda001.feishu.cn/wiki/CF38wAxs1irt0zkPxOXcWJuCnDd#JoOYdYMCeom4uLxpuD4caKWfnzb)。
+本页编译 JLCLab TaishanPi 1M 的原厂 Android SDK，之后就可以定制自己的镜像。新手可以参考更详细的厂商[训练营教程](https://lceda001.feishu.cn/wiki/CF38wAxs1irt0zkPxOXcWJuCnDd#JoOYdYMCeom4uLxpuD4caKWfnzb)。
 
 ## 编译主机 {#build-host}
 

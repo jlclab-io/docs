@@ -1,18 +1,18 @@
 ---
 title: 40-pin header on the TaishanPi 1M
 sidebar_label: 40-pin header
-description: Test GPIO, UART, infrared, I2C, SPI and PWM on the 40-pin header of the JLCLab TaishanPi 1M with the LCKFB Buildroot and Android images.
+description: Test GPIO, UART, infrared, I2C, SPI and PWM on the 40-pin header of the JLCLab TaishanPi 1M with the vendor Buildroot and Android images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # 40-pin header {#40-pin-header}
 
-**Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**Applies to:** vendor Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="front" n={10} label="40-pin header" />
 
-The JLCLab TaishanPi 1M has a 40-pin, 2.54 mm pitch SMD header. Its default pin functions follow the Raspberry Pi layout, and the GPIO driver in the LCKFB images is set up to match. Many pins also support other functions (UART, PWM, audio and more); those need your own driver changes. The pinout, with default and alternative functions, is in [Hardware: 40-pin header](../../hardware/index.md#40-pin-header).
+The JLCLab TaishanPi 1M has a 40-pin, 2.54 mm pitch SMD header. Its default pin functions follow the Raspberry Pi layout, and the GPIO driver in the vendor images is set up to match. Many pins also support other functions (UART, PWM, audio and more); those need your own driver changes. The pinout, with default and alternative functions, is in [Hardware: 40-pin header](../../hardware/index.md#40-pin-header).
 
 ![Schematic of the TaishanPi 1M 40-pin header with default signal names](/img/taishanpi-1m/other-systems/buildroot-5.webp)
 
@@ -162,7 +162,7 @@ Do not reverse or misplace the wires.
 
 ![IRM-56384 infrared receiver wired to pins 1, 32 and 39](/img/taishanpi-1m/other-systems/buildroot-10.webp)
 
-The key codes in the LCKFB images are not fixed; they can be changed in the driver. Point the remote at the domed face of the receiver.
+The key codes in the vendor images are not fixed; they can be changed in the driver. Point the remote at the domed face of the receiver.
 
 ### Buildroot {#ir-buildroot}
 

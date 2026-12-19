@@ -1,12 +1,12 @@
 ---
 title: Android 14 SDK
 sidebar_label: Android 14 SDK
-description: Get the LCKFB Android 14 SDK for the TaishanPi 3M, build the full update.img and rebuild only the kernel boot.img.
+description: Get the vendor Android 14 SDK for the TaishanPi 3M, build the full update.img and rebuild only the kernel boot.img.
 ---
 
 # Android 14 SDK
 
-**Applies to:** LCKFB Android 14 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Android 14 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/sdk-setup.html), [LCKFB wiki: Android 14 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/image-compilation.html), [LCKFB wiki: Android 14 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/kernel-compilation.html)
+**Applies to:** vendor Android 14 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Android 14 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/sdk-setup.html), [LCKFB wiki: Android 14 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/image-compilation.html), [LCKFB wiki: Android 14 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/kernel-compilation.html)
 
 How to get the Android 14 SDK for the JLCLab TaishanPi 3M, build a complete image, and rebuild only the kernel.
 

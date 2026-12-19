@@ -6,7 +6,7 @@ description: 替换旧版 TaishanPi 1M update.img 中的 loader，使采用新 D
 
 # 更新镜像中的 MiniLoaderAll.bin {#update-miniloaderallbin-in-an-image}
 
-**适用于：** LCKFB Debian 与 Android 的 `update.img` 镜像，在 Linux 电脑上或用 Windows 版 RKDevTool 重新打包 · **来源：** [LCKFB wiki：泰山派 MiniLoaderAll.bin 修改](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html)
+**适用于：** 原厂 Debian 与 Android 的 `update.img` 镜像，在 Linux 电脑上或用 Windows 版 RKDevTool 重新打包 · **来源：** [LCKFB wiki：泰山派 MiniLoaderAll.bin 修改](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html)
 
 ## 背景 {#background}
 

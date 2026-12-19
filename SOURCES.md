@@ -119,7 +119,7 @@ Abbreviations used below:
 |---|---|
 | LCKFB is the former brand; Armbian vendor JLCLab, names "TaishanPi 1M" / "TaishanPi 3M", IDs unchanged | A-11627, A-CSC1, A-CSC3 |
 | Board lineup 1M = RK3566, 3M = RK3576, 4M = RK3588 | W-SERIES |
-| LCKFB's own Android, Buildroot, Debian images and SDKs on the LCKFB wiki | W1-FLASH, W3-FLASH, W4-POSTER |
+| The vendor Android, Buildroot, Debian images and SDKs on the LCKFB wiki | W1-FLASH, W3-FLASH, W4-POSTER |
 
 ## docs/boards.md
 
@@ -598,7 +598,7 @@ Images
 
 ### Images
 
-All are crops of the out.png pane of LCKFB's result screenshots (viewer UI with Chinese text cropped away).
+All are crops of the out.png pane of the vendor's result screenshots (viewer UI with Chinese text cropped away).
 
 | Image | Source URL |
 |---|---|
@@ -694,7 +694,7 @@ Not used: the wiki's PCIe Wi-Fi fitting photo (card photo marked as taken from t
 |---|---|
 | USB-C power | W1-POSTER |
 | Board ID and kernel branches | generated (`armbian-boards.json`) |
-| Variant without eMMC boots from microSD; RKDevTool writes LCKFB images to the eMMC | W1-FLASH-ZH |
+| Variant without eMMC boots from microSD; RKDevTool writes vendor images to the eMMC | W1-FLASH-ZH |
 | Ethernet only through the 39-pin connector | W1-POSTER, L-1M brief |
 | Armbian page, ID, kernels | A-DL, A-CSC1 |
 | First start prompts | MS-USE |
@@ -1954,7 +1954,7 @@ screenshots, and the product poster.
 ## Hardware pages: front and rear views
 
 Each number on a photo is a row of the table under it. The connector each
-number marks is identified by LCKFB's annotated interface images; the
+number marks is identified by the vendor's annotated interface images; the
 marker is placed where that connector is on the clean photo.
 
 | Board | View | Photo source | Identified by |
@@ -2020,8 +2020,8 @@ C42388918/C42388919 (no board named).
 
 | Fact | Source |
 |---|---|
-| EC20 module Quectel EC20CEHDLG-MINIPCIE-C, LCSC C2916192, used by LCKFB's 3M guide | https://wiki.lckfb.com/en/tspi-3-rk3576/system-usage/debian12-usage/ec20-4g-internet.html ("Model: EC20CEHDLG-MINIPCIE-C", "LCSC Mall Number: C2916192"); listing https://www.lcsc.com/product-detail/C2916192.html (brand Quectel; the listing does not name a board) |
-| IMX415 camera: no LCSC listing found | LCKFB's 3M camera page links a Taobao listing, not LCSC (https://wiki.lckfb.com/en/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html); LCSC-boards listings in category 848 and the part numbers next to C54110287, C55160086 and C56508640 have no camera |
+| EC20 module Quectel EC20CEHDLG-MINIPCIE-C, LCSC C2916192, used by the vendor's 3M guide | https://wiki.lckfb.com/en/tspi-3-rk3576/system-usage/debian12-usage/ec20-4g-internet.html ("Model: EC20CEHDLG-MINIPCIE-C", "LCSC Mall Number: C2916192"); listing https://www.lcsc.com/product-detail/C2916192.html (brand Quectel; the listing does not name a board) |
+| IMX415 camera: no LCSC listing found | the vendor's 3M camera page links a Taobao listing, not LCSC (https://wiki.lckfb.com/en/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html); LCSC-boards listings in category 848 and the part numbers next to C54110287, C55160086 and C56508640 have no camera |
 | MaskROM steps for the 3M | E-FLASH, MS-USE; wording from the maintainer |
 | `static/img/boards/taishanpi-3m-maskrom-pads.webp` | annotated by gahingwoo; base photo: LCKFB product photo of the TaishanPi 3M |
 

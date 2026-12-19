@@ -8,7 +8,7 @@ import {ArmbianBoardId, BranchKernel, MaskromStatus} from '@site/src/components/
 
 # TaishanPi 3M 快速上手 {#getting-started-with-the-taishanpi-3m}
 
-**适用于：** Armbian；LCKFB 镜像见[安装厂商镜像](./install-system.md)
+**适用于：** Armbian；原厂镜像见[安装厂商镜像](./install-system.md)
 
 本页带你从一块新的 JLCLab TaishanPi 3M 开始，跑起 Armbian。
 
@@ -29,7 +29,7 @@ TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 mi
   eMMC 上保留固件。
 - [Armbian 装到 eMMC](#armbian-on-the-emmc)，用 Maskrom Studio 通过 USB 写入。
 
-两种方式都会覆盖 eMMC 上 LCKFB 预装的系统。LCKFB 的镜像可以在
+两种方式都会覆盖 eMMC 上 LCKFB 预装的系统。原厂镜像可以在
 [资料下载中心](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/download-center.html)重新下载。
 
 ## 准备 {#what-you-need}

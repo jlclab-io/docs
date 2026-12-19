@@ -1,12 +1,12 @@
 ---
 title: Linux device tree basics
 sidebar_label: Device tree
-description: Device tree file structure, the TaishanPi 1M device tree files and the dtc compiler, as used by the LCKFB Linux SDK.
+description: Device tree file structure, the TaishanPi 1M device tree files and the dtc compiler, as used by the vendor Linux SDK.
 ---
 
 # Linux device tree basics
 
-**Applies to:** LCKFB Linux SDK on a Linux build host · **Source:** [LCKFB wiki: Part 4: Linux device tree](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)
+**Applies to:** vendor Linux SDK on a Linux build host · **Source:** [LCKFB wiki: Part 4: Linux device tree](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)
 
 Part 4 of the [Linux phone project](../index.md) for the JLCLab TaishanPi 1M. Video lesson (Chinese): [TaishanPi RK3566 training camp, lesson 3: Linux device tree](https://www.bilibili.com/video/BV1ax4y1C7x3/).
 

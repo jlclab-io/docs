@@ -74,11 +74,11 @@ LCKFB 还在[开源硬件页面](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open
 
 ## 4G HUB 2.0 扩展板 {#4g-hub-20-expansion-board}
 
-**适用于：** LCKFB 官方镜像（Buildroot、Ubuntu、Debian、Android）；未在 Armbian 上公开测试 · **来源：** [LCKFB wiki：【底部39脚】4G_HUB2.0_ET100_HS扩展板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)
+**适用于：** 原厂镜像（Buildroot、Ubuntu、Debian、Android）；未在 Armbian 上公开测试 · **来源：** [LCKFB wiki：【底部39脚】4G_HUB2.0_ET100_HS扩展板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)
 
 接在背面 39-pin 接口上的这块扩展板需要更新内核才能用：新内核加入了网口自动延时和 USB HUB 供电使能。
 
-1. 从[资料下载](./downloads.md)的 `06章.【立创-泰山派】系统镜像` 文件夹下载 LCKFB 镜像
+1. 从[资料下载](./downloads.md)的 `06章.【立创-泰山派】系统镜像` 文件夹下载原厂镜像
    （Buildroot、Ubuntu、Debian 或 Android）并烧录（见[安装系统](./getting-started/install-system.md)）。
    板子上已经有镜像的可以跳过。
 2. 单独烧录新的 `boot.img`，方法见 [Linux SDK 编译](./low-level-dev/linux-sdk.md)里单独下载 kernel 的部分。
@@ -89,7 +89,7 @@ LCKFB 还在[开源硬件页面](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open
 
 ## 4 寸 MIPI 屏幕转接板 {#4-inch-mipi-screen-adapter-board}
 
-**适用于：** LCKFB Android 镜像；未在 Armbian 上公开测试 · **来源：** [LCKFB wiki：MIPI 4寸长屏转接板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html)，社区用户 flyn 贡献
+**适用于：** 原厂 Android 镜像；未在 Armbian 上公开测试 · **来源：** [LCKFB wiki：MIPI 4寸长屏转接板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html)，社区用户 flyn 贡献
 
 ![TaishanPi 1M 通过转接板点亮 4 寸长条屏](/img/taishanpi-1m/accessories/mipi-4inch-adapter.webp)
 
@@ -129,6 +129,6 @@ user@host:~/tspi/android/kernel$ make ARCH=arm64 BOOT_IMG=../rockdev/Image-rk356
 
 ## 摄像头 {#cameras}
 
-LCKFB 的常见问题里提到了 OV5695 MIPI 摄像头，推荐的摄像头链接在其 Android 使用指南里。
+原厂常见问题里提到了 OV5695 MIPI 摄像头，推荐的摄像头链接在其 Android 使用指南里。
 
 TODO(source needed)：官方摄像头模组的 LCSC 编号。

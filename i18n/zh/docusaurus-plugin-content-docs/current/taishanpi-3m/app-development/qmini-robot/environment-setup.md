@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 上安装依赖，并编译 unitree_sdk2、电机 
 
 # Qmini 环境搭建
 
-**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：泰山派环境搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup.html)
+**适用于：** 原厂 Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：泰山派环境搭建](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup.html)
 
 本页把 JLCLab TaishanPi 3M 准备成 [Qmini 机器人](index.md)的主控。所有命令都在 TaishanPi 3M 上以 `lckfb` 用户执行。
 

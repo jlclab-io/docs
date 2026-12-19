@@ -6,7 +6,7 @@ description: Device tree versions, comments, includes, nodes, labels, aliases an
 
 # Device tree syntax
 
-**Applies to:** LCKFB Linux SDK on a Linux build host · **Source:** [LCKFB wiki: Part 4: Linux device tree](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)
+**Applies to:** vendor Linux SDK on a Linux build host · **Source:** [LCKFB wiki: Part 4: Linux device tree](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)
 
 Second page of part 4 of the [Linux phone project](../index.md) for the JLCLab TaishanPi 1M. The first page, [Linux device tree basics](./index.md), covers the file structure and the dtc compiler used in the examples below.
 

@@ -6,7 +6,7 @@ description: 用 RKDevTool 把 LCKFB 成品镜像或分区镜像烧进 JLCLab Ta
 
 # 安装系统 {#install-a-system}
 
-**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)、[LCKFB wiki：分散镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)、[LCKFB wiki：分散镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html)
 
 LCKFB 给 JLCLab TaishanPi 4M 的镜像有两种形式：
 

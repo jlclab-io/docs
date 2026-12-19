@@ -56,7 +56,7 @@ import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 
 ## 40-pin 排针 {#40-pin-header}
 
-默认功能，出自 LCKFB 的 IO 分配表。
+默认功能，出自原厂 IO 分配表。
 
 | 功能 | GPIO | 引脚 | 引脚 | GPIO | 功能 |
 |---|---|---|---|---|---|
@@ -83,7 +83,7 @@ import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 
 ### 排针上的其他功能 {#other-functions-on-the-header}
 
-除上面的默认功能外，LCKFB 的复用表还列出了以下功能：
+除上面的默认功能外，原厂复用表还列出了以下功能：
 
 | 引脚 | GPIO | 可复用功能 |
 |---|---|---|
@@ -124,7 +124,7 @@ LCKFB 把这块板作为开源项目发布在：
 [oshwlab.com/lckfb-team/taishanpi](https://oshwlab.com/lckfb-team/taishanpi)。
 项目已锁定，需要"另存为"一份才能编辑。
 
-另有两块扩展板开源，工程文件放在 Google Drive 上，链接见 LCKFB 的
+另有两块扩展板开源，工程文件放在 Google Drive 上，链接见原厂
 [开源硬件页面](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open-source-hardware/)：电源模块和音频模块。详见[开源硬件](./open-source-hardware.md)。
 
 ## 串口调试 {#serial-console}

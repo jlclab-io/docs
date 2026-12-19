@@ -1,12 +1,12 @@
 ---
 title: 启用 EC20 4G 模块
 sidebar_label: 启用 EC20 4G
-description: 在 LCKFB Linux SDK 中修改设备树并重新编译内核，启用 TaishanPi 3M 的 EC20 4G 模块。
+description: 在原厂 Linux SDK 中修改设备树并重新编译内核，启用 TaishanPi 3M 的 EC20 4G 模块。
 ---
 
 # 启用 EC20 4G 模块
 
-**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Debian12启用EC20-4G模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/ec20-4g-enable.html)、[LCKFB wiki：Ubuntu24启用EC20-4G模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/ec20-4g-enable.html)、[LCKFB wiki：Buildroot启用EC20-4G模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/ec20-4g-enable.html)
+**适用于：** 原厂 Debian 12、Ubuntu 24、Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Debian12启用EC20-4G模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/ec20-4g-enable.html)、[LCKFB wiki：Ubuntu24启用EC20-4G模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/ec20-4g-enable.html)、[LCKFB wiki：Buildroot启用EC20-4G模块](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/ec20-4g-enable.html)
 
 本文介绍如何修改 SDK 中的设备树，启用 JLCLab TaishanPi 3M 的 `EC20-4G` 模块。Debian 12、Ubuntu 24 和 Buildroot 的步骤相同。
 

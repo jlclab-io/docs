@@ -16,7 +16,7 @@ does not show prices.
 
 ## How the batch was built
 
-From LCKFB's notes on the batch:
+From the vendor's notes on the batch:
 
 - PCB fabrication and SMT assembly were ordered from JLCPCB through the
   normal ordering process.

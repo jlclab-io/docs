@@ -1,12 +1,12 @@
 ---
 title: Qt build environment on Buildroot
 sidebar_label: Qt build environment
-description: Enable Qt5 in the LCKFB Buildroot SDK for the JLCLab TaishanPi 3M, build it, and find the cross qmake, toolchain file, headers and libraries.
+description: Enable Qt5 in the vendor Buildroot SDK for the JLCLab TaishanPi 3M, build it, and find the cross qmake, toolchain file, headers and libraries.
 ---
 
 # Qt build environment on Buildroot
 
-**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Qt build environment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-environment.html)
+**Applies to:** vendor Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Qt build environment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-environment.html)
 
 ## Overview
 

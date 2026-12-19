@@ -1,12 +1,12 @@
 ---
 title: Boot the TaishanPi 4M from microSD
 sidebar_label: Boot from microSD
-description: Write an LCKFB image to a microSD card with SDDiskTool and boot the JLCLab TaishanPi 4M from it.
+description: Write a vendor image to a microSD card with SDDiskTool and boot the JLCLab TaishanPi 4M from it.
 ---
 
 # Boot from microSD
 
-**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: TF card boot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/tf-card-launch.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: TF card boot](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/tf-card-launch.html)
 
 A microSD card with a system on it lets you try images without writing the
 eMMC of the JLCLab TaishanPi 4M each time.

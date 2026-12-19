@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Ethernet
 
-**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html), [LCKFB wiki: Ubuntu 24 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html), [LCKFB wiki: Debian 12 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html), [LCKFB wiki: Buildroot Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html)
+**Applies to:** vendor Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ethernet-internet.html), [LCKFB wiki: Ubuntu 24 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ethernet-internet.html), [LCKFB wiki: Debian 12 Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ethernet-internet.html), [LCKFB wiki: Buildroot Ethernet](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ethernet-internet.html)
 
 <InterfaceLocator board="3m" side="front" n={2} label="Ethernet" />
 

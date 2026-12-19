@@ -10,9 +10,9 @@ import {ArmbianMaintainer} from '@site/src/components/Generated';
 
 按问题类型选择渠道。
 
-## 硬件、订单和 LCKFB 官方镜像 {#hardware-orders-and-lckfbs-own-images}
+## 硬件、订单和原厂镜像 {#hardware-orders-and-lckfbs-own-images}
 
-板子本身的问题由 JLCLab（立创开发板）负责：硬件故障、订单和发货，以及 LCKFB 的
+板子本身的问题由 JLCLab（立创开发板）负责：硬件故障、订单和发货，以及原厂
 Android、Debian、Buildroot 镜像。
 
 | 渠道 | 地址 |

@@ -28,7 +28,7 @@ and reboots once. See [screen detection](./armbian/index.md#screen-detection).
 
 ## The board reboots at random, or Wi-Fi and Bluetooth do not start
 
-LCKFB's first suggestion is the power supply: disconnect extra
+The vendor's first suggestion is the power supply: disconnect extra
 peripherals and try a 5 V / 3 A adapter that can hold its voltage under
 load, such as the official one
 ([accessories](./accessories.md#power-and-cooling)).

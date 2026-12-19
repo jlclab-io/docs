@@ -1,12 +1,12 @@
 ---
 title: Installing Docker on the TaishanPi 3M
 sidebar_label: Docker
-description: Install the Docker engine on the LCKFB Debian 12 image of the TaishanPi 3M, with the iptables setting older images need.
+description: Install the Docker engine on the vendor Debian 12 image of the TaishanPi 3M, with the iptables setting older images need.
 ---
 
 # Installing Docker on the TaishanPi 3M {#installing-docker-on-the-taishanpi-3m}
 
-**Applies to:** LCKFB Debian 12 and Ubuntu 24 images, not tested on Armbian · **Source:** [LCKFB wiki: Docker](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/), [LCKFB wiki: Docker installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/docker-install.html)
+**Applies to:** vendor Debian 12 and Ubuntu 24 images, not tested on Armbian · **Source:** [LCKFB wiki: Docker](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/), [LCKFB wiki: Docker installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/docker/docker-install.html)
 
 [Docker](https://www.docker.com/) is a container platform: an application and its dependencies are packed into a container that runs wherever Docker runs. The LCKFB wiki lists the Debian 12 and Ubuntu 24 images of the JLCLab TaishanPi 3M as the base for a Docker runtime. The installation below was written for Debian 12.
 

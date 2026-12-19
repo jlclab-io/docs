@@ -6,7 +6,7 @@ description: Bringing up a standard 31-pin 10.1 inch 800x1280 MIPI DSI panel (IL
 
 # MIPI example: 10.1 inch 800x1280 panel
 
-**Applies to:** LCKFB Linux SDK (kernel device tree), Android patches also provided · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
+**Applies to:** vendor Linux SDK (kernel device tree), Android patches also provided · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 This page brings up a standard 31-pin MIPI panel on the JLCLab TaishanPi 1M. Read [MIPI DSI panels](./mipi.md) first for the pinout, the backlight current limit and the init sequence format.
 

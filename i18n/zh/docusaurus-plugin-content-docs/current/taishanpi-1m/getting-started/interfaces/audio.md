@@ -1,14 +1,14 @@
 ---
 title: TaishanPi 1M 音频
 sidebar_label: 音频
-description: JLCLab TaishanPi 1M 的咪头和喇叭接口，以及在 LCKFB Buildroot 镜像上录音和放音。
+description: JLCLab TaishanPi 1M 的咪头和喇叭接口，以及在原厂 Buildroot 镜像上录音和放音。
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # 音频 {#audio}
 
-**适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**适用于：** 原厂 Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="front" n={5} label="音频" />
 
@@ -26,7 +26,7 @@ JLCLab TaishanPi 1M 正面的 GH1.25 4P 座和背面的 2.54 mm 焊盘引出了�
 
 ## Buildroot、Ubuntu 和 Debian {#buildroot-ubuntu-and-debian}
 
-wiki 要求烧录 LCKFB 的 Buildroot、Ubuntu 或 Debian 固件（网盘：`第06章.【立创·泰山派】系统镜像`，见[资料下载](../../downloads.md)），并在 Buildroot 上演示测试。
+wiki 要求烧录原厂 Buildroot、Ubuntu 或 Debian 固件（网盘：`第06章.【立创·泰山派】系统镜像`，见[资料下载](../../downloads.md)），并在 Buildroot 上演示测试。
 
 录音，Ctrl+C 停止：
 

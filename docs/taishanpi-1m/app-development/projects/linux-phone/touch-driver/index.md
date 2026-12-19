@@ -6,7 +6,7 @@ description: Wire an I2C touch panel to the TaishanPi 1M, enable the Goodix gt9x
 
 # Touch driver
 
-**Applies to:** LCKFB Linux and Android SDKs (kernel) · **Source:** [LCKFB wiki: Part 6, touch driver](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
+**Applies to:** vendor Linux and Android SDKs (kernel) · **Source:** [LCKFB wiki: Part 6, touch driver](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
 
 Part 6 of the [Linux phone project](../index.md). The earlier parts brought up HDMI, eDP and MIPI screens on the JLCLab TaishanPi 1M; this part adds touch input. A touch panel involves GPIO, interrupt, I2C and input drivers. Common controllers (Goodix, FocalTech) already have drivers in the kernel, so the goal here is to understand the framework and learn to configure and debug it.
 

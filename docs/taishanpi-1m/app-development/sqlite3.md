@@ -6,7 +6,7 @@ description: Cross-compile the SQLite3 library and use it from C programs on the
 
 # SQLite3 development environment
 
-**Applies to:** LCKFB Buildroot image, Ubuntu build host; not tested on Armbian · **Source:** [LCKFB wiki: SQLite3 database environment setup](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html)
+**Applies to:** vendor Buildroot image, Ubuntu build host; not tested on Armbian · **Source:** [LCKFB wiki: SQLite3 database environment setup](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html)
 
 Contributed to the LCKFB wiki by 斜杠花括号.
 
@@ -16,7 +16,7 @@ SQLite3 is a lightweight database for embedded systems. To cross-compile a progr
 
 **Build host.** Install the cross compiler as in [Run C and C++ programs](./c-cpp-programs.md).
 
-**Board.** The LCKFB Buildroot SDK installs one dynamic linker, `ld-linux-aarch64.so.1`, in `/lib64`. In that directory run:
+**Board.** The vendor Buildroot SDK installs one dynamic linker, `ld-linux-aarch64.so.1`, in `/lib64`. In that directory run:
 
 ```
 ./ld-linux-aarch64.so.1 --help

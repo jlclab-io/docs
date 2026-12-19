@@ -6,7 +6,7 @@ description: Cross-compile OpenCV with the opencv_contrib face module for the Ta
 
 # OpenCV face recognition build environment
 
-**Applies to:** LCKFB Linux SDK with Buildroot, Ubuntu 18.04 build host · **Source:** [LCKFB wiki: OpenCV face recognition](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html)
+**Applies to:** vendor Linux SDK with Buildroot, Ubuntu 18.04 build host · **Source:** [LCKFB wiki: OpenCV face recognition](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html)
 
 Contributed to the LCKFB wiki by Khalilduboa.
 

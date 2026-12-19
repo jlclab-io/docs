@@ -1,12 +1,12 @@
 ---
 title: Building a Qt application into Buildroot
 sidebar_label: Building the app into Buildroot
-description: Package a Qt application as a Buildroot package in the LCKFB SDK for the JLCLab TaishanPi 3M and start it at boot with an init.d script.
+description: Package a Qt application as a Buildroot package in the vendor SDK for the JLCLab TaishanPi 3M and start it at boot with an init.d script.
 ---
 
 # Building a Qt application into Buildroot
 
-**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Building the app into Buildroot](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/app-integration.html)
+**Applies to:** vendor Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Building the app into Buildroot](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/app-integration.html)
 
 ## Overview
 

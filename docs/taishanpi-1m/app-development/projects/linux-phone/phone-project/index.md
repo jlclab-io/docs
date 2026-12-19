@@ -6,7 +6,7 @@ description: Hardware of the Linux phone project, a 3.1-inch screen expansion bo
 
 # Phone project and expansion board hardware
 
-**Applies to:** the expansion board hardware, any system; software parts on the LCKFB Android 11 and Linux SDKs · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
+**Applies to:** the expansion board hardware, any system; software parts on the vendor Android 11 and Linux SDKs · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 The last part of the Linux phone project combines the earlier parts into a small desk phone built from a JLCLab TaishanPi 1M, a 3.1-inch MIPI touch screen and an expansion board. The finished device measures 82 x 50 x 17 mm. The work covers hardware design, soldering and bring-up, driver writing, system customization and the enclosure.
 

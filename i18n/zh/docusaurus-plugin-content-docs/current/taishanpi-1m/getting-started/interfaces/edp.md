@@ -1,24 +1,24 @@
 ---
 title: TaishanPi 1M eDP
 sidebar_label: eDP
-description: 给 JLCLab TaishanPi 1M 接 eDP 屏，并在 LCKFB Buildroot 和 Android 镜像上使用。
+description: 给 JLCLab TaishanPi 1M 接 eDP 屏，并在原厂 Buildroot 和 Android 镜像上使用。
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # eDP {#edp}
 
-**适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**适用于：** 原厂 Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="front" n={1} label="eDP" />
 
 eDP 接口在 JLCLab TaishanPi 1M 顶部：30 针、0.5 mm 间距、下接 FPC 座。这种 30 针定义在行业里比较通用，调好屏参后可以接其他同定义的 eDP 屏。引脚定义见[开源硬件工程](../../hardware/open-source-hardware.md)。
 
 :::warning
-26 到 29 脚是背光电源，接到 VCC12V_DCIN，所以点 eDP 屏需要 12 V [外接电源](./power.md#external-power)。LCKFB 的 eDP 屏背光支持 7 V 到 21 V，板上转 5 V 电路支持 5 V 到 18 V，所以 LCKFB 用 12 V。使用其他屏幕时按屏幕厂商的供电要求调整，否则可能烧屏。
+26 到 29 脚是背光电源，接到 VCC12V_DCIN，所以点 eDP 屏需要 12 V [外接电源](./power.md#external-power)。原厂 eDP 屏背光支持 7 V 到 21 V，板上转 5 V 电路支持 5 V 到 18 V，所以 LCKFB 用 12 V。使用其他屏幕时按屏幕原厂供电要求调整，否则可能烧屏。
 :::
 
-接 LCKFB 的屏幕（其他屏幕自行确认线序）：翻开 FPC 盖，排线金手指朝下（下接座），插到底，再扣下 FPC 盖。
+接原厂屏幕（其他屏幕自行确认线序）：翻开 FPC 盖，排线金手指朝下（下接座），插到底，再扣下 FPC 盖。
 
 ![eDP 排线插入 TaishanPi 1M 的 eDP 座](/img/taishanpi-1m/other-systems/buildroot-2.webp)
 

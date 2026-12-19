@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # mSATA SSD
 
-**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html), [LCKFB wiki: Ubuntu 24 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html), [LCKFB wiki: Debian 12 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html), [LCKFB wiki: Buildroot mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
+**Applies to:** vendor Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/msata.html), [LCKFB wiki: Ubuntu 24 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/msata.html), [LCKFB wiki: Debian 12 mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/msata.html), [LCKFB wiki: Buildroot mSATA](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/msata.html)
 
 <InterfaceLocator board="3m" side="rear" n={19} label="Mini PCIe slot" />
 
@@ -64,7 +64,7 @@ sudo mkdir -p /media/lckfb/mSATA
 sudo mount /dev/sda2 /media/lckfb/mSATA
 ```
 
-The files are now under the mount point. The whole session on the LCKFB image:
+The files are now under the mount point. The whole session on the vendor image:
 
 ```text
 lckfb@localhost:~$ lsblk

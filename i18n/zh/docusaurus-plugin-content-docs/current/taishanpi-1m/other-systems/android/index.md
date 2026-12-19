@@ -1,14 +1,14 @@
 ---
 title: Android 镜像
 sidebar_label: Android
-description: 在 TaishanPi 1M 上烧录 LCKFB Android 11 镜像、连接调试、查看系统状态，并通过 U 盘或 TF 卡更新屏参。
+description: 在 TaishanPi 1M 上烧录原厂 Android 11 镜像、连接调试、查看系统状态，并通过 U 盘或 TF 卡更新屏参。
 ---
 
 # Android 镜像 {#android-image}
 
-**适用于：** LCKFB Android 镜像 · **来源：** [LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**适用于：** 原厂 Android 镜像 · **来源：** [LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
-LCKFB Android 镜像是标准的 Android 11。本页介绍它在 JLCLab TaishanPi 1M 上特有的内容：烧录、连接、系统状态，以及不重新编译 SDK 而更新屏参。
+原厂 Android 镜像是标准的 Android 11。本页介绍它在 JLCLab TaishanPi 1M 上特有的内容：烧录、连接、系统状态，以及不重新编译 SDK 而更新屏参。
 
 ## 准备工作 {#what-you-need}
 
@@ -23,7 +23,7 @@ Android 镜像在 LCKFB 网盘（[资料下载](../../downloads.md)）的 `第06
 ## 连接 {#connect}
 
 - **串口终端**：见[调试串口](../../getting-started/interfaces/debug-uart.md)。
-- **USB ADB**：LCKFB Android 镜像默认已打开 ADB 调试。USB-C 接电脑，确认板子已进入系统。ADB 连接后，下拉通知栏能看到 ADB 连接提示，电脑设备管理器中能找到 ADB 设备。在 Windows 命令行运行 `adb shell`。见 [ADB](../../app-development/adb.md)，投屏见 [Scrcpy](../../app-development/scrcpy.md)。
+- **USB ADB**：原厂 Android 镜像默认已打开 ADB 调试。USB-C 接电脑，确认板子已进入系统。ADB 连接后，下拉通知栏能看到 ADB 连接提示，电脑设备管理器中能找到 ADB 设备。在 Windows 命令行运行 `adb shell`。见 [ADB](../../app-development/adb.md)，投屏见 [Scrcpy](../../app-development/scrcpy.md)。
 
 ## 接口 {#interfaces}
 
@@ -166,7 +166,7 @@ rk3566_tspi:/ # cat /sys/class/thermal/thermal_zone0/temp
 
 ## 通过 U 盘或 TF 卡更新屏参 {#update-panel-parameters}
 
-板子支持 HDMI、eDP、MIPI 三种显示接口。eDP 和 MIPI 屏需要配置屏参，否则点不亮，或出现花屏、分裂、闪屏、波纹等问题。通常每适配一块屏，都要全编译 Android SDK、在内核里调屏参、再烧录，非常麻烦。下面这个 LCKFB 固件可以从 U 盘或 TF 卡读取屏参文件，插入后自动重启并使用新屏参。
+板子支持 HDMI、eDP、MIPI 三种显示接口。eDP 和 MIPI 屏需要配置屏参，否则点不亮，或出现花屏、分裂、闪屏、波纹等问题。通常每适配一块屏，都要全编译 Android SDK、在内核里调屏参、再烧录，非常麻烦。下面这个原厂固件可以从 U 盘或 TF 卡读取屏参文件，插入后自动重启并使用新屏参。
 
 ### 使用方法 {#use-it}
 

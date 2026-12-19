@@ -6,7 +6,7 @@ description: Mirror and control the Android screen of the TaishanPi 1M from a Wi
 
 # Scrcpy screen mirroring {#scrcpy-screen-mirroring}
 
-**Applies to:** LCKFB Android image with a Windows 10 PC; not for the LCKFB Linux images · **Source:** [LCKFB wiki: Scrcpy screen mirroring tool user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use.html)
+**Applies to:** vendor Android image with a Windows 10 PC; not for the vendor Linux images · **Source:** [LCKFB wiki: Scrcpy screen mirroring tool user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use.html)
 
 [scrcpy](https://github.com/Genymobile/scrcpy) mirrors an Android device's video and audio to a computer over USB or TCP/IP and lets the computer's keyboard and mouse control it. It needs no root, runs on Linux, Windows and macOS, installs nothing on the device, and is free and open source. With it, the JLCLab TaishanPi 1M can be used without its own screen, touch panel, mouse or keyboard, over a single USB-C cable.
 
@@ -31,7 +31,7 @@ Releases for all platforms are on the [scrcpy releases page](https://github.com/
 Connect the board to the PC by USB and let it boot into Android.
 
 - The PC must supply enough power. Some USB ports cannot, and the board then fails to boot; add power through a PD trigger board if needed.
-- USB debugging must be on. It is on by default in the LCKFB Android images; when it is on, the PC detects an ADB device (see [ADB](./adb.md)).
+- USB debugging must be on. It is on by default in the vendor Android images; when it is on, the PC detects an ADB device (see [ADB](./adb.md)).
 - Use a cable that carries data, not a charge-only cable.
 
 ## Start scrcpy {#start-scrcpy}

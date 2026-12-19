@@ -1,7 +1,7 @@
 ---
 title: TaishanPi 4M 常见问题
 sidebar_label: 常见问题
-description: JLCLab TaishanPi 4M 和 LCKFB 镜像的常见问题。
+description: JLCLab TaishanPi 4M 和原厂镜像的常见问题。
 ---
 
 # TaishanPi 4M 常见问题 {#taishanpi-4m-faq}

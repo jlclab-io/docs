@@ -6,7 +6,7 @@ description: 为官方 Ubuntu 镜像交叉编译 Qt 5.12.10，或在官方 Build
 
 # TaishanPi 1M 上的 Qt5 {#qt5-on-the-taishanpi-1m}
 
-**适用于：** LCKFB Ubuntu 镜像，以及使用 Buildroot 的 LCKFB Linux SDK，编译主机为 Ubuntu 18.04.6；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Qt5移植](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html)
+**适用于：** 原厂 Ubuntu 镜像，以及使用 Buildroot 的原厂 Linux SDK，编译主机为 Ubuntu 18.04.6；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Qt5移植](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html)
 
 演示项目是在 Windows 上用 Qt 5.12.10 编写的，示例程序名为 `ClockTop`。
 

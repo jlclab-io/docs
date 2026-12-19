@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # PCIe Wi-Fi card
 
-**Applies to:** LCKFB Debian 12, Ubuntu 24 and Buildroot images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Ubuntu 24 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html), [LCKFB wiki: Debian 12 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html), [LCKFB wiki: Buildroot PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html)
+**Applies to:** vendor Debian 12, Ubuntu 24 and Buildroot images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Ubuntu 24 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html), [LCKFB wiki: Debian 12 PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html), [LCKFB wiki: Buildroot PCIe Wi-Fi](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html)
 
 <InterfaceLocator board="3m" side="rear" n={19} label="Mini PCIe slot" />
 

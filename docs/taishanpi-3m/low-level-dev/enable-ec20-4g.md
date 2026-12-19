@@ -1,12 +1,12 @@
 ---
 title: Enable the EC20 4G module
 sidebar_label: Enable EC20 4G
-description: Enable the EC20 4G module on the TaishanPi 3M by editing the device tree in the LCKFB Linux SDK and rebuilding the kernel.
+description: Enable the EC20 4G module on the TaishanPi 3M by editing the device tree in the vendor Linux SDK and rebuilding the kernel.
 ---
 
 # Enable the EC20 4G module
 
-**Applies to:** LCKFB Debian 12, Ubuntu 24 and Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Debian 12 enable EC20-4G module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/ec20-4g-enable.html), [LCKFB wiki: Ubuntu 24 enable EC20-4G module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/ec20-4g-enable.html), [LCKFB wiki: Buildroot enable EC20-4G module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/ec20-4g-enable.html)
+**Applies to:** vendor Debian 12, Ubuntu 24 and Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Debian 12 enable EC20-4G module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/ec20-4g-enable.html), [LCKFB wiki: Ubuntu 24 enable EC20-4G module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/ec20-4g-enable.html), [LCKFB wiki: Buildroot enable EC20-4G module](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/ec20-4g-enable.html)
 
 How to enable the `EC20-4G` module on the JLCLab TaishanPi 3M by changing the device tree in the SDK. The steps are the same for Debian 12, Ubuntu 24 and Buildroot.
 

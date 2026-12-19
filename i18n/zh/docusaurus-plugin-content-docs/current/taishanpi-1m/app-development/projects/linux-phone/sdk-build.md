@@ -1,12 +1,12 @@
 ---
 title: SDK 编译
 sidebar_label: SDK 编译
-description: 下载、同步并编译 TaishanPi 1M 的 LCKFB Linux SDK 与 Android 11 SDK（repo 版本），烧录固件，并单独编译驱动模块。
+description: 下载、同步并编译 TaishanPi 1M 的原厂 Linux SDK 与 Android 11 SDK（repo 版本），烧录固件，并单独编译驱动模块。
 ---
 
 # SDK 编译 {#sdk-build}
 
-**适用于：** Ubuntu 18.04 编译主机上的 LCKFB Linux SDK 与 Android 11 SDK · **来源：** [LCKFB wiki：第二部分：SDK编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html)
+**适用于：** Ubuntu 18.04 编译主机上的原厂 Linux SDK 与 Android 11 SDK · **来源：** [LCKFB wiki：第二部分：SDK编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html)
 
 JLCLab TaishanPi 1M [Linux 小手机项目](./index.md)的第 2 部分。如果只在现成固件上做应用开发，可以不编译 SDK；如果要适配驱动（例如在内核中加入 CH340 驱动）、点亮新屏幕、定制系统或做自己的板子，就离不开 SDK 编译。编译出错大多是环境问题。
 

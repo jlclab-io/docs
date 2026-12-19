@@ -48,7 +48,7 @@ import {tspi1mFront, tspi1mRear} from '@site/src/data/callouts';
 
 </BoardView>
 
-The rear view is LCKFB's render of the board.
+The rear view is the vendor's render of the board.
 The MaskROM contact points are near the micro HDMI port.
 
 ## Dimensions
@@ -58,7 +58,7 @@ and 35.9 mm along the short side.
 
 ## 40-pin header
 
-Default functions, from LCKFB's pin assignment table.
+Default functions, from the vendor's pin assignment table.
 
 | Function | GPIO | Pin | Pin | GPIO | Function |
 |---|---|---|---|---|---|
@@ -85,7 +85,7 @@ Default functions, from LCKFB's pin assignment table.
 
 ### Other functions on the header
 
-LCKFB's multiplexing table lists these alternatives in addition to the
+The vendor's multiplexing table lists these alternatives in addition to the
 defaults above:
 
 | Pin | GPIO | Alternatives |
@@ -129,7 +129,7 @@ LCKFB publishes the board as an open-source project:
 The project is locked; use "Save As" to get an editable copy.
 
 Two expansion boards are also published, with project files on Google
-Drive, linked from LCKFB's
+Drive, linked from the vendor's
 [open-source hardware page](https://wiki.lckfb.com/en/tspi-rk3566/open-source-hardware/):
 a power module and an audio module. Details:
 [open-source hardware](./open-source-hardware.md).

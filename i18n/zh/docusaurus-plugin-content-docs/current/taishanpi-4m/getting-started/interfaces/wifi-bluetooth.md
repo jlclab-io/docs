@@ -1,14 +1,14 @@
 ---
 title: TaishanPi 4M 的 Wi-Fi 和蓝牙
 sidebar_label: Wi-Fi 和蓝牙
-description: 在 LCKFB 镜像上使用 JLCLab TaishanPi 4M 的 RTL8852BE 和 RTL8852CE Wi-Fi 蓝牙模组。
+description: 在原厂镜像上使用 JLCLab TaishanPi 4M 的 RTL8852BE 和 RTL8852CE Wi-Fi 蓝牙模组。
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Wi-Fi 和蓝牙 {#wi-fi-and-bluetooth}
 
-**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html)、[LCKFB wiki：Buildroot PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html)、[LCKFB wiki：Debian 12 PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html)、[LCKFB wiki：Ubuntu 24 PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html)、[LCKFB wiki：Buildroot PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html)、[LCKFB wiki：Debian 12 PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html)、[LCKFB wiki：Ubuntu 24 PCIe 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html)
 
 <InterfaceLocator board="4m" side="front" n={8} label="M.2 E-KEY" />
 
@@ -22,7 +22,7 @@ JLCLab TaishanPi 4M 板上没有无线模块。LCKFB 为它出了三款 Wi-Fi �
 | RTL8852BE | M.2 E-KEY | [C56508643](https://www.lcsc.com/product-detail/C56508643.html) |
 | RTL8852BE | MINI PCIe | [C56508644](https://www.lcsc.com/product-detail/C56508644.html) |
 
-- **M.2 E-KEY** 模组所有 LCKFB 镜像都支持。
+- **M.2 E-KEY** 模组所有原厂镜像都支持。
 - **MINI PCIe** 模组需要 MINI PCIe 插槽工作在 PCIe 模式的镜像；这个插槽也用于 4G 模块或 mSATA 固态硬盘，见[设备树选项](../../low-level-dev/device-tree-options.md#mini-pcie-4g-or-msata)。
 
 ![插在 M.2 E-KEY 插槽里的 RTL8852BE 模组](/img/taishanpi-4m/wifi-m2-e-key.webp)

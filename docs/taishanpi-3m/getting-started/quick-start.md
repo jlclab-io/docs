@@ -8,7 +8,7 @@ import {ArmbianBoardId, BranchKernel, MaskromStatus} from '@site/src/components/
 
 # Getting started with the TaishanPi 3M
 
-**Applies to:** Armbian; for the LCKFB images see [Install a vendor image](./install-system.md)
+**Applies to:** Armbian; for the vendor images see [Install a vendor image](./install-system.md)
 
 This page takes a new JLCLab TaishanPi 3M to a running Armbian system.
 
@@ -32,7 +32,7 @@ There are two ways to run Armbian:
 - [Armbian on the eMMC](#armbian-on-the-emmc), written over USB with
   Maskrom Studio.
 
-Both replace LCKFB's preinstalled system on the eMMC. LCKFB's images can be
+Both replace the vendor's preinstalled system on the eMMC. The vendor's images can be
 downloaded again from their
 [download center](https://wiki.lckfb.com/en/tspi-3-rk3576/download-center.html).
 

@@ -1,12 +1,12 @@
 ---
 title: TaishanPi 4M 的 Android 14 SDK
 sidebar_label: Android 14 SDK
-description: 获取、编译并烧录 JLCLab TaishanPi 4M 的 LCKFB Android 14 SDK。
+description: 获取、编译并烧录 JLCLab TaishanPi 4M 的原厂 Android 14 SDK。
 ---
 
 # Android 14 SDK {#android-14-sdk}
 
-**适用于：** LCKFB Android 14 SDK，不适用于 Armbian · **来源：** [LCKFB wiki：Android 14 SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/sdk-setup.html)、[LCKFB wiki：Android 14 镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/image-compilation.html)、[LCKFB wiki：Android 14 内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/kernel-compilation.html)
+**适用于：** 原厂 Android 14 SDK，不适用于 Armbian · **来源：** [LCKFB wiki：Android 14 SDK 获取](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/sdk-setup.html)、[LCKFB wiki：Android 14 镜像编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/image-compilation.html)、[LCKFB wiki：Android 14 内核编译](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/kernel-compilation.html)
 
 主机是 Ubuntu 22.04（[编译主机](./build-host.md)）。
 

@@ -6,7 +6,7 @@ description: Community notes for building the TaishanPi 1M Android 11 SDK on a h
 
 # Android build with 8 GB of RAM
 
-**Applies to:** LCKFB Android 11 SDK on a Linux build host with 8 GB of RAM · **Source:** [LCKFB wiki: Compile Android firmware with 8 GB of RAM](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-8g-memory-compiling-android-firmware.html)
+**Applies to:** vendor Android 11 SDK on a Linux build host with 8 GB of RAM · **Source:** [LCKFB wiki: Compile Android firmware with 8 GB of RAM](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-8g-memory-compiling-android-firmware.html)
 
 A community contribution to the LCKFB wiki.
 

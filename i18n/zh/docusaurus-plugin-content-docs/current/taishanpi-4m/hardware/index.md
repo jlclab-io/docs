@@ -60,7 +60,7 @@ import {tspi4mFront, tspi4mRear} from '@site/src/data/callouts';
 
 ## 扩展接口 {#expansion-connectors}
 
-LCKFB 的规格表里这块板没有 40-pin 排针。LCKFB wiki 上有一页 4M 的扩展 IO（I2C-IO）说明，目前标注"待更新"。
+原厂规格表里这块板没有 40-pin 排针。LCKFB wiki 上有一页 4M 的扩展 IO（I2C-IO）说明，目前标注"待更新"。
 
 | 接口 | 类型 | 说明 |
 |---|---|---|

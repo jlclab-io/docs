@@ -1,14 +1,14 @@
 ---
 title: HDMI output on the TaishanPi 4M
 sidebar_label: HDMI output
-description: The two HDMI outputs of the JLCLab TaishanPi 4M on the LCKFB images.
+description: The two HDMI outputs of the JLCLab TaishanPi 4M on the vendor images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # HDMI output
 
-**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-TX.html), [LCKFB wiki: Buildroot HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/HDMI-TX.html), [LCKFB wiki: Debian 12 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-TX.html), [LCKFB wiki: Ubuntu 24 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-TX.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-TX.html), [LCKFB wiki: Buildroot HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/HDMI-TX.html), [LCKFB wiki: Debian 12 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-TX.html), [LCKFB wiki: Ubuntu 24 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-TX.html)
 
 <InterfaceLocator board="4m" side="front" n={2} label="HDMI TX0, TX1" />
 
@@ -21,7 +21,7 @@ the right one is HDMI TX0.
 The locator marks both outputs as 2; the close-up shows which one is TX1
 and which is TX0.
 
-Every LCKFB image drives HDMI. Flash any image from the system images
+Every vendor image drives HDMI. Flash any image from the system images
 folder of the [download center](../../downloads.md)
 ([Install a system](../install-system.md)), connect a screen and power the
 board.

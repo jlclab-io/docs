@@ -1,7 +1,7 @@
 ---
 title: TaishanPi 4M FAQ
 sidebar_label: FAQ
-description: Common questions about the JLCLab TaishanPi 4M and the LCKFB images.
+description: Common questions about the JLCLab TaishanPi 4M and the vendor images.
 ---
 
 # TaishanPi 4M FAQ

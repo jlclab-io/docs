@@ -1,12 +1,12 @@
 ---
 title: Add Qt to the Buildroot image
 sidebar_label: Buildroot with Qt
-description: Enable Qt5 in the Buildroot configuration of the LCKFB Linux SDK and build a Qt example.
+description: Enable Qt5 in the Buildroot configuration of the vendor Linux SDK and build a Qt example.
 ---
 
 # Add Qt to the Buildroot image
 
-**Applies to:** LCKFB Linux SDK with Buildroot, Ubuntu 22.04 build host · **Source:** [LCKFB wiki: RK3566 configuration for Buildroot with Qt](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rk3566-buildroot-add-qt.html)
+**Applies to:** vendor Linux SDK with Buildroot, Ubuntu 22.04 build host · **Source:** [LCKFB wiki: RK3566 configuration for Buildroot with Qt](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rk3566-buildroot-add-qt.html)
 
 Contributed to the LCKFB wiki by 今天敲代码了吗 &gt;&lt;.
 

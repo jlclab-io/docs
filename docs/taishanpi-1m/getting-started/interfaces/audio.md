@@ -1,14 +1,14 @@
 ---
 title: Audio on the TaishanPi 1M
 sidebar_label: Audio
-description: The microphone and speaker connector of the JLCLab TaishanPi 1M and recording and playback on the LCKFB Buildroot image.
+description: The microphone and speaker connector of the JLCLab TaishanPi 1M and recording and playback on the vendor Buildroot image.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Audio {#audio}
 
-**Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**Applies to:** vendor Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="front" n={5} label="Audio" />
 
@@ -26,7 +26,7 @@ Before testing with the audio expansion module:
 
 ## Buildroot, Ubuntu and Debian {#buildroot-ubuntu-and-debian}
 
-The wiki asks for an LCKFB Buildroot, Ubuntu or Debian image (cloud drive: `第06章.【立创·泰山派】系统镜像`, see [Downloads](../../downloads.md)) and shows the test on Buildroot.
+The wiki asks for a vendor Buildroot, Ubuntu or Debian image (cloud drive: `第06章.【立创·泰山派】系统镜像`, see [Downloads](../../downloads.md)) and shows the test on Buildroot.
 
 Record, Ctrl+C to stop:
 

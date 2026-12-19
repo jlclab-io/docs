@@ -1,12 +1,12 @@
 ---
 title: Buildroot SDK
 sidebar_label: Buildroot SDK
-description: Get the LCKFB Linux SDK for the TaishanPi 3M, build the Buildroot update.img and rebuild only the kernel boot.img.
+description: Get the vendor Linux SDK for the TaishanPi 3M, build the Buildroot update.img and rebuild only the kernel boot.img.
 ---
 
 # Buildroot SDK
 
-**Applies to:** LCKFB Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Buildroot system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/sdk-setup.html), [LCKFB wiki: Buildroot image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation.html), [LCKFB wiki: Buildroot kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/kernel-compilation.html)
+**Applies to:** vendor Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Buildroot system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/sdk-setup.html), [LCKFB wiki: Buildroot image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation.html), [LCKFB wiki: Buildroot kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/kernel-compilation.html)
 
 How to get the Linux SDK for the JLCLab TaishanPi 3M, build a complete Buildroot image, and rebuild only the kernel.
 

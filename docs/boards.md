@@ -35,7 +35,7 @@ sources. RAM and storage depend on the variant you buy.
 
 These pages cover [Armbian](https://www.armbian.com/), a Debian and Ubuntu
 based distribution for Arm boards, and on the TaishanPi 3M also UEFI
-firmware. LCKFB's own Android, Buildroot and Debian images and their SDKs
+firmware. The vendor Android, Buildroot and Debian images and their SDKs
 are documented on the [LCKFB wiki](https://wiki.lckfb.com/en/).
 
 Armbian still lists both boards under their old IDs, <ArmbianBoardId soc="rk3566" /> and

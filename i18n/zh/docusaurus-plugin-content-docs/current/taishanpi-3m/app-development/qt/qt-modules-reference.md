@@ -1,12 +1,12 @@
 ---
 title: Buildroot Qt5 模块配置参考
 sidebar_label: Qt5 模块配置参考
-description: JLCLab TaishanPi 3M 的 LCKFB Buildroot SDK 中全部可配置的 Qt 5.15.11 模块，包括 Kconfig 符号、依赖关系和 menuconfig 路径。
+description: JLCLab TaishanPi 3M 的原厂 Buildroot SDK 中全部可配置的 Qt 5.15.11 模块，包括 Kconfig 符号、依赖关系和 menuconfig 路径。
 ---
 
 # Buildroot Qt5 模块配置参考 {#buildroot-qt5-module-reference}
 
-**适用于：** LCKFB Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：Qt5 模块配置参考](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-modules-reference.html)
+**适用于：** 原厂 Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：Qt5 模块配置参考](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-modules-reference.html)
 
 本文是 JLCLab TaishanPi 3M（RK3576）Buildroot SDK 中 **Qt 5.15.11** 所有可配置模块的参考手册。内容基于 SDK 源码 `package/qt5/` 目录下的 `Config.in` 文件整理，涵盖每个模块的依赖关系、互斥选项、自动选择行为以及在 `menuconfig` 中的导航路径。
 

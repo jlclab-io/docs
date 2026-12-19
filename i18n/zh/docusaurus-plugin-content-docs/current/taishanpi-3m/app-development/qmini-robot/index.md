@@ -1,12 +1,12 @@
 ---
 title: 在 TaishanPi 3M 上搭建 Unitree Qmini 机器人
 sidebar_label: 项目说明
-description: 参照 LCKFB 的复刻过程，以 JLCLab TaishanPi 3M 作为主控，搭建开源的 Unitree Qmini 双足机器人。
+description: 参照原厂复刻过程，以 JLCLab TaishanPi 3M 作为主控，搭建开源的 Unitree Qmini 双足机器人。
 ---
 
 # 在 TaishanPi 3M 上搭建 Unitree Qmini 机器人
 
-**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：宇树 Qmini 机器人项目说明](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/)
+**适用于：** 原厂 Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：宇树 Qmini 机器人项目说明](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/)
 
 Unitree（宇树）Qmini 是一款完全开源、成本低廉的双足机器人。机械结构可以完全通过 3D 打印制造，并以模块化的方式用标准零件组装。它面向爱好者、教育工作者和研究人员。
 

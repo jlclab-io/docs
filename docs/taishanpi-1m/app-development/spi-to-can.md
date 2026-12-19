@@ -1,12 +1,12 @@
 ---
 title: SPI to CAN with the MCP2515
 sidebar_label: SPI to CAN
-description: Add an MCP2515 SPI CAN controller to the TaishanPi 1M with the LCKFB Linux SDK.
+description: Add an MCP2515 SPI CAN controller to the TaishanPi 1M with the vendor Linux SDK.
 ---
 
 # SPI to CAN with the MCP2515
 
-**Applies to:** LCKFB Linux SDK with Buildroot · **Source:** [LCKFB wiki: SPI to CAN](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/spi-to-can.html)
+**Applies to:** vendor Linux SDK with Buildroot · **Source:** [LCKFB wiki: SPI to CAN](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/spi-to-can.html)
 
 Contributed to the LCKFB wiki by a community member.
 

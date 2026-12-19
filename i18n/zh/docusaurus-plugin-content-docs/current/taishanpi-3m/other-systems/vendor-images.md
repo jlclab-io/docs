@@ -6,7 +6,7 @@ description: LCKFB 为 TaishanPi 3M 发布的四个厂商系统（Android 14、U
 
 # LCKFB 厂商镜像
 
-**适用于：** LCKFB Android 14、Ubuntu 24、Debian 12、Buildroot 镜像 · **来源：**[LCKFB wiki：系统使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/)、[LCKFB wiki：Android14 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/)、[LCKFB wiki：Ubuntu24 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/)、[LCKFB wiki：Debian12 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/)、[LCKFB wiki：Buildroot 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/)
+**适用于：** 原厂 Android 14、Ubuntu 24、Debian 12、Buildroot 镜像 · **来源：**[LCKFB wiki：系统使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/)、[LCKFB wiki：Android14 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/)、[LCKFB wiki：Ubuntu24 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/)、[LCKFB wiki：Debian12 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/)、[LCKFB wiki：Buildroot 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/)
 
 LCKFB 为 JLCLab TaishanPi 3M 发布了四个系统。开发板出厂预装 **Android 14**。其他系统需要烧录对应镜像（见[安装系统](../getting-started/install-system.md#full-image)）。上电前请先阅读[供电](../getting-started/power-supply.md)。
 

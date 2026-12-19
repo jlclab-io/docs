@@ -8,7 +8,7 @@ import {BranchKernel, CharsiuSpeed, LatestRelease} from '@site/src/components/Ge
 
 # 在 TaishanPi 3M 上使用 NPU {#using-the-npu-on-the-taishanpi-3m}
 
-**适用于：** Armbian（vendor 和 edge 内核）；LCKFB 镜像见 [AI 模型](./ai/index.md)
+**适用于：** Armbian（vendor 和 edge 内核）；原厂镜像见 [AI 模型](./ai/index.md)
 
 JLCLab TaishanPi 3M 的 RK3576 NPU 在两种 Armbian 内核上走不同的软件栈：
 

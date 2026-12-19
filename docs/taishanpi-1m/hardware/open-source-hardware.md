@@ -26,7 +26,7 @@ More LCKFB projects:
 
 ## Opening the project files
 
-LCKFB's projects are EasyEDA Pro files (`.epro`). EasyEDA Pro opens
+The vendor's projects are EasyEDA Pro files (`.epro`). EasyEDA Pro opens
 Standard projects, but EasyEDA Standard cannot open Pro projects. LCKFB
 used the online editor at [pro.lceda.cn](https://pro.lceda.cn/).
 

@@ -1,7 +1,7 @@
 ---
 title: TaishanPi 3M downloads
 sidebar_label: Downloads
-description: Where to download LCKFB's images and tools, Armbian and the community firmware for the JLCLab TaishanPi 3M.
+description: Where to download the vendor's images and tools, Armbian and the community firmware for the JLCLab TaishanPi 3M.
 ---
 
 import {LatestRelease} from '@site/src/components/Generated';
@@ -10,7 +10,7 @@ import {LatestRelease} from '@site/src/components/Generated';
 
 Download locations for the JLCLab TaishanPi 3M.
 
-## LCKFB images and tools {#lckfb-cloud-drive}
+## Vendor images and tools {#lckfb-cloud-drive}
 
 LCKFB keeps its images, SDKs and Windows tools for the TaishanPi 3M in a
 Baidu cloud drive, linked from its

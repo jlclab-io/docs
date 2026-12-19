@@ -26,7 +26,7 @@ The community UEFI firmware is written differently, see
 - An image, from folder `第06章.【立创·泰山派】系统镜像` of the download
   center.
 
-LCKFB's advice for the Rockchip tools: use Windows 10, keep Chinese and
+The vendor's advice for the Rockchip tools: use Windows 10, keep Chinese and
 special characters out of the install path, and use a good microSD card
 and card reader; poor ones caused blue screens and tool crashes in their
 tests.
@@ -92,7 +92,7 @@ Works on variants with eMMC; LCKFB does not recommend it over USB.
 3. Eject the card safely, insert it into the board and reset the board.
    The board copies the image to the eMMC, which takes a while.
 
-LCKFB's FAQ suggests this card as a fix when a board stopped accepting
+The vendor's FAQ suggests this card as a fix when a board stopped accepting
 images over USB after a self-built image was written.
 
 ## macOS

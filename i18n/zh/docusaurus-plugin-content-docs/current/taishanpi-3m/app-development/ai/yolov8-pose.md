@@ -6,7 +6,7 @@ description: 在 x86 PC 上把 yolov8n-pose 模型转换为 RKNN，并在 Taisha
 
 # YOLOv8 姿态估计 {#yolov8-pose}
 
-**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：YOLOv8-姿态模型](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/pose-model.html)
+**适用于：** 原厂 Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：YOLOv8-姿态模型](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolov8/pose-model.html)
 
 本页在 x86 PC 上把 Ultralytics 的 `yolov8n-pose.pt` 权重转换为 RKNN 模型，用 Rockchip [rknn_model_zoo](https://github.com/airockchip/rknn_model_zoo) 中对应的 C++ 演示程序编译，并在 JLCLab TaishanPi 3M 的 NPU 上运行。任务类型为姿态估计（为每个检测到的人输出 17 个人体关键点）。NPU 及其他运行时的介绍见[使用 NPU](../npu.md)。
 
@@ -370,6 +370,6 @@ sudo chmod +x rknn_yolov8_pose_demo
 sudo ./rknn_yolov8_pose_demo model/yolov8_pose.rknn model/bus.jpg
 ```
 
-演示程序把识别结果保存为 `rknn_yolov8_pose_demo` 目录下的 `out.png`。LCKFB 的运行结果：
+演示程序把识别结果保存为 `rknn_yolov8_pose_demo` 目录下的 `out.png`。原厂运行结果：
 
 ![演示程序在 bus.jpg 上绘制的姿态关键点和检测框](/img/taishanpi-3m/ai/yolov8-pose-result.webp)

@@ -77,5 +77,5 @@ folder holds more):
 - Hardware design of the board:
   [oshwhub.com project](https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-tai-shan-pai-kai-fa-ban)
   ([open-source hardware](./hardware/open-source-hardware.md)).
-- LCKFB's [list of all its open-source projects](https://oshwhub.com/explore?filter=26b12f4862cc4aa8a7a6ff653d9de9ed&page=1)
+- The vendor's [list of all its open-source projects](https://oshwhub.com/explore?filter=26b12f4862cc4aa8a7a6ff653d9de9ed&page=1)
   on oshwhub.

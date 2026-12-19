@@ -1,14 +1,14 @@
 ---
 title: TaishanPi 4M 的红外接收
 sidebar_label: 红外接收
-description: 在 LCKFB 镜像上读取 JLCLab TaishanPi 4M 的红外接收器。
+description: 在原厂镜像上读取 JLCLab TaishanPi 4M 的红外接收器。
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # 红外接收 {#infrared-receiver}
 
-**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/Infrared.html)、[LCKFB wiki：Buildroot 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/Infrared.html)、[LCKFB wiki：Debian 12 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/Infrared.html)、[LCKFB wiki：Ubuntu 24 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/Infrared.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/Infrared.html)、[LCKFB wiki：Buildroot 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/Infrared.html)、[LCKFB wiki：Debian 12 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/Infrared.html)、[LCKFB wiki：Ubuntu 24 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/Infrared.html)
 
 <InterfaceLocator board="4m" side="front" n={17} label="红外" />
 
@@ -21,7 +21,7 @@ apt update
 apt install evtest
 ```
 
-运行 `evtest`，选择 PWM 输入设备；LCKFB 的 Buildroot 镜像上是 0 号：
+运行 `evtest`，选择 PWM 输入设备；原厂 Buildroot 镜像上是 0 号：
 
 ```text
 Available devices:

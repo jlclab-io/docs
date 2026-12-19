@@ -6,7 +6,7 @@ description: The LCKFB vendor images for the TaishanPi 1M and their usage guides
 
 # Other systems {#other-systems}
 
-**Applies to:** LCKFB Buildroot, Ubuntu, Debian and Android images · **Source:** [LCKFB wiki: System user guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/), [LCKFB wiki: Download center](https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html), [LCKFB wiki: Image flashing tutorial](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
+**Applies to:** vendor Buildroot, Ubuntu, Debian and Android images · **Source:** [LCKFB wiki: System user guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/), [LCKFB wiki: Download center](https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html), [LCKFB wiki: Image flashing tutorial](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
 
 LCKFB publishes four system images for the JLCLab TaishanPi 1M. They are in the LCKFB cloud drive under `第06章.【立创·泰山派】系统镜像`, one folder each (see [Downloads](../downloads.md)):
 

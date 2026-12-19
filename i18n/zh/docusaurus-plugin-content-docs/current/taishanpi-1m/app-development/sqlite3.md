@@ -6,7 +6,7 @@ description: 交叉编译 SQLite3 库，并在 TaishanPi 1M 上的 C 程序中�
 
 # SQLite3 开发环境 {#sqlite3-development-environment}
 
-**适用于：** LCKFB Buildroot 镜像，编译主机为 Ubuntu；未在 Armbian 上测试 · **来源：** [LCKFB wiki：SQLite3数据库环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html)
+**适用于：** 原厂 Buildroot 镜像，编译主机为 Ubuntu；未在 Armbian 上测试 · **来源：** [LCKFB wiki：SQLite3数据库环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html)
 
 由 斜杠花括号 贡献到 LCKFB wiki。
 
@@ -16,7 +16,7 @@ SQLite3 是为嵌入式系统设计的轻量级数据库。要在 PC 上交叉�
 
 **编译主机。** 按[运行 C 和 C++ 程序](./c-cpp-programs.md)安装交叉编译器。
 
-**开发板。** LCKFB Buildroot SDK 只装了一个动态链接器 `ld-linux-aarch64.so.1`，位于 `/lib64`。在该目录下执行：
+**开发板。** 原厂 Buildroot SDK 只装了一个动态链接器 `ld-linux-aarch64.so.1`，位于 `/lib64`。在该目录下执行：
 
 ```
 ./ld-linux-aarch64.so.1 --help

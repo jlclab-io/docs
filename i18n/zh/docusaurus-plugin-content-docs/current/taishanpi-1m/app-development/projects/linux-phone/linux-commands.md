@@ -6,7 +6,7 @@ description: TaishanPi 1M Linux 小手机项目中用到的基本 shell、vim、
 
 # Linux 与 Git 常用命令 {#common-linux-and-git-commands}
 
-**适用于：** Ubuntu 编译主机及 LCKFB 官方镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：第三部分：Linux常用命令](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html)
+**适用于：** Ubuntu 编译主机及原厂镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：第三部分：Linux常用命令](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html)
 
 JLCLab TaishanPi 1M [Linux 小手机项目](./index.md)的第 3 部分。视频课程（Bilibili）：[立创·泰山派RK3566 Linux开发板训练营第二课](https://www.bilibili.com/video/BV1bx421f7HW/)。
 

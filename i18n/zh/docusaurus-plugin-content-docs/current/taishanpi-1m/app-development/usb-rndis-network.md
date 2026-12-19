@@ -6,9 +6,9 @@ description: 通过 USB-C 线和 RNDIS，把 Windows 电脑的网络共享给 Ta
 
 # USB 共享网络（RNDIS） {#usb-network-sharing-rndis}
 
-**适用于：** LCKFB Ubuntu 20.04 镜像，电脑为 Windows 10 专业版，未在 Armbian 上测试 · **来源：** [LCKFB wiki：USB共享网络教程【RNDIS】](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis.html)
+**适用于：** 原厂 Ubuntu 20.04 镜像，电脑为 Windows 10 专业版，未在 Armbian 上测试 · **来源：** [LCKFB wiki：USB共享网络教程【RNDIS】](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/usb-share-network-rndis.html)
 
-JLCLab TaishanPi 1M 可以在 USB-C 口上作为 USB 虚拟网卡（RNDIS），Windows 再通过这条链路共享自己的网络。Windows 10 自带 RNDIS 驱动，电脑上无需安装。板子这边需要内核支持；Ubuntu 以外的 LCKFB 镜像未测试。
+JLCLab TaishanPi 1M 可以在 USB-C 口上作为 USB 虚拟网卡（RNDIS），Windows 再通过这条链路共享自己的网络。Windows 10 自带 RNDIS 驱动，电脑上无需安装。板子这边需要内核支持；Ubuntu 以外的原厂镜像未测试。
 
 ## 内核支持 {#kernel-support}
 

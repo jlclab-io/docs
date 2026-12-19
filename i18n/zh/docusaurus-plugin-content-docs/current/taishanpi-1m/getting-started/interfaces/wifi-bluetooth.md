@@ -1,14 +1,14 @@
 ---
 title: TaishanPi 1M Wi-Fi 和蓝牙
 sidebar_label: Wi-Fi 和蓝牙
-description: 在 LCKFB Buildroot 和 Android 镜像上使用 JLCLab TaishanPi 1M 的 AP6212 Wi-Fi 蓝牙模块。
+description: 在原厂 Buildroot 和 Android 镜像上使用 JLCLab TaishanPi 1M 的 AP6212 Wi-Fi 蓝牙模块。
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Wi-Fi 和蓝牙 {#wi-fi-and-bluetooth}
 
-**适用于：** LCKFB Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**适用于：** 原厂 Buildroot 和 Android 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)，[LCKFB wiki：Android系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="front" n={[9, 2]} label="Wi-Fi 和蓝牙" />
 

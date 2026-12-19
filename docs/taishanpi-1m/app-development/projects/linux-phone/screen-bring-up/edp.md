@@ -6,7 +6,7 @@ description: Choosing and cabling a 30-pin eDP panel for the TaishanPi 1M and se
 
 # eDP panel bring-up
 
-**Applies to:** LCKFB Linux SDK (kernel device tree) · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
+**Applies to:** vendor Linux SDK (kernel device tree) · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 eDP (embedded DisplayPort) is the interface most laptop panels use. Most eDP panels have similar parameters, but some still need their timings set, and a panel with wrong timings may not light up. The eDP connector of the JLCLab TaishanPi 1M is on the top of the board.
 

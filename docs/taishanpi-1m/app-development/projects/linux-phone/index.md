@@ -6,7 +6,7 @@ description: A training-camp project that builds a small smartphone on the Taish
 
 # Linux phone project
 
-**Applies to:** LCKFB Linux SDK and Android 11 SDK · **Source:** [LCKFB wiki: Linux phone project materials](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/)
+**Applies to:** vendor Linux SDK and Android 11 SDK · **Source:** [LCKFB wiki: Linux phone project materials](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/)
 
 This project, called "fat little phone" (胖妞手机) on the LCKFB wiki, builds a simple smartphone on the JLCLab TaishanPi 1M. It is aimed at beginners and covers the basics of Linux development: common commands, SDK builds, device tree drivers, eDP and MIPI screen bring-up, character drivers, hardware circuit design and enclosure design. With these, small projects with a screen and GPIO are within reach.
 

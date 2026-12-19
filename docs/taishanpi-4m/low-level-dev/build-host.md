@@ -1,12 +1,12 @@
 ---
 title: Build host for the TaishanPi 4M SDKs
 sidebar_label: Build host
-description: Set up an Ubuntu 22.04 virtual machine and a Samba share for building the LCKFB SDKs of the JLCLab TaishanPi 4M.
+description: Set up an Ubuntu 22.04 virtual machine and a Samba share for building the vendor SDKs of the JLCLab TaishanPi 4M.
 ---
 
 # Build host
 
-**Applies to:** LCKFB Android 14 and Linux SDKs, not Armbian · **Source:** [LCKFB wiki: VMware Ubuntu setup](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/vmware-ubuntu22.html), [LCKFB wiki: Samba](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/samba-setup.html)
+**Applies to:** vendor Android 14 and Linux SDKs, not Armbian · **Source:** [LCKFB wiki: VMware Ubuntu setup](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/vmware-ubuntu22.html), [LCKFB wiki: Samba](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/samba-setup.html)
 
 LCKFB builds the Android, Debian and Buildroot images of the JLCLab
 TaishanPi 4M on Ubuntu 22.04, run as a VMware virtual machine on Windows.

@@ -6,7 +6,7 @@ description: 为 TaishanPi 1M 选择 31 Pin MIPI DSI 屏、背光电流限制、
 
 # MIPI DSI 屏调试 {#mipi-dsi-panel-bring-up}
 
-**适用于：** LCKFB Linux SDK（内核设备树） · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
+**适用于：** 原厂 Linux SDK（内核设备树） · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 智能手机和平板基本都用 MIPI DSI 接口的屏幕。协议很复杂，但芯片原厂的驱动已经实现了底层，点屏只需改设备树。MIPI 屏比 eDP、HDMI 都复杂：除了屏参，还要发送初始化序列。JLCLab TaishanPi 1M 板载一个 MIPI DSI 接口，位于板子背面，为 31 Pin 0.3 mm 间距的下接 FPC 座。
 

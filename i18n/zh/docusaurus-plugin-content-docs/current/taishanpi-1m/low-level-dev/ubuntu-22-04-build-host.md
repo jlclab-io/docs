@@ -6,7 +6,7 @@ description: 社区共建：在 Ubuntu 22.04（而不是 18.04）上编译 Taish
 
 # Ubuntu 22.04 编译主机 {#ubuntu-2204-build-host}
 
-**适用于：** Ubuntu 22.04 编译主机上的 LCKFB Android 11 与 Linux（4.19 内核）SDK · **来源：** [LCKFB wiki：【共建】Ubuntu 22.04LTS编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-22-04-lts-compile.html)
+**适用于：** Ubuntu 22.04 编译主机上的原厂 Android 11 与 Linux（4.19 内核）SDK · **来源：** [LCKFB wiki：【共建】Ubuntu 22.04LTS编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-22-04-lts-compile.html)
 
 由 Petercode 贡献到 LCKFB wiki。
 

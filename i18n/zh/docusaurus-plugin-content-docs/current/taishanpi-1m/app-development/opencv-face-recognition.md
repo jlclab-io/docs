@@ -6,7 +6,7 @@ description: 为 TaishanPi 1M 的 Buildroot 镜像交叉编译带 opencv_contrib
 
 # OpenCV 人脸识别编译环境 {#opencv-face-recognition-build-environment}
 
-**适用于：** 使用 Buildroot 的 LCKFB Linux SDK，编译主机为 Ubuntu 18.04 · **来源：** [LCKFB wiki：OpenCV人脸识别](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html)
+**适用于：** 使用 Buildroot 的原厂 Linux SDK，编译主机为 Ubuntu 18.04 · **来源：** [LCKFB wiki：OpenCV人脸识别](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition.html)
 
 由 Khalilduboa 贡献到 LCKFB wiki。
 

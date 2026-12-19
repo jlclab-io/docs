@@ -6,7 +6,7 @@ description: 将 PS4 或兼容的蓝牙手柄与 TaishanPi 3M 配对，并检查
 
 # Qmini 蓝牙手柄
 
-**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：蓝牙手柄](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/bt-controller.html)
+**适用于：** 原厂 Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：蓝牙手柄](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/bt-controller.html)
 
 [Qmini 机器人](index.md)通过与 JLCLab TaishanPi 3M 配对的蓝牙手柄进行控制。
 

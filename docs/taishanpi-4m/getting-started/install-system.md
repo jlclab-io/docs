@@ -1,14 +1,14 @@
 ---
 title: Install a system on the TaishanPi 4M
 sidebar_label: Install a system
-description: Flash an LCKFB image or single partition images to the eMMC of the JLCLab TaishanPi 4M with RKDevTool.
+description: Flash a vendor image or single partition images to the eMMC of the JLCLab TaishanPi 4M with RKDevTool.
 ---
 
 # Install a system
 
-**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html), [LCKFB wiki: partition image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html), [LCKFB wiki: partition image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html)
 
-LCKFB's images for the JLCLab TaishanPi 4M come in two forms:
+The vendor's images for the JLCLab TaishanPi 4M come in two forms:
 
 - **Complete image** (`update.img`): one file with the whole system.
   Large, but one step to flash.

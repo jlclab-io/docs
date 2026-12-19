@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # MIPI CSI cameras
 
-**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-camera.html), [LCKFB wiki: Ubuntu 24 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-camera.html), [LCKFB wiki: Debian 12 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html), [LCKFB wiki: Buildroot MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-camera.html)
+**Applies to:** vendor Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/mipi-camera.html), [LCKFB wiki: Ubuntu 24 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/mipi-camera.html), [LCKFB wiki: Debian 12 MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/mipi-camera.html), [LCKFB wiki: Buildroot MIPI camera](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/mipi-camera.html)
 
 <InterfaceLocator board="3m" side="front" n={16} label="MIPI CSI (top side)" />
 <InterfaceLocator board="3m" side="rear" n={[23, 24]} label="MIPI CSI (bottom side)" />

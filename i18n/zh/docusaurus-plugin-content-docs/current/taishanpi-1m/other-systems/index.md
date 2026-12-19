@@ -6,7 +6,7 @@ description: LCKFB 为 TaishanPi 1M 发布的官方镜像及其使用文档，�
 
 # 其他系统 {#other-systems}
 
-**适用于：** LCKFB Buildroot、Ubuntu、Debian 和 Android 镜像 · **来源：** [LCKFB wiki：系统使用手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/)，[LCKFB wiki：资料下载中心](https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html)，[LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
+**适用于：** 原厂 Buildroot、Ubuntu、Debian 和 Android 镜像 · **来源：** [LCKFB wiki：系统使用手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/)，[LCKFB wiki：资料下载中心](https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html)，[LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
 
 LCKFB 为 JLCLab TaishanPi 1M 发布了四种系统镜像，放在 LCKFB 网盘的 `第06章.【立创·泰山派】系统镜像` 下，每种一个文件夹（见[资料下载](../downloads.md)）：
 

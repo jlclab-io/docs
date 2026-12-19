@@ -1,12 +1,12 @@
 ---
 title: TaishanPi 4M SDK 的编译主机
 sidebar_label: 编译主机
-description: 为编译 JLCLab TaishanPi 4M 的 LCKFB SDK 搭建 Ubuntu 22.04 虚拟机和 Samba 共享。
+description: 为编译 JLCLab TaishanPi 4M 的原厂 SDK 搭建 Ubuntu 22.04 虚拟机和 Samba 共享。
 ---
 
 # 编译主机 {#build-host}
 
-**适用于：** LCKFB Android 14 和 Linux SDK，不适用于 Armbian · **来源：** [LCKFB wiki：VMware 搭建 Ubuntu 系统](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/vmware-ubuntu22.html)、[LCKFB wiki：Samba](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/samba-setup.html)
+**适用于：** 原厂 Android 14 和 Linux SDK，不适用于 Armbian · **来源：** [LCKFB wiki：VMware 搭建 Ubuntu 系统](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/vmware-ubuntu22.html)、[LCKFB wiki：Samba](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/host-setup/samba-setup.html)
 
 LCKFB 在 Ubuntu 22.04 上编译 JLCLab TaishanPi 4M 的 Android、Debian 和 Buildroot 镜像，Ubuntu 以 VMware 虚拟机的形式跑在 Windows 上。虚拟机不破坏现有的 Windows 环境，方便备份和还原，还可以每个项目用一台。本站所有 SDK 页面都默认使用这样的主机。
 

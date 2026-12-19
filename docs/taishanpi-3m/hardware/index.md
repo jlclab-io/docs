@@ -63,7 +63,7 @@ thickness.
 
 ## 40-pin header
 
-From LCKFB's pin definition sheet for board version 1.0.0. The SoC pin
+From the vendor's pin definition sheet for board version 1.0.0. The SoC pin
 names follow the Rockchip `GPIOx_yz` convention; the function column shows
 the default use listed by LCKFB, with the pin mux option in brackets.
 

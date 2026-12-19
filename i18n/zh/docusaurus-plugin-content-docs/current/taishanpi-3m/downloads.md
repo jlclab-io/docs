@@ -1,7 +1,7 @@
 ---
 title: TaishanPi 3M 下载
 sidebar_label: 下载
-description: JLCLab TaishanPi 3M 的 LCKFB 镜像和工具、Armbian 以及社区固件的下载位置。
+description: JLCLab TaishanPi 3M 的原厂镜像和工具、Armbian 以及社区固件的下载位置。
 ---
 
 import {LatestRelease} from '@site/src/components/Generated';
@@ -10,7 +10,7 @@ import {LatestRelease} from '@site/src/components/Generated';
 
 JLCLab TaishanPi 3M 相关文件的下载位置。
 
-## LCKFB 镜像和工具 {#lckfb-cloud-drive}
+## 原厂镜像和工具 {#lckfb-cloud-drive}
 
 LCKFB 把 TaishanPi 3M 的镜像、SDK 和 Windows 工具放在百度网盘里，入口在它的
 [下载中心](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/download-center.html)：

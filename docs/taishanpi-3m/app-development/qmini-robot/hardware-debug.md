@@ -6,7 +6,7 @@ description: Set the serial ports of the RS-485 adapter and the N100 IMU, grant 
 
 # Qmini hardware debugging
 
-**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Hardware debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
+**Applies to:** vendor Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Hardware debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
 
 This page adapts `RoboTamerSdk4Qmini` to the hardware of the
 [Qmini robot](index.md) on the JLCLab TaishanPi 3M.
@@ -40,7 +40,7 @@ Open `~/RoboTamerSdk4Qmini/include/user/IMU/imu_receiver.py` and set the
 **ID** of the **N100 IMU**. List it with `ls /dev/serial/by-id`.
 
 Replace `port` with the real ID in two places: the default of the `--port`
-argument in `parse_opt` and the default `port` of `read_imu_data`. On LCKFB's
+argument in `parse_opt` and the default `port` of `read_imu_data`. On the vendor's
 board the value was
 `/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0`.
 Check the name on your own system.
@@ -51,7 +51,7 @@ Every `/dev` device the robot uses must be accessible to the user `lckfb`.
 A `udev` rule does this for exactly the devices needed.
 
 1. Run `ls -l /dev/serial/by-id` to see which interface each device uses. On
-   LCKFB's board:
+   The vendor's board:
    - The `USB to 4-channel RS-485 adapter` (`usb-FTDI_USB__-__Serial_Converter_...-if00-port0`
      to `-if03-port0`) is `ttyUSB0` to `ttyUSB3`.
    - The `N100 IMU` (`usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0`)

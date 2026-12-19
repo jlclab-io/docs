@@ -1,12 +1,12 @@
 ---
 title: Linux 设备树基础
 sidebar_label: 设备树
-description: 设备树文件结构、TaishanPi 1M 的设备树文件和 dtc 编译器，以 LCKFB Linux SDK 为准。
+description: 设备树文件结构、TaishanPi 1M 的设备树文件和 dtc 编译器，以原厂 Linux SDK 为准。
 ---
 
 # Linux 设备树基础 {#linux-device-tree-basics}
 
-**适用于：** Linux 编译主机上的 LCKFB Linux SDK · **来源：** [LCKFB wiki：第四部分：Linux设备树](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)
+**适用于：** Linux 编译主机上的原厂 Linux SDK · **来源：** [LCKFB wiki：第四部分：Linux设备树](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/device-tree.html)
 
 JLCLab TaishanPi 1M [Linux 小手机项目](../index.md)的第四部分。视频课程：[立创·泰山派RK3566 Linux开发板训练营第三课：Linux设备树](https://www.bilibili.com/video/BV1ax4y1C7x3/)。
 

@@ -15,7 +15,7 @@ to a running Armbian system from a microSD card.
 
 :::note Variants with eMMC
 No Armbian getting-started path is documented for the variants with
-eMMC (for example "2+16"). For those, write the LCKFB image as in
+eMMC (for example "2+16"). For those, write the vendor image as in
 [install a system](./install-system.md).
 :::
 
@@ -62,7 +62,7 @@ Board ID <ArmbianBoardId soc="rk3566" />, kernel branches
 
 ## Learning path from the LCKFB wiki
 
-LCKFB's own quick start
+The vendor's own quick start
 ([wiki](https://wiki.lckfb.com/zh-hans/tspi-rk3566/quick-start/)) is a
 project: the [Linux phone project](../app-development/projects/linux-phone/index.md),
 which builds a small phone around the board. It works on the vendor SDK and

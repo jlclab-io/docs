@@ -6,7 +6,7 @@ description: Convert a yolo11n-pose model to RKNN on an x86 PC and run Rockchip'
 
 # YOLO11 pose estimation {#yolo11-pose}
 
-**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: YOLO11 pose model](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/pose-model.html)
+**Applies to:** vendor Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: YOLO11 pose model](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/yolo-11/pose-model.html)
 
 This page converts the Ultralytics `yolo11n-pose.pt` weights into an RKNN model on an x86 PC, builds the matching C++ demo from Rockchip's [rknn_model_zoo](https://github.com/airockchip/rknn_model_zoo), and runs it on the NPU of the JLCLab TaishanPi 3M. The task is pose estimation (17 body keypoints for each detected person). Background on the NPU and the other runtimes: [Using the NPU](../npu.md).
 
@@ -1007,6 +1007,6 @@ Run it:
 sudo ./rknn_yolov8_pose_demo model/yolov8_pose.rknn model/bus.jpg
 ```
 
-The demo writes the result to `out.png` in the `rknn_yolov8_pose_demo` directory. LCKFB's result:
+The demo writes the result to `out.png` in the `rknn_yolov8_pose_demo` directory. The vendor's result:
 
 ![Pose keypoints and boxes drawn on bus.jpg by the demo](/img/taishanpi-3m/ai/yolo11-pose-result.webp)

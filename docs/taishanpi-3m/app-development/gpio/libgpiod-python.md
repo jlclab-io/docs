@@ -6,7 +6,7 @@ description: Drive the 40-pin header GPIOs of the JLCLab TaishanPi 3M from Pytho
 
 # libgpiod in Python
 
-**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: libgpiod Python programming](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-python.html)
+**Applies to:** vendor Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: libgpiod Python programming](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-python.html)
 
 Python examples for the GPIOs on the 40-pin header of the JLCLab TaishanPi
 3M, using the libgpiod v1 Python bindings. For the numbering of the pins and

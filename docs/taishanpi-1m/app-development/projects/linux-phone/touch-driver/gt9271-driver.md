@@ -6,7 +6,7 @@ description: A touch driver for the TaishanPi 1M that reads the Goodix GT9271 ov
 
 # GT9271 driver and debugging
 
-**Applies to:** LCKFB Linux and Android SDKs (kernel); `getevent` is the Android tool · **Source:** [LCKFB wiki: Part 6, touch driver](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
+**Applies to:** vendor Linux and Android SDKs (kernel); `getevent` is the Android tool · **Source:** [LCKFB wiki: Part 6, touch driver](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
 
 Third page of the [touch driver](./index.md) part of the Linux phone project for the JLCLab TaishanPi 1M. It extends the [simulated driver](./write-a-driver.md) so that it reads the GT9271 panel: it resets the chip through the reset and interrupt pins, requests a threaded interrupt on the falling edge, reads the status and first touch point from register 0x814E, reports it, and clears the register so the interrupt does not fire again. It also reads the chip version from 0x8140 at probe. Because the 10.1 inch panel is mounted in portrait, X and Y are swapped and X is mirrored (`800-input_x`).
 

@@ -1,12 +1,12 @@
 ---
 title: Installing 1Panel on the TaishanPi 3M
 sidebar_label: 1Panel
-description: Install the 1Panel web server management panel on the LCKFB Debian 12 image of the TaishanPi 3M and log in to it.
+description: Install the 1Panel web server management panel on the vendor Debian 12 image of the TaishanPi 3M and log in to it.
 ---
 
 # Installing 1Panel on the TaishanPi 3M {#installing-1panel-on-the-taishanpi-3m}
 
-**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: 1Panel](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/), [LCKFB wiki: 1Panel installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/one-panel-install.html)
+**Applies to:** vendor Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: 1Panel](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/), [LCKFB wiki: 1Panel installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/one-panel-install.html)
 
 [1Panel](https://1panel.cn/) is an open source Linux server management panel with a web interface. The LCKFB wiki installs it on the Debian 12 image of the JLCLab TaishanPi 3M.
 

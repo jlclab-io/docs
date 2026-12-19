@@ -6,7 +6,7 @@ description: Give each Unitree 8010 motor of the Qmini robot its ID with the Uni
 
 # Qmini motor ID setup
 
-**Applies to:** LCKFB Debian 12 image; the ID tool runs on a Windows PC, not tested on Armbian · **Source:** [LCKFB wiki: Motor ID setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change.html)
+**Applies to:** vendor Debian 12 image; the ID tool runs on a Windows PC, not tested on Armbian · **Source:** [LCKFB wiki: Motor ID setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/motor-id-change.html)
 
 The motors of the [Qmini robot](index.md) are split into several chains.
 The motors in a chain are connected in series over RS-485. For the program to

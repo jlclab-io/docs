@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # PCIe Wi-Fi 网卡
 
-**适用于：** LCKFB Debian 12、Ubuntu 24、Buildroot 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Ubuntu24 PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html)、[LCKFB wiki：Debian12 PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html)、[LCKFB wiki：Buildroot PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html)
+**适用于：** 原厂 Debian 12、Ubuntu 24、Buildroot 镜像；Armbian 见其[实测结果](../../armbian/index.md#what-works) · **来源：**[LCKFB wiki：Ubuntu24 PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/pcie-wifi.html)、[LCKFB wiki：Debian12 PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/pcie-wifi.html)、[LCKFB wiki：Buildroot PCIe WiFi 上网](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/pcie-wifi.html)
 
 <InterfaceLocator board="3m" side="rear" n={19} label="Mini PCIe 插槽" />
 

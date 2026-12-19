@@ -6,7 +6,7 @@ description: 为 TaishanPi 1M 编写一个随机上报触摸点的最小 I2C inp
 
 # 编写模拟触摸驱动 {#write-a-simulated-touch-driver}
 
-**适用于：** LCKFB Linux 与 Android SDK（内核）；模块测试使用 LCKFB Android 镜像 · **来源：** [LCKFB wiki：第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
+**适用于：** 原厂 Linux 与 Android SDK（内核）；模块测试使用原厂 Android 镜像 · **来源：** [LCKFB wiki：第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
 
 JLCLab TaishanPi 1M Linux 小手机项目[触摸驱动](./index.md)部分的第二页。`gt9xx.c` 里兼容代码和宏很多，读起来很乱，所以这里从头写一个触摸驱动：先写一个用定时器随机上报触摸的模拟驱动（本页），再写一个读取 GT9271 触摸屏的驱动（[下一页](./gt9271-driver.md)）。
 

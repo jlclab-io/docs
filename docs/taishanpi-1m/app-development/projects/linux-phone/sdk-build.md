@@ -1,12 +1,12 @@
 ---
 title: SDK build
 sidebar_label: SDK build
-description: Download, sync and build the repo versions of the LCKFB Linux and Android 11 SDKs for the TaishanPi 1M, flash the result and build a single kernel module.
+description: Download, sync and build the repo versions of the vendor Linux and Android 11 SDKs for the TaishanPi 1M, flash the result and build a single kernel module.
 ---
 
 # SDK build
 
-**Applies to:** LCKFB Linux SDK and Android 11 SDK on an Ubuntu 18.04 build host · **Source:** [LCKFB wiki: Part 2, SDK build](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html)
+**Applies to:** vendor Linux SDK and Android 11 SDK on an Ubuntu 18.04 build host · **Source:** [LCKFB wiki: Part 2, SDK build](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/sdk-compile.html)
 
 Part 2 of the [Linux phone project](./index.md) for the JLCLab TaishanPi 1M. Building the SDK is not needed for application work on a prebuilt image. It is needed to add drivers (for example CH340 in the kernel), bring up a new screen, customise the system or support your own board. Most build failures are environment problems.
 

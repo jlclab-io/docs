@@ -6,7 +6,7 @@ description: 把 I2C 触摸屏接到 TaishanPi 1M，启用汇顶 gt9xx 驱动，
 
 # 触摸驱动 {#touch-driver}
 
-**适用于：** LCKFB Linux 与 Android SDK（内核） · **来源：** [LCKFB wiki：第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
+**适用于：** 原厂 Linux 与 Android SDK（内核） · **来源：** [LCKFB wiki：第六部分：触摸驱动](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/touch-drive.html)
 
 [Linux 小手机项目](../index.md)第六部分。前面几部分已经在 JLCLab TaishanPi 1M 上点亮了 HDMI、eDP 和 MIPI 屏幕，这一部分加上触摸输入。触摸涉及 GPIO、中断、I2C 和 input 驱动。常用的触摸芯片（汇顶、敦泰）在内核里已有驱动，所以这里的目标是理解框架，学会配置和调试。
 

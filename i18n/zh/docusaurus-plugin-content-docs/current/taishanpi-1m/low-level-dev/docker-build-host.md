@@ -6,7 +6,7 @@ description: 构建一个包含 TaishanPi 1M 厂商 SDK 全部依赖的 Ubuntu 1
 
 # Docker 编译主机 {#docker-build-host}
 
-**适用于：** LCKFB SDK 的 Linux 编译主机 · **来源：** [LCKFB wiki：Docker编译环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/docker-compiling-environment.html)
+**适用于：** 原厂 SDK 的 Linux 编译主机 · **来源：** [LCKFB wiki：Docker编译环境搭建](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/docker-compiling-environment.html)
 
 编译 JLCLab TaishanPi 1M 的 SDK 时，常因各人电脑环境不同而失败。Docker 容器让每次编译都使用相同的 Ubuntu 18.04 环境。这是 LCKFB 主推的编译方法，作者也长期使用。
 

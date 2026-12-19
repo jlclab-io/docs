@@ -6,7 +6,7 @@ description: 查找 JLCLab TaishanPi 3M 40Pin 排针上 GPIO 的 gpiochip 和 li
 
 # 使用 libgpiod 操作 GPIO {#gpio-with-libgpiod}
 
-**适用于：** LCKFB Debian 12、Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：GPIO与libgpiod使用指南](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/)
+**适用于：** 原厂 Debian 12、Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：GPIO与libgpiod使用指南](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/)
 
 libgpiod 是 Linux 下操作 GPIO 的用户空间库，基于内核的 GPIO 字符设备接口（`/dev/gpiochipN`）。本文介绍 JLCLab TaishanPi 3M 40Pin 排针上的 GPIO 与 gpiochip、line 编号的对应关系，以及命令行工具的用法。编程请参考 [libgpiod C 编程](libgpiod-c.md)和 [libgpiod Python 编程](libgpiod-python.md)。
 

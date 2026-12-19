@@ -20,7 +20,7 @@ own CH343P adapter
 
 ## Pin order
 
-The silkscreen next to the connector, in LCKFB's annotated board photo,
+The silkscreen next to the connector, in the vendor's annotated board photo,
 reads R, T, G from left to right, seen from the top side with the
 Ethernet ports at the top:
 

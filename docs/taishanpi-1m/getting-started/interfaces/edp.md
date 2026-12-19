@@ -1,14 +1,14 @@
 ---
 title: eDP on the TaishanPi 1M
 sidebar_label: eDP
-description: Connect an eDP panel to the JLCLab TaishanPi 1M and use it on the LCKFB Buildroot and Android images.
+description: Connect an eDP panel to the JLCLab TaishanPi 1M and use it on the vendor Buildroot and Android images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # eDP {#edp}
 
-**Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**Applies to:** vendor Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="front" n={1} label="eDP" />
 

@@ -6,7 +6,7 @@ description: Cross-compile x264 and Rockchip's FFmpeg fork and install them on t
 
 # Add FFmpeg to the Buildroot image
 
-**Applies to:** LCKFB Buildroot image, Ubuntu 18.04.6 build host; not tested on Armbian, Debian or Ubuntu · **Source:** [LCKFB wiki: Adding FFmpeg to Buildroot](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/buildroot-add-ffmpeg.html)
+**Applies to:** vendor Buildroot image, Ubuntu 18.04.6 build host; not tested on Armbian, Debian or Ubuntu · **Source:** [LCKFB wiki: Adding FFmpeg to Buildroot](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/buildroot-add-ffmpeg.html)
 
 ## 1. Flash the image {#flash-the-image}
 

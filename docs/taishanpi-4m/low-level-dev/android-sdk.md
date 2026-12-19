@@ -1,18 +1,18 @@
 ---
 title: Android 14 SDK for the TaishanPi 4M
 sidebar_label: Android 14 SDK
-description: Get, build and flash the LCKFB Android 14 SDK of the JLCLab TaishanPi 4M.
+description: Get, build and flash the vendor Android 14 SDK of the JLCLab TaishanPi 4M.
 ---
 
 # Android 14 SDK
 
-**Applies to:** LCKFB Android 14 SDK, not Armbian · **Source:** [LCKFB wiki: Android 14 SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/sdk-setup.html), [LCKFB wiki: Android 14 image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/image-compilation.html), [LCKFB wiki: Android 14 kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/kernel-compilation.html)
+**Applies to:** vendor Android 14 SDK, not Armbian · **Source:** [LCKFB wiki: Android 14 SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/sdk-setup.html), [LCKFB wiki: Android 14 image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/image-compilation.html), [LCKFB wiki: Android 14 kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/kernel-compilation.html)
 
 The host is Ubuntu 22.04 ([Build host](./build-host.md)).
 
 ## Host requirements
 
-LCKFB's minimum for building Android 14 for the JLCLab TaishanPi 4M:
+The vendor's minimum for building Android 14 for the JLCLab TaishanPi 4M:
 
 | | |
 |---|---|

@@ -24,7 +24,7 @@ Usage: [Wi-Fi and Bluetooth](./getting-started/interfaces/wifi-bluetooth.md).
   alt="RTL8852CE Wi-Fi card, M.2 E-key"
   code="C56508642">
 
-Realtek RTL8852CE, M.2 E-key slot. Works with every LCKFB image.
+Realtek RTL8852CE, M.2 E-key slot. Works with every vendor image.
 
 </Accessory>
 
@@ -33,7 +33,7 @@ Realtek RTL8852CE, M.2 E-key slot. Works with every LCKFB image.
   alt="RTL8852BE Wi-Fi card, M.2 E-key"
   code="C56508643">
 
-Realtek RTL8852BE, M.2 E-key slot. Works with every LCKFB image.
+Realtek RTL8852BE, M.2 E-key slot. Works with every vendor image.
 
 </Accessory>
 
@@ -43,7 +43,7 @@ Realtek RTL8852BE, M.2 E-key slot. Works with every LCKFB image.
   code="C56508644">
 
 Realtek RTL8852BE, mini PCIe slot; also fits the TaishanPi 3M. Needs a
-matching LCKFB image.
+matching vendor image.
 
 </Accessory>
 
@@ -63,7 +63,7 @@ Usage: [4G module](./getting-started/interfaces/4g.md).
 
 ## Screens
 
-LCKFB's images support two MIPI DSI touch screens, one per image
+The vendor's images support two MIPI DSI touch screens, one per image
 ([MIPI DSI screens](./getting-started/interfaces/mipi-dsi.md)).
 
 <Accessory
@@ -91,7 +91,7 @@ support from LCKFB ([eDP](./getting-started/interfaces/edp.md)).
 
 ## Cameras
 
-The board has four 4-lane MIPI CSI connectors. LCKFB's product page shows
+The board has four 4-lane MIPI CSI connectors. The vendor's product page shows
 four IMX415 cameras capturing 4K at 30 fps at the same time. LCKFB uses an
 IMX415 module from Taobao; the OV5695 camera of the TaishanPi 1M also works
 on CSI0 ([Cameras](./getting-started/interfaces/camera.md)).

@@ -43,7 +43,7 @@ Armbian 为它提供了 overlay `dsi-1200x1920-10-1inch`（Goodix 触摸，[测�
   code="C42388916">
 
 - 3.1 寸，480 x 800，2 lane MIPI DSI；Hynitron CST128 触摸；扩展板 75.3 x 43.4 mm
-- LCKFB 的产品资料说明它配合 TaishanPi 1M 和立创·庐山派 K230 使用
+- 原厂产品资料说明它配合 TaishanPi 1M 和立创·庐山派 K230 使用
 - Armbian：overlay `dsi-c42388916`（[测试情况](./armbian/index.md#what-works)）
 
 </Accessory>

@@ -1,14 +1,14 @@
 ---
 title: USB on the TaishanPi 4M
 sidebar_label: USB
-description: The USB host ports of the JLCLab TaishanPi 4M on the LCKFB images.
+description: The USB host ports of the JLCLab TaishanPi 4M on the vendor images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # USB
 
-**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/usb.html), [LCKFB wiki: Buildroot USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/usb.html), [LCKFB wiki: Debian 12 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/usb.html), [LCKFB wiki: Ubuntu 24 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/usb.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/usb.html), [LCKFB wiki: Buildroot USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/usb.html), [LCKFB wiki: Debian 12 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/usb.html), [LCKFB wiki: Ubuntu 24 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/usb.html)
 
 <InterfaceLocator board="4m" side="front" n={[4, 5]} label="USB" />
 
@@ -26,7 +26,7 @@ Buildroot, Debian and Ubuntu mount a USB drive automatically. Check with:
 df -h
 ```
 
-| System | Mount point in LCKFB's example |
+| System | Mount point in the vendor's example |
 |---|---|
 | Buildroot | `/mnt/udisk` |
 | Debian | `/media/sda1` |

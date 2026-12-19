@@ -1,12 +1,12 @@
 ---
 title: Preinstall apps in Android 14
 sidebar_label: Android 14 preinstalled apps
-description: Build APKs into the TaishanPi 3M Android 14 image with the preinstall directories of the LCKFB Android SDK, and how uninstall and factory reset treat them.
+description: Build APKs into the TaishanPi 3M Android 14 image with the preinstall directories of the vendor Android SDK, and how uninstall and factory reset treat them.
 ---
 
 # Preinstall apps in Android 14
 
-**Applies to:** LCKFB Android 14 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Android 14 preinstalled apps](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/preload-apps.html)
+**Applies to:** vendor Android 14 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Android 14 preinstalled apps](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/preload-apps.html)
 
 How to build APKs into the Android 14 image of the JLCLab TaishanPi 3M, so that the apps are already there after flashing: they show on the home screen at first boot, need no download and are not installed again after boot. No `Android.mk` has to be written by hand; placing the APK in a preinstall directory of the device directory is enough, and the build does the rest.
 

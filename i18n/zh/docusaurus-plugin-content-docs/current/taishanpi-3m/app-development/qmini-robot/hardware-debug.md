@@ -6,7 +6,7 @@ description: 设置 485 适配器和 N100 IMU 的串口、设备访问权限，�
 
 # Qmini 硬件调试
 
-**适用于：** LCKFB Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：硬件调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
+**适用于：** 原厂 Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：硬件调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
 
 本页让 `RoboTamerSdk4Qmini` 适配 JLCLab TaishanPi 3M 上的 [Qmini 机器人](index.md)硬件。
 
@@ -37,7 +37,7 @@ std::vector<SerialGroup> serialGroups = {
 
 机器人用到的 `/dev` 设备都需要给 `lckfb` 用户访问权限。这里用 `udev` 规则实现，只针对需要的设备。
 
-1. 使用 `ls -l /dev/serial/by-id` 查看各设备对应的接口。在 LCKFB 的板子上：
+1. 使用 `ls -l /dev/serial/by-id` 查看各设备对应的接口。在原厂板子上：
    - `USB转四路485适配器`（`usb-FTDI_USB__-__Serial_Converter_...-if00-port0` 至 `-if03-port0`）对应 `ttyUSB0` 至 `ttyUSB3`。
    - `N100 IMU`（`usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0`）对应 `ttyUSB4`。
 2. 创建 `/etc/udev/rules.d/99-robot.rules` 文件，写入以下内容：

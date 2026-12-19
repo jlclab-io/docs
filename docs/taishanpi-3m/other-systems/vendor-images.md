@@ -6,7 +6,7 @@ description: The four vendor systems LCKFB publishes for the TaishanPi 3M (Andro
 
 # LCKFB vendor images
 
-**Applies to:** LCKFB Android 14, Ubuntu 24, Debian 12 and Buildroot images · **Source:** [LCKFB wiki: System usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/), [LCKFB wiki: Android 14 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/), [LCKFB wiki: Ubuntu 24 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/), [LCKFB wiki: Debian 12 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/), [LCKFB wiki: Buildroot usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/)
+**Applies to:** vendor Android 14, Ubuntu 24, Debian 12 and Buildroot images · **Source:** [LCKFB wiki: System usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/), [LCKFB wiki: Android 14 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/), [LCKFB wiki: Ubuntu 24 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/), [LCKFB wiki: Debian 12 usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/), [LCKFB wiki: Buildroot usage](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/)
 
 LCKFB publishes four systems for the JLCLab TaishanPi 3M. The board ships with **Android 14** installed. The other systems are installed by flashing their image (see [Installing a system](../getting-started/install-system.md#full-image)). Before powering up, read [Power supply](../getting-started/power-supply.md).
 

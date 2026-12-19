@@ -1,14 +1,14 @@
 ---
 title: Audio on the TaishanPi 4M
 sidebar_label: Audio
-description: Headphone jack, onboard microphone and speaker connectors of the JLCLab TaishanPi 4M on the LCKFB images.
+description: Headphone jack, onboard microphone and speaker connectors of the JLCLab TaishanPi 4M on the vendor images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Audio
 
-**Applies to:** LCKFB Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html), [LCKFB wiki: Buildroot audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html), [LCKFB wiki: Debian 12 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html), [LCKFB wiki: Ubuntu 24 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html), [LCKFB wiki: Buildroot audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html), [LCKFB wiki: Debian 12 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html), [LCKFB wiki: Ubuntu 24 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)
 
 <InterfaceLocator board="4m" side="front" n={[14, 15, 16]} label="Audio" />
 
@@ -48,7 +48,7 @@ arecord -l
 aplay -l
 ```
 
-On LCKFB's images the ES8388 is card 1 (`hw:1,0`); card 0 is the HDMI
+On the vendor's images the ES8388 is card 1 (`hw:1,0`); card 0 is the HDMI
 input and cards 2 and 3 are the two HDMI outputs.
 
 Record from the headset microphone, stop with Ctrl+C, then play back:

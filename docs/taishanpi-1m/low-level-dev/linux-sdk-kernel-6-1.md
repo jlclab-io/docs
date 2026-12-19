@@ -6,7 +6,7 @@ description: Unpack, sync and build the LCKFB kernel 6.1 Linux SDK for the Taish
 
 # Build the Linux SDK (kernel 6.1)
 
-**Applies to:** LCKFB Linux SDK (kernel 6.1) on an Ubuntu 22.04 build host · **Source:** [LCKFB wiki: Kernel 6.1 Linux system compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/kernel6-1-linux-compilation.html)
+**Applies to:** vendor Linux SDK (kernel 6.1) on an Ubuntu 22.04 build host · **Source:** [LCKFB wiki: Kernel 6.1 Linux system compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/kernel6-1-linux-compilation.html)
 
 The kernel 6.1 SDK for the JLCLab TaishanPi 1M builds Buildroot, Debian and Ubuntu images. Compared with the [kernel 4.19 SDK](./linux-sdk.md) it uses newer build scripts and toolchains. The wiki page is version 1.0 of 2026-04-02.
 

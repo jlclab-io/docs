@@ -6,7 +6,7 @@ description: Replace the loader in an older TaishanPi 1M update.img so that boar
 
 # Update MiniLoaderAll.bin in an image
 
-**Applies to:** LCKFB Debian and Android `update.img` images, repacked on a Linux PC or with RKDevTool on Windows · **Source:** [LCKFB wiki: TaishanPi MiniLoaderAll.bin update](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html)
+**Applies to:** vendor Debian and Android `update.img` images, repacked on a Linux PC or with RKDevTool on Windows · **Source:** [LCKFB wiki: TaishanPi MiniLoaderAll.bin update](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html)
 
 ## Background
 

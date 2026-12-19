@@ -89,7 +89,7 @@ Pollen Robotics 分别公开了[板端运行软件 microduck](https://github.com
 | XgoDuck | Luwu Dynamics | 公开仓库，未发布正式许可证 | 结构设计、装配流程与装配示意图 |
 
 :::note
-LCKFB 的这套教程由 LCKFB 团队独立编写，仅用于 TaishanPi 的技术教学与展示，与 Pollen Robotics、Luwu Dynamics 及 Arduino 无隶属关系，也不构成其背书。文中涉及的商标与产品名称归各自所有者。
+原厂这套教程由 LCKFB 团队独立编写，仅用于 TaishanPi 的技术教学与展示，与 Pollen Robotics、Luwu Dynamics 及 Arduino 无隶属关系，也不构成其背书。文中涉及的商标与产品名称归各自所有者。
 :::
 
 :::warning 关于商用

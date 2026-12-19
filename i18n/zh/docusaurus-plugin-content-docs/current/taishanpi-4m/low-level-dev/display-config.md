@@ -1,18 +1,18 @@
 ---
 title: TaishanPi 4M 的显示配置
 sidebar_label: 显示配置
-description: 在 LCKFB SDK 的设备树里开关 JLCLab TaishanPi 4M 的 HDMI、DP、MIPI DSI 和 eDP 输出，分配显示通道。
+description: 在原厂 SDK 的设备树里开关 JLCLab TaishanPi 4M 的 HDMI、DP、MIPI DSI 和 eDP 输出，分配显示通道。
 ---
 
 # 显示配置 {#display-configuration}
 
-**适用于：** LCKFB Android 14 和 Linux SDK，不适用于 Armbian · **来源：** [LCKFB wiki：Android 14 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html)、[LCKFB wiki：Buildroot 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/display-switch.html)、[LCKFB wiki：Debian 12 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/display-switch.html)
+**适用于：** 原厂 Android 14 和 Linux SDK，不适用于 Armbian · **来源：** [LCKFB wiki：Android 14 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html)、[LCKFB wiki：Buildroot 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/display-switch.html)、[LCKFB wiki：Debian 12 屏幕配置](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/display-switch.html)
 
 JLCLab TaishanPi 4M 的各个显示输出在 SDK 的设备树里开关。改完后重新编译内核（[Android](./android-sdk.md#build-only-the-kernel)、[Linux](./linux-sdk.md#build-only-the-kernel)），烧录 `boot.img`。
 
 ## 显示通道 {#display-paths}
 
-RK3588 有四个 Video Port（显示通道）：`vp0` 到 `vp3`。每条通道同一时间只能给一个输出用。某个输出需要的通道被占用时，这个输出就没有画面。LCKFB 镜像的默认分配：
+RK3588 有四个 Video Port（显示通道）：`vp0` 到 `vp3`。每条通道同一时间只能给一个输出用。某个输出需要的通道被占用时，这个输出就没有画面。原厂镜像的默认分配：
 
 | 通道 | 默认接口 |
 |---|---|

@@ -1,14 +1,14 @@
 ---
 title: Build the Android 11 SDK
 sidebar_label: Android SDK
-description: Unpack and build the LCKFB Android 11 SDK for the TaishanPi 1M, and flash the result.
+description: Unpack and build the vendor Android 11 SDK for the TaishanPi 1M, and flash the result.
 ---
 
 # Build the Android 11 SDK
 
-**Applies to:** LCKFB Android 11 SDK on an Ubuntu 18.04 build host · **Source:** [LCKFB wiki: Android system SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-sdk-compilation.html)
+**Applies to:** vendor Android 11 SDK on an Ubuntu 18.04 build host · **Source:** [LCKFB wiki: Android system SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-sdk-compilation.html)
 
-This page builds the LCKFB Android SDK for the JLCLab TaishanPi 1M, so that you can customize your own image. Beginners may prefer the vendor's [training camp tutorial](https://lceda001.feishu.cn/wiki/CF38wAxs1irt0zkPxOXcWJuCnDd#JoOYdYMCeom4uLxpuD4caKWfnzb), which goes into more detail.
+This page builds the vendor Android SDK for the JLCLab TaishanPi 1M, so that you can customize your own image. Beginners may prefer the vendor's [training camp tutorial](https://lceda001.feishu.cn/wiki/CF38wAxs1irt0zkPxOXcWJuCnDd#JoOYdYMCeom4uLxpuD4caKWfnzb), which goes into more detail.
 
 ## Build host
 

@@ -1,7 +1,7 @@
 ---
 title: 编译 OpenHarmony 4.0
 sidebar_label: OpenHarmony SDK
-description: 获取 OpenHarmony 4.0 Release 源码，打上 LCKFB 的 TaishanPi 补丁，在 Docker 中编译并烧录到 TaishanPi 1M。
+description: 获取 OpenHarmony 4.0 Release 源码，打上原厂 TaishanPi 补丁，在 Docker 中编译并烧录到 TaishanPi 1M。
 ---
 
 # 编译 OpenHarmony 4.0 {#build-openharmony-40}

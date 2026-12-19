@@ -1,12 +1,12 @@
 ---
 title: Add packages to Buildroot
 sidebar_label: Buildroot packages
-description: Add existing Buildroot packages to the TaishanPi 3M Buildroot image through menuconfig in the LCKFB Linux SDK.
+description: Add existing Buildroot packages to the TaishanPi 3M Buildroot image through menuconfig in the vendor Linux SDK.
 ---
 
 # Add packages to Buildroot
 
-**Applies to:** LCKFB Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Buildroot add packages](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/package-addition.html)
+**Applies to:** vendor Buildroot SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Buildroot add packages](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/package-addition.html)
 
 How to add packages to the Buildroot image of the JLCLab TaishanPi 3M by selecting existing packages in menuconfig. The SDK must be set up first ([Buildroot SDK](./buildroot-sdk.md)).
 

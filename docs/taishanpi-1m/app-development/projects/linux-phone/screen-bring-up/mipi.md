@@ -6,7 +6,7 @@ description: Choosing a 31-pin MIPI DSI panel for the TaishanPi 1M, the backligh
 
 # MIPI DSI panel bring-up
 
-**Applies to:** LCKFB Linux SDK (kernel device tree) · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
+**Applies to:** vendor Linux SDK (kernel device tree) · **Source:** [LCKFB wiki: Screen selection and debugging](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 Most phones and tablets use MIPI DSI panels. The protocol is complex, but the SoC vendor's driver handles it; bringing up a panel is a device tree change. MIPI panels are harder than eDP or HDMI: besides the timings, the panel needs an init sequence. The JLCLab TaishanPi 1M has one MIPI DSI connector on the back of the board, a 31-pin 0.3 mm pitch FPC connector (contacts at the bottom).
 

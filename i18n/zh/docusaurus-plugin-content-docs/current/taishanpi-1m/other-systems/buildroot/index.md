@@ -1,14 +1,14 @@
 ---
 title: Buildroot 镜像
 sidebar_label: Buildroot
-description: 在 TaishanPi 1M 上烧录 LCKFB Buildroot 镜像、连接调试，并查看内存、频率、温度和存储。
+description: 在 TaishanPi 1M 上烧录原厂 Buildroot 镜像、连接调试，并查看内存、频率、温度和存储。
 ---
 
 # Buildroot 镜像 {#buildroot-image}
 
-**适用于：** LCKFB Buildroot 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)
+**适用于：** 原厂 Buildroot 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)
 
-本页介绍 JLCLab TaishanPi 1M 上 LCKFB Buildroot 镜像特有的内容：烧录、连接和查看系统状态。
+本页介绍 JLCLab TaishanPi 1M 上原厂 Buildroot 镜像特有的内容：烧录、连接和查看系统状态。
 
 ## 准备工作 {#what-you-need}
 

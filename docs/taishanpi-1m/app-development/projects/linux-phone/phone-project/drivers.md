@@ -6,7 +6,7 @@ description: GP7101 I2C backlight driver and 3.1-inch MIPI screen parameters for
 
 # Phone project drivers
 
-**Applies to:** the LCKFB Android 11 and Linux SDKs (vendor kernel), not tested on Armbian · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
+**Applies to:** the vendor Android 11 and Linux SDKs (vendor kernel), not tested on Armbian · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 Backlight driver and screen parameters for the 3.1-inch screen expansion board of the Linux phone project on the JLCLab TaishanPi 1M. Touch driver and boot logo: [Touch driver and logo](./touch.md). Hardware: [Phone project](./index.md).
 

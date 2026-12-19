@@ -66,7 +66,7 @@ const boards: Board[] = [
     photo: '/img/boards/taishanpi-4m.webp',
     summary: (
       <Translate id="home.4m.summary">
-        Two Gigabit ports, two HDMI outputs, HDMI input, M.2 and mini PCIe. Guides for LCKFB's Android, Buildroot,
+        Two Gigabit ports, two HDMI outputs, HDMI input, M.2 and mini PCIe. Guides for the vendor's Android, Buildroot,
         Debian and Ubuntu images.
       </Translate>
     ),

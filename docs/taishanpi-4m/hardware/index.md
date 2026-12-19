@@ -61,7 +61,7 @@ thickness.
 
 ## Expansion connectors
 
-LCKFB's specification table lists no 40-pin header for this board. The
+The vendor's specification table lists no 40-pin header for this board. The
 LCKFB wiki has an expansion IO page (I2C-IO) for the 4M, marked "to be
 updated".
 

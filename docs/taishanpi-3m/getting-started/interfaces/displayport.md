@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # DisplayPort display
 
-**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display.html), [LCKFB wiki: Ubuntu 24 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/dp-display.html), [LCKFB wiki: Debian 12 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/dp-display.html), [LCKFB wiki: Buildroot DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/dp-display.html)
+**Applies to:** vendor Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/dp-display.html), [LCKFB wiki: Ubuntu 24 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/dp-display.html), [LCKFB wiki: Debian 12 DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/dp-display.html), [LCKFB wiki: Buildroot DP display](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/dp-display.html)
 
 <InterfaceLocator board="3m" side="front" n={13} label="USB-C OTG+DP" />
 

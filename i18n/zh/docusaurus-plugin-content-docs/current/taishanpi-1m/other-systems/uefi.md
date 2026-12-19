@@ -12,7 +12,7 @@ import {ReleaseAssets} from '@site/src/components/Generated';
 
 JLCLab TaishanPi 1M 的社区 UEFI 固件（EDK2 / TianoCore）由
 [gahingwoo/quartz64_uefi](https://github.com/gahingwoo/quartz64_uefi/tree/tspi1m-v2)
-的 `tspi1m-v2` 分支构建。装上之后，板子像 PC 一样启动系统。运行 Armbian 或 LCKFB 的镜像并不需要它。
+的 `tspi1m-v2` 分支构建。装上之后，板子像 PC 一样启动系统。运行 Armbian 或原厂镜像并不需要它。
 
 项目的板子页面：
 [TaishanPi 1M](https://github.com/gahingwoo/quartz64_uefi/blob/tspi1m-v2/docs/taishanpi-1m.md)。
@@ -35,7 +35,7 @@ JLCLab TaishanPi 1M 的社区 UEFI 固件（EDK2 / TianoCore）由
 ## 安装固件 {#install-the-firmware}
 
 :::warning
-把镜像写入 eMMC 会覆盖上面的全部内容，包括 LCKFB 的系统和已安装的 Armbian。
+把镜像写入 eMMC 会覆盖上面的全部内容，包括原厂系统和已安装的 Armbian。
 :::
 
 用下面任一方式写入 `TAISHANPI-1M_EFI.img.gz`：

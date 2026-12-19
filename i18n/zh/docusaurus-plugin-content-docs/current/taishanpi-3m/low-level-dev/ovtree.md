@@ -6,11 +6,11 @@ description: 使用 TaishanPi 3M 厂商镜像中的 TUI/CLI 工具 ovtree，在�
 
 # ovtree 设备树插件管理工具
 
-**适用于：** LCKFB Ubuntu、Debian、Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：系统工具](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/)、[LCKFB wiki：ovtree 设备树插件管理工具](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/ovtree.html)
+**适用于：** 原厂 Ubuntu、Debian、Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：系统工具](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/)、[LCKFB wiki：ovtree 设备树插件管理工具](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/ovtree.html)
 
 `ovtree` 是 JLCLab TaishanPi 3M 上用于在运行时管理设备树插件的 TUI/CLI 工具。它用 Go 和 [Bubble Tea](https://github.com/charmbracelet/bubbletea) 编写，是单个静态二进制文件，没有运行时依赖。
 
-它面向 TaishanPi 的系统镜像（Ubuntu、Debian、Buildroot 等）。按 LCKFB 的说法，只要 U-Boot 支持加载 overlay，任何 Linux 发行版都可以使用。
+它面向 TaishanPi 的系统镜像（Ubuntu、Debian、Buildroot 等）。按原厂说法，只要 U-Boot 支持加载 overlay，任何 Linux 发行版都可以使用。
 
 ## 工作原理 {#how-it-works}
 

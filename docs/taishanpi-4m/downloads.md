@@ -8,13 +8,13 @@ description: Where LCKFB publishes the images, tools and SDKs of the JLCLab Tais
 
 **Source:** [LCKFB wiki: download center](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/download-center.html)
 
-LCKFB's download center for the JLCLab TaishanPi 4M is a Baidu Netdisk
+The vendor's download center for the JLCLab TaishanPi 4M is a Baidu Netdisk
 share: [pan.baidu.com](https://pan.baidu.com/s/1rN2OXfdXVl_FwvmPJ2Dfaw?pwd=LJPI),
 extraction code `LJPI`. The folder names are in Chinese and numbered:
 
 | Folder | Contents | Used in |
 |---|---|---|
-| `3、【立创·泰山派4M】系统镜像` (system images) | complete images, one subfolder per system (Android 14, Buildroot, Debian, Ubuntu 24) | [LCKFB images](./other-systems/index.md) |
+| `3、【立创·泰山派4M】系统镜像` (system images) | complete images, one subfolder per system (Android 14, Buildroot, Debian, Ubuntu 24) | [vendor images](./other-systems/index.md) |
 | `4、【立创·泰山派4M】系统SDK` (system SDKs) | the Android 14 SDK, the Linux SDK and the Buildroot `dl` cache, as split archives with MD5 files; the OV5695 tuning file | [Android 14 SDK](./low-level-dev/android-sdk.md), [Linux SDK](./low-level-dev/linux-sdk.md), [Cameras](./getting-started/interfaces/camera.md) |
 | `5、【立创·泰山派4M】开发工具` (development tools) | RKDevTool | [Install a system](./getting-started/install-system.md) |
 | | `ADB工具` (ADB tools), `ADB投屏工具` (scrcpy) | [ADB](./getting-started/interfaces/adb.md) |

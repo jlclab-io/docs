@@ -1,12 +1,12 @@
 ---
 title: Device tree options of the TaishanPi 4M
 sidebar_label: Device tree options
-description: Choose between 4G and mSATA on the mini PCIe slot, and between audio control and CAN, in the LCKFB SDK of the JLCLab TaishanPi 4M.
+description: Choose between 4G and mSATA on the mini PCIe slot, and between audio control and CAN, in the vendor SDK of the JLCLab TaishanPi 4M.
 ---
 
 # Device tree options
 
-**Applies to:** LCKFB Android 14 and Linux SDKs, not Armbian · **Source:** [LCKFB wiki: Android 14 mini PCIe EC20](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/PCie.html), [LCKFB wiki: Buildroot mini PCIe EC20](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie.html), [LCKFB wiki: Debian 12 mini PCIe EC20](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie.html), [LCKFB wiki: Buildroot mini PCIe mSATA](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie-mSATA.html), [LCKFB wiki: Debian 12 mini PCIe mSATA](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie-mSATA.html), [LCKFB wiki: Android 14 CAN and audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/can.html), [LCKFB wiki: Buildroot CAN and audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/can.html), [LCKFB wiki: Debian 12 CAN and audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/can.html)
+**Applies to:** vendor Android 14 and Linux SDKs, not Armbian · **Source:** [LCKFB wiki: Android 14 mini PCIe EC20](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/PCie.html), [LCKFB wiki: Buildroot mini PCIe EC20](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie.html), [LCKFB wiki: Debian 12 mini PCIe EC20](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie.html), [LCKFB wiki: Buildroot mini PCIe mSATA](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/PCie-mSATA.html), [LCKFB wiki: Debian 12 mini PCIe mSATA](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/PCie-mSATA.html), [LCKFB wiki: Android 14 CAN and audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/can.html), [LCKFB wiki: Buildroot CAN and audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/can.html), [LCKFB wiki: Debian 12 CAN and audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/can.html)
 
 Some functions of the JLCLab TaishanPi 4M share pins and are chosen in
 `kernel-6.1\arch\arm64\boot\dts\rockchip\tspi-4m-usr.dtsi`, which the
@@ -26,7 +26,7 @@ PCIe RTL8852BE Wi-Fi card) or as mSATA:
 | `1` | PCIe: EC20 4G module, RTL8852BE Wi-Fi card |
 | `0` | mSATA |
 
-LCKFB's images default to PCIe, with the EC20 and the mini PCIe RTL8852BE.
+The vendor's images default to PCIe, with the EC20 and the mini PCIe RTL8852BE.
 The other files the EC20 and mSATA need are already in the SDK. After the
 change, rebuild the kernel
 ([Android](./android-sdk.md#build-only-the-kernel),

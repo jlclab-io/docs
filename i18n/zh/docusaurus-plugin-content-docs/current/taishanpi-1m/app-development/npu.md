@@ -31,8 +31,8 @@ Rockchip 的大模型运行时 [RKLLM](https://github.com/airockchip/rknn-llm) �
 
 ## RKNN MobileNetV3 示例 {#rknn-mobilenetv3}
 
-**适用于：** LCKFB Debian 10 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：RKNN_MobileNetV3使用](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html)
+**适用于：** 原厂 Debian 10 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：RKNN_MobileNetV3使用](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html)
 
 由 罗翊铭 贡献到 LCKFB wiki。
 
-wiki 页面只链接了一个仓库：[tspi_-RKNN_MobileNetV3](https://github.com/MrHarsh10/tspi_-RKNN_MobileNetV3)（README 为中文）。它在 PC 上用 PyTorch 训练 MobileNetV3 图像分类模型，用 RKNN-Toolkit2 把模型转换为 RKNN（`pt2rknn.py`），再在板上用 RKNN-Toolkit-Lite2 运行（`test.py`）。README 建议板上使用 LCKFB 的 Debian 10 镜像，并称 Ubuntu 镜像有 bug；还称整型量化精度损失严重，所以 `pt2rknn.py` 不做量化。
+wiki 页面只链接了一个仓库：[tspi_-RKNN_MobileNetV3](https://github.com/MrHarsh10/tspi_-RKNN_MobileNetV3)（README 为中文）。它在 PC 上用 PyTorch 训练 MobileNetV3 图像分类模型，用 RKNN-Toolkit2 把模型转换为 RKNN（`pt2rknn.py`），再在板上用 RKNN-Toolkit-Lite2 运行（`test.py`）。README 建议板上使用原厂 Debian 10 镜像，并称 Ubuntu 镜像有 bug；还称整型量化精度损失严重，所以 `pt2rknn.py` 不做量化。

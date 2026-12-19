@@ -1,14 +1,14 @@
 ---
 title: RGB LED on the TaishanPi 1M
 sidebar_label: RGB LED
-description: Control the RGB LED of the JLCLab TaishanPi 1M through sysfs on the LCKFB Buildroot and Android images.
+description: Control the RGB LED of the JLCLab TaishanPi 1M through sysfs on the vendor Buildroot and Android images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # RGB LED {#rgb-led}
 
-**Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**Applies to:** vendor Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="front" n={17} label="RGB LED" />
 

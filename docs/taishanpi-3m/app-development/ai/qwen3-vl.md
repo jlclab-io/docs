@@ -6,7 +6,7 @@ description: Convert the Qwen3-VL-2B or Qwen3-VL-4B vision language model with R
 
 # Qwen3-VL 2B and 4B deployment {#qwen3-vl}
 
-**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Qwen3-VL-2B full deployment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-2b-deploy.html), [LCKFB wiki: Qwen3-VL-4B full deployment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-4b-deploy.html)
+**Applies to:** vendor Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Qwen3-VL-2B full deployment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-2b-deploy.html), [LCKFB wiki: Qwen3-VL-4B full deployment](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/ai/chat-model/qwen3-vl-4b-deploy.html)
 
 Qwen3-VL is a multimodal vision language model released by Alibaba's Qwen team on 24 September 2025. The 2B and 4B models are the small, lightweight members of the family. This page converts either one on an x86 PC and runs it on the NPU of the JLCLab TaishanPi 3M. The steps are the same for both sizes; where a command differs, both versions are given. To try a pre-converted model first, see [RKLLM quick start](rkllm-quick-start.md). Background on the NPU and the other runtimes: [Using the NPU](../npu.md).
 
@@ -372,7 +372,7 @@ python ./export/export_rkllm.py \
 - `--quantized_dtype`: the quantization type.
   - **W8 (weights 8-bit)**: the weights are stored as 8-bit integers instead of FP16, which halves the size.
   - **A8 (activations 8-bit)**: the intermediate activations are also 8-bit integers during computation.
-  - LCKFB's 2B guide describes W8A8 as faster than FP16 with lower memory use, usually with an acceptable accuracy loss.
+  - The vendor's 2B guide describes W8A8 as faster than FP16 with lower memory use, usually with an acceptable accuracy loss.
 - `--device`: the hardware the PC uses for the conversion. The CPU is usually slower but the safest and most compatible choice.
 
 The exported model is written to a new `rkllm/` folder in the current directory.

@@ -33,7 +33,7 @@ organization on GitHub.
   `**Applies to:** <systems> · **Source:** [LCKFB wiki: <page title>](<url>)`
 
   `<systems>` names the systems the page was written for (for example
-  "LCKFB Debian 12 image") and, for the other system, only what is known
+  "vendor Debian 12 image") and, for the other system, only what is known
   ("not tested on Armbian", or "Armbian has no configuration for this
   board"). Hardware-only pages (pinout, debug serial) say "any system".
   Pages not from the wiki omit the Source part. Sidebar categories carry a

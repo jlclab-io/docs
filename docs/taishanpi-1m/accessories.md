@@ -45,7 +45,7 @@ microphone and a speaker connector for the TaishanPi.
   code="C22440611">
 
 Expansion board for the 39-pin connector on the bottom of the board.
-LCKFB's wiki documents it as the
+The vendor's wiki documents it as the
 [4G HUB 2.0 (ET100 HS) expansion board](https://wiki.lckfb.com/en/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/).
 
 </Accessory>
@@ -86,7 +86,7 @@ The board on the bottom 39-pin connector needs an updated kernel: the new
 kernel adds automatic Ethernet delay tuning and enables the power of the
 USB hub.
 
-1. Write an LCKFB image (Buildroot, Ubuntu, Debian or Android) from folder
+1. Write a vendor image (Buildroot, Ubuntu, Debian or Android) from folder
    `06章.【立创-泰山派】系统镜像` of the [download center](./downloads.md)
    ([installing a system](./getting-started/install-system.md)). A board
    that already has an image can skip this.
@@ -101,7 +101,7 @@ The board's design files are published as open hardware
 
 ## 4-inch MIPI screen adapter board
 
-**Applies to:** LCKFB Android image; not tested on Armbian · **Source:** [LCKFB wiki: MIPI 4-inch bar screen adapter board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html), contributed by flyn
+**Applies to:** vendor Android image; not tested on Armbian · **Source:** [LCKFB wiki: MIPI 4-inch bar screen adapter board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html), contributed by flyn
 
 ![TaishanPi 1M driving the 4 inch bar screen through the adapter board](/img/taishanpi-1m/accessories/mipi-4inch-adapter.webp)
 
@@ -150,7 +150,7 @@ The new image is `android\kernel\boot.img`.
 
 ## Cameras
 
-LCKFB's FAQ mentions an OV5695 MIPI camera and links recommended camera
+The vendor's FAQ mentions an OV5695 MIPI camera and links recommended camera
 modules from its Android guide.
 
 TODO(source needed): LCSC part numbers of the official camera modules.

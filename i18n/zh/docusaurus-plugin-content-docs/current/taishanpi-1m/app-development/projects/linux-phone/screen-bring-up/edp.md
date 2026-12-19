@@ -6,7 +6,7 @@ description: 为 TaishanPi 1M 选择 30 Pin eDP 屏、连接排线，并在设�
 
 # eDP 屏调试 {#edp-panel-bring-up}
 
-**适用于：** LCKFB Linux SDK（内核设备树） · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
+**适用于：** 原厂 Linux SDK（内核设备树） · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 eDP（嵌入式 DisplayPort）是大多数笔记本屏幕使用的接口。大多数 eDP 屏参数差不多，但有些仍需配置屏参，参数不对可能点不亮。JLCLab TaishanPi 1M 的 eDP 接口位于板子顶部。
 

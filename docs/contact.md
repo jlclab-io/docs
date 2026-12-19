@@ -10,10 +10,10 @@ import {ArmbianMaintainer} from '@site/src/components/Generated';
 
 Pick the channel by the kind of problem.
 
-## Hardware, orders and LCKFB's own images
+## Hardware, orders and the vendor images
 
 JLCLab (LCKFB) handles the boards themselves: hardware faults, orders and
-shipping, and LCKFB's Android, Debian and Buildroot images.
+shipping, and the vendor's Android, Debian and Buildroot images.
 
 | Channel | Address |
 |---|---|

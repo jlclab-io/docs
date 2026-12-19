@@ -1,14 +1,14 @@
 ---
 title: Wi-Fi and Bluetooth on the TaishanPi 1M
 sidebar_label: Wi-Fi and Bluetooth
-description: Use the AP6212 Wi-Fi and Bluetooth module of the JLCLab TaishanPi 1M on the LCKFB Buildroot and Android images.
+description: Use the AP6212 Wi-Fi and Bluetooth module of the JLCLab TaishanPi 1M on the vendor Buildroot and Android images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Wi-Fi and Bluetooth {#wi-fi-and-bluetooth}
 
-**Applies to:** LCKFB Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
+**Applies to:** vendor Buildroot and Android images, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html), [LCKFB wiki: Android system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/android-system-usage.html)
 
 <InterfaceLocator board="1m" side="front" n={[9, 2]} label="Wi-Fi and Bluetooth" />
 

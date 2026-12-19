@@ -74,7 +74,7 @@ reboot
 
 ### The OV5695 video stutters under Ubuntu
 
-Recording runs at about 2 frames per second. LCKFB's fix edits
+Recording runs at about 2 frames per second. The vendor's fix edits
 `etc/profile.d/gst.sh` and keeps only one line of it, shown in the wiki only
 as a screenshot; see the
 [wiki answer](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/). Reboot
@@ -160,9 +160,9 @@ the build host is short of memory.
    sudo swapon /swapfile
    ```
 
-   LCKFB's sizing guide: RAM up to 4 GB, swap at least 4 GB; 4 to 16 GB,
+   The vendor's sizing guide: RAM up to 4 GB, swap at least 4 GB; 4 to 16 GB,
    at least 8 GB; 16 to 64 GB, at least 16 GB; 64 to 256 GB, at least 32 GB.
-   Above 16 GB of RAM, 0.5 to 1 times the RAM size is common; LCKFB's
+   Above 16 GB of RAM, 0.5 to 1 times the RAM size is common; the vendor's
    example sets 64 GB of swap for 128 GB of RAM (`sudo fallocate -l 64G /swapfile`).
 
 See also [building Android with 8 GB of RAM](./low-level-dev/android-build-8gb-ram.md).
@@ -178,6 +178,6 @@ See [updating MiniLoaderAll.bin](./low-level-dev/miniloader-update.md).
 
 ### Vendor technical support
 
-LCKFB's English wiki lists its technical support address as
+The vendor's English wiki lists its technical support address as
 [jlc_lckfb@163.com](mailto:jlc_lckfb@163.com), with a response within 24
 business hours ([help and support](https://wiki.lckfb.com/en/tspi-rk3566/contact-support.html)).

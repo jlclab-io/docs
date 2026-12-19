@@ -1,14 +1,14 @@
 ---
 title: Build the Android 13 SDK
 sidebar_label: Android 13 SDK
-description: Unpack, sync and build the LCKFB Android 13 SDK (kernel 5.10) for the TaishanPi 1M.
+description: Unpack, sync and build the vendor Android 13 SDK (kernel 5.10) for the TaishanPi 1M.
 ---
 
 # Build the Android 13 SDK
 
-**Applies to:** LCKFB Android 13 SDK (kernel 5.10) on an Ubuntu 22.04 build host · **Source:** [LCKFB wiki: Android 13 SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-13-sdk-compilation.html)
+**Applies to:** vendor Android 13 SDK (kernel 5.10) on an Ubuntu 22.04 build host · **Source:** [LCKFB wiki: Android 13 SDK compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/android-13-sdk-compilation.html)
 
-This page builds the LCKFB Android 13 SDK for the JLCLab TaishanPi 1M.
+This page builds the vendor Android 13 SDK for the JLCLab TaishanPi 1M.
 
 ## Build host
 

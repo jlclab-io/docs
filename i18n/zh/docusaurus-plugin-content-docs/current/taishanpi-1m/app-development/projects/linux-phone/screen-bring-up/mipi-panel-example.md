@@ -6,7 +6,7 @@ description: 在 TaishanPi 1M 上点亮标准 31 Pin 10.1 寸 800x1280 MIPI DSI 
 
 # MIPI 实例：10.1 寸 800x1280 屏 {#mipi-example-101-inch-800x1280-panel}
 
-**适用于：** LCKFB Linux SDK（内核设备树），同时提供 Android 补丁 · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
+**适用于：** 原厂 Linux SDK（内核设备树），同时提供 Android 补丁 · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 本页在 JLCLab TaishanPi 1M 上点亮一块标准 31 Pin MIPI 屏。引脚定义、背光电流限制和初始化序列格式请先看 [MIPI DSI 屏](./mipi.md)。
 

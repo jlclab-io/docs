@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Wi-Fi and Bluetooth (AP6256)
 
-**Applies to:** LCKFB Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ap6256-wifibt.html), [LCKFB wiki: Ubuntu 24 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ap6256-wifibt.html), [LCKFB wiki: Debian 12 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ap6256-wifibt.html), [LCKFB wiki: Buildroot AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ap6256-wifibt.html)
+**Applies to:** vendor Debian 12, Ubuntu 24, Buildroot and Android 14 images; for Armbian see its [test results](../../armbian/index.md#what-works) · **Source:** [LCKFB wiki: Android 14 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/ap6256-wifibt.html), [LCKFB wiki: Ubuntu 24 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/ap6256-wifibt.html), [LCKFB wiki: Debian 12 AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/ap6256-wifibt.html), [LCKFB wiki: Buildroot AP6256 Wi-Fi and Bluetooth](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/ap6256-wifibt.html)
 
 <InterfaceLocator board="3m" side="front" n={[5, 6]} label="Antenna connector and AP6256" />
 

@@ -6,7 +6,7 @@ description: Install ADB on a Windows PC and use it to work with the TaishanPi 1
 
 # ADB {#adb}
 
-**Applies to:** LCKFB Android image with a Windows 10 PC; ADB also runs on the LCKFB Buildroot, Debian and Ubuntu images · **Source:** [LCKFB wiki: ADB installation and usage guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html)
+**Applies to:** vendor Android image with a Windows 10 PC; ADB also runs on the vendor Buildroot, Debian and Ubuntu images · **Source:** [LCKFB wiki: ADB installation and usage guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/adb-install-use.html)
 
 ADB (Android Debug Bridge) is Google's command-line tool for talking to Android devices. It is part of the Android SDK and can:
 
@@ -18,7 +18,7 @@ ADB (Android Debug Bridge) is Google's command-line tool for talking to Android 
 - forward ports between device and PC;
 - reboot, power off, or enter recovery mode.
 
-ADB was made for Android, but the LCKFB Buildroot, Debian and Ubuntu images for the JLCLab TaishanPi 1M also run it.
+ADB was made for Android, but the vendor Buildroot, Debian and Ubuntu images for the JLCLab TaishanPi 1M also run it.
 
 ## What you need {#what-you-need}
 
@@ -44,7 +44,7 @@ To run `adb` from any folder, add it to `Path`:
 ## Connect the board {#connect-the-board}
 
 1. Connect the board's USB-C port to the PC. The cable must carry data, not only charge. If the PC port cannot supply enough power, add power through a PD trigger board.
-2. USB debugging must be on in Android. It is on by default in the LCKFB images. To turn it on by hand: Settings -> About tablet -> tap Build number repeatedly to enable developer mode -> back to System -> Advanced -> turn on USB debugging.
+2. USB debugging must be on in Android. It is on by default in the vendor images. To turn it on by hand: Settings -> About tablet -> tap Build number repeatedly to enable developer mode -> back to System -> Advanced -> turn on USB debugging.
 3. Device Manager on the PC shows an `Android ADB Interface` device.
 
 ## Commands {#commands}

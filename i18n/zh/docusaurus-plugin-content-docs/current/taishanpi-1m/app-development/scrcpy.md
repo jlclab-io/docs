@@ -6,7 +6,7 @@ description: 在 Windows 电脑上用 scrcpy 显示并控制 TaishanPi 1M 的 An
 
 # Scrcpy 投屏 {#scrcpy-screen-mirroring}
 
-**适用于：** LCKFB Android 镜像，电脑为 Windows 10；不适用于 LCKFB 的 Linux 镜像 · **来源：** [LCKFB wiki：Scrcpy同屏工具使用手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use.html)
+**适用于：** 原厂 Android 镜像，电脑为 Windows 10；不适用于原厂 Linux 镜像 · **来源：** [LCKFB wiki：Scrcpy同屏工具使用手册](https://wiki.lckfb.com/zh-hans/tspi-rk3566/tool-use/scrcpy-tool-use.html)
 
 [scrcpy](https://github.com/Genymobile/scrcpy) 通过 USB 或 TCP/IP 把 Android 设备的画面和声音镜像到电脑上，并允许用电脑的键盘鼠标控制设备。它不需要 root，支持 Linux、Windows 和 macOS，设备上不用装任何软件，免费开源。有了它，JLCLab TaishanPi 1M 不接屏幕、触摸、鼠标、键盘，只用一根 USB-C 线也能操作。
 
@@ -31,7 +31,7 @@ wiki 列出的特点：
 用 USB 线把板子连到电脑，确保进入 Android。
 
 - 电脑供电要充足。有些 USB 口供电能力不够，会导致板子进不了系统；必要时用 PD 诱骗电源小板补电。
-- USB 调试必须打开。LCKFB Android 固件默认已打开；打开时电脑能枚举到 ADB 设备（见 [ADB](./adb.md)）。
+- USB 调试必须打开。原厂 Android 固件默认已打开；打开时电脑能枚举到 ADB 设备（见 [ADB](./adb.md)）。
 - 使用带数据功能的线，不要用纯充电线。
 
 ## 启动 scrcpy {#start-scrcpy}

@@ -6,7 +6,7 @@ description: 用 rsync 拷出 TaishanPi 1M 上正在运行的根文件系统，�
 
 # 备份系统镜像 {#back-up-the-system-image}
 
-**适用于：** LCKFB Ubuntu 镜像，配合 Linux 电脑和 RKDevTool；未在 Armbian 上测试 · **来源：** [LCKFB wiki：板载系统镜像提取](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/extraction-board-system.html)
+**适用于：** 原厂 Ubuntu 镜像，配合 Linux 电脑和 RKDevTool；未在 Armbian 上测试 · **来源：** [LCKFB wiki：板载系统镜像提取](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/extraction-board-system.html)
 
 本页把 JLCLab TaishanPi 1M 上正在运行的系统备份成镜像，可烧录到其他板子。只备份根文件系统，不包括 userdata 分区。wiki 预留了 userdata 备份的章节，但没有内容。
 

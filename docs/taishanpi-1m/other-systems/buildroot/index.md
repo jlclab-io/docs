@@ -1,14 +1,14 @@
 ---
 title: Buildroot image
 sidebar_label: Buildroot
-description: Flash the LCKFB Buildroot image on the TaishanPi 1M, connect to it, and read its memory, frequencies, temperatures and storage.
+description: Flash the vendor Buildroot image on the TaishanPi 1M, connect to it, and read its memory, frequencies, temperatures and storage.
 ---
 
 # Buildroot image {#buildroot-image}
 
-**Applies to:** LCKFB Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)
+**Applies to:** vendor Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)
 
-This page covers what is specific to the LCKFB Buildroot image on the JLCLab TaishanPi 1M: flashing it, connecting to it, and reading the system status.
+This page covers what is specific to the vendor Buildroot image on the JLCLab TaishanPi 1M: flashing it, connecting to it, and reading the system status.
 
 ## What you need {#what-you-need}
 

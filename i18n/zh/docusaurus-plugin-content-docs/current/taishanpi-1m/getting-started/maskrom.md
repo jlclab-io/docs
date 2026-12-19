@@ -32,12 +32,12 @@ eMMC 上的引导程序还能用时，平常升级用这个模式。
 
 ## 从 microSD 启动 {#booting-from-microsd}
 
-LCKFB 的资料说明了不带 eMMC 的版本可以从 microSD 卡启动，也可以用 microSD 升级卡把镜像写进 eMMC，
+原厂资料说明了不带 eMMC 的版本可以从 microSD 卡启动，也可以用 microSD 升级卡把镜像写进 eMMC，
 见[安装系统](./install-system.md#microsd-card)。TODO(source needed)：带 eMMC 版本的启动顺序。
 
 ## 下载失败时 {#when-the-download-fails}
 
-LCKFB 的常见问题列出了下载 Boot 失败的两种常见原因：
+原厂常见问题列出了下载 Boot 失败的两种常见原因：
 
 - 自己换过 DDR 或 eMMC：焊接不良，或者型号不在支持列表里。
 - 烧过自己编译的镜像之后就烧不进去了：用 microSD 做一张升级卡给 eMMC 更新固件

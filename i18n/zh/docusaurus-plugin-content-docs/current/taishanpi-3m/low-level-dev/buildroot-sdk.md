@@ -1,12 +1,12 @@
 ---
 title: Buildroot SDK
 sidebar_label: Buildroot SDK
-description: 获取 TaishanPi 3M 的 LCKFB Linux SDK，编译 Buildroot 的 update.img，以及单独编译内核 boot.img。
+description: 获取 TaishanPi 3M 的原厂 Linux SDK，编译 Buildroot 的 update.img，以及单独编译内核 boot.img。
 ---
 
 # Buildroot SDK
 
-**适用于：** LCKFB Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Buildroot系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/sdk-setup.html)、[LCKFB wiki：Buildroot镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation.html)、[LCKFB wiki：Buildroot编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/kernel-compilation.html)
+**适用于：** 原厂 Buildroot SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Buildroot系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/sdk-setup.html)、[LCKFB wiki：Buildroot镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/image-compilation.html)、[LCKFB wiki：Buildroot编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/buildroot/kernel-compilation.html)
 
 本文介绍如何获取 JLCLab TaishanPi 3M 的 Linux SDK、编译完整的 Buildroot 镜像，以及单独编译内核。
 

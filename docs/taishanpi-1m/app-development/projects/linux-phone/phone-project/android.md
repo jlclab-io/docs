@@ -1,14 +1,14 @@
 ---
 title: Phone project Android customization
 sidebar_label: Android customization
-description: Customize the LCKFB Android 11 build for the Linux phone project, from model name and density to rotation and boot animation.
+description: Customize the vendor Android 11 build for the Linux phone project, from model name and density to rotation and boot animation.
 ---
 
 # Phone project Android customization
 
-**Applies to:** the LCKFB Android 11 SDK · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
+**Applies to:** the vendor Android 11 SDK · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
-System changes for the Linux phone project on the JLCLab TaishanPi 1M, made in the LCKFB Android 11 SDK. SDK setup: [Android SDK](../../../../low-level-dev/android-sdk.md).
+System changes for the Linux phone project on the JLCLab TaishanPi 1M, made in the vendor Android 11 SDK. SDK setup: [Android SDK](../../../../low-level-dev/android-sdk.md).
 
 ## Model name
 

@@ -6,7 +6,7 @@ description: Linux 小手机项目的硬件：TaishanPi 1M 的 3.1 寸屏幕扩�
 
 # 手机综合项目与扩展板硬件 {#phone-project-and-expansion-board-hardware}
 
-**适用于：** 扩展板硬件，任意系统；软件部分基于 LCKFB Android 11 和 Linux SDK · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
+**适用于：** 扩展板硬件，任意系统；软件部分基于原厂 Android 11 和 Linux SDK · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 Linux 小手机项目的最后一部分把前面所学内容组合起来，用 JLCLab TaishanPi 1M、一块 3.1 寸 MIPI 触摸屏和一块扩展板做成一台桌面小手机。成品尺寸 82 x 50 x 17 mm。内容包括硬件设计、焊接调试、驱动编写、系统定制和外壳。
 

@@ -23,7 +23,7 @@ LCKFB 把 JLCLab TaishanPi 1M 和几款配套设计作为开源硬件发布。�
 
 ## 打开工程文件 {#opening-the-project-files}
 
-LCKFB 的工程都是嘉立创 EDA 专业版文件（`.epro`）。专业版能打开标准版工程，标准版打不开专业版工程。
+原厂工程都是嘉立创 EDA 专业版文件（`.epro`）。专业版能打开标准版工程，标准版打不开专业版工程。
 LCKFB 用的是在线编辑器 [pro.lceda.cn](https://pro.lceda.cn/)。
 
 1. 在编辑器网站登录或注册账号，点"在线使用"。

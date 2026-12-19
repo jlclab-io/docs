@@ -1,12 +1,12 @@
 ---
 title: Linux SDK for the TaishanPi 4M
 sidebar_label: Linux SDK
-description: Get the LCKFB Linux SDK of the JLCLab TaishanPi 4M and build Buildroot or Debian images and kernels.
+description: Get the vendor Linux SDK of the JLCLab TaishanPi 4M and build Buildroot or Debian images and kernels.
 ---
 
 # Linux SDK
 
-**Applies to:** LCKFB Linux SDK (Buildroot, Debian 12, Ubuntu 24), not Armbian · **Source:** [LCKFB wiki: Buildroot SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/sdk-setup.html), [LCKFB wiki: Buildroot image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/image-compilation.html), [LCKFB wiki: Buildroot kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/kernel-compilation.html), [LCKFB wiki: Debian 12 SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/sdk-setup.html), [LCKFB wiki: Debian 12 image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/image-compilation.html), [LCKFB wiki: Debian 12 kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/kernel-compilation.html)
+**Applies to:** vendor Linux SDK (Buildroot, Debian 12, Ubuntu 24), not Armbian · **Source:** [LCKFB wiki: Buildroot SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/sdk-setup.html), [LCKFB wiki: Buildroot image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/image-compilation.html), [LCKFB wiki: Buildroot kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/kernel-compilation.html), [LCKFB wiki: Debian 12 SDK](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/sdk-setup.html), [LCKFB wiki: Debian 12 image build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/image-compilation.html), [LCKFB wiki: Debian 12 kernel build](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/kernel-compilation.html)
 
 One Linux SDK builds the Buildroot, Debian and Ubuntu images of the JLCLab
 TaishanPi 4M; the configuration you choose decides which. The host is
@@ -15,7 +15,7 @@ below name the Buildroot and Debian configurations.
 
 ## Host requirements
 
-LCKFB's minimum for building Buildroot or Debian:
+The vendor's minimum for building Buildroot or Debian:
 
 | | |
 |---|---|

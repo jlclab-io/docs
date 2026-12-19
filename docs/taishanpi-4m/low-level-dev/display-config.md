@@ -1,12 +1,12 @@
 ---
 title: Display configuration on the TaishanPi 4M
 sidebar_label: Display configuration
-description: Switch the HDMI, DP, MIPI DSI and eDP outputs of the JLCLab TaishanPi 4M on and off in the LCKFB SDK device tree, and assign display paths.
+description: Switch the HDMI, DP, MIPI DSI and eDP outputs of the JLCLab TaishanPi 4M on and off in the vendor SDK device tree, and assign display paths.
 ---
 
 # Display configuration
 
-**Applies to:** LCKFB Android 14 and Linux SDKs, not Armbian · **Source:** [LCKFB wiki: Android 14 screen configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html), [LCKFB wiki: Buildroot screen configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/display-switch.html), [LCKFB wiki: Debian 12 screen configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/display-switch.html)
+**Applies to:** vendor Android 14 and Linux SDKs, not Armbian · **Source:** [LCKFB wiki: Android 14 screen configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/android14/display-switch.html), [LCKFB wiki: Buildroot screen configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/buildroot/display-switch.html), [LCKFB wiki: Debian 12 screen configuration](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/system-development-compilation/debian/display-switch.html)
 
 The outputs of the JLCLab TaishanPi 4M are switched on and off in the
 device tree of the SDK. After a change, rebuild the kernel
@@ -17,7 +17,7 @@ device tree of the SDK. After a change, rebuild the kernel
 
 The RK3588 has four video ports (display paths), `vp0` to `vp3`. A path
 serves only one output at a time. If the path an output needs is taken, that output stays
-dark. Defaults in LCKFB's images:
+dark. Defaults in the vendor's images:
 
 | Path | Default output |
 |---|---|

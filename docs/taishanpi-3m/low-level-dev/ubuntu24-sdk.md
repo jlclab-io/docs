@@ -1,12 +1,12 @@
 ---
 title: Ubuntu 24 SDK
 sidebar_label: Ubuntu 24 SDK
-description: Get the LCKFB Linux SDK for the TaishanPi 3M, build the Ubuntu 24 update.img and rebuild only the kernel boot.img.
+description: Get the vendor Linux SDK for the TaishanPi 3M, build the Ubuntu 24 update.img and rebuild only the kernel boot.img.
 ---
 
 # Ubuntu 24 SDK
 
-**Applies to:** LCKFB Ubuntu 24 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Ubuntu 24 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/sdk-setup.html), [LCKFB wiki: Ubuntu 24 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/image-compilation.html), [LCKFB wiki: Ubuntu 24 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/kernel-compilation.html)
+**Applies to:** vendor Ubuntu 24 SDK, not applicable to Armbian · **Source:** [LCKFB wiki: Ubuntu 24 system SDK](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/sdk-setup.html), [LCKFB wiki: Ubuntu 24 image build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/image-compilation.html), [LCKFB wiki: Ubuntu 24 kernel build](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/ubuntu24/kernel-compilation.html)
 
 How to get the Linux SDK for the JLCLab TaishanPi 3M, build a complete Ubuntu 24 image, and rebuild only the kernel.
 

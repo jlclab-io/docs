@@ -1,12 +1,12 @@
 ---
 title: Android 14 预置应用
 sidebar_label: Android 14 预置应用
-description: 利用 LCKFB Android SDK 的预置目录把 apk 编译进 TaishanPi 3M 的 Android 14 镜像，以及卸载和恢复出厂设置对预置应用的影响。
+description: 利用原厂 Android SDK 的预置目录把 apk 编译进 TaishanPi 3M 的 Android 14 镜像，以及卸载和恢复出厂设置对预置应用的影响。
 ---
 
 # Android 14 预置应用
 
-**适用于：** LCKFB Android 14 SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Android14预置应用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/preload-apps.html)
+**适用于：** 原厂 Android 14 SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Android14预置应用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/android14/preload-apps.html)
 
 本文介绍如何把 apk 预置进 JLCLab TaishanPi 3M 的 Android 14 系统镜像，让应用随镜像出厂就存在：烧录后开机就能在桌面上看到，不需要联网下载，也不是开机后再安装一次。整个流程不需要手写 `Android.mk`，只要把 apk 放进设备目录下的预置目录，编译时会自动处理。
 

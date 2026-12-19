@@ -1,14 +1,14 @@
 ---
 title: Build the Linux SDK (kernel 4.19)
 sidebar_label: Linux SDK
-description: Download, sync and build the LCKFB Linux SDK with kernel 4.19 for the TaishanPi 1M, with Buildroot, Debian or a hand-made Ubuntu root file system.
+description: Download, sync and build the vendor Linux SDK with kernel 4.19 for the TaishanPi 1M, with Buildroot, Debian or a hand-made Ubuntu root file system.
 ---
 
 # Build the Linux SDK (kernel 4.19)
 
-**Applies to:** LCKFB Linux SDK (kernel 4.19) on an Ubuntu 18.04 build host · **Source:** [LCKFB wiki: Linux system compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html)
+**Applies to:** vendor Linux SDK (kernel 4.19) on an Ubuntu 18.04 build host · **Source:** [LCKFB wiki: Linux system compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/linux-compilation.html)
 
-This page builds the LCKFB Linux SDK for the JLCLab TaishanPi 1M. Rockchip's own guide, `Rockchip_Developer_Guide_Linux_Software_CN.pdf`, covers the SDK in detail; it is on the vendor cloud drive (see [Downloads](../downloads.md)) under `百度网盘` -> `第04章.【立创·泰山派】参考资料` -> `【瑞芯微】官方资料` -> `Linux`. Beginners may prefer the step-by-step [Linux phone project](../app-development/projects/linux-phone/index.md).
+This page builds the vendor Linux SDK for the JLCLab TaishanPi 1M. Rockchip's own guide, `Rockchip_Developer_Guide_Linux_Software_CN.pdf`, covers the SDK in detail; it is on the vendor cloud drive (see [Downloads](../downloads.md)) under `百度网盘` -> `第04章.【立创·泰山派】参考资料` -> `【瑞芯微】官方资料` -> `Linux`. Beginners may prefer the step-by-step [Linux phone project](../app-development/projects/linux-phone/index.md).
 
 ## SDK versions
 

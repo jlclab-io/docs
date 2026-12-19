@@ -1,12 +1,12 @@
 ---
 title: 在 Buildroot 镜像中添加 Qt
 sidebar_label: Buildroot 添加 Qt
-description: 在 LCKFB Linux SDK 的 Buildroot 配置中启用 Qt5，并编译 Qt 示例。
+description: 在原厂 Linux SDK 的 Buildroot 配置中启用 Qt5，并编译 Qt 示例。
 ---
 
 # 在 Buildroot 镜像中添加 Qt {#add-qt-to-the-buildroot-image}
 
-**适用于：** 使用 Buildroot 的 LCKFB Linux SDK，编译主机为 Ubuntu 22.04 · **来源：** [LCKFB wiki：RK3566配置buildroot添加QT](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rk3566-buildroot-add-qt.html)
+**适用于：** 使用 Buildroot 的原厂 Linux SDK，编译主机为 Ubuntu 22.04 · **来源：** [LCKFB wiki：RK3566配置buildroot添加QT](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rk3566-buildroot-add-qt.html)
 
 由 今天敲代码了吗 &gt;&lt; 贡献到 LCKFB wiki。
 

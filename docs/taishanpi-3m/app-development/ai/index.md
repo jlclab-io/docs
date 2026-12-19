@@ -1,12 +1,12 @@
 ---
 title: AI models on the TaishanPi 3M
 sidebar_label: Overview
-description: LCKFB's guides for running Qwen3-VL language models and YOLOv8 and YOLO11 vision models on the RK3576 NPU of the TaishanPi 3M.
+description: The vendor's guides for running Qwen3-VL language models and YOLOv8 and YOLO11 vision models on the RK3576 NPU of the TaishanPi 3M.
 ---
 
 # AI models on the TaishanPi 3M {#ai-models}
 
-**Applies to:** LCKFB Debian 12 image, not tested on Armbian · **Source:** the LCKFB wiki AI guides, each linked from its page below.
+**Applies to:** vendor Debian 12 image, not tested on Armbian · **Source:** the LCKFB wiki AI guides, each linked from its page below.
 
 These guides run models on the RK3576 NPU of the JLCLab TaishanPi 3M with Rockchip's RKNN and RKLLM stack. Models are converted on an x86 PC running Ubuntu 22.04, the demo is cross-compiled there, and both are copied to the board over ADB. For how the NPU is driven on each kernel, the community runtime charsiu, and the Rockchip runtimes in general, see [Using the NPU](../npu.md).
 

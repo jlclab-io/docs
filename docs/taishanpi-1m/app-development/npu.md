@@ -37,8 +37,8 @@ documentation in that repository.
 
 ## RKNN MobileNetV3 example {#rknn-mobilenetv3}
 
-**Applies to:** LCKFB Debian 10 image; not tested on Armbian · **Source:** [LCKFB wiki: RKNN_MobileNetV3 usage](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html)
+**Applies to:** vendor Debian 10 image; not tested on Armbian · **Source:** [LCKFB wiki: RKNN_MobileNetV3 usage](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html)
 
 Contributed to the LCKFB wiki by 罗翊铭.
 
-The wiki page links one repository: [tspi_-RKNN_MobileNetV3](https://github.com/MrHarsh10/tspi_-RKNN_MobileNetV3) (README in Chinese). It trains a MobileNetV3 image classifier with PyTorch on a PC, converts the model to RKNN with RKNN-Toolkit2 (`pt2rknn.py`) and runs it on the board with RKNN-Toolkit-Lite2 (`test.py`). Its README recommends the LCKFB Debian 10 image on the board and reports bugs with the Ubuntu image. It also reports a large accuracy loss with integer quantization, so `pt2rknn.py` builds without quantization.
+The wiki page links one repository: [tspi_-RKNN_MobileNetV3](https://github.com/MrHarsh10/tspi_-RKNN_MobileNetV3) (README in Chinese). It trains a MobileNetV3 image classifier with PyTorch on a PC, converts the model to RKNN with RKNN-Toolkit2 (`pt2rknn.py`) and runs it on the board with RKNN-Toolkit-Lite2 (`test.py`). Its README recommends the vendor Debian 10 image on the board and reports bugs with the Ubuntu image. It also reports a large accuracy loss with integer quantization, so `pt2rknn.py` builds without quantization.

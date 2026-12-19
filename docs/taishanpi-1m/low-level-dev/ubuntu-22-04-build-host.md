@@ -6,7 +6,7 @@ description: Community notes for building the TaishanPi 1M Android 11 and Linux 
 
 # Ubuntu 22.04 build host
 
-**Applies to:** LCKFB Android 11 and Linux (kernel 4.19) SDKs on an Ubuntu 22.04 build host · **Source:** [LCKFB wiki: Ubuntu 22.04 LTS compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-22-04-lts-compile.html)
+**Applies to:** vendor Android 11 and Linux (kernel 4.19) SDKs on an Ubuntu 22.04 build host · **Source:** [LCKFB wiki: Ubuntu 22.04 LTS compilation](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-22-04-lts-compile.html)
 
 Contributed to the LCKFB wiki by Petercode.
 

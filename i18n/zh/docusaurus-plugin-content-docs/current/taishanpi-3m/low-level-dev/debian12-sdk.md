@@ -1,12 +1,12 @@
 ---
 title: Debian 12 SDK
 sidebar_label: Debian 12 SDK
-description: 获取 TaishanPi 3M 的 LCKFB Linux SDK，编译 Debian 12 的 update.img，以及单独编译内核 boot.img。
+description: 获取 TaishanPi 3M 的原厂 Linux SDK，编译 Debian 12 的 update.img，以及单独编译内核 boot.img。
 ---
 
 # Debian 12 SDK
 
-**适用于：** LCKFB Debian 12 SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Debian12系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/sdk-setup.html)、[LCKFB wiki：Debian12镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation.html)、[LCKFB wiki：Debian12编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/kernel-compilation.html)
+**适用于：** 原厂 Debian 12 SDK，不适用于 Armbian · **来源：**[LCKFB wiki：Debian12系统SDK获取](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/sdk-setup.html)、[LCKFB wiki：Debian12镜像编译](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/image-compilation.html)、[LCKFB wiki：Debian12编译内核](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/debian12/kernel-compilation.html)
 
 本文介绍如何获取 JLCLab TaishanPi 3M 的 Linux SDK、编译完整的 Debian 12 镜像，以及单独编译内核。
 

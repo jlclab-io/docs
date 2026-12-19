@@ -6,7 +6,7 @@ description: Build an Ubuntu 18.04 Docker image with every dependency of the Tai
 
 # Docker build host
 
-**Applies to:** a Linux build host for the LCKFB SDKs · **Source:** [LCKFB wiki: Docker compilation environment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/docker-compiling-environment.html)
+**Applies to:** a Linux build host for the vendor SDKs · **Source:** [LCKFB wiki: Docker compilation environment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/docker-compiling-environment.html)
 
 Builds of the JLCLab TaishanPi 1M SDKs often fail because every host is set up differently. A Docker container gives every build the same Ubuntu 18.04 environment. LCKFB recommends this method and uses it themselves.
 

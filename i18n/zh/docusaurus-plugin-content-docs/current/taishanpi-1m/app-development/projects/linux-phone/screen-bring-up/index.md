@@ -6,7 +6,7 @@ description: 屏幕时序参数基础、TaishanPi 1M 的显示接口，以及在
 
 # 屏幕选型与调试 {#screen-selection-and-bring-up}
 
-**适用于：** LCKFB Linux SDK（内核设备树） · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
+**适用于：** 原厂 Linux SDK（内核设备树） · **来源：** [LCKFB wiki：第五部分：屏幕选型与调试](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/screen-selection-debugging.html)
 
 JLCLab TaishanPi 1M 有三种显示接口：HDMI、eDP 和 MIPI DSI。本部分是 Linux 小手机项目的屏幕章节，讲解屏幕时序参数，以及如何点亮各类屏幕。显示驱动在 SDK 中已经写好，点屏就是在设备树中填入屏幕参数（MIPI 屏还要填初始化序列）。
 

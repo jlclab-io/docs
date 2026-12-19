@@ -1,14 +1,14 @@
 ---
 title: RTC on the TaishanPi 4M
 sidebar_label: RTC
-description: Set and read the real-time clock of the JLCLab TaishanPi 4M on the LCKFB images.
+description: Set and read the real-time clock of the JLCLab TaishanPi 4M on the vendor images.
 ---
 
 import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # RTC
 
-**Applies to:** LCKFB Android 14 and Buildroot images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 RTC](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/rtc.html), [LCKFB wiki: Buildroot RTC](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/rtc.html)
+**Applies to:** vendor Android 14 and Buildroot images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 RTC](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/rtc.html), [LCKFB wiki: Buildroot RTC](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/rtc.html)
 
 <InterfaceLocator board="4m" side="front" n={12} label="RTC" />
 
@@ -18,7 +18,7 @@ pin `+`.
 
 ![RTC battery connector with the + silkscreen on the left](/img/taishanpi-4m/rtc-connector.webp)
 
-LCKFB's images
+The vendor's images
 support the RTC.
 
 On Buildroot, set the system clock and write it to the RTC:

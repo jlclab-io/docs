@@ -1,12 +1,12 @@
 ---
 title: 从 microSD 启动 TaishanPi 4M
 sidebar_label: 从 microSD 启动
-description: 用 SDDiskTool 把 LCKFB 镜像写进 microSD 卡，让 JLCLab TaishanPi 4M 从卡启动。
+description: 用 SDDiskTool 把原厂镜像写进 microSD 卡，让 JLCLab TaishanPi 4M 从卡启动。
 ---
 
 # 从 microSD 启动 {#boot-from-microsd}
 
-**适用于：** LCKFB Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：TF 卡启动](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/tf-card-launch.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：TF 卡启动](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/tf-card-launch.html)
 
 把系统放在 microSD 卡上，试不同的镜像时就不用每次都烧写 JLCLab TaishanPi 4M 的 eMMC。
 

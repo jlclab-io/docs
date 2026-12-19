@@ -1,14 +1,14 @@
 ---
 title: 手机综合项目 Android 定制
 sidebar_label: Android 定制
-description: 为 Linux 小手机项目定制 LCKFB Android 11 固件，包括型号、屏幕密度、旋转和开机动画。
+description: 为 Linux 小手机项目定制原厂 Android 11 固件，包括型号、屏幕密度、旋转和开机动画。
 ---
 
 # 手机综合项目 Android 定制 {#phone-project-android-customization}
 
-**适用于：** LCKFB Android 11 SDK · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
+**适用于：** 原厂 Android 11 SDK · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
-在 LCKFB Android 11 SDK 中为 JLCLab TaishanPi 1M 上的 Linux 小手机项目做的系统修改。SDK 环境见 [Android SDK](../../../../low-level-dev/android-sdk.md)。
+在原厂 Android 11 SDK 中为 JLCLab TaishanPi 1M 上的 Linux 小手机项目做的系统修改。SDK 环境见 [Android SDK](../../../../low-level-dev/android-sdk.md)。
 
 ## 型号 {#model-name}
 

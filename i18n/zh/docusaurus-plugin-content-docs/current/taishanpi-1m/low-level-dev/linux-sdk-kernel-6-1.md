@@ -1,12 +1,12 @@
 ---
 title: 编译 Linux SDK（6.1 内核）
 sidebar_label: Linux SDK（6.1 内核）
-description: 为 TaishanPi 1M 解压、同步并编译 6.1 内核的 LCKFB Linux SDK，生成 Buildroot、Debian 或 Ubuntu 22.04。
+description: 为 TaishanPi 1M 解压、同步并编译 6.1 内核的原厂 Linux SDK，生成 Buildroot、Debian 或 Ubuntu 22.04。
 ---
 
 # 编译 Linux SDK（6.1 内核） {#build-the-linux-sdk-kernel-61}
 
-**适用于：** Ubuntu 22.04 编译主机上的 LCKFB Linux SDK（6.1 内核） · **来源：** [LCKFB wiki：Kernel6.1 Linux系统编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/kernel6-1-linux-compilation.html)
+**适用于：** Ubuntu 22.04 编译主机上的原厂 Linux SDK（6.1 内核） · **来源：** [LCKFB wiki：Kernel6.1 Linux系统编译](https://wiki.lckfb.com/zh-hans/tspi-rk3566/sdk-compilation/kernel6-1-linux-compilation.html)
 
 JLCLab TaishanPi 1M 的 6.1 内核 SDK 可以编译 Buildroot、Debian 和 Ubuntu 镜像。与 [4.19 内核 SDK](./linux-sdk.md) 相比，它使用更新的构建脚本和工具链。wiki 页面为 2026-04-02 的 v1.0 版本。
 

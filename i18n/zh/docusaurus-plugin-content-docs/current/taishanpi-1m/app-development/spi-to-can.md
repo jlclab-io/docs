@@ -1,12 +1,12 @@
 ---
 title: 用 MCP2515 实现 SPI 转 CAN
 sidebar_label: SPI 转 CAN
-description: 用 LCKFB Linux SDK 给 TaishanPi 1M 接入 MCP2515 SPI CAN 控制器。
+description: 用原厂 Linux SDK 给 TaishanPi 1M 接入 MCP2515 SPI CAN 控制器。
 ---
 
 # 用 MCP2515 实现 SPI 转 CAN {#spi-to-can-with-the-mcp2515}
 
-**适用于：** 使用 Buildroot 的 LCKFB Linux SDK · **来源：** [LCKFB wiki：SPI转CAN](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/spi-to-can.html)
+**适用于：** 使用 Buildroot 的原厂 Linux SDK · **来源：** [LCKFB wiki：SPI转CAN](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/spi-to-can.html)
 
 由社区用户贡献到 LCKFB wiki。
 

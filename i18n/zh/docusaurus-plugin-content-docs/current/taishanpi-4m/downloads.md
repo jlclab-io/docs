@@ -8,11 +8,11 @@ description: LCKFB 发布 JLCLab TaishanPi 4M 镜像、工具和 SDK 的位置�
 
 **来源：** [LCKFB wiki：资料下载中心](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/download-center.html)
 
-LCKFB 的 JLCLab TaishanPi 4M 下载中心是百度网盘分享：[pan.baidu.com](https://pan.baidu.com/s/1rN2OXfdXVl_FwvmPJ2Dfaw?pwd=LJPI)，提取码 `LJPI`。目录按编号排列：
+原厂 JLCLab TaishanPi 4M 下载中心是百度网盘分享：[pan.baidu.com](https://pan.baidu.com/s/1rN2OXfdXVl_FwvmPJ2Dfaw?pwd=LJPI)，提取码 `LJPI`。目录按编号排列：
 
 | 目录 | 内容 | 用于 |
 |---|---|---|
-| `3、【立创·泰山派4M】系统镜像` | 成品镜像，每个系统一个子目录（Android 14、Buildroot、Debian、Ubuntu 24） | [LCKFB 镜像](./other-systems/index.md) |
+| `3、【立创·泰山派4M】系统镜像` | 成品镜像，每个系统一个子目录（Android 14、Buildroot、Debian、Ubuntu 24） | [原厂镜像](./other-systems/index.md) |
 | `4、【立创·泰山派4M】系统SDK` | Android 14 SDK、Linux SDK 和 Buildroot `dl` 缓存，都是带 MD5 文件的分卷压缩包；OV5695 的 ISP 文件 | [Android 14 SDK](./low-level-dev/android-sdk.md)、[Linux SDK](./low-level-dev/linux-sdk.md)、[摄像头](./getting-started/interfaces/camera.md) |
 | `5、【立创·泰山派4M】开发工具` | RKDevTool | [安装系统](./getting-started/install-system.md) |
 | | `ADB工具`、`ADB投屏工具`（scrcpy） | [ADB](./getting-started/interfaces/adb.md) |
