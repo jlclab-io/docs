@@ -1,0 +1,28 @@
+# Build the site for branches and pull requests, without publishing it.
+# Broken links and anchors fail the build. deploy.yml does main.
+name: Check
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: No em or en dashes
+        run: "! grep -rn -P '\\x{2013}|\\x{2014}' docs"
+      - run: npm ci
+      - run: node scripts/generate-data.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run build
