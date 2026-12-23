@@ -6,6 +6,8 @@ description: JLCLab TaishanPi 4M 和原厂镜像的常见问题。
 
 # TaishanPi 4M 常见问题 {#taishanpi-4m-faq}
 
+故障和处理办法见[故障排除](../troubleshooting.md)。
+
 以下回答来自 LCKFB wiki 各页面里的说明，每条都链接到对应页面。
 
 ## DisplayPort 和 ADB 能同时用吗？ {#can-displayport-and-adb-be-used-at-the-same-time}

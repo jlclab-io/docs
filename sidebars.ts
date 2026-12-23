@@ -471,6 +471,7 @@ const sidebars: SidebarsConfig = {
         'system-usage/install-to-internal-storage',
       ],
     },
+    'troubleshooting',
     'contact',
   ],
 };

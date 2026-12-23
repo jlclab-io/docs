@@ -6,6 +6,8 @@ description: Common questions about the JLCLab TaishanPi 3M under Armbian.
 
 # TaishanPi 3M FAQ
 
+Faults and what to do: [Troubleshooting](../troubleshooting.md).
+
 Common questions about running Armbian on the JLCLab TaishanPi 3M.
 
 ## The board ignores the microSD card

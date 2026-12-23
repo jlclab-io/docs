@@ -37,8 +37,8 @@ Used to recover a board whose boot loader is broken.
 
 LCKFB documents booting from a microSD card for the board variants without
 eMMC, and writing an update card that copies an image to the eMMC; see
-[installing a system](./install-system.md#microsd-card). TODO(source
-needed): the boot order on variants with eMMC.
+[installing a system](./install-system.md#microsd-card). On variants
+with eMMC the board boots the eMMC before the card.
 
 ## When the download fails
 

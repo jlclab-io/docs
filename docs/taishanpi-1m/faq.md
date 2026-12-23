@@ -6,6 +6,8 @@ description: Common questions about the JLCLab TaishanPi 1M.
 
 # TaishanPi 1M FAQ
 
+Faults and what to do: [Troubleshooting](../troubleshooting.md).
+
 ## Where is the Ethernet port?
 
 The JLCLab TaishanPi 1M has none on the board. Ethernet, USB 3.0 and SATA

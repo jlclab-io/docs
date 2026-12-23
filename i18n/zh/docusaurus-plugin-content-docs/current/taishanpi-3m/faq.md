@@ -6,6 +6,8 @@ description: 在 JLCLab TaishanPi 3M 上使用 Armbian 的常见问题。
 
 # TaishanPi 3M 常见问题 {#taishanpi-3m-faq}
 
+故障和处理办法见[故障排除](../troubleshooting.md)。
+
 在 JLCLab TaishanPi 3M 上使用 Armbian 时的常见问题。
 
 ## 板子不认 microSD 卡 {#the-board-ignores-the-microsd-card}

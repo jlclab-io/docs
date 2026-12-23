@@ -109,6 +109,8 @@ Abbreviations used below:
 | MS-INSTALL | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md |
 | MS-DESIGN | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/design.md , section "Armbian or the firmware onto an SD card or USB drive" |
 | MS-CHANGELOG | https://github.com/gahingwoo/maskrom-studio/blob/main/CHANGELOG.md (0.2.4, 0.2.5) |
+| MS-TROUBLE | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md |
+| E-TROUBLE | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/troubleshooting.md |
 | WOA | https://github.com/gahingwoo/woa-rockchip README and docs/pin40.md |
 | WDDM | https://github.com/gahingwoo/wddm-mali README |
 | NPU | https://github.com/gahingwoo/woa-rockchip-npu README |
@@ -128,6 +130,23 @@ Abbreviations used below:
 | CPU, NPU, RAM options, board size, power input of each board | see the overview page of each board below |
 | Armbian board IDs and kernels | A-CSC1, A-CSC3 |
 | 4M Armbian config | https://github.com/armbian/build/pull/11762 , merged 2026-12-12 |
+
+## docs/troubleshooting.md
+
+Retrieved 2026-12-23. A row that links a page of this site has its sources
+under that page.
+
+| Fact | Source |
+|---|---|
+| Ports, USB IDs, DriverAssistant, Zadig, udev rule | MS-USE, MS-INSTALL, MS-TROUBLE |
+| A partly written eMMC is written again; MaskROM is in the ROM | MS-TROUBLE, E-TROUBLE |
+| 1M boots the eMMC first | https://github.com/gahingwoo/quartz64_uefi/blob/tspi1m-v2/docs/taishanpi-1m.md |
+| 3M: DSI screen before HDMI, loose ribbon, F9 | E-TSPI3M, E-TROUBLE, E-MENUS |
+| No list of systems: installer medium, setup running, Boot Style, 0.6.0 | E-CHOOSE |
+| Windows builds per board, space, first start without Wi-Fi, NVMe on the 4M | MS-TROUBLE |
+| 1M under Windows: heat and CPU Clock, high-speed USB only | https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.md |
+| Loader mode needs the vendor boot loader | MS-USE; `src/woa/boards.ts` of maskrom-studio |
+| Logs: Collect diagnostics, Debug Report on the 3M and 4M | MS-USE, E-MENUS, https://github.com/gahingwoo/edk2-rk3588/releases/tag/v1.1-tspi4m.1 |
 
 ## docs/taishanpi-3m/index.md
 
@@ -740,6 +759,7 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 | Fact | Source |
 |---|---|
 | Loader and MaskROM sequences, GND and MSK contacts | W1-FLASH-ZH |
+| eMMC before the card | https://github.com/gahingwoo/quartz64_uefi/blob/tspi1m-v2/docs/taishanpi-1m.md |
 | Causes of failed boot downloads | W1-FAQ |
 | New DDR, MiniLoaderAll.bin | https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html |
 
@@ -1819,6 +1839,7 @@ Links checked 2026-12-03: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-cas
 | Fact | Source |
 |---|---|
 | Complete and partition images, driver and tool file names, RKDevTool tabs, Erase All, partition files, RK3566 display bug, Loader sequence | W4-FLASH |
+| MSK with RST gives MaskROM, `2207:350b`, no Loader mode with UEFI or Armbian | MS-USE, `src/woa/boards.ts` of maskrom-studio |
 | eMMC boots before microSD, SDDiskTool steps | W4-FLASH (tf-card-launch) |
 | DriverAssistant and SDDiskTool linked from the 3M downloads page (not board-specific tools) | W3-DL, W3-FLASH |
 | Left out: the `系统镜像/分区结构文件` .cfg files "from the download center" | W4-SHARE does not have them; the wiki's `RKDevTool_v3.32` differs from the share's RKDevTool version, so no tool version is named |
