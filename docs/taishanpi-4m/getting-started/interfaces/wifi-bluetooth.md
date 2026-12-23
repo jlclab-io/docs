@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Wi-Fi and Bluetooth
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html), [LCKFB wiki: Buildroot PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html), [LCKFB wiki: Debian 12 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html), [LCKFB wiki: Ubuntu 24 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: Android 14 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/pcie.html), [LCKFB wiki: Buildroot PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/pcie.html), [LCKFB wiki: Debian 12 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/pcie.html), [LCKFB wiki: Ubuntu 24 PCIe](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/pcie.html)
 
 <InterfaceLocator board="4m" side="front" n={8} label="M.2 E-key" />
 

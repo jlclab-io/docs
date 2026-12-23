@@ -33,7 +33,7 @@ eMMC 上的引导程序还能用时，平常升级用这个模式。
 ## 从 microSD 启动 {#booting-from-microsd}
 
 原厂资料说明了不带 eMMC 的版本可以从 microSD 卡启动，也可以用 microSD 升级卡把镜像写进 eMMC，
-见[安装系统](./install-system.md#microsd-card)。TODO(source needed)：带 eMMC 版本的启动顺序。
+见[安装系统](./install-system.md#microsd-card)。带 eMMC 的版本先从 eMMC 启动，再轮到卡。
 
 ## 下载失败时 {#when-the-download-fails}
 

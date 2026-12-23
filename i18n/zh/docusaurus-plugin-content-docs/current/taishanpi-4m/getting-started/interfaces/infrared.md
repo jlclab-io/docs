@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # 红外接收 {#infrared-receiver}
 
-**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/Infrared.html)、[LCKFB wiki：Buildroot 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/Infrared.html)、[LCKFB wiki：Debian 12 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/Infrared.html)、[LCKFB wiki：Ubuntu 24 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/Infrared.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Android 14 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/Infrared.html)、[LCKFB wiki：Buildroot 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/Infrared.html)、[LCKFB wiki：Debian 12 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/Infrared.html)、[LCKFB wiki：Ubuntu 24 红外使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/Infrared.html)
 
 <InterfaceLocator board="4m" side="front" n={17} label="红外" />
 

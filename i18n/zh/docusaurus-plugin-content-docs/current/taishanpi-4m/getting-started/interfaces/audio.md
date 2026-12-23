@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # 音频 {#audio}
 
-**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html)、[LCKFB wiki：Buildroot 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html)、[LCKFB wiki：Debian 12 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html)、[LCKFB wiki：Ubuntu 24 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Android 14 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html)、[LCKFB wiki：Buildroot 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html)、[LCKFB wiki：Debian 12 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html)、[LCKFB wiki：Ubuntu 24 音频使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)
 
 <InterfaceLocator board="4m" side="front" n={[14, 15, 16]} label="音频" />
 

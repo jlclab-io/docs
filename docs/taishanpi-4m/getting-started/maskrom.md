@@ -29,5 +29,13 @@ If REC is held too long, the board enters MaskROM mode instead. LCKFB
 notes that this does no harm: images can usually be flashed in MaskROM
 mode as well.
 
-The board also has an MSK button.
-TODO(source needed): when to use the MSK button.
+## MaskROM mode with the MSK button {#maskrom-mode}
+
+Use it when the board has no working Loader mode, for example with the UEFI
+firmware or Armbian on the eMMC, or when nothing starts.
+
+1. Power the board and connect the USB-C port marked OTG to the computer.
+2. Hold the MSK button and press RST once.
+3. Release MSK after about two seconds.
+
+The computer then sees USB device `2207:350b`.

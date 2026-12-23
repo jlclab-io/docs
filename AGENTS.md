@@ -9,6 +9,8 @@ organization on GitHub.
 ## Layout
 
 - `docs/boards.md`: the board comparison page.
+- `docs/troubleshooting.md`: known faults of all boards as tables of sign,
+  cause and what to do. Only faults with a known answer.
 - `docs/taishanpi-3m/`, `docs/taishanpi-1m/`, `docs/taishanpi-4m/`: one
   directory per board, grouped by what the reader wants to do (the
   structure follows docs.radxa.com; no text is copied from it):
@@ -71,7 +73,8 @@ organization on GitHub.
 4. **Scope:** Armbian, the UEFI firmware on the TaishanPi 3M and 1M, and
    the content of the LCKFB wiki for each board, including the vendor SDK,
    Buildroot, Debian, Ubuntu and Android guides, placed by topic in the
-   groups above. Windows stays on the UEFI pages only.
+   groups above. Windows stays on the UEFI pages and in the Windows part of
+   `docs/troubleshooting.md`.
 5. **Status words:** "yes" only with a public test result. Anything else is
    "not tested". Keep a project's own caveats ("CI only", "not tested on a
    board") when describing it.
@@ -127,7 +130,6 @@ then rebuilds and publishes the site.
 | Firmware features and setup options | `FEATURES.json` of the latest edk2-rk3576 release | 3M UEFI page |
 | Firmware "What works" table and board notes | edk2-rk3576 `docs/boards/tspi3m.md` (and `.zh-CN.md`) | 3M UEFI page |
 | Windows status, TaishanPi 3M column | woa-rockchip README status table (and `README.zh-CN.md`) | 3M UEFI page |
-| Maskrom Studio feature status | maskrom-studio README status table (and `README.zh-CN.md`) | 3M UEFI and Getting started pages |
 | charsiu speed figures | charsiu README, "Against the vendor" | 3M NPU page |
 | Armbian board facts, board IDs, kernels, maintainers | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews, contact, 4M Armbian page |
 | Device tree status, kernel versions, compare links | SBC Mainline `boards.json` | Armbian pages, boards page, NPU and Getting started pages |

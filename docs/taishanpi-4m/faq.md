@@ -6,6 +6,8 @@ description: Common questions about the JLCLab TaishanPi 4M and the vendor image
 
 # TaishanPi 4M FAQ
 
+Faults and what to do: [Troubleshooting](../troubleshooting.md).
+
 The answers below come from notes on the LCKFB wiki pages linked in each
 answer.
 

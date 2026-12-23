@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # eDP
 
-**Applies to:** vendor Android 14 and Buildroot images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/edp.html), [LCKFB wiki: Buildroot eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/edp.html)
+**Applies to:** vendor Android 14 and Buildroot images; not tested on Armbian · **Source:** [LCKFB wiki: Android 14 eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/edp.html), [LCKFB wiki: Buildroot eDP display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/edp.html)
 
 <InterfaceLocator board="4m" side="rear" n={23} label="eDP" />
 

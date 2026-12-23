@@ -44,21 +44,23 @@ JLCLab TaishanPi 1M 的社区 UEFI 固件（EDK2 / TianoCore）由
 - 用桌面应用 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) 写入 eMMC。
 - 从第 0 扇区开始写入 microSD 卡。
 
+前两种方式目前需要 Linux 或 macOS 电脑。
+
 eMMC 上装有固件时，板子优先从 eMMC 启动。
 
 ## Windows 11 on Arm {#windows-11-on-arm}
 
 已经用 [woa-rockchip](https://github.com/gahingwoo/woa-rockchip) 的部署 U 盘把
 Windows 11 23H2（版本 22631）装到了 eMMC 上。步骤见
-[Windows on the TaishanPi 1M](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.md)。
+[TaishanPi 1M 上的 Windows](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.zh-CN.md)。
 
 安装之前：
 
 - 在固件设置里把 **CPU Clock** 设为 1416 MHz，并装上散热片。这块板在 Windows 下没有 CPU 调频。
 - 板载 USB-A 口只能用高速 USB 设备。键盘和鼠标要通过 USB 2.0 Hub 连接。
 
-[woa-rockchip 0.7.0](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.7.0)
-的驱动包包含 1M 的驱动，也包括 GPU 驱动：3.1 英寸屏和 HDMI 可以作为两个显示器使用（HDMI 需要 v2.3-tspi1m.4 或更新的固件）。测试过的内容和已知限制见它的发布说明。
+[woa-rockchip 最新正式版](https://github.com/gahingwoo/woa-rockchip/releases/latest)
+的驱动包包含 1M 的驱动，也包括 GPU 驱动：3.1 英寸屏和 HDMI 可以作为两个显示器使用（HDMI 需要 v2.3-tspi1m.4 或更新的固件）。请用 0.8.1 或更新的版本：它修复了 0.7.0 和 0.8.0 中 GPU 驱动的安全问题。
 
 ## Linux {#linux}
 

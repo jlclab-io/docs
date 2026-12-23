@@ -28,10 +28,9 @@ Armbian pull requests behind the hand-written Armbian facts (cited here, not on 
 | `armbian-docs.json` and `docs/system-usage/*.md` | https://github.com/armbian/documentation at the newest commit of its default branch (recorded in `armbian-docs.json`; 9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f on 2026-12-02), files listed under "docs/system-usage" below | The System usage section, English and Chinese |
 | `edk2-board.json` | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md and `tspi3m.zh-CN.md`: table under "What works", list under "Board notes" | 3M UEFI page |
 | `woa-status.json` | https://github.com/gahingwoo/woa-rockchip `README.md` and `README.zh-CN.md`, status table, "TaishanPi 3M" column (rows marked n/a dropped) | 3M UEFI page, "What works under Windows" |
-| `maskrom-status.json` | https://github.com/gahingwoo/maskrom-studio `README.md` and `README.zh-CN.md`, status table | 3M UEFI and Getting started pages, inline status of the firmware writes and Armbian installs |
 | `charsiu-speed.json` | https://github.com/gahingwoo/charsiu `README.md`, setup paragraph and figures block under "Against the vendor" | 3M NPU page, "Speed" |
 | `lcsc.json` | https://www.lcsc.com/product-detail/<part>.html for every part linked from `docs/`: `productModel` of the embedded product data (prices and stock are not shown) | Where to buy (model), accessories (name), board overview tips (model) |
-| `armbian-boards.json` | every file in https://github.com/armbian/build/tree/main/config/boards whose name matches lckfb, taishanpi, tspi or jlclab (today lckfb-taishanpi.csc and lckfb-taishanpi-3m.csc) | Armbian board tables (name, vendor, support level from the file extension, kernel branches, U-Boot tag, device tree, maintainer, year added) on both Armbian pages and both board heroes; board IDs and kernels on the boards page; maintainers on the contact page; the 4M Armbian page (config present or not, matched by the SoC in BOOT_FDT_FILE) |
+| `armbian-boards.json` | every file in https://github.com/armbian/build/tree/main/config/boards whose name matches lckfb, taishanpi, tspi or jlclab (today lckfb-taishanpi.csc, lckfb-taishanpi-3m.csc and lckfb-taishanpi-4m.csc) | Armbian board tables (name, vendor, support level from the file extension, kernel branches, U-Boot tag, device tree, maintainer, year added) on both Armbian pages and both board heroes; board IDs and kernels on the boards page; maintainers on the contact page; the 4M Armbian page (config present or not, matched by the SoC in BOOT_FDT_FILE) |
 
 One source per Armbian fact: board name, vendor, support level, kernel branches, U-Boot tag, device tree and maintainer come from the armbian/build board config (`armbian-boards.json`); kernel versions per branch come from SBC Mainline (`sbc-mainline.json`), which the board config does not state. SBC Mainline's device tree status is static analysis of the shipped device trees, not a hardware test.
 
@@ -104,11 +103,14 @@ Abbreviations used below:
 | E-LINUX | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/linux.md |
 | E-REL | https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.1 (latest release on 2026-12-02) |
 | WF | https://github.com/gahingwoo/edk2-webflash README |
-| MS-README | https://github.com/gahingwoo/maskrom-studio README (status table) |
+| MS-README | https://github.com/gahingwoo/maskrom-studio README |
+| MS-TESTING | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md , "Tested" |
 | MS-USE | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md |
 | MS-INSTALL | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md |
 | MS-DESIGN | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/design.md , section "Armbian or the firmware onto an SD card or USB drive" |
 | MS-CHANGELOG | https://github.com/gahingwoo/maskrom-studio/blob/main/CHANGELOG.md (0.2.4, 0.2.5) |
+| MS-TROUBLE | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md |
+| E-TROUBLE | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/troubleshooting.md |
 | WOA | https://github.com/gahingwoo/woa-rockchip README and docs/pin40.md |
 | WDDM | https://github.com/gahingwoo/wddm-mali README |
 | NPU | https://github.com/gahingwoo/woa-rockchip-npu README |
@@ -127,7 +129,24 @@ Abbreviations used below:
 |---|---|
 | CPU, NPU, RAM options, board size, power input of each board | see the overview page of each board below |
 | Armbian board IDs and kernels | A-CSC1, A-CSC3 |
-| 4M has no Armbian config | absence of any 4M file in armbian/build `config/boards/` (tree listing, 2026-12-02) |
+| 4M Armbian config | https://github.com/armbian/build/pull/11762 , merged 2026-12-12 |
+
+## docs/troubleshooting.md
+
+Retrieved 2026-12-23. A row that links a page of this site has its sources
+under that page.
+
+| Fact | Source |
+|---|---|
+| Ports, USB IDs, DriverAssistant, Zadig, udev rule | MS-USE, MS-INSTALL, MS-TROUBLE |
+| A partly written eMMC is written again; MaskROM is in the ROM | MS-TROUBLE, E-TROUBLE |
+| 1M boots the eMMC first | https://github.com/gahingwoo/quartz64_uefi/blob/tspi1m-v2/docs/taishanpi-1m.md |
+| 3M: DSI screen before HDMI, loose ribbon, F9 | E-TSPI3M, E-TROUBLE, E-MENUS |
+| No list of systems: installer medium, setup running, Boot Style, 0.6.0 | E-CHOOSE |
+| Windows builds per board, space, first start without Wi-Fi, NVMe on the 4M | MS-TROUBLE |
+| 1M under Windows: heat and CPU Clock, high-speed USB only | https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.md |
+| Loader mode needs the vendor boot loader | MS-USE; `src/woa/boards.ts` of maskrom-studio |
+| Logs: Collect diagnostics, Debug Report on the 3M and 4M | MS-USE, E-MENUS, https://github.com/gahingwoo/edk2-rk3588/releases/tag/v1.1-tspi4m.1 |
 
 ## docs/taishanpi-3m/index.md
 
@@ -172,11 +191,11 @@ Abbreviations used below:
 | Armbian download page and board ID | A-DL, A-CSC3, A-11627 |
 | vendor 6.1, camera vendor only, DP 2560x1440 on edge | A-11324 |
 | Armbian on SD through "Armbian (U-Boot)", own U-Boot/kernel/DT, card in before power-on, Esc/F2, Boot Manager, any image writer, once only, keep-the-firmware-safe warning, DSI restart lands in the firmware; test status linked | E-ARMBIAN |
-| flash.gahingwoo.com steps, Zadig | WF, E-FLASH |
+| flash.gahingwoo.com steps, Linux or macOS only | WF, E-FLASH |
 | Default System in Boot Settings, Armbian (U-Boot) as default | E-CHOOSE, E-MENUS |
 | Maskrom Studio writes Armbian to eMMC, checks SHA-256 and signature, the two "How Armbian starts" choices | MS-USE |
-| Armbian onto the eMMC: status | `maskrom-status.json` (generated from MS-README) |
-| Zadig/WinUSB, udev rule in .deb/.rpm | MS-INSTALL |
+| Armbian onto the eMMC: test record linked | MS-TESTING |
+| What a Windows PC can write, DriverAssistant, udev rule in .deb/.rpm | MS-INSTALL |
 | First start asks for root password, user, time zone | MS-USE |
 | Screen detection reboots once | A-SCREEN, A-11324 |
 
@@ -232,16 +251,16 @@ Abbreviations used below:
 | Firmware support on this board (HDMI/EDID, DSI with touch, eMMC, SD, USB-A, Ethernet, network boot, Secure Boot, fan, DP off by default, Chinese menus, on-screen keyboard) | E-TSPI3M, E-REL, E-MENUS |
 | Firmware "What works" table and board notes | `edk2-board.json` (generated from E-TSPI3M) |
 | Whole image replaces everything incl. stock system | E-FLASH, E-TSPI3M |
-| MaskROM steps, Zadig | E-FLASH |
+| MaskROM steps; what a Windows PC can write, DriverAssistant | E-FLASH, MS-INSTALL |
 | flash.gahingwoo.com steps | WF, E-FLASH |
-| Maskrom Studio firmware writes, "Upgrade, keeping Windows" | MS-USE; status: `maskrom-status.json` (generated) |
+| Maskrom Studio firmware writes, "Upgrade, keeping Windows" | MS-USE; test record linked: MS-TESTING |
 | Keep-the-partitions range 64 to 43647, do not write p1 | E-FLASH, WF |
 | F4, Esc/F2, F9 keys | E-MENUS, E-ARMBIAN |
 | Armbian (U-Boot) entry, steps, requirements, keep-the-firmware-safe warning; test status linked | E-ARMBIAN |
 | Boot list 0.6.0, Boot Settings 0.6.1, Boot Style, Default System, timeout, F10 | E-CHOOSE, E-REL |
 | GRUB path, installed by hand, GPU disabled | E-LINUX |
 | Armbian with the firmware kept (0.2.4+) | MS-CHANGELOG, MS-USE |
-| Windows and Armbian on one eMMC, defaults, UUID warning; status generated | MS-USE, `maskrom-status.json` |
+| Windows and Armbian on one eMMC, defaults, UUID warning | MS-USE |
 | 23H2 ceiling (ARMv8.1), test-signed drivers, Test Mode | E-README, MS-USE, MS-README |
 | Windows hardware status, TaishanPi 3M column | `woa-status.json` (generated from the WOA README) |
 | Reset All Settings, issue tracker | E-FLASH, E-MENUS |
@@ -740,6 +759,7 @@ FAQ, section "Vendor images and SDK": W1-FAQ (each answer), W1-SUPPORT (support 
 | Fact | Source |
 |---|---|
 | Loader and MaskROM sequences, GND and MSK contacts | W1-FLASH-ZH |
+| eMMC before the card | https://github.com/gahingwoo/quartz64_uefi/blob/tspi1m-v2/docs/taishanpi-1m.md |
 | Causes of failed boot downloads | W1-FAQ |
 | New DDR, MiniLoaderAll.bin | https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/miniLoader.html |
 
@@ -769,8 +789,8 @@ Retrieved 2026-12-12.
 | Windows 11 22631 installed to the eMMC from the woa-rockchip deploy stick | Q-BOARD, Q-REL2 (tested on the board), WOA-1M (steps) |
 | CPU Clock 1416 MHz, heatsink, no CPU frequency scaling | Q-BOARD, Q-REL2, WOA-1M |
 | Only high-speed devices on the onboard USB-A port, keyboards and mice through a USB 2.0 hub | Q-REL2, WOA-1M |
-| No GPU driver | Q-REL2, WOA-1M |
-| Linux through the firmware: no picture on the 3.1in screen until mainline panel support | Q-REL1 |
+| GPU driver in the driver package, two displays; 0.8.1 fixes GPU driver security problems; USB writes need Linux or macOS | WOA-1M; https://github.com/gahingwoo/woa-rockchip/releases/tag/0.8.1 ; MS-INSTALL |
+| Linux through "Armbian (U-Boot)", what was tested | https://github.com/gahingwoo/quartz64_uefi/releases/tag/v2.3-tspi1m.3 |
 
 Left out:
 
@@ -1819,6 +1839,7 @@ Links checked 2026-12-03: https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-cas
 | Fact | Source |
 |---|---|
 | Complete and partition images, driver and tool file names, RKDevTool tabs, Erase All, partition files, RK3566 display bug, Loader sequence | W4-FLASH |
+| MSK with RST gives MaskROM, `2207:350b`, no Loader mode with UEFI or Armbian | MS-USE, `src/woa/boards.ts` of maskrom-studio |
 | eMMC boots before microSD, SDDiskTool steps | W4-FLASH (tf-card-launch) |
 | DriverAssistant and SDDiskTool linked from the 3M downloads page (not board-specific tools) | W3-DL, W3-FLASH |
 | Left out: the `系统镜像/分区结构文件` .cfg files "from the download center" | W4-SHARE does not have them; the wiki's `RKDevTool_v3.32` differs from the share's RKDevTool version, so no tool version is named |
@@ -1889,7 +1910,8 @@ Each page links the wiki pages it comes from at the top (W4-Q). Notes:
 | EC20, screens | W4-Q pcie, mipi |
 | Four IMX415 cameras at 4K 30 fps | W4-POSTER |
 | 0+0 variant: no support, no after-sales, no returns | W4-SHOP |
-| No Armbian config | armbian/build tree, 2026-12-02 |
+| Armbian config, what was tested | https://github.com/armbian/build/pull/11762 |
+| Armbian images, file names, pre-release | https://github.com/armbian/community/releases (26.11.0-trunk.171 and .173; no board page on armbian.com on 2026-12-23) |
 
 ## TaishanPi 4M images
 

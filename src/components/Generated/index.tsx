@@ -9,7 +9,6 @@ import edk2 from '@site/src/data/generated/edk2-features.json';
 import armbian from '@site/src/data/generated/armbian-boards.json';
 import sbc from '@site/src/data/generated/sbc-mainline.json';
 import woa from '@site/src/data/generated/woa-status.json';
-import maskrom from '@site/src/data/generated/maskrom-status.json';
 import charsiuSpeed from '@site/src/data/generated/charsiu-speed.json';
 import lcsc from '@site/src/data/generated/lcsc.json';
 import edk2Board from '@site/src/data/generated/edk2-board.json';
@@ -651,25 +650,6 @@ export function WindowsStatus(): ReactNode {
   );
 }
 
-/**
- * One row of Maskrom Studio's status table, looked up by the start of its
- * English feature text: "CI only (Maskrom Studio's status table, date)".
- * Falls back to a plain link when the row is gone.
- */
-export function MaskromStatus({row}: {row: string}): ReactNode {
-  const lang = useLang();
-  const r = (maskrom.rows as {feature: L2; status: L2}[]).find((x) => x.feature.en.startsWith(row));
-  const link = <a href={maskrom.url}>{lang === 'zh' ? 'Maskrom Studio 现状表' : "Maskrom Studio's status table"}</a>;
-  if (!r) return link;
-  return (
-    <>
-      <strong>{r.status[lang]}</strong> ({link}
-      {lang === 'zh' ? '，生成于 ' : ', generated '}
-      {day(maskrom.generatedAt)})
-    </>
-  );
-}
-
 /** charsiu's published speed comparison, as in its README. */
 export function CharsiuSpeed(): ReactNode {
   const lang = useLang();
@@ -711,25 +691,27 @@ export function ArmbianKernelsFor({soc}: {soc: string}): ReactNode {
 
 /**
  * Whether armbian/build has a board config for a SoC's TaishanPi, with the
- * generated line. Used where no config is known yet.
+ * generated line. `downloads` is where the images are while the board has no
+ * page on armbian.com.
  */
-export function ArmbianAvailability({soc, name}: {soc: string; name: string}): ReactNode {
+export function ArmbianAvailability({soc, name, downloads}: {soc: string; name: string; downloads?: string}): ReactNode {
   const lang = useLang();
   const b = armbianFor(soc);
   const list = 'https://github.com/armbian/build/tree/main/config/boards';
+  const page = downloads ?? b?.downloadPage;
   let text: ReactNode;
   if (b && lang === 'zh') {
     text = (
       <>
         Armbian 有 {name} 的板卡配置 <code>{b.slug}</code>（{b.kernelTargets.join('、')}），下载见{' '}
-        <a href={b.downloadPage}>{b.downloadPage}</a>。
+        <a href={page}>{page}</a>。
       </>
     );
   } else if (b) {
     text = (
       <>
         Armbian has a board config for the {name}, <code>{b.slug}</code> ({b.kernelTargets.join(', ')}); downloads at{' '}
-        <a href={b.downloadPage}>{b.downloadPage}</a>.
+        <a href={page}>{page}</a>.
       </>
     );
   } else if (lang === 'zh') {

@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Cameras
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/camera.html), [LCKFB wiki: Buildroot camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/camera.html), [LCKFB wiki: Debian 12 camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/camera.html), [LCKFB wiki: Ubuntu 24 camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/camera.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: Android 14 camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/camera.html), [LCKFB wiki: Buildroot camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/camera.html), [LCKFB wiki: Debian 12 camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/camera.html), [LCKFB wiki: Ubuntu 24 camera](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/camera.html)
 
 <InterfaceLocator board="4m" side="front" n={[7, 11]} label="MIPI CSI" />
 

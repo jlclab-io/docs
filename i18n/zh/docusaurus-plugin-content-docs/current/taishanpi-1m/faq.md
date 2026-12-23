@@ -6,6 +6,8 @@ description: JLCLab TaishanPi 1M 的常见问题。
 
 # TaishanPi 1M 常见问题 {#taishanpi-1m-faq}
 
+故障和处理办法见[故障排除](../troubleshooting.md)。
+
 ## 网口在哪？ {#where-is-the-ethernet-port}
 
 JLCLab TaishanPi 1M 板上没有网口。以太网、USB 3.0 和 SATA 都从背面的 39-pin 接口引出，
