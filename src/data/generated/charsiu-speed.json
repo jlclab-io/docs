@@ -2,8 +2,137 @@
   "sources": [
     "https://github.com/gahingwoo/charsiu/blob/main/README.md"
   ],
-  "url": "https://github.com/gahingwoo/charsiu#against-the-vendor",
-  "setup": "ArmSoM CM5-IO, Qwen3-0.6B, the same token ids on both sides. The vendor is rkllm v1.3.1 on its own kernel (Armbian vendor 6.1, rknpu 0.9.8) with its own w4a16 model. charsiu runs the NPU at 594 MHz, the mainline clock. The vendor is shown at 600 MHz and at 950 MHz, its maximum.",
-  "figures": "  time to first token, ms        115 tok  124 tok  128 tok  131 tok  139 tok\n  charsiu        594 MHz           405      441      443      459      462\n  vendor         600 MHz           556      584      597      682      696\n  vendor         950 MHz           510      494      502      564      585\n\n  decode, tok/s, speculation off\n  charsiu        594 MHz         27.0 - 28.0\n  vendor         600 MHz         18.2 - 18.8\n  vendor         950 MHz         23.2 - 23.75\n\n  peak memory    charsiu 0.73 GB, vendor 1.12 GB",
-  "generatedAt": "2026-12-02T09:50:54.387Z"
+  "url": "https://github.com/gahingwoo/charsiu#rk3576-against-the-vendor",
+  "llamaCpp": [
+    {
+      "text": "Qwen3-0.6B on a TaishanPi 3M, one boot, governor `performance`, 4 threads (r573). charsiu ran the Q8_0 file with its default weights. llama.cpp is b13171 on the four Cortex-A72; its llama-bench measures decode from an empty context, charsiu after the prompt."
+    },
+    {
+      "table": [
+        [
+          "",
+          "Decode tok/s",
+          "Prompt"
+        ],
+        [
+          "charsiu, NPU",
+          "**26.0 - 26.5**",
+          "**127 tokens in 557-573 ms**"
+        ],
+        [
+          "llama.cpp Q4_0",
+          "19.5",
+          "128 tokens in 1.53 s"
+        ],
+        [
+          "llama.cpp Q8_0",
+          "10.4",
+          "128 tokens in 1.95 s"
+        ]
+      ]
+    },
+    {
+      "text": "Without the NPU (`CHARSIU_NPU=0`), charsiu's CPU decode is a little ahead of llama.cpp's after a 127-token prompt, and its prompt is slower. Medians of three repeats on the same board, llama.cpp de66854b3, 23 December 2026, all tok/s ([details](https://github.com/gahingwoo/charsiu/blob/main/docs/rk3576-notes.md#the-cpu-path-against-llamacpp-2026-12-23)):"
+    },
+    {
+      "table": [
+        [
+          "",
+          "Q4_0 decode",
+          "Q8_0 decode",
+          "Q4_0 prompt",
+          "Q8_0 prompt"
+        ],
+        [
+          "charsiu, CPU",
+          "**18.7**",
+          "**10.6**",
+          "51.2",
+          "37.8"
+        ],
+        [
+          "llama.cpp",
+          "17.4",
+          "9.9",
+          "**70.4**",
+          "**54.6**"
+        ]
+      ]
+    },
+    {
+      "text": "From an empty context the two tie on Q4_0 (18.95 against 18.91)."
+    }
+  ],
+  "vendor": [
+    {
+      "text": "rkllm v1.3.1 ran on the same board as charsiu, an ArmSoM CM5-IO, on its own kernel with its own w4a16 model of Qwen3-0.6B. Both read the same token ids."
+    },
+    {
+      "text": "**This is charsiu v0.2.0 with the Q4_0 file in all int4, not today's defaults.** That file loops in a chat on this chip. The comparison has not been repeated with the Q8_0 file charsiu recommends. On another board that file's prompt (the llama.cpp table above) takes longer than rkllm's at 950 MHz here."
+    },
+    {
+      "table": [
+        [
+          "Time to first token, ms",
+          "115 tok",
+          "124 tok",
+          "128 tok",
+          "131 tok",
+          "139 tok"
+        ],
+        [
+          "charsiu, 594 MHz",
+          "**405**",
+          "**441**",
+          "**443**",
+          "**459**",
+          "**462**"
+        ],
+        [
+          "vendor, 600 MHz",
+          "556",
+          "584",
+          "597",
+          "682",
+          "696"
+        ],
+        [
+          "vendor, 950 MHz (its maximum)",
+          "510",
+          "494",
+          "502",
+          "564",
+          "585"
+        ]
+      ]
+    },
+    {
+      "table": [
+        [
+          "",
+          "Decode tok/s, speculation off",
+          "Peak memory"
+        ],
+        [
+          "charsiu, 594 MHz",
+          "**27.0 - 28.0**",
+          "**0.73 GB**"
+        ],
+        [
+          "vendor, 600 MHz",
+          "18.2 - 18.8",
+          "1.12 GB"
+        ],
+        [
+          "vendor, 950 MHz",
+          "23.2 - 23.75",
+          "1.12 GB"
+        ]
+      ]
+    },
+    {
+      "text": "charsiu's rows are the median of three runs (a79ff74, 26 November 2026). The vendor's are from another boot (r431); this board drifts about 3% between boots."
+    }
+  ],
+  "generatedAt": "2026-12-23T23:12:18.801Z"
 }

@@ -19,6 +19,7 @@ const T = {
   hardware: <Translate id="home.link.hardware">Hardware</Translate>,
   armbian: <Translate id="home.link.armbian">Armbian</Translate>,
   uefi: <Translate id="home.link.uefi">UEFI firmware</Translate>,
+  windows: <Translate id="home.link.windows">Windows</Translate>,
   buy: <Translate id="home.link.buy">Where to buy</Translate>,
 };
 
@@ -37,7 +38,7 @@ const boards: Board[] = [
     links: [
       {label: T.start, to: '/taishanpi-3m/getting-started/quick-start'},
       {label: T.armbian, to: '/taishanpi-3m/armbian'},
-      {label: T.uefi, to: '/taishanpi-3m/other-systems/uefi'},
+      {label: T.windows, to: '/taishanpi-3m/other-systems/windows'},
       {label: T.buy, to: '/taishanpi-3m/where-to-buy'},
     ],
   },

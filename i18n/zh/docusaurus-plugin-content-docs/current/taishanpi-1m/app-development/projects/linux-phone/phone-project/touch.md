@@ -6,7 +6,7 @@ description: TaishanPi 1M 上 Linux 小手机项目 3.1 寸屏的触摸驱动和
 
 # 手机综合项目触摸驱动与开机 logo {#phone-project-touch-driver-and-boot-logo}
 
-**适用于：** 原厂 Android 11 和 Linux SDK（厂商内核），未在 Armbian 上测试 · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
+**适用于：** 原厂 Android 11 和 Linux SDK（厂商内核） · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 JLCLab TaishanPi 1M 上 Linux 小手机项目 3.1 寸屏幕扩展板的触摸驱动和开机 logo。背光驱动和屏幕参数见[驱动](./drivers.md)，硬件见[手机综合项目](./index.md)。
 

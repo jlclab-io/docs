@@ -17,7 +17,7 @@ New board? Start with [Getting started](./getting-started/quick-start.md):
 what to buy, the first power-on, and Armbian. Then:
 
 - [Vendor images](./getting-started/install-system.md) (Android, Debian, Ubuntu, Buildroot)
-- [UEFI firmware and Windows](./other-systems/uefi.md)
+- [Windows](./other-systems/windows.md) and the [UEFI firmware](./other-systems/uefi.md)
 - [40-pin pinout](./hardware/index.md#40-pin-header) and [debug serial console](./getting-started/interfaces/debug-serial.md)
 - [Troubleshooting](../troubleshooting.md)
 

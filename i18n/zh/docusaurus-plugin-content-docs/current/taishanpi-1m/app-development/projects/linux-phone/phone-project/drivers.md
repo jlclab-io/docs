@@ -6,7 +6,7 @@ description: Linux 小手机项目在 TaishanPi 1M 上的 GP7101 I2C 背光驱�
 
 # 手机综合项目驱动 {#phone-project-drivers}
 
-**适用于：** 原厂 Android 11 和 Linux SDK（厂商内核），未在 Armbian 上测试 · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
+**适用于：** 原厂 Android 11 和 Linux SDK（厂商内核） · **来源：** [LCKFB wiki：7. 手机综合项目](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 JLCLab TaishanPi 1M 上 Linux 小手机项目 3.1 寸屏幕扩展板的背光驱动和屏幕参数。触摸驱动和开机 logo 见[触摸驱动与 logo](./touch.md)，硬件见[手机综合项目](./index.md)。
 

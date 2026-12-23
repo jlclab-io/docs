@@ -65,13 +65,13 @@
       "en": [
         "SD card",
         "works",
-        "driver starts; no card tried",
+        "works",
         "not tried"
       ],
       "zh": [
         "SD 卡",
         "可用",
-        "驱动能启动；没插卡试过",
+        "可用",
         "未试过"
       ]
     },
@@ -149,13 +149,13 @@
       "en": [
         "WiFi",
         "not used",
-        "not working",
+        "works, 2.4 and 5 GHz; one router on channel 36 fails (woa-rockchip)",
         "not tried"
       ],
       "zh": [
         "WiFi",
         "不用",
-        "不能用",
+        "可用，2.4 和 5 GHz；有一台用 36 信道的路由器连不上（woa-rockchip）",
         "未试过"
       ]
     },
@@ -224,5 +224,5 @@
       "zh": "风扇（CN2）：上电即全速。Windows 下 \"Fan Mode\"（默认常开）可改为按温度开关；Linux 下保持全速。"
     }
   ],
-  "generatedAt": "2026-12-02T09:50:53.091Z"
+  "generatedAt": "2026-12-23T23:12:18.644Z"
 }

@@ -6,7 +6,7 @@ description: A community Bilibili video series on Linux driver development with 
 
 # Driver development video tutorials
 
-**Applies to:** vendor Linux SDK; not tested on Armbian · **Source:** [LCKFB wiki: Driver development video tutorial](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-tspi-driver-video-tutorial.html)
+**Applies to:** vendor Linux SDK · **Source:** [LCKFB wiki: Driver development video tutorial](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-tspi-driver-video-tutorial.html)
 
 A community contribution to the LCKFB wiki.
 

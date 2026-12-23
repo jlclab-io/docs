@@ -6,7 +6,7 @@ description: 下载预制的 MicroDuck 镜像，烧录到 TaishanPi 1M 的 eMMC�
 
 # 烧录 MicroDuck 系统镜像 {#flash-the-microduck-system-image}
 
-**适用于：** LCKFB MicroDuck 机器人镜像（Debian 12），在 Windows 10 电脑上烧录；未在 Armbian 上测试 · **来源：** [LCKFB wiki：系统烧录](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/image.html)
+**适用于：** LCKFB MicroDuck 机器人镜像（Debian 12），在 Windows 10 电脑上烧录 · **来源：** [LCKFB wiki：系统烧录](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/image.html)
 
 预制镜像已集成机器人运行所需的全部环境。烧录到 JLCLab TaishanPi 1M 之后即可直接使用，无需再手动安装依赖。
 

@@ -107,4 +107,4 @@ armbian-config --cmd SSH002
 armbian-config --cmd SSH003
 ```
 
-_生成自 Armbian 文档，2026-12-02。_
+_生成自 Armbian 文档，2026-12-23。_

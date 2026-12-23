@@ -44,7 +44,7 @@ LCKFB 习惯在板子设计完成后过滤并锁定工程，防止误操作，�
 ## 官方镜像和 SDK {#vendor-images-and-sdk}
 
 以下解答来自 LCKFB wiki 的[常见问题](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/)，适用于 LCKFB
-官方镜像和 SDK，未在 Armbian 上公开测试。
+官方镜像和 SDK。
 
 ### 有哪些适配的摄像头？ {#which-cameras-fit-the-board}
 

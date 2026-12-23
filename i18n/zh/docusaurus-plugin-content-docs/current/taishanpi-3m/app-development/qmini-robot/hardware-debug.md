@@ -6,7 +6,7 @@ description: 设置 485 适配器和 N100 IMU 的串口、设备访问权限，�
 
 # Qmini 硬件调试
 
-**适用于：** 原厂 Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：硬件调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
+**适用于：** 原厂 Debian 12 镜像 · **来源：**[LCKFB wiki：硬件调试](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
 
 本页让 `RoboTamerSdk4Qmini` 适配 JLCLab TaishanPi 3M 上的 [Qmini 机器人](index.md)硬件。
 

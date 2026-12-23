@@ -6,7 +6,7 @@ description: Set the serial ports of the RS-485 adapter and the N100 IMU, grant 
 
 # Qmini hardware debugging
 
-**Applies to:** vendor Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Hardware debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
+**Applies to:** vendor Debian 12 image · **Source:** [LCKFB wiki: Hardware debugging](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/hardware-debug.html)
 
 This page adapts `RoboTamerSdk4Qmini` to the hardware of the
 [Qmini robot](index.md) on the JLCLab TaishanPi 3M.

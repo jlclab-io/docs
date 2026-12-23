@@ -18,29 +18,7 @@ Words you do not know: [Words used on these pages](../../glossary.md).
 | Windows PC (x64) | [Armbian on the eMMC](#armbian-on-the-emmc), with **Keep the UEFI firmware** |
 | Linux or macOS | the same, or [Armbian on a microSD card](#armbian-on-a-microsd-card) |
 
-## How the board boots
-
-The TaishanPi 3M's BootROM boots from the eMMC, then USB. It never boots
-from the microSD card. A card starts only through a boot loader on the
-eMMC that loads it from the card
-([Maskrom Studio design notes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/design.md#armbian-or-the-firmware-onto-an-sd-card-or-usb-drive)).
-
-:::danger Do not erase the eMMC boot loader
-Erasing the eMMC does not make the board fall through to the microSD card.
-With no boot loader on the eMMC the board does not boot at all, and only
-[MaskROM mode](./maskrom.md) brings it back.
-:::
-
-There are two ways to run Armbian:
-
-- [Armbian on a microSD card](#armbian-on-a-microsd-card), started by the
-  community UEFI firmware on the eMMC. The eMMC keeps the firmware.
-- [Armbian on the eMMC](#armbian-on-the-emmc), written over USB with
-  Maskrom Studio.
-
-Both replace the vendor's preinstalled system on the eMMC. The vendor's images can be
-downloaded again from their
-[download center](https://wiki.lckfb.com/en/tspi-3-rk3576/download-center.html).
+You want Windows on the board? [Install Windows](../other-systems/windows.md).
 
 ## What you need
 
@@ -49,8 +27,8 @@ downloaded again from their
   ([accessories](../accessories.md#power-and-cooling)). Use the USB-C port
   marked PWR.
 - A USB-C cable that carries data, from the port marked OTG+DP to a
-  computer, for writing the eMMC, and tweezers for
-  [MaskROM mode](./maskrom.md).
+  computer, for writing the eMMC, and metal tweezers: a new board needs them
+  once, for [MaskROM mode](./maskrom.md).
 - A screen and its cable (HDMI, or an official MIPI DSI screen) and a USB
   keyboard.
 - For the first way: a microSD card and a card reader.
@@ -72,6 +50,30 @@ No LED, or the board restarts again and again:
 [Power supply](./power-supply.md#signs-of-a-power-problem). An LED but no
 picture: [No picture](../../troubleshooting.md#no-picture).
 
+## How the board boots
+
+The TaishanPi 3M starts from its eMMC, the storage chip on the board, then from
+USB. It never starts from the microSD card. A card starts only through a boot loader on the
+eMMC that loads it from the card
+([Maskrom Studio design notes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/design.md#armbian-or-the-firmware-onto-an-sd-card-or-usb-drive)).
+
+:::danger Do not erase the eMMC boot loader
+Erasing the eMMC does not make the board fall through to the microSD card.
+With no boot loader on the eMMC the board does not boot at all, and only
+[MaskROM mode](./maskrom.md) brings it back.
+:::
+
+There are two ways to run Armbian:
+
+- [Armbian on a microSD card](#armbian-on-a-microsd-card), started by the
+  community UEFI firmware on the eMMC. The eMMC keeps the firmware.
+- [Armbian on the eMMC](#armbian-on-the-emmc), written over USB with
+  Maskrom Studio.
+
+Both replace the vendor's preinstalled system on the eMMC. The vendor's images can be
+downloaded again from their
+[download center](https://wiki.lckfb.com/en/tspi-3-rk3576/download-center.html).
+
 ## Get the image
 
 Maskrom Studio downloads the image itself: with it, only choose the kernel.
@@ -91,7 +93,7 @@ branches ([details](../armbian/index.md)):
 The [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI firmware
 on the eMMC starts Armbian from the card through its boot menu entry
 **Armbian (U-Boot)**. Armbian then runs with its own U-Boot, kernel and
-device tree. Test status of this path:
+device tree. What has run on this path:
 [the firmware's Armbian guide](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/armbian-boot.md).
 
 1. **Write the firmware to the eMMC.** Put the board in
@@ -137,7 +139,7 @@ What has run on a board: [Maskrom Studio's test record](https://github.com/gahin
 1. Install Maskrom Studio from its
    [releases page](https://github.com/gahingwoo/maskrom-studio/releases)
    ([install notes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md)).
-   On Windows (x64), version 0.4.0 or later is needed, with Rockchip's own
+   On Windows (x64), version 0.4.1 or later is needed, with Rockchip's own
    driver: run Rockchip's DriverAssistant once ([steps](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows)); a WinUSB driver from Zadig has to be [removed first](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#remove-a-winusb-driver). On Linux, the `.deb` and `.rpm` packages add the udev rule.
 2. Put the board in [MaskROM mode](./maskrom.md)
    with the OTG+DP port connected to the computer.
@@ -172,7 +174,7 @@ SSH and networking are described in
 | Bluetooth | In the desktop's settings, or `bluetoothctl` |
 | DSI screens | Connect with the power off. Armbian finds the screen: [screen detection](../armbian/index.md#screen-detection) |
 | NPU | [Using the NPU](../app-development/npu.md) |
-| Windows instead | [UEFI firmware and Windows](../other-systems/uefi.md#windows-on-arm) |
+| Windows instead | [Install Windows](../other-systems/windows.md) |
 
 ## Next
 

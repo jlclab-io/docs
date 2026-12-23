@@ -66,7 +66,8 @@ With a boot loader on the eMMC, the board starts the eMMC first.
 ## Windows 11 on Arm
 
 You need a Linux or macOS computer, a heatsink for the board, a USB 2.0 hub,
-and a Windows 11 23H2 image for **ARM64** with your own licence
+and a Windows 11 23H2 ISO for **ARM64** with your own licence, with only one
+edition in it and at most about 4.7 GB
 ([where to get one](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/windows-image.md)).
 
 1. [Install the firmware](#install-the-firmware) and fit the heatsink.
@@ -88,9 +89,12 @@ and a Windows 11 23H2 image for **ARM64** with your own licence
 You are done when the Windows desktop shows. "Test Mode" in its corner is
 normal.
 
-In December 2026 the install through the app was not tested on a TaishanPi 1M
-yet ([test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)).
-The one with a USB stick has run on the board, steps and known limits:
+With driver package 0.8.1 the first setup can stop at a white page:
+[what to do](../../troubleshooting.md#windows).
+
+What has run on which board:
+[test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
+With a USB stick instead of the app, and the known limits:
 [Windows on the TaishanPi 1M](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.md).
 
 | | Under Windows |

@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # ADB
 
-**适用于：** 原厂 Debian 12、Ubuntu 24、Buildroot、Android 14 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：Android14 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/adb-usage.html)、[LCKFB wiki：Ubuntu24 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/adb-usage.html)、[LCKFB wiki：Debian12 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/adb-usage.html)、[LCKFB wiki：Buildroot 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/adb-usage.html)
+**适用于：** 原厂 Debian 12、Ubuntu 24、Buildroot、Android 14 镜像 · **来源：**[LCKFB wiki：Android14 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/android14-usage/adb-usage.html)、[LCKFB wiki：Ubuntu24 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ubuntu24-usage/adb-usage.html)、[LCKFB wiki：Debian12 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/debian12-usage/adb-usage.html)、[LCKFB wiki：Buildroot 系统 ADB 使用](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/buildroot-usage/adb-usage.html)
 
 <InterfaceLocator board="3m" side="front" n={13} label="USB-C OTG+DP" />
 

@@ -38,8 +38,7 @@ organization on GitHub.
 
   `<systems>` names the systems the page was written for (for example
   "vendor Debian 12 image") and, for the other system, only what is known
-  ("not tested on Armbian", or "Armbian has no configuration for this
-  board"). Hardware-only pages (pinout, debug serial) say "any system".
+  (a link to its test results). Hardware-only pages (pinout, debug serial) say "any system".
   Pages not from the wiki omit the Source part. Sidebar categories carry a
   `key` with the board prefix (for example `3m-getting-started`) so the
   translation keys stay unique. The board overview links Install a
@@ -75,13 +74,15 @@ organization on GitHub.
 4. **Scope:** Armbian, the UEFI firmware of the three boards, and
    the content of the LCKFB wiki for each board, including the vendor SDK,
    Buildroot, Debian, Ubuntu and Android guides, placed by topic in the
-   groups above. Windows stays on the UEFI pages (on the
-   TaishanPi 4M it is "work in progress") and in the Windows part of
+   groups above. Windows has its own page on the TaishanPi 3M
+   (`other-systems/windows.md`), is part of the UEFI page on the 1M and 4M
+   (there it is "work in progress"), and has a part in
    `docs/troubleshooting.md`.
-5. **Status words:** "yes" only with a public test result. Anything else is
-   "not tested", or "no result" where a public test does not mention it. Keep a
-   project's own caveats ("CI only", "not tested on a
-   board") when describing it.
+5. **Status words:** "yes" only with a public test result. Where a public test
+   does not mention something, its table says "no result". Do not write that
+   something is untested: describe what is offered, never claim that it was
+   tested, and link the project's test record ("What has run on which
+   board").
 6. **Style:** plain engineer English, sentence-case headings, no marketing
    words, no em or en dashes, no first person. Write "JLCLab TaishanPi 3M"
    in full at the first mention on a page, "TaishanPi 3M" after that.
@@ -133,9 +134,10 @@ then rebuilds and publishes the site.
 | Latest releases and their files | GitHub releases of edk2-rk3576, maskrom-studio, woa-rockchip, charsiu, charsiu-desktop, quartz64_uefi (1M firmware) | 3M overview, UEFI and NPU pages; 1M UEFI and downloads pages |
 | Firmware features and setup options | `FEATURES.json` of the latest edk2-rk3576 release | 3M UEFI page |
 | Firmware "What works" table and board notes | edk2-rk3576 `docs/boards/tspi3m.md` (and `.zh-CN.md`) | 3M UEFI page |
-| Windows status, TaishanPi 3M column | woa-rockchip README status table (and `README.zh-CN.md`) | 3M UEFI page |
-| charsiu speed figures | charsiu README, "Against the vendor" | 3M NPU page |
+| Windows status, TaishanPi 3M column | woa-rockchip README status table (and `README.zh-CN.md`) | 3M Windows page |
+| charsiu speed figures | charsiu README, "RK3576 against the vendor" | 3M NPU page |
 | Armbian board facts, board IDs, kernels, maintainers | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews, contact, 4M Armbian page |
+| Community images of the TaishanPi 4M, direct links | GitHub releases of armbian/community | 4M Armbian page |
 | Device tree status, kernel versions, compare links | SBC Mainline `boards.json` | Armbian pages, boards page, NPU and Getting started pages |
 | LCSC model names | the LCSC product page of every part linked from `docs/` (prices and stock are not shown; the part number links the product page) | Where to buy, accessories, overviews |
 | System usage pages | armbian/documentation (GPL-3.0) | System usage section |

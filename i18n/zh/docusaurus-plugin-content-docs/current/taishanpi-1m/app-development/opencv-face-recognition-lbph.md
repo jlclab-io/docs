@@ -6,7 +6,7 @@ description: 在 TaishanPi 1M 上用 OpenCV Haar 级联实现的 Qt 人脸识别
 
 # OpenCV 人脸识别（Haar 级联） {#opencv-face-recognition-with-haar-cascades}
 
-**适用于：** 原厂 Buildroot 镜像，编译主机为 Ubuntu 22.04；未在 Armbian 上测试 · **来源：** [LCKFB wiki：OpenCV人脸识别（Haar级联）](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html)
+**适用于：** 原厂 Buildroot 镜像，编译主机为 Ubuntu 22.04 · **来源：** [LCKFB wiki：OpenCV人脸识别（Haar级联）](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html)
 
 由 光阴似健 贡献到 LCKFB wiki。
 

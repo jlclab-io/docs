@@ -6,7 +6,7 @@ description: Drive a 0.96 inch SSD1315 I2C OLED from the TaishanPi 1M with Adafr
 
 # 0.96 inch SSD1315 OLED module
 
-**Applies to:** Raspberry Pi OS ported to the board, with Adafruit Blinka; not tested on Armbian · **Source:** [LCKFB wiki: 0.96-inch OLED monochrome module porting](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ssd1315-oled-module.html)
+**Applies to:** Raspberry Pi OS ported to the board, with Adafruit Blinka · **Source:** [LCKFB wiki: 0.96-inch OLED monochrome module porting](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ssd1315-oled-module.html)
 
 Contributed to the LCKFB wiki by PY学习笔记.
 

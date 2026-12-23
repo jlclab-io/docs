@@ -6,6 +6,7 @@ import type {ReactNode} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import releases from '@site/src/data/generated/releases.json';
 import edk2 from '@site/src/data/generated/edk2-features.json';
+import armbianImages from '@site/src/data/generated/armbian-images.json';
 import armbian from '@site/src/data/generated/armbian-boards.json';
 import sbc from '@site/src/data/generated/sbc-mainline.json';
 import woa from '@site/src/data/generated/woa-status.json';
@@ -651,17 +652,42 @@ export function WindowsStatus(): ReactNode {
 }
 
 /** charsiu's published speed comparison, as in its README. */
-export function CharsiuSpeed(): ReactNode {
+export function CharsiuSpeed({against}: {against: 'llamaCpp' | 'vendor'}): ReactNode {
   const lang = useLang();
+  const blocks = charsiuSpeed[against] as {text?: string; table?: string[][]}[];
   return (
     <>
       {lang === 'zh' && <p>以下为 charsiu README 的英文原文：</p>}
-      <p>
-        <Md text={charsiuSpeed.setup} />
-      </p>
-      <pre>
-        <code>{charsiuSpeed.figures}</code>
-      </pre>
+      {blocks.map((b, i) =>
+        b.table ? (
+          <table key={i}>
+            <thead>
+              <tr>
+                {b.table[0].map((c, k) => (
+                  <th key={k}>
+                    <Md text={c} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.table.slice(1).map((r) => (
+                <tr key={r[0]}>
+                  {r.map((c, k) => (
+                    <td key={k}>
+                      <Md text={c} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p key={i}>
+            <Md text={b.text ?? ''} />
+          </p>
+        ),
+      )}
       <GeneratedNote sources={[charsiuSpeed.url]} date={charsiuSpeed.generatedAt} />
     </>
   );
@@ -731,6 +757,54 @@ export function ArmbianAvailability({soc, name, downloads}: {soc: string; name: 
     <>
       <p>{text}</p>
       <GeneratedNote sources={[list]} date={armbian.generatedAt} />
+    </>
+  );
+}
+
+const CODENAMES: Record<string, string> = {bookworm: 'Debian 12', trixie: 'Debian 13', noble: 'Ubuntu 24.04', resolute: 'Ubuntu 26.04'};
+type AImage = {codename: string; branch: string; kernel: string; type: string; size: number; url: string};
+
+/** Direct links to the newest community images of a board, from armbian/community. */
+export function ArmbianImages({slug}: {slug: string}): ReactNode {
+  const zh = useLang() === 'zh';
+  const b = (armbianImages.boards as Record<string, {tag: string; url: string; publishedAt: string; images: AImage[]}>)[slug];
+  if (!b) return null;
+  const type = (s: string) => {
+    if (s === 'minimal') return zh ? '没有桌面，只有命令行' : 'no desktop, text only';
+    const name = s.startsWith('gnome') ? 'GNOME' : s.startsWith('kde-plasma') ? 'KDE Plasma' : s.replace(/_desktop$/, '');
+    return zh ? `${name} 桌面` : `${name} desktop`;
+  };
+  return (
+    <>
+      <p>
+        {zh ? '版本：' : 'Release: '}
+        <a href={b.url}>{b.tag}</a> ({day(b.publishedAt)})
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>{zh ? '下载' : 'Download'}</th>
+            <th>{zh ? '系统' : 'System'}</th>
+            <th>{zh ? '内核' : 'Kernel'}</th>
+            <th>{zh ? '大小' : 'Size'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {b.images.map((i) => (
+            <tr key={i.url}>
+              <td>
+                <a href={i.url}>{type(i.type)}</a>
+              </td>
+              <td>{CODENAMES[i.codename] ?? i.codename}</td>
+              <td>
+                {i.branch}, {i.kernel}
+              </td>
+              <td>{bytes(i.size)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <GeneratedNote sources={armbianImages.sources} date={armbianImages.generatedAt} />
     </>
   );
 }

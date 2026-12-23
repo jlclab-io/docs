@@ -17,9 +17,31 @@ import {ArmbianBoardId, BranchKernel} from '@site/src/components/Generated';
 | Windows（x64） | [Armbian 装到 eMMC](#armbian-on-the-emmc)，选**保留 UEFI 固件** |
 | Linux 或 macOS | 同上，也可以[把 Armbian 放在 microSD 卡上](#armbian-on-a-microsd-card) |
 
+想在板子上装 Windows？看[安装 Windows](../other-systems/windows.md)。
+
+## 准备 {#what-you-need}
+
+- 板子和天线，包装里都有。
+- 5 V USB-C 电源。LCKFB 为这块板出了一款 5 V / 3 A 电源适配器
+  （见[配件](../accessories.md#power-and-cooling)）。请接在标有 PWR 的 USB-C 口上。
+- 一根能传数据的 USB-C 线，把标有 OTG+DP 的口接到电脑，用来写 eMMC；再准备一把金属镊子，新板子第一次进 [MaskROM 模式](./maskrom.md)要用。
+- 一块屏幕和它的线（HDMI，或官方 MIPI DSI 屏），一个 USB 键盘。
+- 第一种方式还需要 microSD 卡和读卡器。
+- 可选：USB 转串口模块，用于[串口调试](../hardware/index.md#serial-console)（1500000 波特率，8N1）。
+
+## 第一次上电 {#first-power-on}
+
+板子出厂时 eMMC 里装着 Android 14。写任何东西之前先开一次机，确认板子、电源和屏幕都是好的。
+
+1. 把天线按到标着 `ANT` 的天线座上（[位置](./interfaces/wifi-bluetooth.md#fit-the-antenna)）。
+2. 屏幕接 HDMI。
+3. 电源接标有 **PWR** 的 USB-C 口。板子没有电源键，插上就开机：电源指示灯亮，然后进入 Android。
+
+灯不亮，或者反复重启，看[供电](./power-supply.md#signs-of-a-power-problem)。灯亮但没有画面，看[没有画面](../../troubleshooting.md#no-picture)。
+
 ## 板子从哪里启动 {#how-the-board-boots}
 
-TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 microSD 卡启动。
+TaishanPi 3M 先从 eMMC（板上的存储芯片）启动，其次是 USB，从不直接从 microSD 卡启动。
 卡上的系统只能由 eMMC 上的引导程序从卡里加载
 （[Maskrom Studio 设计说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/design.md#armbian-or-the-firmware-onto-an-sd-card-or-usb-drive)）。
 
@@ -36,26 +58,6 @@ TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 mi
 
 两种方式都会覆盖 eMMC 上 LCKFB 预装的系统。原厂镜像可以在
 [资料下载中心](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/download-center.html)重新下载。
-
-## 准备 {#what-you-need}
-
-- 板子和天线，包装里都有。
-- 5 V USB-C 电源。LCKFB 为这块板出了一款 5 V / 3 A 电源适配器
-  （见[配件](../accessories.md#power-and-cooling)）。请接在标有 PWR 的 USB-C 口上。
-- 一根能传数据的 USB-C 线，把标有 OTG+DP 的口接到电脑，用来写 eMMC；再准备一把镊子，进 [MaskROM 模式](./maskrom.md)要用。
-- 一块屏幕和它的线（HDMI，或官方 MIPI DSI 屏），一个 USB 键盘。
-- 第一种方式还需要 microSD 卡和读卡器。
-- 可选：USB 转串口模块，用于[串口调试](../hardware/index.md#serial-console)（1500000 波特率，8N1）。
-
-## 第一次上电 {#first-power-on}
-
-板子出厂时 eMMC 里装着 Android 14。写任何东西之前先开一次机，确认板子、电源和屏幕都是好的。
-
-1. 把天线按到标着 `ANT` 的天线座上（[位置](./interfaces/wifi-bluetooth.md#fit-the-antenna)）。
-2. 屏幕接 HDMI。
-3. 电源接标有 **PWR** 的 USB-C 口。板子没有电源键，插上就开机：电源指示灯亮，然后进入 Android。
-
-灯不亮，或者反复重启，看[供电](./power-supply.md#signs-of-a-power-problem)。灯亮但没有画面，看[没有画面](../../troubleshooting.md#no-picture)。
 
 ## 下载镜像 {#get-the-image}
 
@@ -105,7 +107,7 @@ eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件�
 
 1. 从[发布页](https://github.com/gahingwoo/maskrom-studio/releases)安装 Maskrom Studio
    （[安装说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md)）。
-   Windows（x64）需要 0.4.0 或更新的版本，并使用瑞芯微自己的驱动：运行一次瑞芯微的 DriverAssistant
+   Windows（x64）需要 0.4.1 或更新的版本，并使用瑞芯微自己的驱动：运行一次瑞芯微的 DriverAssistant
    （[步骤](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)），用 Zadig 装过 WinUSB 驱动的要[先删除](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#删除-winusb-驱动)；Linux 的 `.deb` 和 `.rpm`
    包会自动装好 udev 规则。
 2. 让板子进入 [MaskROM 模式](./maskrom.md)，OTG+DP 口接电脑。
@@ -134,7 +136,7 @@ eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件�
 | 蓝牙 | 在桌面设置里连接，或者用 `bluetoothctl` |
 | DSI 屏 | 断电后再插。Armbian 会自己认出屏幕，见[屏幕自动识别](../armbian/index.md#screen-detection) |
 | NPU | [使用 NPU](../app-development/npu.md) |
-| 想装 Windows | [UEFI 固件和 Windows](../other-systems/uefi.md#windows-on-arm) |
+| 想装 Windows | [安装 Windows](../other-systems/windows.md) |
 
 ## 接下来 {#next}
 

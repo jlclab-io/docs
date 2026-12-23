@@ -70,4 +70,4 @@ Want to expand Armbian Config with a new feature, software title, or configurati
 
 [https://github.com/armbian/configng](https://github.com/armbian/configng)
 
-_Generated from the Armbian documentation on 2026-12-02._
+_Generated from the Armbian documentation on 2026-12-23._

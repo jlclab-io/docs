@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: Install Armbian on the JLCLab TaishanPi 4M, what was tested on the board, and how its screens are found.
 ---
 
-import {ArmbianAvailability} from '@site/src/components/Generated';
+import {ArmbianAvailability, ArmbianImages} from '@site/src/components/Generated';
 
 # Armbian on the TaishanPi 4M
 
@@ -12,17 +12,26 @@ import {ArmbianAvailability} from '@site/src/components/Generated';
 
 <ArmbianAvailability soc="rk3588" name="TaishanPi 4M" downloads="https://github.com/armbian/community/releases" />
 
-The community images are automated builds and pre-releases.
+## Download {#download}
+
+Armbian's page for this board is
+[armbian.com/lckfb-taishanpi-4m](https://www.armbian.com/lckfb-taishanpi-4m/). Look there
+first. As long as it says "not found" or lists no image, take one from here.
+These are pre-releases that Armbian builds automatically for the community:
+
+<ArmbianImages slug="lckfb-taishanpi-4m" />
+
+`vendor` is Rockchip's kernel. New to Linux? Take the GNOME desktop.
+
+Want to come back to the official page later? Bookmark it. Once it has an image
+for the board, use that one for your next installation.
 
 ## Install {#install}
 
 The board starts its eMMC first and only then the microSD card, so the eMMC
 has to be empty.
 
-1. Open the newest release on
-   [armbian/community](https://github.com/armbian/community/releases), show
-   all its files and take one with `Lckfb-taishanpi-4m` in its name: `gnome`
-   or `kde-plasma` for a desktop, `minimal` for text only.
+1. [Download](#download) an image. The file name ends with `.img.xz`.
 2. Write the file to a microSD card with
    [balenaEtcher](https://etcher.balena.io/). It need not be unpacked. If
    Windows then offers to format the card, say no.
@@ -55,6 +64,8 @@ it stops.
 Results of one board when Armbian added it in December 2026
 ([first test](https://github.com/armbian/build/pull/11762),
 [board files and edge](https://github.com/armbian/build/pull/11796)):
+
+The kernels are explained in [Words used on these pages](../../glossary.md).
 
 | | vendor | edge |
 |---|---|---|

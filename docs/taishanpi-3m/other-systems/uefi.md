@@ -1,70 +1,27 @@
 ---
-title: UEFI firmware and Windows on the TaishanPi 3M
-sidebar_label: UEFI firmware, Windows
-description: "The edk2-rk3576 UEFI firmware for the JLCLab TaishanPi 3M: what it is, how to install it, starting Armbian from it, and Windows on Arm."
+title: UEFI firmware on the TaishanPi 3M
+sidebar_label: UEFI firmware
+description: "The edk2-rk3576 UEFI firmware for the JLCLab TaishanPi 3M: what it is, how to install it, how to update it, and starting Armbian from it."
 ---
 
-import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, ReleaseAssets, WindowsStatus} from '@site/src/components/Generated';
+import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, ReleaseAssets} from '@site/src/components/Generated';
 
 # UEFI firmware on the TaishanPi 3M
 
 **Applies to:** the edk2-rk3576 UEFI firmware, with Armbian and Windows on Arm started from it
 
 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) is a community
-UEFI firmware (EDK2 / TianoCore) for RK3576 boards, the JLCLab TaishanPi 3M
-among them. With it the board boots operating systems the way a PC does:
-Linux through GRUB or the kernel's EFI stub, and Windows 11 on Arm.
-
-```
-BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
-```
+firmware for RK3576 boards, the JLCLab TaishanPi 3M among them. It is the first
+program the board starts. It gives the board a setup screen and a boot menu like
+a PC, and it can start Windows 11 on Arm and Linux.
 
 You do not need it to run Armbian. Armbian's own images boot with Armbian's
 U-Boot ([Getting started](../getting-started/quick-start.md)). The firmware is for people
 who want a UEFI boot, a boot menu with several systems, or Windows.
 
 Go to: [install the firmware](#install-the-firmware) ·
-[install Windows](#windows-on-arm) ·
+[install Windows](./windows.md) ·
 [Armbian with the firmware kept](#armbian-with-the-uefi-firmware-kept)
-
-## Releases
-
-Images for this board in the latest release:
-
-<ReleaseAssets repo="edk2-rk3576" prefix="TaishanPi3M" />
-
-The `emmc` image goes on the eMMC with a partition table and is needed for
-Windows. The `sdcard` image goes on a microSD card, with the `spl` file on
-the eMMC (sector 64). The `.sfdisk` file is the eMMC partition table alone,
-and the `.png` shows where the MaskROM pads are. The firmware reports
-itself as `rk3576-TaishanPi3M-<version>`.
-
-The pre-release tagged
-[`ci`](https://github.com/gahingwoo/edk2-rk3576/releases/tag/ci) is the
-newest build of `main`, not run on a board as a whole.
-
-## What the firmware supports on this board
-
-What the latest image for the TaishanPi 3M contains, and the default of
-each optional feature:
-
-<FirmwareFeatures />
-
-What works on the TaishanPi 3M in the firmware, under Windows and under
-Linux, from the project's board page:
-
-<FirmwareBoardStatus />
-
-Board notes from the same page:
-
-<FirmwareBoardNotes />
-
-## Setup options
-
-Every option in the firmware's setup menus, with its default, for the
-latest release. Open a menu to see its options.
-
-<FirmwareSettings />
 
 ## Install the firmware
 
@@ -73,13 +30,13 @@ Writing the whole image replaces the partition table and everything on
 the eMMC, including the vendor's preinstalled system and any Armbian install.
 :::
 
-First put the board in [MaskROM mode](../getting-started/maskrom.md):
-power off, short the two `MSK` pads directly under the `RK3576` silkscreen,
-connect the USB-C port marked OTG+DP to the computer and power on.
+First put the board in [MaskROM mode](../getting-started/maskrom.md), with the
+USB-C port marked OTG+DP connected to the computer.
 
 Use a Linux or macOS computer, which need no driver. A Windows PC cannot write
 the firmware on its own yet. With Maskrom Studio 0.4.1 or later, Windows (x64)
-can write two complete systems that include the firmware: Windows 11, and
+can write two complete systems that include the firmware:
+[Windows 11](./windows.md), and
 [Armbian with the firmware kept](#armbian-with-the-uefi-firmware-kept). They
 need Rockchip's own driver, installed with DriverAssistant
 ([steps](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows)).
@@ -121,10 +78,11 @@ Do not write the whole `p1` partition by hand: that resets every UEFI
 setting and boot option. Command-line steps with `rkdeveloptool` and `dd`:
 [flashing](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/flash.md).
 
-## Enter MaskROM from the firmware
+## Keys while the board starts {#enter-maskrom-from-the-firmware}
 
-On a board that runs the firmware, press **F4** during the boot countdown
-to restart into MaskROM. Later writes then need no pad shorting.
+Later writes need no tweezers: hold **RECOVERY** while you connect the power
+(firmware 0.6.3 or later), or press **F4** during the boot countdown. Both end
+in MaskROM mode ([steps](../getting-started/maskrom.md#how-to-enter-maskrom-mode)).
 
 Other keys during the countdown: **Esc** or **F2** opens setup (two-finger
 touch on the DSI screen), **F9** resets all UEFI settings.
@@ -218,50 +176,8 @@ both have the same file system UUID. Details:
 
 ## Windows on Arm
 
-From a Windows (x64), Linux or macOS computer, without a USB stick:
-
-1. Get a Windows 11 **23H2** image for **ARM64**
-   ([where](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/windows-image.md)).
-   You need your own licence.
-2. Take microSD cards and USB sticks out of the board. Connect a screen and a
-   USB keyboard.
-3. Install [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases)
-   0.4.1 or later. On a Windows PC, install Rockchip's driver first
-   ([how](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows)).
-4. Choose the TaishanPi 3M, **Install Windows**, and your image. The
-   recommended choices are fine. The app writes the UEFI firmware too.
-5. Put the board in [MaskROM mode](../getting-started/maskrom.md). The app's
-   status line turns green.
-6. Confirm that everything on the eMMC is erased, and start.
-7. When the app says so, let the board work alone. It restarts by itself and
-   installs Windows, which takes 20 to 40 minutes. Do not switch it off.
-
-You are done when the Windows desktop shows, with "Test Mode" in the corner.
-If not: [Troubleshooting, Windows](../../troubleshooting.md#windows). What
-has run on a board, and from which computer:
-[test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
-
-Good to know:
-
-- **Windows 11 23H2 is the newest version that runs.** 24H2 and later
-  need ARMv8.1 atomics, which the RK3576's ARMv8.0 cores do not have.
-- **The drivers are test-signed**, so Windows runs in Test Mode and shows
-  "Test Mode" on the desktop.
-- **Any eMMC size from 28 GB** installs with edk2-rk3576 0.6.2,
-  woa-rockchip 0.6.3 and Maskrom Studio 0.2.6 or later; older releases refuse
-  some sizes.
-- Drivers and the installer: [woa-rockchip](https://github.com/gahingwoo/woa-rockchip),
-  latest release <LatestRelease repo="woa-rockchip" />.
-- GPU and display driver: [wddm-mali](https://github.com/gahingwoo/wddm-mali).
-- NPU driver: [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu).
-- The same with a USB stick instead of the app:
-  [woa-rockchip install guide](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/INSTALL.md).
-
-### What works under Windows
-
-The TaishanPi 3M column of the woa-rockchip status table:
-
-<WindowsStatus />
+[Install Windows on the TaishanPi 3M](./windows.md): Maskrom Studio writes the
+firmware and Windows in one go.
 
 ## Recovery
 
@@ -271,3 +187,48 @@ the setup front page or F9 during the countdown.
 
 Problems with the firmware go to the
 [edk2-rk3576 issue tracker](https://github.com/gahingwoo/edk2-rk3576/issues).
+
+## Releases
+
+How the board starts with this firmware, for developers:
+
+```
+BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
+```
+
+Images for this board in the latest release:
+
+<ReleaseAssets repo="edk2-rk3576" prefix="TaishanPi3M" />
+
+The `emmc` image goes on the eMMC with a partition table and is needed for
+Windows. The `sdcard` image goes on a microSD card, with the `spl` file on
+the eMMC (sector 64). The `.sfdisk` file is the eMMC partition table alone,
+and the `.png` shows where the MaskROM pads are. The firmware reports
+itself as `rk3576-TaishanPi3M-<version>`.
+
+The pre-release tagged
+[`ci`](https://github.com/gahingwoo/edk2-rk3576/releases/tag/ci) is the
+newest build of `main`, for people who test it.
+
+## What the firmware supports on this board
+
+What the latest image for the TaishanPi 3M contains, and the default of
+each optional feature:
+
+<FirmwareFeatures />
+
+What works on the TaishanPi 3M in the firmware, under Windows and under
+Linux, from the project's board page:
+
+<FirmwareBoardStatus />
+
+Board notes from the same page:
+
+<FirmwareBoardNotes />
+
+## Setup options
+
+Every option in the firmware's setup menus, with its default, for the
+latest release. Open a menu to see its options.
+
+<FirmwareSettings />

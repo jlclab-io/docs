@@ -6,7 +6,7 @@ description: Use ovtree, the TUI and CLI tool on the TaishanPi 3M vendor images,
 
 # ovtree device tree overlay manager
 
-**Applies to:** vendor Ubuntu, Debian and Buildroot images, not tested on Armbian · **Source:** [LCKFB wiki: System tools](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/), [LCKFB wiki: ovtree, device tree overlay manager](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/ovtree.html)
+**Applies to:** vendor Ubuntu, Debian and Buildroot images · **Source:** [LCKFB wiki: System tools](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/), [LCKFB wiki: ovtree, device tree overlay manager](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/sys-tool/ovtree.html)
 
 `ovtree` is a TUI and CLI tool for managing device tree overlays at runtime on the JLCLab TaishanPi 3M. It is written in Go with [Bubble Tea](https://github.com/charmbracelet/bubbletea) and ships as a single static binary with no runtime dependencies.
 

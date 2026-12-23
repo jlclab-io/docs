@@ -80,7 +80,7 @@ designs on its
 
 ## 4G HUB 2.0 expansion board
 
-**Applies to:** LCKFB vendor images (Buildroot, Ubuntu, Debian, Android); not tested on Armbian · **Source:** [LCKFB wiki: 4G HUB 2.0 ET100 HS expansion board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)
+**Applies to:** LCKFB vendor images (Buildroot, Ubuntu, Debian, Android) · **Source:** [LCKFB wiki: 4G HUB 2.0 ET100 HS expansion board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)
 
 The board on the bottom 39-pin connector needs an updated kernel: the new
 kernel adds automatic Ethernet delay tuning and enables the power of the
@@ -101,7 +101,7 @@ The board's design files are published as open hardware
 
 ## 4-inch MIPI screen adapter board
 
-**Applies to:** vendor Android image; not tested on Armbian · **Source:** [LCKFB wiki: MIPI 4-inch bar screen adapter board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html), contributed by flyn
+**Applies to:** vendor Android image · **Source:** [LCKFB wiki: MIPI 4-inch bar screen adapter board](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html), contributed by flyn
 
 ![TaishanPi 1M driving the 4 inch bar screen through the adapter board](/img/taishanpi-1m/accessories/mipi-4inch-adapter.webp)
 

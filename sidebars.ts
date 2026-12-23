@@ -191,6 +191,7 @@ const sidebars: SidebarsConfig = {
           label: 'Other systems',
           items: [
             'taishanpi-3m/other-systems/uefi',
+            'taishanpi-3m/other-systems/windows',
             'taishanpi-3m/other-systems/vendor-images',
           ],
         },

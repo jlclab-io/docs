@@ -26,7 +26,7 @@ what was tested: [releases](https://github.com/gahingwoo/edk2-rk3588/releases)
   the **lower blue** USB port: under Windows 11 23H2 the others do not take
   it.
 - A USB-C data cable for the port marked OTG.
-- For Windows: a Windows 11 23H2 image for **ARM64** with your own licence
+- For Windows: a Windows 11 23H2 ISO for **ARM64** with your own licence
   ([where to get one](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/windows-image.md)).
 - Nothing else in the board: take out microSD cards, USB sticks and an NVMe
   SSD. With the current drivers Windows freezes at the start when an NVMe SSD
@@ -60,9 +60,12 @@ This erases the eMMC, the vendor's system included.
 You are done when the Windows desktop shows. "Test Mode" in its corner is
 normal. If not: [Troubleshooting, Windows](../../troubleshooting.md#windows).
 
-In December 2026 these two jobs of the app were not tested on a TaishanPi 4M
-yet ([test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)).
-If one fails, MaskROM mode still works:
+With driver package 0.8.1 the first setup can stop at a white page:
+[what to do](../../troubleshooting.md#windows).
+
+What has run on which board:
+[test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
+If something fails, MaskROM mode still works:
 [back to a vendor image](#back-to-a-vendor-image).
 
 ## What works under Windows

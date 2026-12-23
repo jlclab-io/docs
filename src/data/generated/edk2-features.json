@@ -1,14 +1,14 @@
 {
   "sources": [
-    "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.2/FEATURES.json"
+    "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/FEATURES.json"
   ],
   "release": {
-    "tag": "0.6.2",
-    "url": "https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2",
-    "commit": "57d9e9f3486c3ed71d1ce6a79c054d5211962de1"
+    "tag": "0.6.3",
+    "url": "https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.3",
+    "commit": "6ac8c36a09d5693f2ce9ec32725841b3316094bf"
   },
   "board": "TaishanPi3M",
-  "firmwareVersion": "rk3576-TaishanPi3M-0.6.2",
+  "firmwareVersion": "rk3576-TaishanPi3M-0.6.3",
   "features": {
     "windows": {
       "built": true,
@@ -56,16 +56,16 @@
   },
   "images": [
     {
-      "file": "TaishanPi3M-emmc-edk2-0.6.2.img",
+      "file": "TaishanPi3M-emmc-edk2-0.6.3.img",
       "medium": "emmc",
       "size": 33554432,
-      "sha256": "7b0a511479bf37515627b890a7a1ef2ae42f704a615c5b924a7b7ced5f97fd3e"
+      "sha256": "e0461413c46ecc616b52fe84c20882279fe2cff485fcc0e21af8d3261caf2aa7"
     },
     {
-      "file": "TaishanPi3M-sdcard-edk2-0.6.2.img",
+      "file": "TaishanPi3M-sdcard-edk2-0.6.3.img",
       "medium": "sdcard",
       "size": 33554432,
-      "sha256": "54f55fdb45da3076d098a5ce6bdd76d606d55c65a060b693a62b9189e5cfe2c6"
+      "sha256": "3a66ec93f43ee2230621ab0282f14156aa34151549ccef8c142558b04ff1743c"
     }
   ],
   "settings": [
@@ -1601,5 +1601,5 @@
       "max": null
     }
   ],
-  "generatedAt": "2026-12-02T09:50:50.501Z"
+  "generatedAt": "2026-12-23T23:12:08.651Z"
 }

@@ -12,7 +12,7 @@ description: 在 TaishanPi 1M 上烧录原厂 Android 11 镜像、连接调试�
 
 ## 准备工作 {#what-you-need}
 
-- 一台 Windows 10 电脑（wiki 基于它编写，LCKFB 未测试其他系统）。
+- 一台 Windows 10 电脑（wiki 基于它编写）。
 - 电脑上装好 [ADB](../../app-development/adb.md) 和串口终端。
 - 可选，40 针排针测试用：逻辑分析仪、万用表。
 

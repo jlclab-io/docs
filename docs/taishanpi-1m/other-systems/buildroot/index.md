@@ -6,13 +6,13 @@ description: Flash the vendor Buildroot image on the TaishanPi 1M, connect to it
 
 # Buildroot image {#buildroot-image}
 
-**Applies to:** vendor Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)
+**Applies to:** vendor Buildroot image · **Source:** [LCKFB wiki: Buildroot system user manual](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)
 
 This page covers what is specific to the vendor Buildroot image on the JLCLab TaishanPi 1M: flashing it, connecting to it, and reading the system status.
 
 ## What you need {#what-you-need}
 
-- A Windows 10 PC (the wiki was written on one; other systems were not tested by LCKFB).
+- A Windows 10 PC (the wiki was written on one).
 - [ADB](../../app-development/adb.md) and a serial terminal on the PC.
 - Optional, for the 40-pin header tests: a logic analyzer and a multimeter.
 

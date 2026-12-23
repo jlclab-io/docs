@@ -6,7 +6,7 @@ description: Create a Feishu bot app and connect it to OpenClaw on the TaishanPi
 
 # OpenClaw Feishu channel configuration {#openclaw-feishu-channel-configuration}
 
-**Applies to:** vendor Debian 12 and Ubuntu 24 images, not tested on Armbian · **Source:** [LCKFB wiki: OpenClaw Feishu channel configuration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-feishu-channel.html)
+**Applies to:** vendor Debian 12 and Ubuntu 24 images · **Source:** [LCKFB wiki: OpenClaw Feishu channel configuration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-feishu-channel.html)
 
 The Feishu channel connects OpenClaw to the Feishu chat platform. A message sent to the bot in Feishu reaches OpenClaw on the JLCLab TaishanPi 3M, OpenClaw carries out the request and replies in Feishu. This page assumes OpenClaw is installed ([Manual installation](./manual-installation.md)) and has a model ([Model API configuration](./model-api.md)).
 

@@ -142,4 +142,4 @@ Edit the boot environment allows you to modify critical boot settings stored in 
 armbian-config --cmd BOOT01
 ```
 
-_生成自 Armbian 文档，2026-12-02。_
+_生成自 Armbian 文档，2026-12-23。_

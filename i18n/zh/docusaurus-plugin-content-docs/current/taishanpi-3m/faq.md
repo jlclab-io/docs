@@ -35,7 +35,7 @@ LCKFB 建议先查电源：拔掉多余的外设，换一个带载时电压稳�
 
 ## 如何进入 MaskROM 模式 {#entering-maskrom-mode}
 
-把 OTG+DP 口接到电脑，短接 `RK3576` 丝印下方的两个 `MSK` 焊盘，然后上电
+板上有 0.6.3 或更新的 UEFI 固件时，按住 `REC` 键再接电源，数三下松开。其他情况用镊子短接两个 `MSK` 焊盘
 （见[MaskROM 与 Loader 模式](./getting-started/maskrom.md)）。
 
 ## 开机后半分钟内 EC20 打不了电话 {#calls-on-the-ec20-fail-for-half-a-minute-after-boot}
@@ -48,4 +48,4 @@ LCKFB 建议先查电源：拔掉多余的外设，换一个带载时电压稳�
 
 ## 能跑 Windows 吗？ {#does-windows-run-on-it}
 
-可以通过社区的 [UEFI 固件](./other-systems/uefi.md#windows-on-arm)运行，最高 Windows 11 23H2，[步骤在这里](./other-systems/uefi.md#windows-on-arm)。
+可以，最高 Windows 11 23H2，见[安装 Windows](./other-systems/windows.md)。

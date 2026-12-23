@@ -370,6 +370,9 @@
   "home.link.armbian": {
     "message": "Armbian"
   },
+  "home.link.windows": {
+    "message": "Windows"
+  },
   "home.link.uefi": {
     "message": "UEFI 固件"
   },

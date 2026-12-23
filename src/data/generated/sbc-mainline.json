@@ -2,8 +2,8 @@
   "sources": [
     "https://sbc-mainline.gahingwoo.com/data/boards.json"
   ],
-  "upstreamGenerated": "2026-12-02T09:18:57+00:00",
-  "mainlineTag": "v7.3",
+  "upstreamGenerated": "2026-12-23T17:10:11+00:00",
+  "mainlineTag": "v7.4",
   "levels": {
     "described": "every node the feature needs is enabled and claimed by an in-tree driver",
     "partial": "the feature's own node is enabled, but a node it needs is disabled or has no driver",
@@ -36,17 +36,18 @@
         "vdec",
         "venc",
         "npu",
+        "camera",
         "ethernet",
         "pcie3",
         "pcie2",
         "sata",
         "usb3",
         "usb2",
-        "usbc_pd",
         "emmc",
         "sd",
         "sdio_wifi",
         "spi_flash",
+        "usbc_pd",
         "rtc",
         "thermal",
         "adc",
@@ -74,12 +75,16 @@
           "zh": "视频解码"
         },
         "venc": {
-          "en": "Video encode",
-          "zh": "视频编码"
+          "en": "JPEG encode",
+          "zh": "JPEG 编码"
         },
         "npu": {
           "en": "NPU",
           "zh": "NPU"
+        },
+        "camera": {
+          "en": "Camera",
+          "zh": "摄像头"
         },
         "ethernet": {
           "en": "Ethernet (SoC GMAC)",
@@ -105,10 +110,6 @@
           "en": "USB 2 host",
           "zh": "USB 2 主机"
         },
-        "usbc_pd": {
-          "en": "USB-C power delivery",
-          "zh": "USB-C 供电协商"
-        },
         "emmc": {
           "en": "eMMC",
           "zh": "eMMC"
@@ -124,6 +125,10 @@
         "spi_flash": {
           "en": "SPI flash",
           "zh": "SPI Flash"
+        },
+        "usbc_pd": {
+          "en": "USB-C power delivery",
+          "zh": "USB-C 供电协商"
         },
         "rtc": {
           "en": "RTC",
@@ -145,7 +150,7 @@
       "branches": {
         "vendor": {
           "kernel": "6.1.172",
-          "armbianVersion": "26.11.4",
+          "armbianVersion": "26.11.6",
           "dtb": "rk3566-lckfb-tspi.dtb",
           "features": {
             "hdmi": "described",
@@ -155,17 +160,18 @@
             "vdec": "partial",
             "venc": "described",
             "npu": "absent",
+            "camera": "absent",
             "ethernet": "described",
             "pcie3": "absent",
             "pcie2": "disabled",
             "sata": "described",
-            "usb3": "absent",
+            "usb3": "described",
             "usb2": "described",
-            "usbc_pd": "absent",
             "emmc": "described",
             "sd": "described",
             "sdio_wifi": "described",
             "spi_flash": "disabled",
+            "usbc_pd": "absent",
             "rtc": "described",
             "thermal": "described",
             "adc": "described",
@@ -179,18 +185,18 @@
                 "compatible": "rockchip,rk3568-vpu"
               }
             ],
-            "usb3": [
+            "camera": [
               {
                 "kind": "missing",
-                "node": "usb_host0_xhci",
-                "path": "/usb@fcc00000"
+                "node": "vicap",
+                "path": "/video-capture@fdfe0000"
               }
             ]
           }
         },
         "current": {
-          "kernel": "6.18.65",
-          "armbianVersion": "26.11.4",
+          "kernel": "6.18.70",
+          "armbianVersion": "26.11.10",
           "dtb": "rk3566-lckfb-tspi.dtb",
           "features": {
             "hdmi": "described",
@@ -200,17 +206,18 @@
             "vdec": "described",
             "venc": "described",
             "npu": "absent",
-            "ethernet": "disabled",
+            "camera": "absent",
+            "ethernet": "described",
             "pcie3": "absent",
             "pcie2": "disabled",
             "sata": "disabled",
             "usb3": "described",
             "usb2": "described",
-            "usbc_pd": "absent",
             "emmc": "described",
             "sd": "described",
             "sdio_wifi": "described",
             "spi_flash": "disabled",
+            "usbc_pd": "absent",
             "rtc": "described",
             "thermal": "described",
             "adc": "described",
@@ -219,28 +226,29 @@
           "problems": {}
         },
         "edge": {
-          "kernel": "7.3.6",
-          "armbianVersion": "26.11.4",
+          "kernel": "7.3.10",
+          "armbianVersion": "26.11.10",
           "dtb": "rk3566-lckfb-tspi.dtb",
           "features": {
             "hdmi": "described",
             "hdmi_audio": "described",
-            "dsi": "disabled",
+            "dsi": "described",
             "gpu": "described",
             "vdec": "described",
             "venc": "described",
-            "npu": "absent",
-            "ethernet": "disabled",
+            "npu": "described",
+            "camera": "disabled",
+            "ethernet": "described",
             "pcie3": "absent",
             "pcie2": "disabled",
             "sata": "disabled",
             "usb3": "described",
             "usb2": "described",
-            "usbc_pd": "absent",
             "emmc": "described",
             "sd": "described",
             "sdio_wifi": "described",
             "spi_flash": "disabled",
+            "usbc_pd": "absent",
             "rtc": "described",
             "thermal": "described",
             "adc": "described",
@@ -251,6 +259,7 @@
       },
       "coverage": {
         "state": "missing",
+        "basis": "vendor",
         "branches": [
           "current",
           "edge",
@@ -258,9 +267,23 @@
         ],
         "missing": [
           {
+            "feature": "dsi",
+            "branches": [
+              "edge"
+            ]
+          },
+          {
             "feature": "ethernet",
             "branches": [
+              "current",
+              "edge",
               "vendor"
+            ]
+          },
+          {
+            "feature": "npu",
+            "branches": [
+              "edge"
             ]
           },
           {
@@ -291,17 +314,18 @@
         "gpu",
         "vdec",
         "npu",
+        "camera",
         "ethernet",
         "pcie",
         "sata",
         "usb3",
         "usb2",
-        "usbc_pd",
         "emmc",
         "sd",
+        "sdio_wifi",
         "ufs",
         "spi_flash",
-        "sdio_wifi",
+        "usbc_pd",
         "rtc",
         "thermal",
         "adc",
@@ -340,6 +364,10 @@
           "en": "NPU",
           "zh": "NPU"
         },
+        "camera": {
+          "en": "Camera",
+          "zh": "摄像头"
+        },
         "ethernet": {
           "en": "Ethernet (SoC GMAC)",
           "zh": "以太网 (SoC GMAC)"
@@ -360,10 +388,6 @@
           "en": "USB 2",
           "zh": "USB 2"
         },
-        "usbc_pd": {
-          "en": "USB-C power delivery",
-          "zh": "USB-C 供电协商"
-        },
         "emmc": {
           "en": "eMMC",
           "zh": "eMMC"
@@ -371,6 +395,10 @@
         "sd": {
           "en": "SD card",
           "zh": "SD 卡"
+        },
+        "sdio_wifi": {
+          "en": "SDIO",
+          "zh": "SDIO"
         },
         "ufs": {
           "en": "UFS",
@@ -380,9 +408,9 @@
           "en": "SPI flash",
           "zh": "SPI Flash"
         },
-        "sdio_wifi": {
-          "en": "SDIO",
-          "zh": "SDIO"
+        "usbc_pd": {
+          "en": "USB-C power delivery",
+          "zh": "USB-C 供电协商"
         },
         "rtc": {
           "en": "RTC",
@@ -404,28 +432,29 @@
       "branches": {
         "vendor": {
           "kernel": "6.1.172",
-          "armbianVersion": "26.11.4",
+          "armbianVersion": "26.11.6",
           "dtb": "rk3576-lckfb-tspi-3m.dtb",
           "features": {
             "hdmi": "described",
             "hdmi_audio": "described",
             "dp": "described",
             "edp": "disabled",
-            "dsi": "disabled",
+            "dsi": "described",
             "gpu": "described",
             "vdec": "absent",
             "npu": "absent",
+            "camera": "absent",
             "ethernet": "described",
-            "pcie": "disabled",
-            "sata": "disabled",
+            "pcie": "described",
+            "sata": "described",
             "usb3": "described",
             "usb2": "described",
-            "usbc_pd": "absent",
             "emmc": "described",
             "sd": "described",
+            "sdio_wifi": "described",
             "ufs": "absent",
             "spi_flash": "disabled",
-            "sdio_wifi": "described",
+            "usbc_pd": "absent",
             "rtc": "described",
             "thermal": "described",
             "adc": "described",
@@ -437,17 +466,18 @@
                 "kind": "missing",
                 "node": "vdec",
                 "path": "/soc/video-codec@27b00000"
+              }
+            ],
+            "camera": [
+              {
+                "kind": "missing",
+                "node": "csi1",
+                "path": "/soc/csi@27c90000"
               },
               {
                 "kind": "missing",
-                "node": "vdec_mmu",
-                "path": "/soc/iommu@27b00800"
-              }
-            ],
-            "usbc_pd": [
-              {
-                "kind": "nomatch",
-                "node": "/soc/i2c@2ac50000/typec@22"
+                "node": "csi_dphy0",
+                "path": "/soc/phy@2b030000"
               }
             ],
             "ufs": [
@@ -456,33 +486,40 @@
                 "node": "ufshc",
                 "path": "/soc/ufshc@2a2d0000"
               }
+            ],
+            "usbc_pd": [
+              {
+                "kind": "nomatch",
+                "node": "/soc/i2c@2ac50000/typec@22"
+              }
             ]
           }
         },
         "edge": {
-          "kernel": "7.3.6",
-          "armbianVersion": "26.11.4",
+          "kernel": "7.3.10",
+          "armbianVersion": "26.11.10",
           "dtb": "rk3576-lckfb-tspi-3m.dtb",
           "features": {
             "hdmi": "described",
             "hdmi_audio": "described",
             "dp": "described",
             "edp": "disabled",
-            "dsi": "disabled",
+            "dsi": "described",
             "gpu": "described",
             "vdec": "described",
             "npu": "described",
+            "camera": "absent",
             "ethernet": "described",
             "pcie": "disabled",
             "sata": "described",
             "usb3": "described",
             "usb2": "described",
-            "usbc_pd": "described",
             "emmc": "described",
             "sd": "described",
+            "sdio_wifi": "described",
             "ufs": "disabled",
             "spi_flash": "disabled",
-            "sdio_wifi": "described",
+            "usbc_pd": "described",
             "rtc": "described",
             "thermal": "described",
             "adc": "described",
@@ -493,6 +530,7 @@
       },
       "coverage": {
         "state": "missing",
+        "basis": "vendor",
         "branches": [
           "edge",
           "vendor"
@@ -500,6 +538,13 @@
         "missing": [
           {
             "feature": "dp",
+            "branches": [
+              "edge",
+              "vendor"
+            ]
+          },
+          {
+            "feature": "dsi",
             "branches": [
               "edge",
               "vendor"
@@ -517,10 +562,16 @@
             "branches": [
               "edge"
             ]
+          },
+          {
+            "feature": "pcie",
+            "branches": [
+              "vendor"
+            ]
           }
         ]
       }
     }
   },
-  "generatedAt": "2026-12-02T09:50:52.568Z"
+  "generatedAt": "2026-12-23T23:12:18.527Z"
 }

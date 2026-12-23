@@ -6,7 +6,7 @@ description: Download the prepared MicroDuck image, flash it to the TaishanPi 1M
 
 # Flash the MicroDuck system image
 
-**Applies to:** the LCKFB MicroDuck robot image (Debian 12), flashed from a Windows 10 PC; not tested on Armbian · **Source:** [LCKFB wiki: System flashing](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/image.html)
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12), flashed from a Windows 10 PC · **Source:** [LCKFB wiki: System flashing](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/image.html)
 
 The prepared image already contains everything the robot needs. After flashing it to the JLCLab TaishanPi 1M, the robot software runs without installing anything else.
 

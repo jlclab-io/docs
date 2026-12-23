@@ -22,7 +22,7 @@ ADB was made for Android, but the vendor Buildroot, Debian and Ubuntu images for
 
 ## What you need {#what-you-need}
 
-- A Windows 10 PC. The wiki was written on one; other systems were not tested by LCKFB.
+- A Windows 10 PC. The wiki was written on one.
 - The TaishanPi 1M with the Android image written to it.
 - The ADB package.
 

@@ -6,7 +6,7 @@ description: Install the dependencies and build unitree_sdk2, the actuator SDK, 
 
 # Qmini environment setup
 
-**Applies to:** vendor Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Environment setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup.html)
+**Applies to:** vendor Debian 12 image · **Source:** [LCKFB wiki: Environment setup](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/environment-setup.html)
 
 This page prepares the JLCLab TaishanPi 3M as the controller of the
 [Qmini robot](index.md). All commands run on the TaishanPi 3M as the user

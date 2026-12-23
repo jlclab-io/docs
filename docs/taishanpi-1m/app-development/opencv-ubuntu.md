@@ -6,7 +6,7 @@ description: Install Python OpenCV and libopencv on the TaishanPi 1M Ubuntu imag
 
 # Install OpenCV on Ubuntu
 
-**Applies to:** vendor Ubuntu image; not tested on Armbian · **Source:** [LCKFB wiki: Install OpenCV on Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-install-opencv.html)
+**Applies to:** vendor Ubuntu image · **Source:** [LCKFB wiki: Install OpenCV on Ubuntu](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-ubuntu-install-opencv.html)
 
 Contributed to the LCKFB wiki by 李先生.
 

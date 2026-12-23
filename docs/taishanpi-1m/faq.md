@@ -53,7 +53,7 @@ listed under [tested on hardware](./armbian/index.md#test-status).
 
 The answers below come from the LCKFB wiki
 [FAQ](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/) and apply to the
-LCKFB vendor images and SDK. They are not tested on Armbian.
+LCKFB vendor images and SDK.
 
 ### Which cameras fit the board?
 

@@ -81,7 +81,7 @@ documentation in that repository.
 
 ## RKNN MobileNetV3 example {#rknn-mobilenetv3}
 
-**Applies to:** vendor Debian 10 image; not tested on Armbian · **Source:** [LCKFB wiki: RKNN_MobileNetV3 usage](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html)
+**Applies to:** vendor Debian 10 image · **Source:** [LCKFB wiki: RKNN_MobileNetV3 usage](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-rknn-mobilenet-v3-use.html)
 
 Contributed to the LCKFB wiki by 罗翊铭.
 

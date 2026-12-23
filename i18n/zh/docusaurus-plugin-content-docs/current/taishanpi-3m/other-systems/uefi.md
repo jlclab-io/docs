@@ -1,60 +1,23 @@
 ---
-title: TaishanPi 3M 的 UEFI 固件和 Windows
-sidebar_label: UEFI 固件、Windows
-description: "JLCLab TaishanPi 3M 的 edk2-rk3576 UEFI 固件：它是什么、怎么安装、如何从它启动 Armbian，以及 Windows on Arm。"
+title: TaishanPi 3M 的 UEFI 固件
+sidebar_label: UEFI 固件
+description: "JLCLab TaishanPi 3M 的 edk2-rk3576 UEFI 固件：它是什么、怎么安装、怎么更新，以及如何从它启动 Armbian。"
 ---
 
-import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, ReleaseAssets, WindowsStatus} from '@site/src/components/Generated';
+import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, ReleaseAssets} from '@site/src/components/Generated';
 
 # TaishanPi 3M 的 UEFI 固件 {#uefi-firmware-on-the-taishanpi-3m}
 
 **适用于：** edk2-rk3576 UEFI 固件，以及由它启动的 Armbian 和 Windows on Arm
 
-[edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) 是面向 RK3576 板子的社区 UEFI 固件
-（EDK2 / TianoCore），支持 JLCLab TaishanPi 3M。装上之后，板子像 PC 一样启动系统：
-Linux 走 GRUB 或内核的 EFI stub，也能启动 Windows 11 on Arm。
-
-```
-BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
-```
+[edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) 是面向 RK3576 板子的社区固件，
+支持 JLCLab TaishanPi 3M。它是板子上电后最先运行的程序，让板子像 PC 一样有设置界面和启动菜单，
+可以启动 Windows 11 on Arm 和 Linux。
 
 运行 Armbian 并不需要它，Armbian 自己的镜像用 Armbian 的 U-Boot 启动（见[快速上手](../getting-started/quick-start.md)）。
 需要 UEFI 启动、多系统启动菜单或 Windows 时才用得上这个固件。
 
-直接去：[安装固件](#install-the-firmware) · [安装 Windows](#windows-on-arm) · [保留固件安装 Armbian](#armbian-with-the-uefi-firmware-kept)
-
-## 发布文件 {#releases}
-
-最新版本中这块板的镜像：
-
-<ReleaseAssets repo="edk2-rk3576" prefix="TaishanPi3M" />
-
-`emmc` 镜像带分区表，写入 eMMC，装 Windows 需要它。`sdcard` 镜像写入 microSD 卡，同时要把 `spl`
-文件写到 eMMC（第 64 扇区）。`.sfdisk` 文件单独包含 eMMC 分区表，`.png` 标出 MaskROM 焊盘的位置。
-固件会报告自己的版本为 `rk3576-TaishanPi3M-<版本号>`。
-
-标记为 [`ci`](https://github.com/gahingwoo/edk2-rk3576/releases/tag/ci) 的预发布版是 `main`
-分支的最新构建，没有整体在板子上跑过。
-
-## 固件对这块板的支持 {#what-the-firmware-supports-on-this-board}
-
-最新镜像为 TaishanPi 3M 包含的功能，以及各可选功能的默认状态：
-
-<FirmwareFeatures />
-
-项目板子页面里 TaishanPi 3M 在固件、Windows 和 Linux 下的情况：
-
-<FirmwareBoardStatus />
-
-同一页面的板子说明：
-
-<FirmwareBoardNotes />
-
-## 设置选项 {#setup-options}
-
-最新版本固件设置菜单中的全部选项及默认值。展开菜单查看其中的选项。
-
-<FirmwareSettings />
+直接去：[安装固件](#install-the-firmware) · [安装 Windows](./windows.md) · [保留固件安装 Armbian](#armbian-with-the-uefi-firmware-kept)
 
 ## 安装固件 {#install-the-firmware}
 
@@ -62,11 +25,10 @@ BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
 写入完整镜像会替换分区表和 eMMC 上的全部内容，包括 LCKFB 预装的系统和已安装的 Armbian。
 :::
 
-先让板子进入 [MaskROM 模式](../getting-started/maskrom.md)：断电，短接 `RK3576`
-丝印正下方的两个 `MSK` 焊盘，把标有 OTG+DP 的 USB-C 口接到电脑，再上电。
+先把标有 OTG+DP 的 USB-C 口接到电脑，让板子进入 [MaskROM 模式](../getting-started/maskrom.md)。
 
 请用 Linux 或 macOS 电脑，不需要驱动。Windows 电脑暂时不能单独写固件。用 Maskrom Studio 0.4.1 或更新的版本，
-Windows（x64）可以写入两种带固件的完整系统：Windows 11，以及[保留固件的 Armbian](#armbian-with-the-uefi-firmware-kept)。
+Windows（x64）可以写入两种带固件的完整系统：[Windows 11](./windows.md)，以及[保留固件的 Armbian](#armbian-with-the-uefi-firmware-kept)。
 它们需要瑞芯微自己的驱动，用 DriverAssistant 安装（[步骤](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)）。
 如果驱动被换成了 WinUSB（例如用过 Zadig），请先[删除它](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#删除-winusb-驱动)。
 
@@ -99,9 +61,10 @@ Windows（x64）可以写入两种带固件的完整系统：Windows 11，以及
 用 `rkdeveloptool` 和 `dd` 的命令行步骤见
 [烧录说明](https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/flash.zh-CN.md)。
 
-## 从固件进入 MaskROM {#enter-maskrom-from-the-firmware}
+## 开机时的按键 {#enter-maskrom-from-the-firmware}
 
-板子运行这个固件时，在开机倒计时里按 **F4** 就会重启进入 MaskROM，以后再写入就不用短接焊盘了。
+以后再写入就不用镊子了：按住 **RECOVERY** 键再接电源（固件 0.6.3 或更新），或者在开机倒计时里按 **F4**，
+都会进入 MaskROM 模式（[步骤](../getting-started/maskrom.md#how-to-enter-maskrom-mode)）。
 
 倒计时里的其他按键：**Esc** 或 **F2** 进入设置（DSI 触摸屏上两指点按），**F9** 重置全部 UEFI 设置。
 
@@ -175,38 +138,7 @@ Armbian 的镜像不会自动这样安装。这种方式使用固件的设备树
 
 ## Windows on Arm {#windows-on-arm}
 
-用 Windows（x64）、Linux 或 macOS 电脑都可以装，不需要 U 盘：
-
-1. 准备 **ARM64** 版的 Windows 11 **23H2** 映像（[去哪里找](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/windows-image.md)），许可证自备。
-2. 拔掉板子上的 microSD 卡和 U 盘，接好屏幕和 USB 键盘。
-3. 安装 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases) 0.4.1 或更新的版本。
-   用 Windows 电脑的话，先装瑞芯微的驱动（[方法](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)）。
-4. 选 TaishanPi 3M、**安装 Windows**，再选你的映像，其余用推荐设置就行。UEFI 固件会一起写进去。
-5. 让板子进入 [MaskROM 模式](../getting-started/maskrom.md)，应用里的状态行会变绿。
-6. 确认清空 eMMC，开始写入。
-7. 应用提示之后，就让板子自己跑。它会重启并安装 Windows，要 20 到 40 分钟，中途不要断电。
-
-看到 Windows 桌面，角上写着“测试模式”，就装好了。没有的话，看[故障排除里的 Windows 部分](../../troubleshooting.md#windows)。
-哪些在板子上跑过、用的什么电脑，见[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。
-
-另外要知道：
-
-- **最高只能运行 Windows 11 23H2。** 24H2 及之后的版本需要 ARMv8.1 原子指令，RK3576 的
-  ARMv8.0 核心不支持。
-- **驱动是测试签名的**，所以 Windows 运行在测试模式下，桌面上会显示 "Test Mode"。
-- **28 GB 以上任何容量的 eMMC 都能安装**，需要 edk2-rk3576 0.6.2、woa-rockchip 0.6.3 和
-  Maskrom Studio 0.2.6 或更新版本；更早的版本会拒绝部分容量。
-- 驱动和安装器：[woa-rockchip](https://github.com/gahingwoo/woa-rockchip)，最新版本
-  <LatestRelease repo="woa-rockchip" />。
-- GPU 和显示驱动：[wddm-mali](https://github.com/gahingwoo/wddm-mali)。
-- NPU 驱动：[woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu)。
-- 不用这个应用、改用 U 盘安装：[woa-rockchip 安装说明](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/INSTALL.zh-CN.md)。
-
-### Windows 下能用什么 {#what-works-under-windows}
-
-woa-rockchip 状态表里 TaishanPi 3M 这一列：
-
-<WindowsStatus />
+见[在 TaishanPi 3M 上安装 Windows](./windows.md)：Maskrom Studio 会一次写好固件和 Windows。
 
 ## 救砖 {#recovery}
 
@@ -214,3 +146,42 @@ MaskROM 在 SoC 的 ROM 里，板子总能重新烧录。板子能启动但设�
 **Reset All Settings**，或在倒计时里按 F9。
 
 固件的问题请到 [edk2-rk3576 issue 区](https://github.com/gahingwoo/edk2-rk3576/issues)反馈。
+
+## 发布文件 {#releases}
+
+装了这个固件后的启动过程，供开发者参考：
+
+```
+BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
+```
+
+最新版本中这块板的镜像：
+
+<ReleaseAssets repo="edk2-rk3576" prefix="TaishanPi3M" />
+
+`emmc` 镜像带分区表，写入 eMMC，装 Windows 需要它。`sdcard` 镜像写入 microSD 卡，同时要把 `spl`
+文件写到 eMMC（第 64 扇区）。`.sfdisk` 文件单独包含 eMMC 分区表，`.png` 标出 MaskROM 焊盘的位置。
+固件会报告自己的版本为 `rk3576-TaishanPi3M-<版本号>`。
+
+标记为 [`ci`](https://github.com/gahingwoo/edk2-rk3576/releases/tag/ci) 的预发布版是 `main`
+分支的最新构建，给愿意试用的人。
+
+## 固件对这块板的支持 {#what-the-firmware-supports-on-this-board}
+
+最新镜像为 TaishanPi 3M 包含的功能，以及各可选功能的默认状态：
+
+<FirmwareFeatures />
+
+项目板子页面里 TaishanPi 3M 在固件、Windows 和 Linux 下的情况：
+
+<FirmwareBoardStatus />
+
+同一页面的板子说明：
+
+<FirmwareBoardNotes />
+
+## 设置选项 {#setup-options}
+
+最新版本固件设置菜单中的全部选项及默认值。展开菜单查看其中的选项。
+
+<FirmwareSettings />

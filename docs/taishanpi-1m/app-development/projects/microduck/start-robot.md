@@ -6,7 +6,7 @@ description: Drive the calibrated MicroDuck robot from a phone browser or a PS5 
 
 # Start the MicroDuck robot
 
-**Applies to:** the LCKFB MicroDuck robot image (Debian 12); not tested on Armbian · **Source:** [LCKFB wiki: Start the robot](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/start-robot.html)
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12) · **Source:** [LCKFB wiki: Start the robot](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/start-robot.html)
 
 With [first configuration](./first-configuration.md), [servo calibration](./servo-configuration.md) and [IMU calibration](./pose-configuration.md) done, the robot can be driven from a web page or with a PS5 gamepad. The web interface is in Chinese; button names are translated, with the Chinese label in quotes.
 

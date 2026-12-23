@@ -17,8 +17,7 @@ November 2026.
 
 Results of one test on one board, made when Armbian added the board in
 November 2026, with a Debian trixie GNOME image on the vendor kernel
-(Linux 6.1) and the edge kernel (Linux 7.3) of that time. Later kernels
-have not been tested here.
+(Linux 6.1) and the edge kernel (Linux 7.3) of that time.
 
 | | vendor | edge |
 |---|---|---|
@@ -28,13 +27,13 @@ have not been tested here.
 | 10.1 inch DSI screen and touch ([C41409463](../accessories.md#101-inch-mipi-dsi-touch-screen-800-x-1280)) | yes | yes |
 | GPU (Panfrost) | yes | yes |
 | Audio: headphones, onboard microphone | yes | yes |
-| Headset microphone | not tested | no |
+| Headset microphone | no result | no |
 | Fan | yes | yes |
-| NPU | not tested | yes (Rocket driver) |
+| NPU | no result | yes (Rocket driver) |
 | EC20 4G: data, calls, SMS | yes | yes |
 | MIPI camera (IMX415) | yes | no: mainline has no RK3576 capture driver |
 
-Not tested: Ubuntu noble and resolute images, the two other screens, PCIe
+No results for: Ubuntu noble and resolute images, the two other screens, PCIe
 and SATA cards in the mini PCIe slot, the headset microphone, the NPU on
 vendor, and GNSS on the EC20.
 

@@ -6,7 +6,7 @@ description: Give each of the 15 MicroDuck servos its own bus ID from the calibr
 
 # MicroDuck servo ID assignment
 
-**Applies to:** the LCKFB MicroDuck robot image (Debian 12); not tested on Armbian · **Source:** [LCKFB wiki: ID assignment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/id-assignment.html)
+**Applies to:** the LCKFB MicroDuck robot image (Debian 12) · **Source:** [LCKFB wiki: ID assignment](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/microduck/id-assignment.html)
 
 With the network set up ([First configuration](./first-configuration.md)), servo IDs are assigned from a web page. The ID is the address of a servo on the bus: the JLCLab TaishanPi 1M uses it to find the joint it controls.
 

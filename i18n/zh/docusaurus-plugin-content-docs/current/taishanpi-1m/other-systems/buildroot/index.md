@@ -6,13 +6,13 @@ description: 在 TaishanPi 1M 上烧录原厂 Buildroot 镜像、连接调试，
 
 # Buildroot 镜像 {#buildroot-image}
 
-**适用于：** 原厂 Buildroot 镜像，未在 Armbian 上测试 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)
+**适用于：** 原厂 Buildroot 镜像 · **来源：** [LCKFB wiki：Buildroot系统使用文档](https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/buildroot-system-usage.html)
 
 本页介绍 JLCLab TaishanPi 1M 上原厂 Buildroot 镜像特有的内容：烧录、连接和查看系统状态。
 
 ## 准备工作 {#what-you-need}
 
-- 一台 Windows 10 电脑（wiki 基于它编写，LCKFB 未测试其他系统）。
+- 一台 Windows 10 电脑（wiki 基于它编写）。
 - 电脑上装好 [ADB](../../app-development/adb.md) 和串口终端。
 - 可选，40 针排针测试用：逻辑分析仪、万用表。
 

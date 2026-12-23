@@ -54,12 +54,14 @@ charsiu "The capital of France is"
 
 ### Speed
 
-charsiu's README compares it with Rockchip's rkllm on another RK3576
-board. As published there:
+A token is a piece of a word. charsiu's README has these figures from a
+TaishanPi 3M, next to llama.cpp on the CPU:
 
-<CharsiuSpeed />
+<CharsiuSpeed against="llamaCpp" />
 
-TODO(source needed): figures measured on the TaishanPi 3M under Linux.
+And from another RK3576 board, next to Rockchip's own rkllm:
+
+<CharsiuSpeed against="vendor" />
 
 ### Chat window
 
@@ -110,4 +112,4 @@ images.
 
 Under Windows on Arm the NPU is driven by
 [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu), which also
-runs charsiu ([UEFI firmware, Windows on Arm](../other-systems/uefi.md#windows-on-arm)).
+runs charsiu ([Install Windows](../other-systems/windows.md)).

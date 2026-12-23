@@ -41,8 +41,9 @@ load, such as the official one
 
 ## Entering MaskROM mode
 
-Short the two `MSK` pads under the `RK3576` silkscreen while powering on,
-with the OTG+DP port connected to the computer
+With the UEFI firmware 0.6.3 or later on the board, hold `REC` while you connect
+the power and count to three. On any other board, connect the two `MSK` pads
+with tweezers instead
 ([MaskROM and loader mode](./getting-started/maskrom.md)).
 
 ## Calls on the EC20 fail for half a minute after boot
@@ -56,5 +57,4 @@ No. The board starts when power is applied. RESET resets the board.
 
 ## Does Windows run on it?
 
-Through the community [UEFI firmware](./other-systems/uefi.md#windows-on-arm), Windows 11
-23H2 at most. [Steps](./other-systems/uefi.md#windows-on-arm).
+Yes, Windows 11 up to 23H2: [Install Windows](./other-systems/windows.md).

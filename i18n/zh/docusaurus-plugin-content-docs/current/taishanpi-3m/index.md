@@ -15,7 +15,7 @@ JLCLab TaishanPi 3M 是一块基于 Rockchip RK3576 的单板计算机。销售�
 刚拿到板子，先看[快速上手](./getting-started/quick-start.md)：要另外买什么、第一次上电、安装 Armbian。然后：
 
 - [原厂镜像](./getting-started/install-system.md)（Android、Debian、Ubuntu、Buildroot）
-- [UEFI 固件和 Windows](./other-systems/uefi.md)
+- [安装 Windows](./other-systems/windows.md)和 [UEFI 固件](./other-systems/uefi.md)
 - [40-pin 引脚定义](./hardware/index.md#40-pin-header)和[调试串口](./getting-started/interfaces/debug-serial.md)
 - [故障排除](../troubleshooting.md)
 

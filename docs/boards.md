@@ -24,7 +24,7 @@ names such as `LCKFB-TSPI-...` and in the Armbian board IDs.
 | Power input | USB-C 5 V 3 A | USB-C 5 V (official adapter 5 V 3 A) | DC jack 12 V, at least 3 A |
 | Armbian board ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
 | Armbian kernels | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
-| Windows on Arm, through a community UEFI firmware | [yes](./taishanpi-1m/other-systems/uefi.md) | [yes](./taishanpi-3m/other-systems/uefi.md) | [work in progress](./taishanpi-4m/other-systems/uefi.md) |
+| Windows on Arm, through a community UEFI firmware | [yes](./taishanpi-1m/other-systems/uefi.md) | [yes](./taishanpi-3m/other-systems/windows.md) | [work in progress](./taishanpi-4m/other-systems/uefi.md) |
 | Start here | [Quick start](./taishanpi-1m/getting-started/quick-start.md) | [Quick start](./taishanpi-3m/getting-started/quick-start.md) | [Quick start](./taishanpi-4m/getting-started/index.md) |
 
 <ArmbianNote />
@@ -38,7 +38,7 @@ sources. RAM and storage depend on the variant you buy.
 |---|---|
 | Linux for daily use, with updates | [Armbian](https://www.armbian.com/), based on Debian and Ubuntu |
 | Android, or to follow the vendor's guides | A vendor image: [1M](./taishanpi-1m/other-systems/index.md), [3M](./taishanpi-3m/other-systems/vendor-images.md), [4M](./taishanpi-4m/other-systems/index.md) |
-| Windows 11 | The UEFI firmware first, then Windows: [1M](./taishanpi-1m/other-systems/uefi.md), [3M](./taishanpi-3m/other-systems/uefi.md#windows-on-arm), [4M](./taishanpi-4m/other-systems/uefi.md) |
+| Windows 11 | The UEFI firmware first, then Windows: [1M](./taishanpi-1m/other-systems/uefi.md), [3M](./taishanpi-3m/other-systems/windows.md), [4M](./taishanpi-4m/other-systems/uefi.md) |
 
 Armbian's file names use the older board IDs from the table above.
 
@@ -55,7 +55,7 @@ job works from every computer:
 | UEFI firmware alone | no | 1M, 3M and 4M |
 | Windows onto the eMMC | 3M only | 1M, 3M and 4M |
 
-This table says what the tools offer, not what was tested on every board:
+What has run on which board:
 [test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
 The Maskrom Studio rows change with its releases:
 [current list](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows).

@@ -74,7 +74,7 @@ LCKFB 还在[开源硬件页面](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open
 
 ## 4G HUB 2.0 扩展板 {#4g-hub-20-expansion-board}
 
-**适用于：** 原厂镜像（Buildroot、Ubuntu、Debian、Android）；未在 Armbian 上公开测试 · **来源：** [LCKFB wiki：【底部39脚】4G_HUB2.0_ET100_HS扩展板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)
+**适用于：** 原厂镜像（Buildroot、Ubuntu、Debian、Android） · **来源：** [LCKFB wiki：【底部39脚】4G_HUB2.0_ET100_HS扩展板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/4g-hub2-0-et100-hs-expansion-board/)
 
 接在背面 39-pin 接口上的这块扩展板需要更新内核才能用：新内核加入了网口自动延时和 USB HUB 供电使能。
 
@@ -89,7 +89,7 @@ LCKFB 还在[开源硬件页面](https://wiki.lckfb.com/zh-hans/tspi-rk3566/open
 
 ## 4 寸 MIPI 屏幕转接板 {#4-inch-mipi-screen-adapter-board}
 
-**适用于：** 原厂 Android 镜像；未在 Armbian 上公开测试 · **来源：** [LCKFB wiki：MIPI 4寸长屏转接板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html)，社区用户 flyn 贡献
+**适用于：** 原厂 Android 镜像 · **来源：** [LCKFB wiki：MIPI 4寸长屏转接板](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/mipi-4inch-long-screen-adapter-board.html)，社区用户 flyn 贡献
 
 ![TaishanPi 1M 通过转接板点亮 4 寸长条屏](/img/taishanpi-1m/accessories/mipi-4inch-adapter.webp)
 

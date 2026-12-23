@@ -6,7 +6,7 @@ description: Cross-compile Qt 5.12.10 for the vendor Ubuntu image, or add Qt5 to
 
 # Qt5 on the TaishanPi 1M
 
-**Applies to:** vendor Ubuntu image and vendor Linux SDK with Buildroot, Ubuntu 18.04.6 build host; not tested on Armbian · **Source:** [LCKFB wiki: Qt5 porting](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html)
+**Applies to:** vendor Ubuntu image and vendor Linux SDK with Buildroot, Ubuntu 18.04.6 build host · **Source:** [LCKFB wiki: Qt5 porting](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/transplant-qt5.html)
 
 The demo project was written with Qt 5.12.10 on Windows. The example program is called `ClockTop`.
 

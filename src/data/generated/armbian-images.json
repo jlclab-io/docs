@@ -1,0 +1,128 @@
+{
+  "sources": [
+    "https://github.com/armbian/community/releases"
+  ],
+  "boards": {
+    "lckfb-taishanpi": {
+      "tag": "26.11.0-trunk.173",
+      "url": "https://github.com/armbian/community/releases/tag/26.11.0-trunk.173",
+      "publishedAt": "2026-12-18T01:55:24Z",
+      "prerelease": true,
+      "images": [
+        {
+          "codename": "resolute",
+          "branch": "current",
+          "kernel": "6.18.68",
+          "type": "gnome_desktop",
+          "size": 1440545900,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi_resolute_current_6.18.68_gnome_desktop.img.xz"
+        },
+        {
+          "codename": "resolute",
+          "branch": "current",
+          "kernel": "6.18.68",
+          "type": "kde-plasma_desktop",
+          "size": 1505866300,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi_resolute_current_6.18.68_kde-plasma_desktop.img.xz"
+        },
+        {
+          "codename": "resolute",
+          "branch": "current",
+          "kernel": "6.18.68",
+          "type": "minimal",
+          "size": 373487328,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi_resolute_current_6.18.68_minimal.img.xz"
+        },
+        {
+          "codename": "trixie",
+          "branch": "current",
+          "kernel": "6.18.68",
+          "type": "minimal",
+          "size": 398494620,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi_trixie_current_6.18.68_minimal.img.xz"
+        }
+      ]
+    },
+    "lckfb-taishanpi-3m": {
+      "tag": "26.11.0-trunk.173",
+      "url": "https://github.com/armbian/community/releases/tag/26.11.0-trunk.173",
+      "publishedAt": "2026-12-18T01:55:24Z",
+      "prerelease": true,
+      "images": [
+        {
+          "codename": "resolute",
+          "branch": "vendor",
+          "kernel": "6.1.172",
+          "type": "gnome_desktop",
+          "size": 1369484300,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi-3m_resolute_vendor_6.1.172_gnome_desktop.img.xz"
+        },
+        {
+          "codename": "resolute",
+          "branch": "vendor",
+          "kernel": "6.1.172",
+          "type": "kde-plasma_desktop",
+          "size": 1487105956,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi-3m_resolute_vendor_6.1.172_kde-plasma_desktop.img.xz"
+        },
+        {
+          "codename": "resolute",
+          "branch": "vendor",
+          "kernel": "6.1.172",
+          "type": "minimal",
+          "size": 362153036,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi-3m_resolute_vendor_6.1.172_minimal.img.xz"
+        },
+        {
+          "codename": "trixie",
+          "branch": "vendor",
+          "kernel": "6.1.172",
+          "type": "minimal",
+          "size": 358073872,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi-3m_trixie_vendor_6.1.172_minimal.img.xz"
+        }
+      ]
+    },
+    "lckfb-taishanpi-4m": {
+      "tag": "26.11.0-trunk.173",
+      "url": "https://github.com/armbian/community/releases/tag/26.11.0-trunk.173",
+      "publishedAt": "2026-12-18T01:55:24Z",
+      "prerelease": true,
+      "images": [
+        {
+          "codename": "resolute",
+          "branch": "vendor",
+          "kernel": "6.1.172",
+          "type": "gnome_desktop",
+          "size": 1385855380,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi-4m_resolute_vendor_6.1.172_gnome_desktop.img.xz"
+        },
+        {
+          "codename": "resolute",
+          "branch": "vendor",
+          "kernel": "6.1.172",
+          "type": "kde-plasma_desktop",
+          "size": 1500081692,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi-4m_resolute_vendor_6.1.172_kde-plasma_desktop.img.xz"
+        },
+        {
+          "codename": "resolute",
+          "branch": "vendor",
+          "kernel": "6.1.172",
+          "type": "minimal",
+          "size": 374323284,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi-4m_resolute_vendor_6.1.172_minimal.img.xz"
+        },
+        {
+          "codename": "trixie",
+          "branch": "vendor",
+          "kernel": "6.1.172",
+          "type": "minimal",
+          "size": 379087252,
+          "url": "https://github.com/armbian/community/releases/download/26.11.0-trunk.173/Armbian_community_26.11.0-trunk.173_Lckfb-taishanpi-4m_trixie_vendor_6.1.172_minimal.img.xz"
+        }
+      ]
+    }
+  },
+  "generatedAt": "2026-12-23T23:12:16.311Z"
+}

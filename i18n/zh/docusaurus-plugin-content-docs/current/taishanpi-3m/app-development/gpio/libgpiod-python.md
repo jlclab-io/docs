@@ -6,7 +6,7 @@ description: 用 Python 和 libgpiod 绑定操作 JLCLab TaishanPi 3M 40Pin 排�
 
 # libgpiod Python 编程 {#libgpiod-in-python}
 
-**适用于：** 原厂 Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：libgpiod Python 编程](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-python.html)
+**适用于：** 原厂 Debian 12 镜像 · **来源：**[LCKFB wiki：libgpiod Python 编程](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/libgpiod-python.html)
 
 本文用 libgpiod v1 的 Python 绑定给出操作 JLCLab TaishanPi 3M 40Pin 排针 GPIO 的示例。引脚编号和命令行工具见[使用 libgpiod 操作 GPIO](index.md)。
 

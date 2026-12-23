@@ -99,6 +99,35 @@ async function releases() {
   };
 }
 
+// Armbian's community images, straight from their pre-releases: the download
+// page of a board can come later than its images. Per board the newest release
+// that has it, since a release is filled board by board while it is built.
+async function armbianImages() {
+  const list = 'https://api.github.com/repos/armbian/community/releases?per_page=10';
+  const found = await fetchJson(list, {github: true});
+  if (!Array.isArray(found)) throw new Error('armbian/community: the release list format changed');
+  // GitHub sorts by the date of the commit, not of the release.
+  found.sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''));
+  const boards = {};
+  for (const slug of ['lckfb-taishanpi', 'lckfb-taishanpi-3m', 'lckfb-taishanpi-4m']) {
+    for (const r of found.filter((x) => !x.draft)) {
+      const images = [];
+      for (const a of r.assets ?? []) {
+        // Armbian_community_<version>_<Board>_<codename>_<branch>_<kernel>_<type>.img.xz
+        const m = /^Armbian_community_[^_]+_([^_]+)_([^_]+)_([^_]+)_([^_]+)_(.+)\.img\.xz$/.exec(a.name);
+        if (m && m[1].toLowerCase() === slug) images.push({codename: m[2], branch: m[3], kernel: m[4], type: m[5], size: a.size, url: a.browser_download_url});
+      }
+      if (!images.length) continue;
+      images.sort((a, b) => a.type.localeCompare(b.type) || a.codename.localeCompare(b.codename) || a.branch.localeCompare(b.branch));
+      boards[slug] = {tag: r.tag_name, url: r.html_url, publishedAt: r.published_at, prerelease: r.prerelease, images};
+      break;
+    }
+    // Shown only for the 4M today; the others are kept when they are there.
+    if (!boards[slug] && slug === 'lckfb-taishanpi-4m') throw new Error(`armbian/community has no board files for ${slug} in its last releases, or their names changed`);
+  }
+  return {sources: ['https://github.com/armbian/community/releases'], boards};
+}
+
 async function edk2Features() {
   const rel = await fetchJson('https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest', {github: true});
   const asset = rel.assets.find((a) => a.name === 'FEATURES.json');
@@ -292,9 +321,23 @@ async function woaStatus() {
 async function charsiuSpeed() {
   const repo = 'gahingwoo/charsiu';
   const md = await readme(repo, 'README.md');
-  const m = md.match(/^## Against the vendor\n+([\s\S]*?)\n+```\n([\s\S]*?)\n```/m);
-  if (!m || !/time to first token/.test(m[2])) throw new Error(`${repo} README: no figures block under "## Against the vendor" (format changed?)`);
-  return {sources: [`https://github.com/${repo}/blob/main/README.md`], url: `https://github.com/${repo}#against-the-vendor`, setup: m[1].replace(/\s*\n\s*/g, ' ').trim(), figures: m[2]};
+  const section = md.split(/^## /m).find((s) => /^RK3576 against the vendor\n/.test(s));
+  // A subsection as it stands: paragraphs, and tables as rows of cells.
+  const blocks = (title) => {
+    const text = section?.split(/^### /m).find((s) => s.startsWith(`${title}\n`));
+    const out = (text ?? '').split(/\n{2,}/).slice(1).map((b) => b.trim()).filter(Boolean).map((b) =>
+      b.startsWith('|')
+        ? {table: b.split('\n').filter((l) => !/^\|[-:| ]+\|$/.test(l)).map((l) => l.slice(1, -1).split('|').map((c) => c.trim()))}
+        : {text: b.replace(/\s*\n\s*/g, ' ').replace(/\]\((?!https?:|#)([^)]+)\)/g, `](https://github.com/${repo}/blob/main/$1)`)});
+    if (!out.some((b) => b.table)) throw new Error(`${repo} README: no table under "### ${title}" of the RK3576 section (format changed?)`);
+    return out;
+  };
+  return {
+    sources: [`https://github.com/${repo}/blob/main/README.md`],
+    url: `https://github.com/${repo}#rk3576-against-the-vendor`,
+    llamaCpp: blocks('llama.cpp'),
+    vendor: blocks("Rockchip's runtime"),
+  };
 }
 
 // LCSC product pages for every part linked from docs/: the model name,
@@ -387,6 +430,7 @@ await mkdir(outDir, {recursive: true});
 await generate('releases', releases);
 await generate('edk2-features', edk2Features);
 await generate('armbian-boards', armbianBoards);
+await generate('armbian-images', armbianImages);
 await generate('sbc-mainline', sbcMainline);
 await generate('edk2-board', edk2Board);
 await generate('woa-status', woaStatus);

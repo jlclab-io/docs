@@ -6,7 +6,7 @@ description: A Qt face recognition application for the TaishanPi 1M using OpenCV
 
 # OpenCV face recognition with Haar cascades
 
-**Applies to:** vendor Buildroot image, Ubuntu 22.04 build host; not tested on Armbian · **Source:** [LCKFB wiki: OpenCV face recognition with Haar cascades](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html)
+**Applies to:** vendor Buildroot image, Ubuntu 22.04 build host · **Source:** [LCKFB wiki: OpenCV face recognition with Haar cascades](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-opencv-face-recognition-haar-lpbh.html)
 
 Contributed to the LCKFB wiki by 光阴似健.
 

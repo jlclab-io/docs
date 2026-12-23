@@ -15,7 +15,7 @@ import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/compo
 ## 硬件实测 {#what-works}
 
 以下是 2026 年 11 月 Armbian 加入这块板时，在一块板上做的一次测试的结果：Debian trixie GNOME 镜像，
-当时的 vendor 内核（Linux 6.1）和 edge 内核（Linux 7.3）。之后的内核没有在这里测试过。
+当时的 vendor 内核（Linux 6.1）和 edge 内核（Linux 7.3）。
 
 | | vendor | edge |
 |---|---|---|
@@ -25,13 +25,13 @@ import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/compo
 | 10.1 寸 DSI 屏和触摸（[C41409463](../accessories.md#101-inch-mipi-dsi-touch-screen-800-x-1280)） | 可用 | 可用 |
 | GPU（Panfrost） | 可用 | 可用 |
 | 音频：耳机、板载麦克风 | 可用 | 可用 |
-| 耳机麦克风 | 未测试 | 不可用 |
+| 耳机麦克风 | 没有结果 | 不可用 |
 | 风扇 | 可用 | 可用 |
-| NPU | 未测试 | 可用（Rocket 驱动） |
+| NPU | 没有结果 | 可用（Rocket 驱动） |
 | EC20 4G：上网、通话、短信 | 可用 | 可用 |
 | MIPI 摄像头（IMX415） | 可用 | 不可用：主线没有 RK3576 摄像头采集驱动 |
 
-未测试：Ubuntu noble 和 resolute 镜像、另外两款屏幕、Mini PCIe 插槽里的 PCIe 和 SATA 卡、
+没有结果的：Ubuntu noble 和 resolute 镜像、另外两款屏幕、Mini PCIe 插槽里的 PCIe 和 SATA 卡、
 耳机麦克风、vendor 下的 NPU，以及 EC20 的 GNSS。
 
 edge 的结果来自手动拷入板级文件的镜像；当时还没烧录过全新构建的 edge 桌面镜像。

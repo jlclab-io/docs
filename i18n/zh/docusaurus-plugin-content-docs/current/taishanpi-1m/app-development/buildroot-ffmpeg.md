@@ -6,7 +6,7 @@ description: 交叉编译 x264 和 Rockchip 版 FFmpeg，并安装到 TaishanPi 
 
 # 在 Buildroot 镜像中添加 FFmpeg {#add-ffmpeg-to-the-buildroot-image}
 
-**适用于：** 原厂 Buildroot 镜像，编译主机为 Ubuntu 18.04.6；未在 Armbian、Debian、Ubuntu 上测试 · **来源：** [LCKFB wiki：Buildroot添加ffmpeg](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/buildroot-add-ffmpeg.html)
+**适用于：** 原厂 Buildroot 镜像，编译主机为 Ubuntu 18.04.6 · **来源：** [LCKFB wiki：Buildroot添加ffmpeg](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/buildroot-add-ffmpeg.html)
 
 ## 1. 烧录镜像 {#flash-the-image}
 

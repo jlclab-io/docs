@@ -12,7 +12,7 @@ The vendor Android image is standard Android 11. This page covers what is specif
 
 ## What you need {#what-you-need}
 
-- A Windows 10 PC (the wiki was written on one; other systems were not tested by LCKFB).
+- A Windows 10 PC (the wiki was written on one).
 - [ADB](../../app-development/adb.md) and a serial terminal on the PC.
 - Optional, for the 40-pin header tests: a logic analyzer and a multimeter.
 

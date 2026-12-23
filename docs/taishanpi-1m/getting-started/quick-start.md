@@ -106,9 +106,9 @@ on the eMMC is erased; the vendor's system can be
 5. When the app says it is done, unplug the board. Connect the screen and
    keyboard, then the power supply.
 
-In December 2026 this job was not tested on a TaishanPi 1M yet. Look at the
-[test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)
-first. If it fails, MaskROM mode still works and you can write a
+What has run on which board:
+[test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
+If the write fails, MaskROM mode still works and you can write a
 [vendor image](./install-system.md).
 
 ## First boot

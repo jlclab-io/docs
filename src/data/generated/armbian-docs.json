@@ -1,16 +1,16 @@
 {
   "sources": [
-    "https://raw.githubusercontent.com/armbian/documentation/9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f/docs/getting-started/first-boot-and-login.md",
-    "https://raw.githubusercontent.com/armbian/documentation/9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f/docs/config/index.md",
-    "https://raw.githubusercontent.com/armbian/documentation/9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f/docs/user-guide/networking.md",
-    "https://raw.githubusercontent.com/armbian/documentation/9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f/docs/config/access.md",
-    "https://raw.githubusercontent.com/armbian/documentation/9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f/docs/getting-started/updating.md",
-    "https://raw.githubusercontent.com/armbian/documentation/9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f/docs/config/kernel.md",
-    "https://raw.githubusercontent.com/armbian/documentation/9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f/docs/getting-started/install-to-internal-storage.md"
+    "https://raw.githubusercontent.com/armbian/documentation/a1b043cee24c4c2ef208293b2fcbc3523ae82025/docs/getting-started/first-boot-and-login.md",
+    "https://raw.githubusercontent.com/armbian/documentation/a1b043cee24c4c2ef208293b2fcbc3523ae82025/docs/config/index.md",
+    "https://raw.githubusercontent.com/armbian/documentation/a1b043cee24c4c2ef208293b2fcbc3523ae82025/docs/user-guide/networking.md",
+    "https://raw.githubusercontent.com/armbian/documentation/a1b043cee24c4c2ef208293b2fcbc3523ae82025/docs/config/access.md",
+    "https://raw.githubusercontent.com/armbian/documentation/a1b043cee24c4c2ef208293b2fcbc3523ae82025/docs/getting-started/updating.md",
+    "https://raw.githubusercontent.com/armbian/documentation/a1b043cee24c4c2ef208293b2fcbc3523ae82025/docs/config/kernel.md",
+    "https://raw.githubusercontent.com/armbian/documentation/a1b043cee24c4c2ef208293b2fcbc3523ae82025/docs/getting-started/install-to-internal-storage.md"
   ],
   "repo": "armbian/documentation",
-  "commit": "9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f",
-  "commitDate": "2026-12-02T05:46:06Z",
+  "commit": "a1b043cee24c4c2ef208293b2fcbc3523ae82025",
+  "commitDate": "2026-12-23T20:28:51Z",
   "license": "GPL-3.0",
   "pages": [
     {
@@ -49,5 +49,5 @@
       "url": "https://docs.armbian.com/getting-started/install-to-internal-storage/"
     }
   ],
-  "generatedAt": "2026-12-02T09:51:21.856Z"
+  "generatedAt": "2026-12-23T23:12:53.786Z"
 }

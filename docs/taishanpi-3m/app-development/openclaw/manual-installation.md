@@ -6,7 +6,7 @@ description: Install OpenClaw with its install script on the vendor Ubuntu 24 im
 
 # Installing OpenClaw manually {#installing-openclaw-manually}
 
-**Applies to:** vendor Debian 12 and Ubuntu 24 images (the example uses Ubuntu 24), not tested on Armbian · **Source:** [LCKFB wiki: OpenClaw manual installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation.html)
+**Applies to:** vendor Debian 12 and Ubuntu 24 images (the example uses Ubuntu 24) · **Source:** [LCKFB wiki: OpenClaw manual installation](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-manual-installation.html)
 
 This page installs OpenClaw on the JLCLab TaishanPi 3M with the official install script, goes through the onboarding and makes the web UI reachable from the LAN.
 

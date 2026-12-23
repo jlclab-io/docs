@@ -6,7 +6,7 @@ description: Pair a PS4 or compatible Bluetooth gamepad with the TaishanPi 3M an
 
 # Qmini Bluetooth gamepad
 
-**Applies to:** vendor Debian 12 image, not tested on Armbian · **Source:** [LCKFB wiki: Bluetooth gamepad](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/bt-controller.html)
+**Applies to:** vendor Debian 12 image · **Source:** [LCKFB wiki: Bluetooth gamepad](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/projects/unitree-qmini-robot/bt-controller.html)
 
 The [Qmini robot](index.md) is controlled with a Bluetooth gamepad paired
 with the JLCLab TaishanPi 3M.

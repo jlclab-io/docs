@@ -4,6 +4,8 @@ sidebar_label: Troubleshooting
 description: Known faults of the JLCLab TaishanPi 1M, 3M and 4M and what to do about them, from a board the computer does not see to going back to the factory system.
 ---
 
+import {LatestRelease} from '@site/src/components/Generated';
+
 # Troubleshooting
 
 **Applies to:** the JLCLab TaishanPi 1M, 3M and 4M, with the systems named in each row
@@ -14,6 +16,16 @@ the Maskrom Studio app, see
 [its own page](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md).
 
 ## The computer does not see the board {#board-not-seen}
+
+The board must be in MaskROM or Loader mode, with a dark screen. A board that
+runs its system is not seen. This is what the computer then shows:
+
+| Your computer | Where to look | Driver |
+|---|---|---|
+| Windows | Device Manager: **Rockusb Device** | Rockchip's, see below. There is none for Windows on Arm: use another computer |
+| Mac | System Information, **USB**: a device with the vendor ID `0x2207`. If macOS asks whether the accessory may connect, click **Allow** | none |
+| Linux | `lsusb` prints a line with `2207:` | none, but a udev rule for some packages |
+| Virtual machine (Parallels, VirtualBox, VMware) | In the virtual machine, as above | Give the USB device to the virtual machine. The board comes back as a new device during a write and has to be given again. Easier: use the tool on the computer itself |
 
 | Sign | Cause | What to do |
 |---|---|---|
@@ -26,7 +38,19 @@ the Maskrom Studio app, see
 In MaskROM mode the USB ID is `2207:350a` on the 1M, `2207:350e` on the 3M
 and `2207:350b` on the 4M.
 
-## The board does not start {#does-not-start}
+## The board shows nothing, or does not start {#does-not-start}
+
+Check in this order:
+
+1. Is a LED on? If not, it has no power: see the first row of the table.
+2. Is the screen on, set to the right input, and its cable in an **output**? On
+   the 4M use TX0 or TX1.
+3. Unplug the power. Take out microSD cards and USB sticks. Connect the screen
+   first, then the power, and wait two minutes.
+4. Still dark? Put the board in MaskROM mode ([1M](./taishanpi-1m/getting-started/maskrom.md),
+   [3M](./taishanpi-3m/getting-started/maskrom.md), [4M](./taishanpi-4m/getting-started/maskrom.md#maskrom-mode)).
+   If the [computer sees it](#board-not-seen), the board is alive: write a
+   system again.
 
 | Sign | Cause | What to do |
 |---|---|---|
@@ -47,6 +71,7 @@ and `2207:350b` on the 4M.
 | DSI screen: light, but no picture | The ribbon is loose | Power off and seat the ribbon again at both ends |
 | Vendor image: the DSI screen stays dark | The image or its overlay is for other hardware | Choose the screen: [3M](./taishanpi-3m/getting-started/interfaces/mipi-dsi.md), [4M](./taishanpi-4m/other-systems/index.md#image-variants) |
 | 4M, vendor image: one of several outputs stays dark | Each display path serves one output | [Display paths](./taishanpi-4m/low-level-dev/display-config.md#display-paths) |
+| 3M with a UEFI firmware before 0.6.3: black, with only a small keyboard sign | HDMI was plugged in while the firmware started | Press RESET and leave the cable in. Then [update the firmware](./taishanpi-3m/other-systems/uefi.md#updates) |
 | 3M: no picture after a change in the firmware's display settings | A setting the monitor cannot show | Press F9 during the boot countdown: it resets all UEFI settings |
 
 ## Network, Wi-Fi and Bluetooth {#network}
@@ -64,7 +89,7 @@ For the TaishanPi 3M with the [UEFI firmware](./taishanpi-3m/other-systems/uefi.
 
 | Sign | Cause | What to do |
 |---|---|---|
-| No list, although two systems are installed | A card or USB stick with a Windows installer is in the board | Take it out |
+| No list, although two systems are installed | A card or USB stick with a Windows installer is in the board | Take it out. Firmware 0.6.3 and later shows the list with an installer in the board too |
 | | Windows setup has not finished | Finish it |
 | | The list is turned off | Setup, **Boot Settings**, **Boot Style**: Quick start |
 | | The firmware is older than 0.6.0 | Update it with [Keep the partitions](./taishanpi-3m/other-systems/uefi.md#updates) |
@@ -74,8 +99,11 @@ For the TaishanPi 3M with the [UEFI firmware](./taishanpi-3m/other-systems/uefi.
 
 | Sign | Cause | What to do |
 |---|---|---|
-| The installer refuses the ISO | It is for PCs (x64), or too new for the chip | Use an **ARM64** ISO of Windows 11 23H2 (build 22631): it fits all three boards. The 3M cannot run 24H2 or later. [What each board takes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md#which-windows-image) |
+| The first setup stays on a white page | A fault in driver package 0.8.1. It is fixed in 0.8.2 | [Install Windows](./taishanpi-3m/other-systems/windows.md) again with 0.8.2 or later. The app takes the newest package, now <LatestRelease repo="woa-rockchip" /> |
+| The installer refuses the ISO | It is for PCs (x64), or too new for the chip | Use an **ARM64** ISO of Windows 11 23H2 (build 22631): it fits all three boards. The 3M cannot run 24H2 or later, the 1M can run up to 25H2. [What each board takes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md#which-windows-image) |
 | Not enough space on the eMMC | The ISO holds many editions | Use an image with one edition |
+| 3M: Charsiu Desktop is missing on the first desktop | It is still being installed | Wait a minute or two |
+| 3M: Windows shuts down when you press `REC` | The key is the power button under Windows | Normal. What it does is set in Windows' power options |
 | "Test Mode" on the desktop | The drivers are test-signed | Normal. Leave test signing on, or the drivers no longer load |
 | No Wi-Fi or Bluetooth at the first start | Their firmware files are not there yet | Connect a network cable, sign in, wait a few minutes and restart. More: [network, Wi-Fi, Bluetooth](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md#windows-network-wi-fi-bluetooth) |
 | 4M: Windows freezes at the start with an NVMe drive fitted | Microsoft's NVMe driver does not work on it | Take the drive out ([details](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md#nvme)) |

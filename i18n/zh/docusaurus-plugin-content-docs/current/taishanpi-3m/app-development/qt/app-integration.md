@@ -6,7 +6,7 @@ description: 在 JLCLab TaishanPi 3M 的原厂 SDK 中把 Qt 应用打包为 Bui
 
 # 将 Qt 应用内置到 Buildroot {#building-a-qt-application-into-buildroot}
 
-**适用于：** 原厂 Buildroot 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：Buildroot 应用内置](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/app-integration.html)
+**适用于：** 原厂 Buildroot 镜像 · **来源：**[LCKFB wiki：Buildroot 应用内置](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/app-integration.html)
 
 ## 概述 {#overview}
 

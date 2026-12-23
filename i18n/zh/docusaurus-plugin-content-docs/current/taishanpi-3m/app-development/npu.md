@@ -49,11 +49,13 @@ Anthropic 的接口，`charsiu doctor` 检查环境。设置 `CHARSIU_NPU=0` 则
 
 ### 速度 {#speed}
 
-charsiu 的 README 把它和 Rockchip 的 rkllm 在另一块 RK3576 板子上做了对比：
+token 可以理解成一个词或词的一部分。下面是 charsiu 的 README 里 TaishanPi 3M 上的数据，和 CPU 上的 llama.cpp 对比：
 
-<CharsiuSpeed />
+<CharsiuSpeed against="llamaCpp" />
 
-TODO(source needed)：在 TaishanPi 3M 上于 Linux 下实测的数据。
+在另一块 RK3576 板子上和 Rockchip 自己的 rkllm 对比：
+
+<CharsiuSpeed against="vendor" />
 
 ### 聊天窗口 {#chat-window}
 
@@ -93,4 +95,4 @@ LCKFB wiki 上有这套软件栈的 RK3576 教程，已迁移到本站的 [AI �
 ## Windows {#windows}
 
 Windows on Arm 下由 [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu) 驱动 NPU，
-它也能运行 charsiu（见 [UEFI 固件，Windows on Arm](../other-systems/uefi.md#windows-on-arm)）。
+它也能运行 charsiu（见[安装 Windows](../other-systems/windows.md)）。

@@ -6,7 +6,7 @@ description: 社区录制的 TaishanPi 1M Linux 驱动开发 Bilibili 视频系�
 
 # 驱动开发视频教程 {#driver-development-video-tutorials}
 
-**适用于：** 原厂 Linux SDK；未在 Armbian 上测试 · **来源：** [LCKFB wiki：【共建】驱动开发视频教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-tspi-driver-video-tutorial.html)
+**适用于：** 原厂 Linux SDK · **来源：** [LCKFB wiki：【共建】驱动开发视频教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/gj-tspi-driver-video-tutorial.html)
 
 由李Sir贡献到 LCKFB wiki。
 

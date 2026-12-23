@@ -233,4 +233,4 @@ nmtui-connect SSID
 
 Replace `SSID` with the name of your wireless network.
 
-_Generated from the Armbian documentation on 2026-12-02._
+_Generated from the Armbian documentation on 2026-12-23._

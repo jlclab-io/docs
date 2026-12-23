@@ -6,7 +6,7 @@ description: Copy the running root file system of a TaishanPi 1M with rsync and 
 
 # Back up the system image
 
-**Applies to:** vendor Ubuntu image, with a Linux PC and RKDevTool; not tested on Armbian · **Source:** [LCKFB wiki: Extract the on-board system image](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/extraction-board-system.html)
+**Applies to:** vendor Ubuntu image, with a Linux PC and RKDevTool · **Source:** [LCKFB wiki: Extract the on-board system image](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/extraction-board-system.html)
 
 This page copies the system running on a JLCLab TaishanPi 1M into an image that can be flashed to other boards. It backs up the root file system only, not the userdata partition. The wiki announces a userdata backup section but has no content for it.
 

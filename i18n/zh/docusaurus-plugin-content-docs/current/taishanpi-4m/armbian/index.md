@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: 在 JLCLab TaishanPi 4M 上安装 Armbian、哪些功能在板子上测过，以及屏幕怎么识别。
 ---
 
-import {ArmbianAvailability} from '@site/src/components/Generated';
+import {ArmbianAvailability, ArmbianImages} from '@site/src/components/Generated';
 
 # TaishanPi 4M 上的 Armbian {#armbian-on-the-taishanpi-4m}
 
@@ -12,14 +12,22 @@ import {ArmbianAvailability} from '@site/src/components/Generated';
 
 <ArmbianAvailability soc="rk3588" name="TaishanPi 4M" downloads="https://github.com/armbian/community/releases" />
 
-社区镜像是自动构建的预发布版。
+## 下载 {#download}
+
+Armbian 给这块板的官方页面是 [armbian.com/lckfb-taishanpi-4m](https://www.armbian.com/lckfb-taishanpi-4m/)，先看那里。
+如果它显示找不到页面，或者没有列出镜像，就用下面的。这些是 Armbian 为社区自动构建的预发布版：
+
+<ArmbianImages slug="lckfb-taishanpi-4m" />
+
+`vendor` 是 Rockchip 的内核。第一次用 Linux 的话，选 GNOME 桌面。
+
+以后想回到官方页面，先把它存成书签。等它有了这块板的镜像，下次安装就用官方页面的。
 
 ## 安装 {#install}
 
 这块板先从 eMMC 启动，eMMC 里没有系统才会看 microSD 卡，所以要先清空 eMMC。
 
-1. 打开 [armbian/community](https://github.com/armbian/community/releases) 最新的发布，展开全部文件，
-   找名字里带 `Lckfb-taishanpi-4m` 的：要桌面选 `gnome` 或 `kde-plasma`，只要命令行选 `minimal`。
+1. [下载](#download)一个镜像，文件名以 `.img.xz` 结尾。
 2. 用 [balenaEtcher](https://etcher.balena.io/) 把文件写进 microSD 卡，不用解压。写完后 Windows 如果问要不要格式化，选否。
 3. 清空 eMMC：进入 [Loader 模式](../getting-started/maskrom.md)，在 RKDevTool 里点**擦除所有**
    （[步骤](../getting-started/boot-from-microsd.md#boot-order)）。里面的系统会被删掉，原厂系统以后可以[再写回去](../../troubleshooting.md#factory-system)。
@@ -40,6 +48,8 @@ import {ArmbianAvailability} from '@site/src/components/Generated';
 
 以下是 2026 年 12 月 Armbian 加入这块板时，在一块板子上的测试结果
 （[第一次测试](https://github.com/armbian/build/pull/11762)、[板级文件和 edge](https://github.com/armbian/build/pull/11796)）：
+
+两种内核的区别见[名词解释](../../glossary.md)。
 
 | | vendor | edge |
 |---|---|---|

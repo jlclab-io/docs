@@ -84,7 +84,7 @@ eMMC 会被清空，原厂系统以后可以[再写回去](../../troubleshooting
 4. 确认清空 eMMC，开始写入。
 5. 应用提示完成后，拔掉板子上的线，接好屏幕和键盘，最后接电源。
 
-2026 年 12 月时，这一步还没有在 TaishanPi 1M 上测过，动手前先看一眼[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。
+哪些在哪块板上跑过，见[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。
 万一失败，MaskROM 模式照样能进，写回[原厂镜像](./install-system.md)就行。
 
 ## 首次开机 {#first-boot}

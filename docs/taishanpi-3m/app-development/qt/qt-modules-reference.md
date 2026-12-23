@@ -6,7 +6,7 @@ description: Every configurable Qt 5.15.11 module in the vendor Buildroot SDK fo
 
 # Buildroot Qt5 module reference
 
-**Applies to:** vendor Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Qt5 module reference](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-modules-reference.html)
+**Applies to:** vendor Buildroot image · **Source:** [LCKFB wiki: Qt5 module reference](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/qt-modules-reference.html)
 
 This page lists all configurable modules of **Qt 5.15.11** in the Buildroot
 SDK for the JLCLab TaishanPi 3M (RK3576). It is based on the `Config.in`

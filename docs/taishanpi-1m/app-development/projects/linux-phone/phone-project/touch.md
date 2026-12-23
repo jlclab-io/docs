@@ -6,7 +6,7 @@ description: Touch driver for the 3.1-inch screen and boot logo replacement in t
 
 # Phone project touch driver and boot logo
 
-**Applies to:** the vendor Android 11 and Linux SDKs (vendor kernel), not tested on Armbian · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
+**Applies to:** the vendor Android 11 and Linux SDKs (vendor kernel) · **Source:** [LCKFB wiki: 7. Build the Phone](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/mobile-phone-integrated-project.html)
 
 Touch driver of the 3.1-inch screen expansion board in the Linux phone project on the JLCLab TaishanPi 1M, and the boot logo. Backlight driver and screen parameters: [Drivers](./drivers.md). Hardware: [Phone project](./index.md).
 

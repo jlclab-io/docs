@@ -6,7 +6,7 @@ description: Back up and update OpenClaw on the TaishanPi 3M with the install sc
 
 # Updating OpenClaw {#updating-openclaw}
 
-**Applies to:** vendor Debian 12 and Ubuntu 24 images, not tested on Armbian · **Source:** [LCKFB wiki: OpenClaw update](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-update.html)
+**Applies to:** vendor Debian 12 and Ubuntu 24 images · **Source:** [LCKFB wiki: OpenClaw update](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-update.html)
 
 OpenClaw releases new versions often. This page updates an OpenClaw installation on the JLCLab TaishanPi 3M that was set up as in [Manual installation](./manual-installation.md).
 

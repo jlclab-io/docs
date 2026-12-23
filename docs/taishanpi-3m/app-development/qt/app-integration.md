@@ -6,7 +6,7 @@ description: Package a Qt application as a Buildroot package in the vendor SDK f
 
 # Building a Qt application into Buildroot
 
-**Applies to:** vendor Buildroot image, not tested on Armbian · **Source:** [LCKFB wiki: Building the app into Buildroot](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/app-integration.html)
+**Applies to:** vendor Buildroot image · **Source:** [LCKFB wiki: Building the app into Buildroot](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/qt-5-15/buildroot/app-integration.html)
 
 ## Overview
 

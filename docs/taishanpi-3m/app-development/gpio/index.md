@@ -6,7 +6,7 @@ description: Find the gpiochip and line numbers of the 40-pin header GPIOs on th
 
 # GPIO with libgpiod
 
-**Applies to:** vendor Debian 12 and Buildroot images, not tested on Armbian · **Source:** [LCKFB wiki: GPIO and libgpiod guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/)
+**Applies to:** vendor Debian 12 and Buildroot images · **Source:** [LCKFB wiki: GPIO and libgpiod guide](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-development-compilation/gpio-libgpiod/)
 
 libgpiod is the Linux user space library for GPIO, built on the kernel's
 GPIO character device interface (`/dev/gpiochipN`). This page shows how the

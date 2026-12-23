@@ -48,7 +48,9 @@ eMMC 会被清空，原厂系统也会被删掉。
 
 看到 Windows 桌面就装好了，角上显示“测试模式”是正常的。没有的话，看[故障排除里的 Windows 部分](../../troubleshooting.md#windows)。
 
-2026 年 12 月时，用应用写固件和装 Windows 还没有在 TaishanPi 4M 上测过（[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)，英文）。
+用 0.8.1 的驱动包，第一次设置时可能停在白屏，[处理办法在这里](../../troubleshooting.md#windows)。
+
+哪些在哪块板上跑过，见[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。
 万一失败，MaskROM 模式照样能进，可以[换回原厂镜像](#back-to-a-vendor-image)。
 
 ## Windows 下能用什么 {#what-works-under-windows}

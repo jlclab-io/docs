@@ -161,7 +161,7 @@ Connect a CAN test tool, then on the board run:
 
 `candump can0 &`
 
-The received data shows on the serial console (not tested over `adb shell`). Each line gives the device (`can0`), the sender's frame ID (`000` in the wiki's test), the length in `[]` and the data.
+The received data shows on the serial console. Each line gives the device (`can0`), the sender's frame ID (`000` in the wiki's test), the length in `[]` and the data.
 
 ### Send {#send}
 

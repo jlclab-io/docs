@@ -53,7 +53,7 @@ JLCLab TaishanPi 1M 的社区 UEFI 固件（EDK2 / TianoCore）由
 
 ## Windows 11 on Arm {#windows-11-on-arm}
 
-要准备：Linux 或 macOS 电脑、散热片、USB 2.0 集线器，以及 **ARM64** 版的 Windows 11 23H2 映像，许可证自备
+要准备：Linux 或 macOS 电脑、散热片、USB 2.0 集线器，以及 **ARM64** 版的 Windows 11 23H2 ISO（里面只含一个版本，最大约 4.7 GB），许可证自备
 （[去哪里找映像](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/windows-image.md)）。
 
 1. [装好固件](#install-the-firmware)，贴上散热片。
@@ -68,8 +68,9 @@ JLCLab TaishanPi 1M 的社区 UEFI 固件（EDK2 / TianoCore）由
 
 看到 Windows 桌面就装好了，角上显示“测试模式”是正常的。
 
-2026 年 12 月时，用应用安装还没有在 TaishanPi 1M 上测过（[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)，英文）。
-用 U 盘安装在板子上跑通过，步骤和已知限制见
+用 0.8.1 的驱动包，第一次设置时可能停在白屏，[处理办法在这里](../../troubleshooting.md#windows)。
+
+哪些在哪块板上跑过，见[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。改用 U 盘安装的步骤，以及已知限制，见
 [TaishanPi 1M 上的 Windows](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.zh-CN.md)。
 
 | | 在 Windows 上 |

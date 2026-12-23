@@ -6,7 +6,7 @@ description: The basic shell, vim, Git and patch commands used in the TaishanPi 
 
 # Common Linux and Git commands
 
-**Applies to:** Ubuntu build host and LCKFB vendor images; not tested on Armbian · **Source:** [LCKFB wiki: Part 3, common Linux commands](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html)
+**Applies to:** Ubuntu build host and LCKFB vendor images · **Source:** [LCKFB wiki: Part 3, common Linux commands](https://wiki.lckfb.com/zh-hans/tspi-rk3566/project-case/fat-little-cell-phone/linux-common-commands.html)
 
 Part 3 of the [Linux phone project](./index.md) for the JLCLab TaishanPi 1M. Video lesson (Bilibili, Chinese): [TaishanPi RK3566 Linux board training camp, lesson 2](https://www.bilibili.com/video/BV1bx421f7HW/).
 

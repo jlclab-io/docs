@@ -6,7 +6,7 @@ description: Cross-compile the SQLite3 library and use it from C programs on the
 
 # SQLite3 development environment
 
-**Applies to:** vendor Buildroot image, Ubuntu build host; not tested on Armbian · **Source:** [LCKFB wiki: SQLite3 database environment setup](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html)
+**Applies to:** vendor Buildroot image, Ubuntu build host · **Source:** [LCKFB wiki: SQLite3 database environment setup](https://wiki.lckfb.com/zh-hans/tspi-rk3566/documentation/sqlite3-database-environment-setup.html)
 
 Contributed to the LCKFB wiki by 斜杠花括号.
 

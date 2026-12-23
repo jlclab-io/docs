@@ -6,7 +6,7 @@ description: Connect OpenClaw on the TaishanPi 3M to a large language model API,
 
 # OpenClaw model API configuration {#openclaw-model-api-configuration}
 
-**Applies to:** vendor Debian 12 and Ubuntu 24 images, not tested on Armbian · **Source:** [LCKFB wiki: OpenClaw model API configuration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-model-api.html)
+**Applies to:** vendor Debian 12 and Ubuntu 24 images · **Source:** [LCKFB wiki: OpenClaw model API configuration](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/openclaw/openclaw-model-api.html)
 
 OpenClaw sends the messages it receives to a large language model through a model API. This page connects OpenClaw on the JLCLab TaishanPi 3M to a model provider. It assumes OpenClaw is installed as in [Manual installation](./manual-installation.md).
 

@@ -282,8 +282,6 @@ under that page.
 
 ## docs/taishanpi-3m/other-systems/uefi.md
 
-- eMMC from 28 GB, minimum releases: https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2, https://github.com/gahingwoo/woa-rockchip/releases/tag/0.6.3, https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.2.6 (release notes).
-
 | Fact | Source |
 |---|---|
 | What it is, boot chain, Linux through GRUB or EFI stub | E-README, E-REL |
@@ -301,9 +299,40 @@ under that page.
 | GRUB path, installed by hand, GPU disabled | E-LINUX |
 | Armbian with the firmware kept (0.2.4+) | MS-CHANGELOG, MS-USE |
 | Windows and Armbian on one eMMC, defaults, UUID warning | MS-USE |
-| 23H2 ceiling (ARMv8.1), test-signed drivers, Test Mode | E-README, MS-USE, MS-README |
-| Windows hardware status, TaishanPi 3M column | `woa-status.json` (generated from the WOA README) |
 | Reset All Settings, issue tracker | E-FLASH, E-MENUS |
+
+## docs/taishanpi-3m/other-systems/windows.md
+
+| Fact | Source |
+|---|---|
+| Steps, button names, 20 to 40 minutes, restart to try again, RK3576 Tools | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/windows.md, MS-USE |
+| About 9 minutes over USB 2; Charsiu Desktop a minute or two after the first desktop | statement of the maintainer (gahingwoo), install onto a TaishanPi 3M on 2026-12-24 with Windows 11 23H2 |
+| Charsiu Desktop is installed by default | the app's `use.md` at tag v0.4.1 |
+| 23H2 or older (ARMv8.1), ARM64 only, Test Mode | E-README, MS-USE, MS-README |
+| White page with driver package 0.8.1 | https://github.com/gahingwoo/wddm-mali/commit/22a71b5 (event queries never read TRUE) |
+| REC is the power button | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md |
+| eMMC from 28 GB | https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2 (release notes) |
+| Windows hardware status, TaishanPi 3M column | `woa-status.json` (generated from the WOA README) |
+
+## RECOVERY key, installer in the list, HDMI at power on (3M)
+
+Firmware 0.6.3: https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.3
+(release notes). Used on the 3M MaskROM, UEFI and FAQ pages and in
+`docs/troubleshooting.md`.
+
+## Community images of the TaishanPi 4M
+
+`armbian-images.json`, generated from
+https://github.com/armbian/community/releases. The board's own page,
+https://www.armbian.com/lckfb-taishanpi-4m/, was not there on 2026-12-24.
+
+## The computer does not see the board (troubleshooting)
+
+| Fact | Source |
+|---|---|
+| Rockusb Device, no driver for Windows on Arm, udev rule, vendor ID 2207 | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md |
+| macOS asks before an accessory connects | https://support.apple.com/102282 |
+| The board comes back as a new USB device during a write | https://github.com/gahingwoo/edk2-webflash (README) |
 
 ## docs/taishanpi-3m/faq.md
 

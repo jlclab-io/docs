@@ -22,7 +22,7 @@ ADB 是为 Android 开发的，但 JLCLab TaishanPi 1M 的原厂 Buildroot、Deb
 
 ## 准备工作 {#what-you-need}
 
-- 一台 Windows 10 电脑。wiki 基于它编写，LCKFB 未测试其他系统。
+- 一台 Windows 10 电脑。wiki 基于它编写。
 - 已烧录 Android 镜像的 TaishanPi 1M。
 - ADB 工具包。
 

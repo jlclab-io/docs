@@ -63,4 +63,4 @@ and select:
 Install/Update the bootloader on SD/eMMC
 ```
 
-_Generated from the Armbian documentation on 2026-12-02._
+_Generated from the Armbian documentation on 2026-12-23._

@@ -6,7 +6,7 @@ description: 在 TaishanPi 3M 的原厂 Debian 12 镜像上安装 1Panel 服务�
 
 # 在 TaishanPi 3M 上安装 1Panel {#installing-1panel-on-the-taishanpi-3m}
 
-**适用于：** 原厂 Debian 12 镜像，未在 Armbian 上测试 · **来源：**[LCKFB wiki：1Panel](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/)、[LCKFB wiki：1Panel 安装](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/one-panel-install.html)
+**适用于：** 原厂 Debian 12 镜像 · **来源：**[LCKFB wiki：1Panel](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/)、[LCKFB wiki：1Panel 安装](https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/one-panel/one-panel-install.html)
 
 [1Panel](https://1panel.cn/) 是一个开源的 Linux 服务器运维管理面板，提供 Web 管理界面。LCKFB wiki 在 JLCLab TaishanPi 3M 的 Debian 12 镜像上安装它。
 
