@@ -267,9 +267,9 @@ async function readme(repo, file) {
 async function woaStatus() {
   const repo = 'gahingwoo/woa-rockchip';
   const [en, zh] = [await readme(repo, 'README.md'), await readme(repo, 'README.zh-CN.md')];
-  const te = mdTable(en, /^## Status/);
-  const tz = mdTable(zh, /^## (状态|现状|Status)/);
-  if (!te) throw new Error(`${repo} README: no table under "## Status" (format changed?)`);
+  const te = mdTable(en, /^### RK3576 boards/);
+  const tz = mdTable(zh, /^### RK3576 板子/);
+  if (!te) throw new Error(`${repo} README: no table under "### RK3576 boards" (format changed?)`);
   const col = te.header.indexOf('TaishanPi 3M');
   if (col < 0 || te.header[0] !== 'Feature') throw new Error(`${repo} README: status table has no "TaishanPi 3M" column (format changed?)`);
   const note = te.header.indexOf('Note');
@@ -284,7 +284,7 @@ async function woaStatus() {
       note: {en: note >= 0 ? mdCell(r[note], repo) : '', zh: ok && note >= 0 ? mdCell(tz.rows[i][note] ?? '', repo) : note >= 0 ? mdCell(r[note], repo) : ''},
     }))
     .filter((r) => r.status.en !== 'n/a');
-  return {sources: [`https://github.com/${repo}/blob/main/README.md#status`, `https://github.com/${repo}/blob/main/README.zh-CN.md`], url: `https://github.com/${repo}#status`, rows};
+  return {sources: [`https://github.com/${repo}/blob/main/README.md#rk3576-boards`, `https://github.com/${repo}/blob/main/README.zh-CN.md`], url: `https://github.com/${repo}#rk3576-boards`, rows};
 }
 
 // charsiu's speed comparison: the setup paragraph and the figures block
