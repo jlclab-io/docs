@@ -1,0 +1,76 @@
+name: Check
+
+# Every push and pull request. "Pages" needs no npm install and answers in
+# seconds; the build finds broken links and anchors, which until now only
+# the deployment did, after the push to main.
+#
+# Daily: the sources of the generated pages. generate-data.mjs keeps an old
+# copy when a source has another format, so the site builds and is quietly
+# out of date; here that is a failure.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  schedule:
+    - cron: '47 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    name: Pages
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The rules find what they are for
+        run: node --test tests/*.test.mjs
+      - name: Every page, both languages (here - node tests/pages.mjs)
+        run: node tests/pages.mjs
+
+  build:
+    name: Build
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+  sources:
+    name: Sources of the generated pages
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # A site that does not answer is no fault of ours and heals by itself; another format does not.
+      # LCSC turns runners away now and then, with a page without the data.
+      - name: No source has another format
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/generate-data.mjs 2>&1 | tee log
+          if grep -vi 'lcsc' log | grep -E 'format changed|does not match|do not match|has no (board|FEATURES)|no table under'; then
+            echo "::error::A source of the generated pages changed (the lines above); the site shows an old copy. Change scripts/generate-data.mjs."
+            exit 1
+          fi
