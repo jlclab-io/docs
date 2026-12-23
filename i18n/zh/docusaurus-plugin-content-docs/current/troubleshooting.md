@@ -18,7 +18,7 @@ Maskrom Studio 应用里的提示，见[它自己的页面](https://github.com/g
 | 完全没有设备，开发板屏幕有画面 | 开发板正常启动了系统 | 重新进入 MaskROM 模式：[1M](./taishanpi-1m/getting-started/maskrom.md)、[3M](./taishanpi-3m/getting-started/maskrom.md)、[4M](./taishanpi-4m/getting-started/maskrom.md) |
 | 完全没有设备，也没有画面 | 接错了口、线只能充电，或者接在集线器上 | 用能传数据的线直接接电脑，并接对口：1M 是 USB-C 口，3M 是 `OTG+DP`（`PWR` 只供电），4M 是 `OTG` |
 | Windows 显示未知设备 | 没有装瑞芯微的 USB 驱动 | 运行 DriverAssistant 里的 `DriverInstall.exe`（[1M](./taishanpi-1m/getting-started/install-system.md#install-the-driver)、[3M](./taishanpi-3m/getting-started/install-system.md#prepare-the-computer)、[4M](./taishanpi-4m/getting-started/install-system.md#install-the-rockchip-driver)），再重新连接开发板 |
-| 用过 Zadig 之后，RKDevTool 或 Maskrom Studio 找不到开发板 | Zadig 换掉了驱动 | [换回瑞芯微的驱动](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows) |
+| 用过 Zadig 之后，RKDevTool 或 Maskrom Studio 找不到开发板 | Zadig 把瑞芯微的驱动换成了 WinUSB | [删除 WinUSB，装瑞芯微的驱动](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#删除-winusb-驱动) |
 | Linux 上只有 root 能看到 | 没有 udev 规则 | [添加规则](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#linux) |
 
 MaskROM 模式下的 USB ID：1M 是 `2207:350a`，3M 是 `2207:350e`，4M 是 `2207:350b`。

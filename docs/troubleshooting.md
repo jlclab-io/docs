@@ -20,7 +20,7 @@ the Maskrom Studio app, see
 | No device at all, and the board shows a picture | It started its system | Enter MaskROM mode again: [1M](./taishanpi-1m/getting-started/maskrom.md), [3M](./taishanpi-3m/getting-started/maskrom.md), [4M](./taishanpi-4m/getting-started/maskrom.md) |
 | No device at all, no picture | Wrong port, a charge-only cable, or a USB hub | Use a data cable, straight into the computer, on the right port: 1M its USB-C port, 3M `OTG+DP` (`PWR` is power only), 4M `OTG` |
 | Windows shows an unknown device | Rockchip's USB driver is missing | Run `DriverInstall.exe` of DriverAssistant ([1M](./taishanpi-1m/getting-started/install-system.md#install-the-driver), [3M](./taishanpi-3m/getting-started/install-system.md#prepare-the-computer), [4M](./taishanpi-4m/getting-started/install-system.md#install-the-rockchip-driver)), then connect the board again |
-| RKDevTool or Maskrom Studio does not see the board after Zadig was used | Zadig replaced the driver | [Go back to Rockchip's driver](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows) |
+| RKDevTool or Maskrom Studio does not see the board after Zadig was used | Zadig replaced Rockchip's driver with WinUSB | [Remove WinUSB, install Rockchip's driver](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#remove-a-winusb-driver) |
 | Linux: seen only as root | No udev rule | [Add it](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#linux) |
 
 In MaskROM mode the USB ID is `2207:350a` on the 1M, `2207:350e` on the 3M

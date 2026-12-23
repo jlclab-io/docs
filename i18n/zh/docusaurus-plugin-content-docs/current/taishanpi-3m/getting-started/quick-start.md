@@ -89,7 +89,7 @@ eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件�
 1. 从[发布页](https://github.com/gahingwoo/maskrom-studio/releases)安装 Maskrom Studio
    （[安装说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md)）。
    Windows（x64）需要 0.4.0 或更新的版本，并使用瑞芯微自己的驱动：运行一次瑞芯微的 DriverAssistant
-   （[步骤](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)）；Linux 的 `.deb` 和 `.rpm`
+   （[步骤](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)），用 Zadig 装过 WinUSB 驱动的要[先删除](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#删除-winusb-驱动)；Linux 的 `.deb` 和 `.rpm`
    包会自动装好 udev 规则。
 2. 让板子进入 [MaskROM 模式](./maskrom.md)，OTG+DP 口接电脑。
 3. 在应用里选 TaishanPi 3M 和 Armbian 任务，再选择 Armbian 的启动方式：

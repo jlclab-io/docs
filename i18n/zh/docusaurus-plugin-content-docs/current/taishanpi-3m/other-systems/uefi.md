@@ -66,6 +66,7 @@ BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
 请用 Linux 或 macOS 电脑，不需要驱动。Windows 电脑暂时不能单独写固件。用 Maskrom Studio 0.4.1 或更新的版本，
 Windows（x64）可以写入两种带固件的完整系统：Windows 11，以及[保留固件的 Armbian](#armbian-with-the-uefi-firmware-kept)。
 它们需要瑞芯微自己的驱动，用 DriverAssistant 安装（[步骤](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)）。
+如果驱动被换成了 WinUSB（例如用过 Zadig），请先[删除它](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#删除-winusb-驱动)。
 
 然后用下面任一工具写入固件。
 

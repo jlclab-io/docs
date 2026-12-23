@@ -79,6 +79,8 @@ can write two complete systems that include the firmware: Windows 11, and
 [Armbian with the firmware kept](#armbian-with-the-uefi-firmware-kept). They
 need Rockchip's own driver, installed with DriverAssistant
 ([steps](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows)).
+If the board's driver was replaced with WinUSB, by Zadig for example,
+[remove that first](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#remove-a-winusb-driver).
 
 Then write the firmware with one of these tools.
 

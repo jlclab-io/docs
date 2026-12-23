@@ -111,7 +111,7 @@ What has run on a board: [Maskrom Studio's test record](https://github.com/gahin
    [releases page](https://github.com/gahingwoo/maskrom-studio/releases)
    ([install notes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md)).
    On Windows (x64), version 0.4.0 or later is needed, with Rockchip's own
-   driver: run Rockchip's DriverAssistant once ([steps](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows)). On Linux, the `.deb` and `.rpm` packages add the udev rule.
+   driver: run Rockchip's DriverAssistant once ([steps](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows)); a WinUSB driver from Zadig has to be [removed first](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#remove-a-winusb-driver). On Linux, the `.deb` and `.rpm` packages add the udev rule.
 2. Put the board in [MaskROM mode](./maskrom.md)
    with the OTG+DP port connected to the computer.
 3. In the app, choose the TaishanPi 3M and the Armbian task, then pick how
