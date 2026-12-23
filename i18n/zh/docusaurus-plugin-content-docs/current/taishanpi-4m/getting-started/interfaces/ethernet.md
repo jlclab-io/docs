@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # 以太网 {#ethernet}
 
-**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Android 14 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/ethernet.html)、[LCKFB wiki：Buildroot 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/ethernet.html)、[LCKFB wiki：Debian 12 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/ethernet.html)、[LCKFB wiki：Ubuntu 24 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/ethernet.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 见[实测结果](../../armbian/index.md#tested-on-hardware) · **来源：** [LCKFB wiki：Android 14 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/ethernet.html)、[LCKFB wiki：Buildroot 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/ethernet.html)、[LCKFB wiki：Debian 12 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/ethernet.html)、[LCKFB wiki：Ubuntu 24 网口上网](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/ethernet.html)
 
 <InterfaceLocator board="4m" side="front" n={1} label="网口" />
 

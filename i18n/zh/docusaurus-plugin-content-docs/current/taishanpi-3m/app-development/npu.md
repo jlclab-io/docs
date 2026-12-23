@@ -38,7 +38,8 @@ JLCLab TaishanPi 3M 的 RK3576 NPU 在两种 Armbian 内核上走不同的软件
 charsiu 已经在 Armbian 软件源里：
 
 ```bash
-sudo apt install charsiu
+sudo apt update && sudo apt install charsiu
+sudo usermod -aG render $USER   # 然后注销，重新登录
 charsiu pull
 charsiu "The capital of France is"
 ```

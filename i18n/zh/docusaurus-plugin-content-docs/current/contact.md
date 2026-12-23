@@ -28,18 +28,18 @@ Android、Debian、Buildroot 镜像。
 | 问题 | 去哪里 |
 |---|---|
 | 使用 Armbian 的问题 | [Armbian 论坛](https://forum.armbian.com/) |
-| 板级支持的 bug（TaishanPi 3M、TaishanPi 1M） | [armbian/build issues](https://github.com/armbian/build/issues) |
+| 板级支持的 bug | [armbian/build issues](https://github.com/armbian/build/issues) |
 | TaishanPi 3M 的 Armbian 维护者 | <ArmbianMaintainer slug="lckfb-taishanpi-3m" /> |
 | TaishanPi 1M 的 Armbian 维护者 | <ArmbianMaintainer slug="lckfb-taishanpi" /> |
 
 没有登记维护者的板子，有问题请到论坛发帖。
 
-## UEFI 固件和 Windows on Arm（TaishanPi 3M） {#uefi-firmware-and-windows-on-arm-taishanpi-3m}
+## UEFI 固件和 Windows on Arm {#uefi-firmware-and-windows-on-arm-taishanpi-3m}
 
 请到各项目的 issue 区反馈：
 
-- UEFI 固件：[edk2-rk3576 issues](https://github.com/gahingwoo/edk2-rk3576/issues)。
-  固件设置里的 Debug Report（Device Manager 下）会生成一个文件夹，可以附在 issue 里。
+- UEFI 固件：[1M](https://github.com/gahingwoo/quartz64_uefi/issues)、[3M](https://github.com/gahingwoo/edk2-rk3576/issues)、[4M](https://github.com/gahingwoo/edk2-rk3588/issues)。
+  3M 和 4M 的固件可以导出调试报告，附在 issue 里（[方法](./troubleshooting.md#save-a-log)）。
 - Maskrom Studio：[maskrom-studio issues](https://github.com/gahingwoo/maskrom-studio/issues)。
 - Windows 驱动：[woa-rockchip issues](https://github.com/gahingwoo/woa-rockchip/issues)。
 

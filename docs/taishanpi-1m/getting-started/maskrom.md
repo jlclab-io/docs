@@ -8,9 +8,15 @@ description: Put the JLCLab TaishanPi 1M into Loader or MaskROM mode to write fi
 
 **Applies to:** any system · **Source:** [LCKFB wiki: image flashing guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html), [FAQ](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/)
 
-The JLCLab TaishanPi 1M takes firmware over its USB-C port in two modes.
-Both need the Rockchip USB driver and a flashing tool on the PC; see
-[installing a system](./install-system.md).
+The JLCLab TaishanPi 1M takes firmware over its USB-C port in two modes. The screen stays dark in
+both.
+
+| | On the computer |
+|---|---|
+| Windows PC, vendor image | Rockchip's USB driver and RKDevTool ([install a system](./install-system.md)) |
+| Linux or macOS, Armbian, UEFI firmware or Windows | Maskrom Studio, no driver ([Getting started](./quick-start.md#armbian-on-the-emmc)) |
+
+Not sure which mode? MaskROM mode always works.
 
 ## Loader mode
 
@@ -28,8 +34,15 @@ Used to recover a board whose boot loader is broken.
 2. Short the two contact points next to the micro HDMI port, marked GND
    and MSK, with tweezers.
 3. Reconnect the USB-C cable while keeping them shorted.
-4. Release once the flashing tool reports a MaskROM device, then write the
-   image as in Loader mode.
+4. Release once the tool on the computer reports a MaskROM device (USB ID
+   `2207:350a`), then write the image.
+
+Nothing reported? Unplug and try again: the pads must be shorted before the
+cable goes in. Use a data cable, straight into the computer
+([Troubleshooting](../../troubleshooting.md#board-not-seen)).
+
+With the [UEFI firmware](../other-systems/uefi.md) on the board you need no
+tweezers: choose **Reset to MaskROM** in its Boot Manager.
 
 ![MaskROM contacts GND and MSK next to the micro HDMI port](/img/taishanpi-1m/getting-started/maskrom-pads.webp)
 

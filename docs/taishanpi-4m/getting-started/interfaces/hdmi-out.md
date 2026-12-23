@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # HDMI output
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: Android 14 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-TX.html), [LCKFB wiki: Buildroot HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/HDMI-TX.html), [LCKFB wiki: Debian 12 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-TX.html), [LCKFB wiki: Ubuntu 24 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-TX.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; for Armbian see its [test results](../../armbian/index.md#tested-on-hardware) · **Source:** [LCKFB wiki: Android 14 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-TX.html), [LCKFB wiki: Buildroot HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/HDMI-TX.html), [LCKFB wiki: Debian 12 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-TX.html), [LCKFB wiki: Ubuntu 24 HDMI TX display](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-TX.html)
 
 <InterfaceLocator board="4m" side="front" n={2} label="HDMI TX0, TX1" />
 

@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Audio
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: Android 14 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html), [LCKFB wiki: Buildroot audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html), [LCKFB wiki: Debian 12 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html), [LCKFB wiki: Ubuntu 24 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; for Armbian see its [test results](../../armbian/index.md#tested-on-hardware) · **Source:** [LCKFB wiki: Android 14 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/audio.html), [LCKFB wiki: Buildroot audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/audio.html), [LCKFB wiki: Debian 12 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/audio.html), [LCKFB wiki: Ubuntu 24 audio](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/audio.html)
 
 <InterfaceLocator board="4m" side="front" n={[14, 15, 16]} label="Audio" />
 

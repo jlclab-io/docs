@@ -63,6 +63,9 @@ To write it:
    new image is written cleanly.
 3. On **Upgrade Firmware**, click **Firmware** and select the `.img` file.
 4. Click **Upgrade** and wait until the write is complete.
+5. Connect the screen and the power supply (PWR). The system starts; Debian
+   and Ubuntu restart once by themselves first.
+   [User names and passwords](../other-systems/vendor-images.md#users-and-passwords).
 
 :::warning
 Erasing the eMMC also removes any boot loader on it, such as the

@@ -6,7 +6,7 @@ description: 用 SDDiskTool 把原厂镜像写进 microSD 卡，让 JLCLab Taish
 
 # 从 microSD 启动 {#boot-from-microsd}
 
-**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：TF 卡启动](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/tf-card-launch.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 见[它的页面](../armbian/index.md#install) · **来源：** [LCKFB wiki：TF 卡启动](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/tf-card-launch.html)
 
 把系统放在 microSD 卡上，试不同的镜像时就不用每次都烧写 JLCLab TaishanPi 4M 的 eMMC。
 

@@ -1,12 +1,12 @@
 ---
 title: Vendor images for the TaishanPi 4M
-sidebar_label: Other systems
+sidebar_label: Vendor images
 description: The Android 14, Buildroot, Debian and Ubuntu images LCKFB publishes for the JLCLab TaishanPi 4M, and how they differ.
 ---
 
 # Vendor images
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: download center](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/download-center.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; for Armbian see [its page](../armbian/index.md) · **Source:** [LCKFB wiki: download center](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/download-center.html)
 
 LCKFB publishes four systems for the JLCLab TaishanPi 4M, as complete
 images in the system images folder of the

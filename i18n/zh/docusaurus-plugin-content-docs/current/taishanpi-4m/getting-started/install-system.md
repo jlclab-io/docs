@@ -6,7 +6,7 @@ description: 用 RKDevTool 把 LCKFB 成品镜像或分区镜像烧进 JLCLab Ta
 
 # 安装系统 {#install-a-system}
 
-**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)、[LCKFB wiki：分散镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 见[它的页面](../armbian/index.md) · **来源：** [LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)、[LCKFB wiki：分散镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html)
 
 LCKFB 给 JLCLab TaishanPi 4M 的镜像有两种形式：
 
@@ -39,6 +39,8 @@ RKDevTool 有三个页面：
 3. 建议：在 **高级功能** 里点 **擦除所有**，等擦除成功。这一步不是必须的，但能避免 eMMC 上旧数据带来的问题。
 4. 在 **升级固件** 里点 **固件**，选中 `.img` 文件。
 5. 点 **升级**，等待下载完成。
+6. 显示器接到 HDMI 输出口，系统就会启动。没有的话，看[故障排除](../../troubleshooting.md#does-not-start)。
+   用户名和密码见[这里](../other-systems/index.md#logging-in)。
 
 ## 烧录分散镜像 {#flash-partition-images}
 

@@ -28,19 +28,21 @@ shipping, and the vendor's Android, Debian and Buildroot images.
 | What | Where |
 |---|---|
 | Questions and problems running Armbian | [Armbian forum](https://forum.armbian.com/) |
-| Bugs in the board support (TaishanPi 3M, TaishanPi 1M) | [armbian/build issues](https://github.com/armbian/build/issues) |
+| Bugs in the board support | [armbian/build issues](https://github.com/armbian/build/issues) |
 | Armbian maintainer of the TaishanPi 3M | <ArmbianMaintainer slug="lckfb-taishanpi-3m" /> |
 | Armbian maintainer of the TaishanPi 1M | <ArmbianMaintainer slug="lckfb-taishanpi" /> |
 
 Where no maintainer is listed, the forum is the place to ask.
 
-## UEFI firmware and Windows on Arm (TaishanPi 3M)
+## UEFI firmware and Windows on Arm {#uefi-firmware-and-windows-on-arm-taishanpi-3m}
 
 Use the projects' issue trackers:
 
-- UEFI firmware: [edk2-rk3576 issues](https://github.com/gahingwoo/edk2-rk3576/issues).
-  The firmware's Debug Report (setup, Device Manager) writes a folder to
-  attach.
+- UEFI firmware: [1M](https://github.com/gahingwoo/quartz64_uefi/issues),
+  [3M](https://github.com/gahingwoo/edk2-rk3576/issues),
+  [4M](https://github.com/gahingwoo/edk2-rk3588/issues). On the 3M and 4M the
+  Debug Report writes a folder to attach
+  ([how](./troubleshooting.md#save-a-log)).
 - Maskrom Studio: [maskrom-studio issues](https://github.com/gahingwoo/maskrom-studio/issues).
 - Windows drivers: [woa-rockchip issues](https://github.com/gahingwoo/woa-rockchip/issues).
 

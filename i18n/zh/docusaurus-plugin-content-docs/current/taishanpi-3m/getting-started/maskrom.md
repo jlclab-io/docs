@@ -22,8 +22,10 @@ TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 mi
 1. 断电。
 2. 用 USB-C 线把标有 OTG+DP 的口接到电脑。PWR 口只用来供电。
 3. 短接 `RK3576` 丝印正下方的两个 `MSK` 焊盘，比如用镊子。
-4. 上电，保持短接一两秒后松开。
-5. 电脑上应能看到 USB 设备 `2207:350e`。
+4. 把电源插到 PWR 口，保持短接一两秒后松开。屏幕一直是黑的，这是正常的。
+5. 电脑上应能看到 USB 设备 `2207:350e`。Maskrom Studio 里的状态行会变绿，RKDevTool 会显示发现 MASKROM 设备。
+
+如果进了 Android，说明上电时没有短接好，断电再来一次。电脑上什么都没有，看[故障排除](../../troubleshooting.md#board-not-seen)。
 
 MaskROM 固化在 SoC 的 ROM 里，无法被覆盖，所以板子总能通过它重新烧录。
 

@@ -57,4 +57,4 @@ No. The board starts when power is applied. RESET resets the board.
 ## Does Windows run on it?
 
 Through the community [UEFI firmware](./other-systems/uefi.md#windows-on-arm), Windows 11
-23H2 at most. This site does not cover it beyond that page.
+23H2 at most. [Steps](./other-systems/uefi.md#windows-on-arm).

@@ -9,6 +9,8 @@ organization on GitHub.
 ## Layout
 
 - `docs/boards.md`: the board comparison page.
+- `docs/glossary.md`: words a beginner may not know, one or two sentences
+  each. Link it from the quick starts.
 - `docs/troubleshooting.md`: known faults of all boards as tables of sign,
   cause and what to do. Only faults with a known answer.
 - `docs/taishanpi-3m/`, `docs/taishanpi-1m/`, `docs/taishanpi-4m/`: one
@@ -23,7 +25,7 @@ organization on GitHub.
   | `app-development/` | Application development (应用开发) | NPU, GPIO, camera, media, other application guides |
   | `hardware/` | Hardware information (硬件信息) | front and rear views, pinout, schematic, BOM |
   | `low-level-dev/` | Low-level development (底层开发) | vendor SDK build, U-Boot, kernel, flashing tools |
-  | `other-systems/` | Other systems (其他系统) | UEFI and Windows (3M and 1M), the vendor Debian, Ubuntu, Android and Buildroot images |
+  | `other-systems/` | Other systems (其他系统) | UEFI and Windows, the vendor Debian, Ubuntu, Android and Buildroot images |
   | `accessories.md`, `downloads.md`, `faq.md`, `where-to-buy.md` | Accessories, Downloads, FAQ, Where to buy | |
 
   Sidebar order inside a board: introduction, Getting started, Hardware
@@ -70,13 +72,15 @@ organization on GitHub.
    project's public documentation records a hardware test that
    contradicts the wiki (the 3M BootROM not booting microSD), the page
    states the tested result and `SOURCES.md` cites that test.
-4. **Scope:** Armbian, the UEFI firmware on the TaishanPi 3M and 1M, and
+4. **Scope:** Armbian, the UEFI firmware of the three boards, and
    the content of the LCKFB wiki for each board, including the vendor SDK,
    Buildroot, Debian, Ubuntu and Android guides, placed by topic in the
-   groups above. Windows stays on the UEFI pages and in the Windows part of
+   groups above. Windows stays on the UEFI pages (on the
+   TaishanPi 4M it is "work in progress") and in the Windows part of
    `docs/troubleshooting.md`.
 5. **Status words:** "yes" only with a public test result. Anything else is
-   "not tested". Keep a project's own caveats ("CI only", "not tested on a
+   "not tested", or "no result" where a public test does not mention it. Keep a
+   project's own caveats ("CI only", "not tested on a
    board") when describing it.
 6. **Style:** plain engineer English, sentence-case headings, no marketing
    words, no em or en dashes, no first person. Write "JLCLab TaishanPi 3M"

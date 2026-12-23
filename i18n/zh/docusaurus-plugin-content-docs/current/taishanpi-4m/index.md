@@ -10,11 +10,15 @@ import {BoardHero} from '@site/src/components/BoardHome';
 # TaishanPi 4M 概览 {#taishanpi-4m-overview}
 
 JLCLab TaishanPi 4M（立创·泰山派 4M）是一块基于 Rockchip RK3588 的 120 x 85 mm 开发板。
-LCKFB 提供 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像（[原厂镜像](./other-systems/index.md)、[Armbian 情况](./armbian/index.md)）。
+LCKFB 提供 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像。
 
-[安装系统](./getting-started/install-system.md) ·
-[扩展接口](./hardware/index.md#expansion-connectors)（没有 40-pin 排针） ·
-[调试串口](./getting-started/interfaces/serial-console.md)
+刚拿到板子，先看[快速上手](./getting-started/index.md)：包装里有什么、还要买什么、第一次上电、装哪个系统。然后：
+
+- [原厂镜像](./getting-started/install-system.md)（Android、Debian、Ubuntu、Buildroot）
+- [Armbian](./armbian/index.md)
+- [UEFI 固件和 Windows](./other-systems/uefi.md)（还在开发）
+- [扩展接口](./hardware/index.md#expansion-connectors)（没有 40-pin 排针）和[调试串口](./getting-started/interfaces/serial-console.md)
+- [故障排除](../troubleshooting.md)
 
 <BoardHero
   photo={require('@site/static/img/boards/taishanpi-4m.webp').default}
@@ -72,4 +76,4 @@ LCSC 编号 [C56508640](https://www.lcsc.com/product-detail/C56508640.html)，�
 | | 风扇接口，5 V 或 12 V（默认 5 V） |
 | | 按键：复位、REC、MSK（MaskROM）、PWRON；电源指示灯和状态灯 |
 
-包装内含：板子、跳线帽、散热风扇、散热硅胶垫、两根 GH1.25 5-pin 转杜邦线、三根 GH1.25 3-pin 转杜邦线。
+包装内含：板子、跳线帽、散热风扇、散热硅胶垫、两根 GH1.25 5-pin 转杜邦线、三根 GH1.25 3-pin 转杜邦线。不含电源和 Wi-Fi 网卡。

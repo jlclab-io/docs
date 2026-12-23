@@ -56,6 +56,7 @@ const boards: Board[] = [
       {label: T.start, to: '/taishanpi-1m/getting-started/quick-start'},
       {label: T.hardware, to: '/taishanpi-1m/hardware/'},
       {label: T.armbian, to: '/taishanpi-1m/armbian/'},
+      {label: T.uefi, to: '/taishanpi-1m/other-systems/uefi'},
       {label: T.buy, to: '/taishanpi-1m/where-to-buy'},
     ],
   },
@@ -67,12 +68,13 @@ const boards: Board[] = [
     summary: (
       <Translate id="home.4m.summary">
         Two Gigabit ports, two HDMI outputs, HDMI input, M.2 and mini PCIe. Guides for the vendor's Android, Buildroot,
-        Debian and Ubuntu images.
+        Debian and Ubuntu images, and Armbian.
       </Translate>
     ),
     links: [
       {label: T.start, to: '/taishanpi-4m/getting-started/'},
       {label: T.hardware, to: '/taishanpi-4m/hardware/'},
+      {label: T.armbian, to: '/taishanpi-4m/armbian/'},
       {label: T.buy, to: '/taishanpi-4m/where-to-buy'},
     ],
   },

@@ -6,12 +6,55 @@ description: 用 Rockchip 的 RKNN 运行时在 JLCLab TaishanPi 1M 的 RK3566 N
 
 # 使用 NPU {#using-the-npu}
 
-**适用于：** 使用 vendor 内核的 Armbian
+**适用于：** 使用 edge 或 vendor 内核的 Armbian
 
-## Armbian（vendor 内核） {#armbian-vendor-kernel}
+运行 `uname -r` 可以看到现在是哪个内核。两种内核用的软件不一样：
 
-RK3566 的 NPU 只能在 **vendor** 内核上通过 Rockchip 的 RKNPU 驱动使用。主线内核（current、edge）
-不支持 NPU，所以 TaishanPi 3M 上用的主线 NPU 运行时 charsiu 在这里不适用。
+| 内核 | 软件 | 适合做什么 |
+|---|---|---|
+| edge | [charsiu](#edge-kernel) | 和小的语言模型聊天 |
+| vendor | [瑞芯微的 RKNN](#armbian-vendor-kernel) | 处理图片：分类、检测 |
+| current | 没有，NPU 不能用 | |
+
+换内核的方法见[内核和 overlay](../../system-usage/kernels.md)。
+
+## Armbian（edge 内核）：charsiu {#edge-kernel}
+
+[charsiu](https://github.com/gahingwoo/charsiu) 需要 7.3.9 或更新的 edge 内核。在这颗芯片上，NPU 只负责读你的问题，
+回答由 CPU 来写，所以速度比不上另外两块大一点的板子。
+
+1. 看看 NPU 有没有打开：
+
+   ```bash
+   ls /dev/accel
+   ```
+
+   应该显示 `accel0`。没有的话，在 `/boot/armbianEnv.txt` 的 `overlays=` 那一行加上 `npu`（没有这一行就自己加），再重启。
+2. 安装 charsiu，并允许你的用户使用 NPU：
+
+   ```bash
+   sudo apt update && sudo apt install charsiu
+   sudo usermod -aG render $USER
+   ```
+
+   然后注销，重新登录。
+3. 下载一个小模型，再检查一遍：
+
+   ```bash
+   charsiu pull qwen3-0.6b-q8
+   charsiu doctor
+   ```
+
+   还缺什么，`doctor` 会说出来，并给出对应的命令。
+4. 问它一句：
+
+   ```bash
+   charsiu "电容是做什么用的？"
+   ```
+
+   回答会一个词一个词地显示出来。
+
+## Armbian（vendor 内核）：RKNN {#armbian-vendor-kernel}
 
 Rockchip 的 [RKNN-Toolkit2](https://github.com/airockchip/rknn-toolkit2) 把 RK3566/RK3568 系列列为支持平台。
 Rockchip 的大模型运行时 [RKLLM](https://github.com/airockchip/rknn-llm) 没有列出 RK3566。

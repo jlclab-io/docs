@@ -71,4 +71,8 @@ after-sales service or returns
 
 ## Does Armbian run on it?
 
-See [Armbian on the TaishanPi 4M](./armbian/index.md).
+Yes: [how to install it and what works](./armbian/index.md).
+
+## Does Windows run on it?
+
+It is work in progress: [UEFI firmware and Windows](./other-systems/uefi.md).

@@ -22,5 +22,17 @@ extraction code `LJPI`. The folder names are in Chinese and numbered:
 | | `VMwareWorkstation`, `Ubuntu22-ISO` | [Build host](./low-level-dev/build-host.md) |
 | `6、【立创·泰山派4M】瑞芯微原厂资料` (Rockchip documents) | Rockchip's documentation, including the approved vendor lists in `AVL` | [0+0 variant](./hardware/index.md#memory-and-emmc-on-the-00-variant) |
 
+## Other systems {#other-systems}
+
+- Armbian: [community images](https://github.com/armbian/community/releases)
+  ([which file, how to install](./armbian/index.md#install)).
+- UEFI firmware: [edk2-rk3588 releases](https://github.com/gahingwoo/edk2-rk3588/releases)
+  ([UEFI firmware and Windows](./other-systems/uefi.md)).
+- Rockchip's USB driver and SDDiskTool are only in the
+  [TaishanPi 3M download center](../taishanpi-3m/downloads.md); they work for
+  every Rockchip board.
+
+## Schematic and PCB {#schematic}
+
 The schematic and PCB are on OSHWHub:
 [Hardware](./hardware/index.md#schematic-and-pcb).

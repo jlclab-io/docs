@@ -1,12 +1,12 @@
 ---
 title: TaishanPi 4M 的原厂镜像
-sidebar_label: 其他系统
+sidebar_label: 原厂镜像
 description: LCKFB 为 JLCLab TaishanPi 4M 发布的 Android 14、Buildroot、Debian 和 Ubuntu 镜像及其区别。
 ---
 
 # 原厂镜像 {#lckfb-images}
 
-**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：下载中心](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/download-center.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 见[它的页面](../armbian/index.md) · **来源：** [LCKFB wiki：下载中心](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/download-center.html)
 
 LCKFB 为 JLCLab TaishanPi 4M 发布了四个系统，成品镜像放在[下载中心](../downloads.md)的系统镜像目录下，每个系统一个子目录：
 

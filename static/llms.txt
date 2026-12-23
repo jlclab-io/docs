@@ -3,14 +3,16 @@
 > Documentation for the JLCLab TaishanPi development boards: TaishanPi 1M
 > (Rockchip RK3566), TaishanPi 3M (Rockchip RK3576) and TaishanPi 4M
 > (Rockchip RK3588). LCKFB is the former brand name. The operating system
-> covered is Armbian; the TaishanPi 3M also has a community UEFI firmware.
+> covered is Armbian; community UEFI firmware starts Windows on Arm (work in
+> progress on the TaishanPi 4M).
 > Every fact has a public source, listed in SOURCES.md in the repository
 > https://github.com/jlclab-io/docs. Facts without one are marked
 > "TODO(source needed)".
 
 ## Boards
 
-- [Boards](boards): the three boards side by side, Armbian board IDs.
+- [Boards](boards): the three boards side by side, which system to take, which computer each job needs.
+- [Words used on these pages](glossary): eMMC, image, MaskROM, UEFI, overlay and other words.
 
 - [Help and contact](contact): which channel handles hardware and orders, Armbian, UEFI, and this site.
 - Chinese versions of every page are under zh/ (for example zh/taishanpi-3m/).
@@ -29,7 +31,7 @@
 - Application development on the vendor images, from the LCKFB wiki: [AI models](taishanpi-3m/app-development/ai/) (RKLLM, Qwen3-VL, YOLOv8, YOLO11), [GPIO with libgpiod](taishanpi-3m/app-development/gpio/), [OpenCV](taishanpi-3m/app-development/opencv/), [Qt 5.15 on Buildroot](taishanpi-3m/app-development/qt/), [Docker](taishanpi-3m/app-development/docker), [1Panel](taishanpi-3m/app-development/1panel), [OpenCode](taishanpi-3m/app-development/opencode), [OpenClaw](taishanpi-3m/app-development/openclaw/), [Qmini robot project](taishanpi-3m/app-development/qmini-robot/).
 - [Hardware](taishanpi-3m/hardware/): 40-pin pinout, dimensions, schematic, serial console header; [bill of materials](taishanpi-3m/hardware/bom).
 - Low-level development (LCKFB SDK): [build host](taishanpi-3m/low-level-dev/host-setup), SDK builds for [Debian 12](taishanpi-3m/low-level-dev/debian12-sdk), [Ubuntu 24](taishanpi-3m/low-level-dev/ubuntu24-sdk), [Buildroot](taishanpi-3m/low-level-dev/buildroot-sdk), [Android 14](taishanpi-3m/low-level-dev/android14-sdk); display switch, PCIe Wi-Fi, EC20, three cameras, packages, Wi-Fi AP, preinstalled apps; [ovtree](taishanpi-3m/low-level-dev/ovtree).
-- [UEFI firmware](taishanpi-3m/other-systems/uefi): edk2-rk3576 install, booting Armbian from it, dual boot, a short Windows on Arm note.
+- [UEFI firmware](taishanpi-3m/other-systems/uefi): edk2-rk3576 install, booting Armbian from it, dual boot, Windows on Arm steps.
 - [LCKFB vendor images](taishanpi-3m/other-systems/vendor-images): Android 14, Ubuntu 24, Debian 12, Buildroot.
 - [Accessories](taishanpi-3m/accessories): DSI screens, cameras, EC20 4G, Wi-Fi card, power adapter, fan kit, LCSC part numbers.
 - [Downloads](taishanpi-3m/downloads): the LCKFB cloud drive and its folders, Armbian, community releases.
@@ -39,16 +41,16 @@
 ## TaishanPi 1M (RK3566)
 
 - [Overview](taishanpi-1m/): specifications and interfaces.
-- [Quick start](taishanpi-1m/getting-started/quick-start): write Armbian to microSD (variant without eMMC).
+- [Quick start](taishanpi-1m/getting-started/quick-start): variants, first power-on, Armbian on microSD (no eMMC) or on the eMMC.
 - [Install a system](taishanpi-1m/getting-started/install-system): LCKFB vendor images to eMMC over USB (RKDevTool) or to microSD (SDDiskTool), macOS and Linux tools.
 - [MaskROM and Loader mode](taishanpi-1m/getting-started/maskrom): button sequence, GND/MSK contacts, failed downloads.
 - [Debug UART](taishanpi-1m/getting-started/interfaces/debug-uart): GH1.25 4-pin, 1500000 baud, terminals.
 - Interfaces, one page each under taishanpi-1m/getting-started/interfaces/: power, buttons, led, usb, wifi-bluetooth, hdmi, edp, mipi-dsi, audio, camera, microsd, 4g, rtc, gpio (LCKFB Buildroot and Android images).
 - [Armbian](taishanpi-1m/armbian/): kernels, public test status.
-- [Application development](taishanpi-1m/app-development/npu): NPU (vendor kernel only), ADB, scrcpy, USB RNDIS, C/C++, SQLite, SPI to CAN, OLED, Qt, FFmpeg, OpenCV; [projects](taishanpi-1m/app-development/projects/): Linux phone project, MicroDuck robot. Vendor image pages, from the LCKFB wiki.
+- [Application development](taishanpi-1m/app-development/npu): NPU (charsiu on edge, RKNN on vendor), ADB, scrcpy, USB RNDIS, C/C++, SQLite, SPI to CAN, OLED, Qt, FFmpeg, OpenCV; [projects](taishanpi-1m/app-development/projects/): Linux phone project, MicroDuck robot. Vendor image pages, from the LCKFB wiki.
 - [Hardware](taishanpi-1m/hardware/): 40-pin pinout with alternate functions, dimensions, schematic; [open-source hardware](taishanpi-1m/hardware/open-source-hardware).
 - [Low-level development](taishanpi-1m/low-level-dev/): LCKFB Linux, Android, OpenHarmony and openKylin SDK builds, build hosts, MiniLoaderAll.bin, image backup.
-- [Other systems](taishanpi-1m/other-systems/): the LCKFB Buildroot and Android images.
+- [Other systems](taishanpi-1m/other-systems/): the LCKFB Buildroot and Android images; [UEFI firmware and Windows](taishanpi-1m/other-systems/uefi).
 - [Accessories](taishanpi-1m/accessories): screens and expansion boards, 4G HUB 2.0, 4-inch MIPI adapter.
 - [Downloads](taishanpi-1m/downloads): the LCKFB cloud drive and its folders.
 - [FAQ](taishanpi-1m/faq)
@@ -57,10 +59,12 @@
 ## TaishanPi 4M (RK3588)
 
 - [Overview](taishanpi-4m/): specifications and interfaces.
-- [Getting started](taishanpi-4m/getting-started/): flash an LCKFB image to the eMMC with RKDevTool.
+- [Getting started](taishanpi-4m/getting-started/): box contents, first power-on, choosing a system.
 - [Install a system](taishanpi-4m/getting-started/install-system), [Boot from microSD](taishanpi-4m/getting-started/boot-from-microsd), [Loader and MaskROM mode](taishanpi-4m/getting-started/maskrom).
 - Interfaces on the LCKFB images: [HDMI output](taishanpi-4m/getting-started/interfaces/hdmi-out), [HDMI input](taishanpi-4m/getting-started/interfaces/hdmi-in), [DisplayPort](taishanpi-4m/getting-started/interfaces/displayport), [eDP](taishanpi-4m/getting-started/interfaces/edp), [MIPI DSI](taishanpi-4m/getting-started/interfaces/mipi-dsi), [cameras](taishanpi-4m/getting-started/interfaces/camera), [audio](taishanpi-4m/getting-started/interfaces/audio), [Ethernet](taishanpi-4m/getting-started/interfaces/ethernet), [Wi-Fi and Bluetooth](taishanpi-4m/getting-started/interfaces/wifi-bluetooth), [4G](taishanpi-4m/getting-started/interfaces/4g), [NVMe](taishanpi-4m/getting-started/interfaces/nvme), [mSATA](taishanpi-4m/getting-started/interfaces/msata), [USB](taishanpi-4m/getting-started/interfaces/usb), [microSD](taishanpi-4m/getting-started/interfaces/microsd), [RTC](taishanpi-4m/getting-started/interfaces/rtc), [IR](taishanpi-4m/getting-started/interfaces/infrared), [ADB](taishanpi-4m/getting-started/interfaces/adb), [serial console](taishanpi-4m/getting-started/interfaces/serial-console) (1500000 baud).
-- [Armbian](taishanpi-4m/armbian/): whether armbian/build has a board config for it (generated daily).
+- [Armbian](taishanpi-4m/armbian/): install, hardware test results, screens.
+- [Using the NPU](taishanpi-4m/app-development/npu): charsiu on Armbian edge.
+- [UEFI firmware and Windows](taishanpi-4m/other-systems/uefi): work in progress; install and way back.
 - [RKLLM quick start](taishanpi-4m/app-development/rkllm): Qwen3.5 vision model on the NPU.
 - [Hardware](taishanpi-4m/hardware/): views, CAN and ADC connectors, schematic, 0+0 variant memory and eMMC choice.
 - Low-level development: [build host](taishanpi-4m/low-level-dev/build-host), [Android 14 SDK](taishanpi-4m/low-level-dev/android-sdk), [Linux SDK](taishanpi-4m/low-level-dev/linux-sdk), [display configuration](taishanpi-4m/low-level-dev/display-config), [device tree options](taishanpi-4m/low-level-dev/device-tree-options) (mini PCIe 4G or mSATA, CAN or audio).

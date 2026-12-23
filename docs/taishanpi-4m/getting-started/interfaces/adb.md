@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # ADB
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: Android 14 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/adb.html), [LCKFB wiki: Buildroot ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/adb.html), [LCKFB wiki: Debian 12 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/adb.html), [LCKFB wiki: Ubuntu 24 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/adb.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; for Armbian see its [test results](../../armbian/index.md#tested-on-hardware) · **Source:** [LCKFB wiki: Android 14 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/adb.html), [LCKFB wiki: Buildroot ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/adb.html), [LCKFB wiki: Debian 12 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/adb.html), [LCKFB wiki: Ubuntu 24 ADB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/adb.html)
 
 <InterfaceLocator board="4m" side="front" n={20} label="OTG" />
 

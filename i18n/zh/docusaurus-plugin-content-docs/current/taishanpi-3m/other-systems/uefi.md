@@ -1,6 +1,6 @@
 ---
-title: TaishanPi 3M 的 UEFI 固件
-sidebar_label: UEFI 固件
+title: TaishanPi 3M 的 UEFI 固件和 Windows
+sidebar_label: UEFI 固件、Windows
 description: "JLCLab TaishanPi 3M 的 edk2-rk3576 UEFI 固件：它是什么、怎么安装、如何从它启动 Armbian，以及 Windows on Arm。"
 ---
 
@@ -20,6 +20,8 @@ BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
 
 运行 Armbian 并不需要它，Armbian 自己的镜像用 Armbian 的 U-Boot 启动（见[快速上手](../getting-started/quick-start.md)）。
 需要 UEFI 启动、多系统启动菜单或 Windows 时才用得上这个固件。
+
+直接去：[安装固件](#install-the-firmware) · [安装 Windows](#windows-on-arm) · [保留固件安装 Armbian](#armbian-with-the-uefi-firmware-kept)
 
 ## 发布文件 {#releases}
 
@@ -173,7 +175,21 @@ Armbian 的镜像不会自动这样安装。这种方式使用固件的设备树
 
 ## Windows on Arm {#windows-on-arm}
 
-本站以 Armbian 为主。关于 Windows，简单说：
+用 Windows（x64）、Linux 或 macOS 电脑都可以装，不需要 U 盘：
+
+1. 准备 **ARM64** 版的 Windows 11 **23H2** 映像（[去哪里找](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/windows-image.md)），许可证自备。
+2. 拔掉板子上的 microSD 卡和 U 盘，接好屏幕和 USB 键盘。
+3. 安装 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases) 0.4.1 或更新的版本。
+   用 Windows 电脑的话，先装瑞芯微的驱动（[方法](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)）。
+4. 选 TaishanPi 3M、**安装 Windows**，再选你的映像，其余用推荐设置就行。UEFI 固件会一起写进去。
+5. 让板子进入 [MaskROM 模式](../getting-started/maskrom.md)，应用里的状态行会变绿。
+6. 确认清空 eMMC，开始写入。
+7. 应用提示之后，就让板子自己跑。它会重启并安装 Windows，要 20 到 40 分钟，中途不要断电。
+
+看到 Windows 桌面，角上写着“测试模式”，就装好了。没有的话，看[故障排除里的 Windows 部分](../../troubleshooting.md#windows)。
+哪些在板子上跑过、用的什么电脑，见[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。
+
+另外要知道：
 
 - **最高只能运行 Windows 11 23H2。** 24H2 及之后的版本需要 ARMv8.1 原子指令，RK3576 的
   ARMv8.0 核心不支持。
@@ -184,7 +200,7 @@ Armbian 的镜像不会自动这样安装。这种方式使用固件的设备树
   <LatestRelease repo="woa-rockchip" />。
 - GPU 和显示驱动：[wddm-mali](https://github.com/gahingwoo/wddm-mali)。
 - NPU 驱动：[woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu)。
-- Maskrom Studio 可以直接从电脑安装 Windows，不需要 U 盘。Windows 镜像和授权需自备。
+- 不用这个应用、改用 U 盘安装：[woa-rockchip 安装说明](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/INSTALL.zh-CN.md)。
 
 ### Windows 下能用什么 {#what-works-under-windows}
 

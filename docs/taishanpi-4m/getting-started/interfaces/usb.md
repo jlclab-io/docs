@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # USB
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: Android 14 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/usb.html), [LCKFB wiki: Buildroot USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/usb.html), [LCKFB wiki: Debian 12 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/usb.html), [LCKFB wiki: Ubuntu 24 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/usb.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; for Armbian see its [test results](../../armbian/index.md#tested-on-hardware) · **Source:** [LCKFB wiki: Android 14 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/usb.html), [LCKFB wiki: Buildroot USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/usb.html), [LCKFB wiki: Debian 12 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/usb.html), [LCKFB wiki: Ubuntu 24 USB](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/usb.html)
 
 <InterfaceLocator board="4m" side="front" n={[4, 5]} label="USB" />
 

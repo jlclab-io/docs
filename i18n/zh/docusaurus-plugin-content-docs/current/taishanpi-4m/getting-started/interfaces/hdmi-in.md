@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # HDMI 输入 {#hdmi-input}
 
-**适用于：** 原厂 Android 14、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Android 14 HDMI RX 输入](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-RX.html)、[LCKFB wiki：Debian 12 HDMI RX 输入](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-RX.html)、[LCKFB wiki：Ubuntu 24 HDMI RX 输入](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-RX.html)
+**适用于：** 原厂 Android 14、Debian 12 和 Ubuntu 24 镜像；Armbian 见[实测结果](../../armbian/index.md#tested-on-hardware) · **来源：** [LCKFB wiki：Android 14 HDMI RX 输入](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/HDMI-RX.html)、[LCKFB wiki：Debian 12 HDMI RX 输入](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/HDMI-RX.html)、[LCKFB wiki：Ubuntu 24 HDMI RX 输入](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/HDMI-RX.html)
 
 <InterfaceLocator board="4m" side="front" n={3} label="HDMI RX" />
 

@@ -25,8 +25,14 @@ No. LCKFB warns that the GPIO pins take at most 3 V. See the
 
 ## Recovering a board that no longer boots
 
-Use MaskROM mode: short the two contact points near the micro HDMI port
-while connecting power ([boot modes](./getting-started/maskrom.md)).
+1. Put it in [MaskROM mode](./getting-started/maskrom.md#maskrom-mode). This
+   works whatever is on the eMMC.
+2. Write a system again: [Armbian](./getting-started/quick-start.md#armbian-on-the-emmc)
+   or a [vendor image](./getting-started/install-system.md#emmc-over-usb).
+
+## Does Windows run on it?
+
+Yes, with a community UEFI firmware: [steps](./other-systems/uefi.md#windows-11-on-arm).
 
 ## The open-source PCB project cannot be saved
 

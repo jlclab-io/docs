@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # RTC {#rtc}
 
-**适用于：** 原厂 Android 14 和 Buildroot 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Android 14 RTC 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/rtc.html)、[LCKFB wiki：Buildroot RTC 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/rtc.html)
+**适用于：** 原厂 Android 14 和 Buildroot 镜像；Armbian 见[实测结果](../../armbian/index.md#tested-on-hardware) · **来源：** [LCKFB wiki：Android 14 RTC 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/rtc.html)、[LCKFB wiki：Buildroot RTC 使用](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/rtc.html)
 
 <InterfaceLocator board="4m" side="front" n={12} label="RTC" />
 

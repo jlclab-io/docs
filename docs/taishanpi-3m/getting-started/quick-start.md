@@ -11,6 +11,12 @@ import {ArmbianBoardId, BranchKernel} from '@site/src/components/Generated';
 **Applies to:** Armbian; for the vendor images see [Install a vendor image](./install-system.md)
 
 This page takes a new JLCLab TaishanPi 3M to a running Armbian system.
+Words you do not know: [Words used on these pages](../../glossary.md).
+
+| Your computer | Take |
+|---|---|
+| Windows PC (x64) | [Armbian on the eMMC](#armbian-on-the-emmc), with **Keep the UEFI firmware** |
+| Linux or macOS | the same, or [Armbian on a microSD card](#armbian-on-a-microsd-card) |
 
 ## How the board boots
 
@@ -38,18 +44,38 @@ downloaded again from their
 
 ## What you need
 
-- The board and its antenna.
+- The board and its antenna. Both are in the box.
 - A 5 V USB-C power supply. LCKFB sells a 5 V / 3 A adapter for this board
   ([accessories](../accessories.md#power-and-cooling)). Use the USB-C port
   marked PWR.
-- A USB-C cable from the port marked OTG+DP to a computer, for writing the
-  eMMC.
-- A screen (HDMI, or an official MIPI DSI screen) and a USB keyboard.
+- A USB-C cable that carries data, from the port marked OTG+DP to a
+  computer, for writing the eMMC, and tweezers for
+  [MaskROM mode](./maskrom.md).
+- A screen and its cable (HDMI, or an official MIPI DSI screen) and a USB
+  keyboard.
 - For the first way: a microSD card and a card reader.
 - Optional: a USB-serial adapter for the
   [serial console](../hardware/index.md#serial-console) (1500000 baud, 8N1).
 
+## First power-on {#first-power-on}
+
+The board comes with Android 14 on its eMMC. Start it once before you write
+anything: you then know that the board, the supply and the screen work.
+
+1. Press the antenna onto the connector marked `ANT`
+   ([where](./interfaces/wifi-bluetooth.md#fit-the-antenna)).
+2. Connect the screen to HDMI.
+3. Connect the power supply to the USB-C port marked **PWR**. There is no
+   power button. The power LED lights and Android starts.
+
+No LED, or the board restarts again and again:
+[Power supply](./power-supply.md#signs-of-a-power-problem). An LED but no
+picture: [No picture](../../troubleshooting.md#no-picture).
+
 ## Get the image
+
+Maskrom Studio downloads the image itself: with it, only choose the kernel.
+For the microSD way, download it here.
 
 Download Armbian for the board from
 [armbian.com/lckfb-taishanpi-3m](https://www.armbian.com/lckfb-taishanpi-3m/).
@@ -77,7 +103,8 @@ device tree. Test status of this path:
    [UEFI firmware](../other-systems/uefi.md#install-the-firmware).
 2. **Write Armbian to the card** with
    [balenaEtcher](https://etcher.balena.io/) or any other image writer.
-3. **Put the card in before powering on.** The firmware looks for
+3. **Put the card in before powering on.** The slot is on the bottom, the
+   upper one of the two; the lower is for a SIM. The firmware looks for
    Armbian's U-Boot once per boot.
 4. **Start Armbian.** During the boot countdown press Esc or F2 (two
    fingers on the touch screen), open **Boot Manager** and choose
@@ -121,16 +148,31 @@ What has run on a board: [Maskrom Studio's test record](https://github.com/gahin
    - **Keep the UEFI firmware**: Armbian on the eMMC behind the
      [UEFI firmware](../other-systems/uefi.md#armbian-with-the-uefi-firmware-kept).
 
+4. Confirm that the eMMC is erased, and start. When the app says it is done,
+   unplug the board, connect screen, keyboard and the PWR port. Armbian
+   starts; with the firmware kept, after the firmware's countdown.
+
 Full steps: [Maskrom Studio, using the app](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#back-to-linux-or-the-factory-system).
 
 ## First boot
 
-On the first start Armbian asks for a root password, a user account and
-the time zone. With an official DSI screen attached, it also enables the
+On the first start a wizard asks for a Wi-Fi network, a user name and a
+password. You are done when the desktop or a login prompt shows; if not, see
+[Troubleshooting](../../troubleshooting.md#does-not-start). With an official DSI screen attached, it also enables the
 screen's overlay and reboots once
 ([screen detection](../armbian/index.md#screen-detection)). The setup wizard,
 SSH and networking are described in
 [First boot and login](../../system-usage/first-boot.md).
+
+## Use the hardware {#use-the-hardware}
+
+| | Under Armbian |
+|---|---|
+| Wi-Fi | Choose the network in the setup wizard or in the desktop's settings; from a terminal: [Networking](../../system-usage/networking.md) |
+| Bluetooth | In the desktop's settings, or `bluetoothctl` |
+| DSI screens | Connect with the power off. Armbian finds the screen: [screen detection](../armbian/index.md#screen-detection) |
+| NPU | [Using the NPU](../app-development/npu.md) |
+| Windows instead | [UEFI firmware and Windows](../other-systems/uefi.md#windows-on-arm) |
 
 ## Next
 

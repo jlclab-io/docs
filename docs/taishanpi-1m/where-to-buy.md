@@ -18,6 +18,13 @@ LCSC lists the JLCLab TaishanPi 1M in several variants.
 | [C19273641](https://www.lcsc.com/product-detail/C19273641.html) | <LcscModel code="C19273641" /> |
 | [C51484386](https://www.lcsc.com/product-detail/C51484386.html) | <LcscModel code="C51484386" /> |
 
+The model name ends with GB of RAM and GB of eMMC: `2G-16G` is the one to
+take to begin with. `0G-0G` has neither and does not start as it is.
+`WIFI(NC)` means that the Wi-Fi module is not fitted.
+
+You also need a power supply, a micro HDMI cable and a keyboard:
+[what you need](./getting-started/quick-start.md#what-you-need).
+
 ## Accessories
 
 | Item | LCSC part |

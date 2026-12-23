@@ -27,16 +27,19 @@ MaskROM 模式下的 USB ID：1M 是 `2207:350a`，3M 是 `2207:350e`，4M 是 `
 
 | 现象 | 原因 | 怎么办 |
 |---|---|---|
+| 所有灯都不亮 | 没有供电 | 换电源、线和插座再试。3M 要接 `PWR` 口；4M 要接 12 V 电源插头，不能用 USB-C 供电 |
 | 写入失败后启动不了 | eMMC 只写了一部分 | 在 MaskROM 模式下重新写入。MaskROM 在芯片里，总能进入 |
 | 3M 擦除 eMMC 后启动不了，插着 microSD 卡也不行 | 3M 从不从卡启动 | 往 eMMC 写入系统或 UEFI 固件（见[板子从哪里启动](./taishanpi-3m/getting-started/quick-start.md#how-the-board-boots)） |
 | 1M 和 4M 不认 microSD 卡 | 先从 eMMC 启动 | 把系统写到 eMMC；4M 也可以[先擦除 eMMC](./taishanpi-4m/getting-started/boot-from-microsd.md#boot-order) |
-| 开发板随机重启 | 常见原因是电源 | 拔掉其他外设，换一个电压稳定的电源：3M 用 5 V / 3 A，4M 用 12 V / 3 A |
+| 第一次启动 Armbian 时自己重启了一次 | 它认出了 DSI 屏 | 正常，等它启动完 |
+| 开发板随机重启 | 常见原因是电源 | 拔掉其他外设，换一个电压稳定的电源：1M 和 3M 用 5 V / 3 A，4M 用 12 V / 3 A |
 
 ## 没有画面 {#no-picture}
 
 | 现象 | 原因 | 怎么办 |
 |---|---|---|
 | MaskROM 或 Loader 模式下黑屏 | 正常 | 看电脑上的工具 |
+| 4M 的 HDMI 没有画面 | 线插到了 HDMI 输入口 | 改插 TX0 或 TX1（[照片](./taishanpi-4m/getting-started/interfaces/hdmi-out.md)） |
 | 3M 用 UEFI 固件并接了 DSI 屏，HDMI 没有画面 | 接了 DSI 屏时，固件显示在 DSI 屏上 | 看 DSI 屏，或者断电后拔掉它的排线 |
 | DSI 屏有背光，没有画面 | 排线松了 | 断电，把排线两端重新插好 |
 | 原厂镜像下 DSI 屏不亮 | 镜像或 overlay 对应的是别的硬件 | 选对屏幕：[3M](./taishanpi-3m/getting-started/interfaces/mipi-dsi.md)、[4M](./taishanpi-4m/other-systems/index.md#image-variants) |
@@ -48,7 +51,7 @@ MaskROM 模式下的 USB ID：1M 是 `2207:350a`，3M 是 `2207:350e`，4M 是 `
 | 现象 | 原因 | 怎么办 |
 |---|---|---|
 | 1M 没有网口 | 网口在扩展板上 | 见[接口](./taishanpi-1m/index.md#interfaces) |
-| 3M 的 Wi-Fi、蓝牙信号弱或没有 | 没有装天线 | [装上天线](./taishanpi-3m/getting-started/interfaces/wifi-bluetooth.md#fit-the-antenna) |
+| 1M 和 3M 的 Wi-Fi、蓝牙信号弱或没有 | 没有装天线 | 装上天线：[1M](./taishanpi-1m/getting-started/interfaces/wifi-bluetooth.md)、[3M](./taishanpi-3m/getting-started/interfaces/wifi-bluetooth.md#fit-the-antenna) |
 | 3M 用原厂镜像，没有 Wi-Fi | 镜像对应的是别的硬件 | 用名字里带 `ap6256` 的镜像（[列表](./taishanpi-3m/getting-started/interfaces/wifi-bluetooth.md#choose-an-image)） |
 | 4M 没有 Wi-Fi 和蓝牙 | 板上本来就没有 | 装一张 [Wi-Fi 卡](./taishanpi-4m/getting-started/interfaces/wifi-bluetooth.md) |
 
@@ -75,6 +78,7 @@ MaskROM 模式下的 USB ID：1M 是 `2207:350a`，3M 是 `2207:350e`，4M 是 `
 | 4M 插着 NVMe 硬盘时，Windows 启动卡死 | 微软的 NVMe 驱动在这块板上不能用 | 拔掉硬盘（[说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/troubleshooting.md#nvme)） |
 | 1M 反复重启 | 温度太高 | 装散热片，并在固件设置里把 **CPU Clock** 设为 1416 MHz |
 | 1M 的 USB-A 口上键盘或鼠标没有反应 | Windows 下这个口只支持高速设备 | 通过 USB 2.0 集线器连接 |
+| 4M 上键盘或鼠标没有反应 | 23H2 下只有一个口能用 | 插到下面那个蓝色 USB 口（[状态表](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi4m-windows.zh-CN.md)） |
 
 ## 恢复出厂系统 {#factory-system}
 
@@ -83,6 +87,8 @@ MaskROM 模式下的 USB ID：1M 是 `2207:350a`，3M 是 `2207:350e`，4M 是 `
 1. 下载原厂镜像：[1M](./taishanpi-1m/downloads.md)、[3M](./taishanpi-3m/downloads.md)、[4M](./taishanpi-4m/downloads.md)。
 2. 让开发板进入 MaskROM 模式。不管 eMMC 上是什么都能进入；Loader 模式需要原厂引导程序还能工作。
 3. 在 Windows 电脑上用 RKDevTool 写入：[1M](./taishanpi-1m/getting-started/install-system.md#write-the-image)、[3M](./taishanpi-3m/getting-started/install-system.md#full-image)、[4M](./taishanpi-4m/getting-started/install-system.md#flash-a-complete-image)。
+   没有 Windows 电脑的话，3M 可以在 Linux 或 macOS 上用 Maskrom Studio 0.4.0 或更新的版本来做（**恢复出厂系统**，[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)）。
+4. 断电，接好屏幕和平时用的电源，再上电，就会启动原厂系统。
 
 ## 保存日志 {#save-a-log}
 
@@ -95,4 +101,4 @@ MaskROM 模式下的 USB ID：1M 是 `2207:350a`，3M 是 `2207:350e`，4M 是 `
 | Linux | `sudo dmesg > dmesg.txt` |
 
 发出日志之前先看一遍，里面可能有网络名和地址。
-到哪里提问：[帮助与联系](./contact.md)。
+到哪里提问：[帮助与联系](./contact.md)。有不认识的词，看[名词解释](./glossary.md)。

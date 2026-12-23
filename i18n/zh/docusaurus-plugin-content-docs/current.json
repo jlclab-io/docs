@@ -43,6 +43,10 @@
     "message": "底层开发",
     "description": "The label for category '4m-low-level-dev' in sidebar 'docs'"
   },
+  "sidebar.docs.category.4m-other-systems": {
+    "message": "其他系统",
+    "description": "The label for category '4m-other-systems' in sidebar 'docs'"
+  },
   "sidebar.docs.category.1m-getting-started": {
     "message": "快速上手",
     "description": "The label for category '1m-getting-started' in sidebar 'docs'"

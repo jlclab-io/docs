@@ -65,12 +65,18 @@ folder holds more):
 | ADB platform tools | [ADB](./app-development/adb.md) |
 | MobaXterm | terminal ([debug UART](./getting-started/interfaces/debug-uart.md)) |
 
-## Community firmware {#community}
+## Community firmware and tools {#community}
 
 - UEFI firmware:
   [quartz64_uefi releases](https://github.com/gahingwoo/quartz64_uefi/releases),
   latest <LatestRelease repo="quartz64_uefi" />
   ([UEFI firmware](./other-systems/uefi.md)).
+- Maskrom Studio, writes Armbian, the firmware and Windows over USB:
+  [releases](https://github.com/gahingwoo/maskrom-studio/releases),
+  latest <LatestRelease repo="maskrom-studio" />.
+- Windows drivers:
+  [woa-rockchip releases](https://github.com/gahingwoo/woa-rockchip/releases),
+  latest <LatestRelease repo="woa-rockchip" />.
 
 ## Other files
 

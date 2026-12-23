@@ -12,7 +12,12 @@ import {ArmbianBoardId, ArmbianKernels, LatestRelease, LcscModel} from '@site/sr
 JLCLab TaishanPi 3M 是一块基于 Rockchip RK3576 的单板计算机。销售型号为
 "LCSC-TaishanPi-3M"，早期资料里也叫 LCKFB Taishan Pi 3M（立创·泰山派 3M）。
 
-从这里开始：[快速上手](./getting-started/quick-start.md)（Armbian）、[安装厂商镜像](./getting-started/install-system.md)（原厂镜像）、[40-pin 引脚定义](./hardware/index.md#40-pin-header)、[调试串口](./getting-started/interfaces/debug-serial.md)。
+刚拿到板子，先看[快速上手](./getting-started/quick-start.md)：要另外买什么、第一次上电、安装 Armbian。然后：
+
+- [原厂镜像](./getting-started/install-system.md)（Android、Debian、Ubuntu、Buildroot）
+- [UEFI 固件和 Windows](./other-systems/uefi.md)
+- [40-pin 引脚定义](./hardware/index.md#40-pin-header)和[调试串口](./getting-started/interfaces/debug-serial.md)
+- [故障排除](../troubleshooting.md)
 
 <BoardHero
   photo={require('@site/static/img/boards/taishanpi-3m.webp').default}

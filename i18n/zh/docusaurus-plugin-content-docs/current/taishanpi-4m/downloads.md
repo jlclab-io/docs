@@ -20,4 +20,12 @@ description: LCKFB 发布 JLCLab TaishanPi 4M 镜像、工具和 SDK 的位置�
 | | `VMwareWorkstation`、`Ubuntu22-ISO` | [编译主机](./low-level-dev/build-host.md) |
 | `6、【立创·泰山派4M】瑞芯微原厂资料` | 瑞芯微原厂文档，`AVL` 目录里有适配表 | [0+0 版本](./hardware/index.md#memory-and-emmc-on-the-00-variant) |
 
+## 其他系统 {#other-systems}
+
+- Armbian：[社区镜像](https://github.com/armbian/community/releases)（[选哪个文件、怎么装](./armbian/index.md#install)）。
+- UEFI 固件：[edk2-rk3588 发布页](https://github.com/gahingwoo/edk2-rk3588/releases)（[UEFI 固件和 Windows](./other-systems/uefi.md)）。
+- 瑞芯微的 USB 驱动和 SDDiskTool 只放在 [TaishanPi 3M 的下载中心](../taishanpi-3m/downloads.md)里，它们不分板子，都能用。
+
+## 原理图和 PCB {#schematic}
+
 原理图和 PCB 在立创开源硬件平台：[硬件资料](./hardware/index.md#schematic-and-pcb)。

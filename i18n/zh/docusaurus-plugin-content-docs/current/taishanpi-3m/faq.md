@@ -48,4 +48,4 @@ LCKFB 建议先查电源：拔掉多余的外设，换一个带载时电压稳�
 
 ## 能跑 Windows 吗？ {#does-windows-run-on-it}
 
-可以通过社区的 [UEFI 固件](./other-systems/uefi.md#windows-on-arm)运行，最高 Windows 11 23H2。本站只在那一页简单介绍。
+可以通过社区的 [UEFI 固件](./other-systems/uefi.md#windows-on-arm)运行，最高 Windows 11 23H2，[步骤在这里](./other-systems/uefi.md#windows-on-arm)。

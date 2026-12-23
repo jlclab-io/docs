@@ -8,8 +8,14 @@ description: 让 JLCLab TaishanPi 1M 进入 Loader 或 MaskROM 模式，通过 U
 
 **适用于：** 任何系统 · **来源：** [LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)、[常见问题](https://wiki.lckfb.com/zh-hans/tspi-rk3566/question/)
 
-JLCLab TaishanPi 1M 可以在两种模式下通过 USB-C 口接收固件。两种模式都需要在 PC 上安装 Rockchip
-USB 驱动和烧录工具，见[安装系统](./install-system.md)。
+JLCLab TaishanPi 1M 可以在两种模式下通过 USB-C 口接收固件，两种模式下屏幕都是黑的。
+
+| | 电脑上要有 |
+|---|---|
+| Windows 电脑，写原厂镜像 | 瑞芯微 USB 驱动和 RKDevTool（[安装系统](./install-system.md)） |
+| Linux 或 macOS，写 Armbian、UEFI 固件或 Windows | Maskrom Studio，不用装驱动（[快速上手](./quick-start.md#armbian-on-the-emmc)） |
+
+拿不准用哪种，就用 MaskROM 模式，它总能进。
 
 ## Loader 模式 {#loader-mode}
 
@@ -26,7 +32,12 @@ eMMC 上的引导程序还能用时，平常升级用这个模式。
 1. 拔掉 USB-C 线，让板子断电。
 2. 用镊子短接 micro HDMI 接口旁标着 GND 和 MSK 的两个触点。
 3. 保持短接，重新插上 USB-C 线。
-4. 烧录工具提示发现 MASKROM 设备后松开，然后按 Loader 模式的步骤烧录镜像。
+4. 电脑上的工具提示发现 MASKROM 设备（USB ID `2207:350a`）后松开，然后写入镜像。
+
+没有反应就拔掉线再来一次：要先短接，再插线。线要能传数据，并且直接插在电脑上
+（见[故障排除](../../troubleshooting.md#board-not-seen)）。
+
+板上已经有 [UEFI 固件](../other-systems/uefi.md)时不用镊子，在 Boot Manager 里选 **Reset to MaskROM** 就行。
 
 ![micro HDMI 接口旁的 MaskROM 触点 GND 和 MSK](/img/taishanpi-1m/getting-started/maskrom-pads.webp)
 

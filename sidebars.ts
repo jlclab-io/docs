@@ -430,7 +430,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           key: '4m-app-development',
           label: 'Application development',
-          items: ['taishanpi-4m/app-development/rkllm'],
+          items: ['taishanpi-4m/app-development/npu', 'taishanpi-4m/app-development/rkllm'],
         },
         {
           type: 'category',
@@ -444,7 +444,12 @@ const sidebars: SidebarsConfig = {
             'taishanpi-4m/low-level-dev/device-tree-options',
           ],
         },
-        'taishanpi-4m/other-systems/index',
+        {
+          type: 'category',
+          key: '4m-other-systems',
+          label: 'Other systems',
+          items: ['taishanpi-4m/other-systems/index', 'taishanpi-4m/other-systems/uefi'],
+        },
         'taishanpi-4m/accessories',
         'taishanpi-4m/downloads',
         'taishanpi-4m/faq',
@@ -472,6 +477,7 @@ const sidebars: SidebarsConfig = {
       ],
     },
     'troubleshooting',
+    'glossary',
     'contact',
   ],
 };

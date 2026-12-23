@@ -6,7 +6,7 @@ description: 在 Windows、macOS 或 Linux 上，通过 USB-C 把原厂镜像烧
 
 # 安装系统 {#installing-a-system}
 
-**适用于：** 原厂镜像（Buildroot、Ubuntu、Debian、Android）；Armbian 改为写入 microSD 卡，见[快速上手](./quick-start.md) · **来源：** [LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
+**适用于：** 原厂镜像（Buildroot、Ubuntu、Debian、Android）；Armbian 见[快速上手](./quick-start.md) · **来源：** [LCKFB wiki：镜像烧录教程](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
 
 JLCLab TaishanPi 1M 可以从 eMMC 或 microSD 卡启动。带 eMMC 的版本（例如 2 GB 内存 + 16 GB eMMC）
 通常通过 USB 烧录；不带 eMMC 的版本（1 GB 内存 + 0 GB）从 microSD 卡启动。
@@ -44,7 +44,8 @@ LCKFB 对 Rockchip 工具的建议：用 Windows 10；安装路径里不要有�
 2. 让板子进入 [Loader 模式](./maskrom.md#loader-mode)：按住 REC，按一下 RST 再松开，
    工具提示发现 LOADER 设备后松开 REC。引导程序已损坏的板子要用 [MaskROM 模式](./maskrom.md#maskrom-mode)。
 3. 在工具的"升级固件"页点"固件"按钮，选择镜像（`update.img`）。
-4. 点"升级"。右侧日志显示进度，烧录需要一段时间。
+4. 点"升级"。右侧日志显示进度，烧录需要一段时间，日志提示完成之前不要拔线。
+5. 接上屏幕，改用电源适配器给板子供电。USB 口旁边的灯开始闪，系统随后启动。没有的话，看[故障排除](../../troubleshooting.md#does-not-start)。
 
 ## microSD 卡 {#microsd-card}
 

@@ -42,7 +42,8 @@ the RK3576 NPU on a mainline kernel. It drives the NPU through the mainline
 charsiu is in the Armbian repository:
 
 ```bash
-sudo apt install charsiu
+sudo apt update && sudo apt install charsiu
+sudo usermod -aG render $USER   # then log out and in again
 charsiu pull
 charsiu "The capital of France is"
 ```

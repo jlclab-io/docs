@@ -61,9 +61,11 @@ JLCLab TaishanPi 1M 的 Armbian 镜像在
 | ADB platform tools | 见 [ADB](./app-development/adb.md) |
 | MobaXterm | 终端软件（见[调试串口](./getting-started/interfaces/debug-uart.md)） |
 
-## 社区固件 {#community}
+## 社区固件和工具 {#community}
 
 - UEFI 固件：[quartz64_uefi 发布页](https://github.com/gahingwoo/quartz64_uefi/releases)，最新版 <LatestRelease repo="quartz64_uefi" />（见 [UEFI 固件](./other-systems/uefi.md)）。
+- Maskrom Studio，通过 USB 写入 Armbian、固件和 Windows：[发布页](https://github.com/gahingwoo/maskrom-studio/releases)，最新版 <LatestRelease repo="maskrom-studio" />。
+- Windows 驱动：[woa-rockchip 发布页](https://github.com/gahingwoo/woa-rockchip/releases)，最新版 <LatestRelease repo="woa-rockchip" />。
 
 ## 其他文件 {#other-files}
 

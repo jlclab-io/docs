@@ -10,7 +10,12 @@ import {ArmbianBoardId, BranchKernel} from '@site/src/components/Generated';
 
 **适用于：** Armbian；原厂镜像见[安装厂商镜像](./install-system.md)
 
-本页带你从一块新的 JLCLab TaishanPi 3M 开始，跑起 Armbian。
+本页带你把一块新的 JLCLab TaishanPi 3M 用起来，装好 Armbian。有不认识的词，看[名词解释](../../glossary.md)。
+
+| 你的电脑 | 选这种装法 |
+|---|---|
+| Windows（x64） | [Armbian 装到 eMMC](#armbian-on-the-emmc)，选**保留 UEFI 固件** |
+| Linux 或 macOS | 同上，也可以[把 Armbian 放在 microSD 卡上](#armbian-on-a-microsd-card) |
 
 ## 板子从哪里启动 {#how-the-board-boots}
 
@@ -34,15 +39,27 @@ TaishanPi 3M 的 BootROM 先从 eMMC 启动，其次是 USB，从不直接从 mi
 
 ## 准备 {#what-you-need}
 
-- 板子和天线。
+- 板子和天线，包装里都有。
 - 5 V USB-C 电源。LCKFB 为这块板出了一款 5 V / 3 A 电源适配器
   （见[配件](../accessories.md#power-and-cooling)）。请接在标有 PWR 的 USB-C 口上。
-- 一根 USB-C 线，把标有 OTG+DP 的口接到电脑，用来写 eMMC。
-- 一块屏幕（HDMI，或官方 MIPI DSI 屏）和一个 USB 键盘。
+- 一根能传数据的 USB-C 线，把标有 OTG+DP 的口接到电脑，用来写 eMMC；再准备一把镊子，进 [MaskROM 模式](./maskrom.md)要用。
+- 一块屏幕和它的线（HDMI，或官方 MIPI DSI 屏），一个 USB 键盘。
 - 第一种方式还需要 microSD 卡和读卡器。
 - 可选：USB 转串口模块，用于[串口调试](../hardware/index.md#serial-console)（1500000 波特率，8N1）。
 
+## 第一次上电 {#first-power-on}
+
+板子出厂时 eMMC 里装着 Android 14。写任何东西之前先开一次机，确认板子、电源和屏幕都是好的。
+
+1. 把天线按到标着 `ANT` 的天线座上（[位置](./interfaces/wifi-bluetooth.md#fit-the-antenna)）。
+2. 屏幕接 HDMI。
+3. 电源接标有 **PWR** 的 USB-C 口。板子没有电源键，插上就开机：电源指示灯亮，然后进入 Android。
+
+灯不亮，或者反复重启，看[供电](./power-supply.md#signs-of-a-power-problem)。灯亮但没有画面，看[没有画面](../../troubleshooting.md#no-picture)。
+
 ## 下载镜像 {#get-the-image}
+
+用 Maskrom Studio 的话，应用会自己下载镜像，你只要选好内核。走 microSD 卡这条路，就在这里下载。
 
 到 [armbian.com/lckfb-taishanpi-3m](https://www.armbian.com/lckfb-taishanpi-3m/) 下载这块板的
 Armbian。Armbian 里它的板卡 ID 仍是 <ArmbianBoardId soc="rk3576" />。有两个内核分支
@@ -63,7 +80,7 @@ eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件�
    请改为[把 Armbian 装到 eMMC](#armbian-on-the-emmc)。详细步骤和其他工具见
    [UEFI 固件](../other-systems/uefi.md#install-the-firmware)。
 2. **把 Armbian 写进卡里**，用 [balenaEtcher](https://etcher.balena.io/) 或其他任意镜像写入工具。
-3. **上电前插好卡。** 固件每次开机只检测一次 Armbian 的 U-Boot。
+3. **上电前插好卡。** 卡座在背面，上层插 microSD 卡，下层是 SIM 卡。固件每次开机只检测一次 Armbian 的 U-Boot。
 4. **启动 Armbian。** 开机倒计时里按 Esc 或 F2（触摸屏上用两指点按），进入 **Boot Manager**，
    选 **Armbian (U-Boot)**。板子会重启进入 Armbian。
 
@@ -97,13 +114,27 @@ eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件�
    - **保留 UEFI 固件**：Armbian 装在 eMMC 上、由
      [UEFI 固件](../other-systems/uefi.md#armbian-with-the-uefi-firmware-kept)启动。
 
+4. 确认清空 eMMC，开始写入。应用提示完成后拔掉线，接好屏幕、键盘和 PWR 口的电源，Armbian 就会启动；
+   保留了固件的话，要先等固件的倒计时走完。
+
 完整步骤：[Maskrom Studio 使用说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/use.md)。
 
 ## 首次开机 {#first-boot}
 
-Armbian 第一次启动会让你设置 root 密码、创建用户并选择时区。接着官方 DSI 屏时，
+第一次启动时，设置向导会让你选 Wi-Fi、创建用户并设置密码。看到桌面或登录提示就装好了，没有的话看
+[故障排除](../../troubleshooting.md#does-not-start)。接着官方 DSI 屏时，
 它还会启用屏幕的 overlay 并重启一次（见[屏幕自动识别](../armbian/index.md#screen-detection)）。
 设置向导、SSH 和网络见[首次启动和登录](../../system-usage/first-boot.md)。
+
+## 用起来 {#use-the-hardware}
+
+| | 在 Armbian 上 |
+|---|---|
+| Wi-Fi | 在设置向导或桌面设置里选网络；用命令行见[网络](../../system-usage/networking.md) |
+| 蓝牙 | 在桌面设置里连接，或者用 `bluetoothctl` |
+| DSI 屏 | 断电后再插。Armbian 会自己认出屏幕，见[屏幕自动识别](../armbian/index.md#screen-detection) |
+| NPU | [使用 NPU](../app-development/npu.md) |
+| 想装 Windows | [UEFI 固件和 Windows](../other-systems/uefi.md#windows-on-arm) |
 
 ## 接下来 {#next}
 

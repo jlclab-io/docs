@@ -6,13 +6,57 @@ description: Run models on the RK3566 NPU of the JLCLab TaishanPi 1M with Rockch
 
 # Using the NPU
 
-**Applies to:** Armbian with the vendor kernel
+**Applies to:** Armbian with the edge or the vendor kernel
 
-## Armbian (vendor kernel) {#armbian-vendor-kernel}
+`uname -r` shows which kernel runs. The two need different software:
 
-Only the **vendor** kernel drives the RK3566 NPU, through Rockchip's RKNPU
-driver. The mainline kernels (current, edge) have no NPU support, so
-charsiu, the mainline NPU runtime used on the TaishanPi 3M, does not apply.
+| Kernel | Software | Good for |
+|---|---|---|
+| edge | [charsiu](#edge-kernel) | chatting with a small language model |
+| vendor | [Rockchip's RKNN](#armbian-vendor-kernel) | pictures: classification, detection |
+| current | none: the NPU does not work | |
+
+To change the kernel: [Kernels and overlays](../../system-usage/kernels.md).
+
+## Armbian (edge kernel): charsiu {#edge-kernel}
+
+[charsiu](https://github.com/gahingwoo/charsiu) needs edge 7.3.9 or later. On
+this chip the NPU reads your question and the CPU writes the answer, so do not
+expect the speed of the bigger boards.
+
+1. See if the NPU is on:
+
+   ```bash
+   ls /dev/accel
+   ```
+
+   It should print `accel0`. If not, add `npu` to the line `overlays=` in
+   `/boot/armbianEnv.txt` (add the line if it is missing) and restart.
+2. Install charsiu and allow your user to open the NPU:
+
+   ```bash
+   sudo apt update && sudo apt install charsiu
+   sudo usermod -aG render $USER
+   ```
+
+   Log out and in again.
+3. Fetch a small model and check the setup:
+
+   ```bash
+   charsiu pull qwen3-0.6b-q8
+   charsiu doctor
+   ```
+
+   `doctor` names what is missing and the command that fixes it.
+4. Ask something:
+
+   ```bash
+   charsiu "What is a capacitor?"
+   ```
+
+   An answer appears word by word.
+
+## Armbian (vendor kernel): RKNN {#armbian-vendor-kernel}
 
 Rockchip's [RKNN-Toolkit2](https://github.com/airockchip/rknn-toolkit2)
 lists the RK3566/RK3568 series as supported. Rockchip's LLM runtime,

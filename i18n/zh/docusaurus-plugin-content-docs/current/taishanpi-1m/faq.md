@@ -23,8 +23,13 @@ JLCLab TaishanPi 1M 板上没有网口。以太网、USB 3.0 和 SATA 都从背�
 
 ## 板子起不来了怎么救 {#recovering-a-board-that-no-longer-boots}
 
-用 MaskROM 模式：短接 micro HDMI 接口旁的两个触点，同时接上电源
-（见[启动模式](./getting-started/maskrom.md)）。
+1. 让板子进入 [MaskROM 模式](./getting-started/maskrom.md#maskrom-mode)，不管 eMMC 上是什么都能进。
+2. 重新写一个系统：[Armbian](./getting-started/quick-start.md#armbian-on-the-emmc)
+   或[原厂镜像](./getting-started/install-system.md#emmc-over-usb)。
+
+## 能跑 Windows 吗？ {#does-windows-run-on-it}
+
+能，需要先装社区的 UEFI 固件：[步骤](./other-systems/uefi.md#windows-11-on-arm)。
 
 ## 开源的 PCB 工程无法保存 {#the-open-source-pcb-project-cannot-be-saved}
 

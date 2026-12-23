@@ -6,7 +6,7 @@ description: Flash a vendor image or single partition images to the eMMC of the 
 
 # Install a system
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html), [LCKFB wiki: partition image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; for Armbian see [its page](../armbian/index.md) · **Source:** [LCKFB wiki: finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html), [LCKFB wiki: partition image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/distributed-image.html)
 
 The vendor's images for the JLCLab TaishanPi 4M come in two forms:
 
@@ -51,6 +51,9 @@ RKDevTool has three tabs:
    data on the eMMC.
 4. In **Upgrade Firmware**, click **Firmware** and choose the `.img` file.
 5. Click **Upgrade** and wait until the download finishes.
+6. Connect a screen to an HDMI output. The system starts. If not, see
+   [Troubleshooting](../../troubleshooting.md#does-not-start).
+   [User names and passwords](../other-systems/index.md#logging-in).
 
 ## Flash partition images
 

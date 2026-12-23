@@ -11,13 +11,16 @@ import {BoardHero} from '@site/src/components/BoardHome';
 
 The JLCLab TaishanPi 4M is a 120 x 85 mm board built around the Rockchip
 RK3588. LCKFB publishes Android 14, Buildroot, Debian 12 and Ubuntu 24
-images for it ([vendor images](./other-systems/index.md),
-[Armbian status](./armbian/index.md)).
+images for it.
 
-[Install a system](./getting-started/install-system.md) ·
-[Expansion connectors](./hardware/index.md#expansion-connectors) (no
-40-pin header) ·
-[Debug serial port](./getting-started/interfaces/serial-console.md)
+New board? Start with [Getting started](./getting-started/index.md): what is
+in the box, what to buy, the first power-on, and which system to take. Then:
+
+- [Vendor images](./getting-started/install-system.md) (Android, Debian, Ubuntu, Buildroot)
+- [Armbian](./armbian/index.md)
+- [UEFI firmware and Windows](./other-systems/uefi.md) (work in progress)
+- [Expansion connectors](./hardware/index.md#expansion-connectors) (there is no 40-pin header) and [debug serial port](./getting-started/interfaces/serial-console.md)
+- [Troubleshooting](../troubleshooting.md)
 
 <BoardHero
   photo={require('@site/static/img/boards/taishanpi-4m.webp').default}
@@ -76,4 +79,5 @@ LCSC part [C56508640](https://www.lcsc.com/product-detail/C56508640.html), <Lcsc
 | | buttons: reset, REC, MSK (MaskROM), PWRON; power and status LEDs |
 
 In the box: the board, a jumper cap, a cooling fan, a thermal pad, two
-GH1.25 5-pin to Dupont cables and three GH1.25 3-pin to Dupont cables.
+GH1.25 5-pin to Dupont cables and three GH1.25 3-pin to Dupont cables. No
+power supply and no Wi-Fi card.

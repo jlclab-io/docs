@@ -25,8 +25,14 @@ eMMC that loads it ([Getting started](./quick-start.md)).
    power only.
 3. Short the two `MSK` pads directly under the `RK3576` silkscreen, for
    example with tweezers.
-4. Apply power, hold the short for a second or two, then release.
-5. The computer should now see USB device `2207:350e`.
+4. Plug the power supply into PWR, hold the short for a second or two, then
+   release. The screen stays dark: that is normal.
+5. The computer should now see USB device `2207:350e`. Maskrom Studio shows a
+   green line, RKDevTool a MaskROM device.
+
+If Android starts instead, the pads were not shorted in time: power off and
+try again. If the computer sees nothing:
+[Troubleshooting](../../troubleshooting.md#board-not-seen).
 
 MaskROM is in the SoC's ROM and cannot be overwritten, so a board can
 always be written again from it.

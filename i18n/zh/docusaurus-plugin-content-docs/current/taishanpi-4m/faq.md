@@ -56,4 +56,8 @@ CAN1_RX 和音频输出控制脚复用。要在设备树里打开 CAN，并把 A
 
 ## 能跑 Armbian 吗？ {#does-armbian-run-on-it}
 
-见 [TaishanPi 4M 上的 Armbian](./armbian/index.md)。
+能，[安装方法和哪些能用](./armbian/index.md)。
+
+## 能跑 Windows 吗？ {#does-windows-run-on-it}
+
+还在开发，见 [UEFI 固件和 Windows](./other-systems/uefi.md)。

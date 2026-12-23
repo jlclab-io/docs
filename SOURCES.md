@@ -130,6 +130,46 @@ Abbreviations used below:
 | CPU, NPU, RAM options, board size, power input of each board | see the overview page of each board below |
 | Armbian board IDs and kernels | A-CSC1, A-CSC3 |
 | 4M Armbian config | https://github.com/armbian/build/pull/11762 , merged 2026-12-12 |
+| Which job works from which computer | MS-INSTALL, MS-USE, `README.md` of maskrom-studio; vendor images: W1-FLASH, W3-FLASH, W4-FLASH |
+| Windows on each board | https://github.com/gahingwoo/woa-rockchip#readme |
+
+## docs/glossary.md
+
+Explanations of words, no board facts. MaskROM and Loader mode: MS-USE.
+`2+16`, `1+0`, `0+0`: W1-FLASH, W4-SHOP.
+
+## Quick starts, Armbian, NPU and Windows steps, walkthrough of 2026-12-24
+
+Retrieved 2026-12-24.
+
+| Key | Source |
+|---|---|
+| A-11803 | https://github.com/armbian/build/pull/11803 (1M: 3.1 inch screen, sound, expansion board) |
+| A-11860 | https://github.com/armbian/build/pull/11860 (RK356x NPU on edge, tested on the 1M) |
+| A-11947 | https://github.com/armbian/build/pull/11947 (1M: NPU overlay on by default on edge) |
+| A-11796 | https://github.com/armbian/build/pull/11796 (4M: edge kernel, board files, tests) |
+| A-SCREEN1, A-SCREEN4 | `lckfb-tspi-1m-screen` and `lckfb-tspi-4m-screen` below `packages/bsp/` of armbian/build |
+| A-OVL | overlays: `patch/kernel/archive/rockchip64-*/overlay/` of armbian/build, and `arch/arm64/boot/dts/rockchip/overlay/Makefile` of armbian/linux-rockchip, branch rk-6.1-rkr7.2 |
+| C-BOARDS | charsiu README, "Boards and kernels" and "Install": https://github.com/gahingwoo/charsiu#boards-and-kernels |
+| WOA-4M | https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi4m-windows.md |
+| E88-REL1 | https://github.com/gahingwoo/edk2-rk3588/releases/tag/v1.1-tspi4m.1 |
+
+| Fact | Source |
+|---|---|
+| 1M: model name gives RAM and eMMC; `WIFI(NC)`; `0G-0G` | the model names LCSC lists (`lcsc.json`); the same scheme as the 4M 0+0 variant, W4-SHOP |
+| 1M first power-on: metal box, LEDs, logo, antenna, fragile micro HDMI, HDMI only in the `hdmi` Buildroot image | the Buildroot user manual linked on interfaces/power.md and hdmi.md |
+| 3M: Android 14 installed at the factory, antenna in the box | https://wiki.lckfb.com/zh-hans/tspi-3-rk3576/system-usage/ , W3-POSTER |
+| 4M: box contents, fan connector 5 V by default | W4-POSTER |
+| Armbian onto the eMMC of the 1M; Windows onto the 1M, 3M and 4M; 20 to 40 minutes; keep the firmware | MS-USE |
+| 1M: test table, screen steps | A-11803, A-11860, A-11947, A-SCREEN1, A-OVL; Ethernet in use: release notes of v2.3-tspi1m.3 |
+| 4M: test table, screen steps | A-11762, A-11796, A-SCREEN4, A-OVL; NPU on edge: A-11860 (language model output on the 4M) |
+| charsiu commands, edge 7.3.9, 1M overlay `npu`, `render` group | C-BOARDS |
+| 4M firmware and Windows: keyboard port on 23H2, NVMe, what has run | WOA-4M, E88-REL1, MS-TROUBLE |
+
+Not confirmed by any public source, so left out or marked TODO: what is in the
+box of the 1M; what is on the eMMC of a new 1M or 4M; how the fan and thermal
+pad of the 4M are mounted; whether Armbian has started from a microSD card on
+the 4M; what the 1M firmware shows on HDMI alone (Q-REL1 says not tried).
 
 ## docs/troubleshooting.md
 

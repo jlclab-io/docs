@@ -18,6 +18,11 @@ LCSC 上 JLCLab TaishanPi 1M 有多个版本。
 | [C19273641](https://www.lcsc.com/product-detail/C19273641.html) | <LcscModel code="C19273641" /> |
 | [C51484386](https://www.lcsc.com/product-detail/C51484386.html) | <LcscModel code="C51484386" /> |
 
+型号末尾是内存和 eMMC 的容量（GB）。第一次买选 `2G-16G`。`0G-0G` 两样都没有，买来不能直接用。
+`WIFI(NC)` 表示没有焊 Wi-Fi 模块。
+
+另外还需要电源、micro HDMI 线和键盘，见[准备](./getting-started/quick-start.md#what-you-need)。
+
 ## 配件 {#accessories}
 
 | 配件 | 编号 |

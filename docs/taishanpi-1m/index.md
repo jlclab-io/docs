@@ -28,12 +28,13 @@ Board".
   ]}
 />
 
-Start here (the Armbian quick start covers the 1+0 variant without eMMC;
-for variants with eMMC no Armbian path is documented, use the LCKFB
-image): [install a system](./getting-started/install-system.md),
-[40-pin pinout](./hardware/index.md#40-pin-header),
-[debug serial port](./getting-started/interfaces/debug-uart.md),
-[Armbian quick start](./getting-started/quick-start.md).
+New board? Start with [Getting started](./getting-started/quick-start.md):
+what to buy, the first power-on, and Armbian. Then:
+
+- [Vendor images](./getting-started/install-system.md) (Android, Debian, Ubuntu, Buildroot)
+- [UEFI firmware and Windows](./other-systems/uefi.md)
+- [40-pin pinout](./hardware/index.md#40-pin-header) and [debug serial port](./getting-started/interfaces/debug-uart.md)
+- [Troubleshooting](../troubleshooting.md)
 
 :::tip Where to buy
 LCSC part [C54110288](https://www.lcsc.com/product-detail/C54110288.html), <LcscModel code="C54110288" />. Other variants and accessories: [Where to buy](./where-to-buy.md).

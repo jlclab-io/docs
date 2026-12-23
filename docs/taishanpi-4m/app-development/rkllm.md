@@ -6,7 +6,7 @@ description: Run a prebuilt Qwen3.5 vision language model with Rockchip RKLLM on
 
 # RKLLM quick start
 
-**Applies to:** vendor Debian 12 images; not tested on Armbian · **Source:** [LCKFB wiki: RKLLM quick start](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/ai/rkllm-quick-start.html)
+**Applies to:** vendor Debian 12 images; for Armbian see [Using the NPU](./npu.md) · **Source:** [LCKFB wiki: RKLLM quick start](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/ai/rkllm-quick-start.html)
 
 This runs a prebuilt model from Rockchip's RKLLM model zoo on the NPU of the
 JLCLab TaishanPi 4M: the Qwen3.5-0.8B vision language model describes an

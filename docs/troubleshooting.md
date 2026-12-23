@@ -30,16 +30,19 @@ and `2207:350b` on the 4M.
 
 | Sign | Cause | What to do |
 |---|---|---|
+| No LED lights at all | No power | Another supply, cable and socket. 3M: use the `PWR` port. 4M: it needs the 12 V plug, not USB-C |
 | Nothing starts after a write that failed | The eMMC is only partly written | Write it again in MaskROM mode, which always works: it is in the chip |
 | 3M: nothing starts after the eMMC was erased, even with a microSD card in | The 3M never boots from the card | Write a system or the UEFI firmware to the eMMC ([how the board boots](./taishanpi-3m/getting-started/quick-start.md#how-the-board-boots)) |
 | 1M and 4M: the microSD card is ignored | The eMMC comes first | Write the system to the eMMC; on the 4M you can also [erase the eMMC first](./taishanpi-4m/getting-started/boot-from-microsd.md#boot-order) |
-| The board restarts at random | Often the power supply | Unplug other devices and try a supply that holds its voltage: 5 V / 3 A on the 3M, 12 V / 3 A on the 4M |
+| The board restarts once at the first start of Armbian | It has found a DSI screen | Normal, wait |
+| The board restarts at random | Often the power supply | Unplug other devices and try a supply that holds its voltage: 5 V / 3 A on the 1M and 3M, 12 V / 3 A on the 4M |
 
 ## No picture {#no-picture}
 
 | Sign | Cause | What to do |
 |---|---|---|
 | Dark screen in MaskROM or Loader mode | Normal | Look at the tool on the computer |
+| 4M: HDMI stays dark | The cable is in the HDMI input | Use TX0 or TX1 ([photo](./taishanpi-4m/getting-started/interfaces/hdmi-out.md)) |
 | 3M with the UEFI firmware and a DSI screen: HDMI stays dark | The firmware uses the DSI screen when one is connected | Use that screen, or power off and unplug its ribbon |
 | DSI screen: light, but no picture | The ribbon is loose | Power off and seat the ribbon again at both ends |
 | Vendor image: the DSI screen stays dark | The image or its overlay is for other hardware | Choose the screen: [3M](./taishanpi-3m/getting-started/interfaces/mipi-dsi.md), [4M](./taishanpi-4m/other-systems/index.md#image-variants) |
@@ -51,7 +54,7 @@ and `2207:350b` on the 4M.
 | Sign | Cause | What to do |
 |---|---|---|
 | 1M: no Ethernet port | It is on the expansion board | [Interfaces](./taishanpi-1m/index.md#interfaces) |
-| 3M: weak or no Wi-Fi and Bluetooth | The antenna is missing | [Fit the antenna](./taishanpi-3m/getting-started/interfaces/wifi-bluetooth.md#fit-the-antenna) |
+| 1M and 3M: weak or no Wi-Fi and Bluetooth | The antenna is missing | Fit it: [1M](./taishanpi-1m/getting-started/interfaces/wifi-bluetooth.md), [3M](./taishanpi-3m/getting-started/interfaces/wifi-bluetooth.md#fit-the-antenna) |
 | 3M, vendor image: no Wi-Fi | The image is for other hardware | Use an image with `ap6256` in its name ([list](./taishanpi-3m/getting-started/interfaces/wifi-bluetooth.md#choose-an-image)) |
 | 4M: no Wi-Fi or Bluetooth | The board has none of its own | Fit a [Wi-Fi card](./taishanpi-4m/getting-started/interfaces/wifi-bluetooth.md) |
 
@@ -78,6 +81,7 @@ For the TaishanPi 3M with the [UEFI firmware](./taishanpi-3m/other-systems/uefi.
 | 4M: Windows freezes at the start with an NVMe drive fitted | Microsoft's NVMe driver does not work on it | Take the drive out ([details](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md#nvme)) |
 | 1M: the board restarts again and again | It gets too hot | Fit a heatsink and set **CPU Clock** to 1416 MHz in the firmware setup |
 | 1M: a keyboard or mouse in the USB-A port does nothing | The port takes only high-speed devices under Windows | Connect it through a USB 2.0 hub |
+| 4M: a keyboard or mouse does nothing | On 23H2 only one port takes them | Use the lower blue USB port ([status table](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi4m-windows.md#status)) |
 
 ## Back to the factory system {#factory-system}
 
@@ -91,6 +95,11 @@ This erases everything on the eMMC, the UEFI firmware included.
    [1M](./taishanpi-1m/getting-started/install-system.md#write-the-image),
    [3M](./taishanpi-3m/getting-started/install-system.md#full-image),
    [4M](./taishanpi-4m/getting-started/install-system.md#flash-a-complete-image).
+   No Windows PC? For the 3M, Maskrom Studio 0.4.0 or later can do it from
+   Linux or macOS (**Restore the factory system**,
+   [test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)).
+4. Power off, connect the screen and the normal power supply, and switch on.
+   The vendor's system starts.
 
 ## Save a log {#save-a-log}
 
@@ -103,4 +112,5 @@ This erases everything on the eMMC, the UEFI firmware included.
 | Linux | `sudo dmesg > dmesg.txt` |
 
 Read a log before you post it: it can hold network names and addresses.
-Where to ask: [Help and contact](./contact.md).
+Where to ask: [Help and contact](./contact.md). Words you do not know:
+[Words used on these pages](./glossary.md).

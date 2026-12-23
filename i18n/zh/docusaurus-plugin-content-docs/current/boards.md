@@ -23,7 +23,8 @@ JLCLab 推出了三款 TaishanPi 开发板。LCKFB（立创开发板）是此前
 | 供电 | USB-C 5 V 3 A | USB-C 5 V（官方适配器 5 V 3 A） | DC 12 V，至少 3 A |
 | Armbian 板卡 ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
 | Armbian 内核 | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
-| UEFI 固件 | 无 | [有](./taishanpi-3m/other-systems/uefi.md) | 无 |
+| Windows on Arm（通过社区 UEFI 固件） | [可以](./taishanpi-1m/other-systems/uefi.md) | [可以](./taishanpi-3m/other-systems/uefi.md) | [还在开发](./taishanpi-4m/other-systems/uefi.md) |
+| 从这里开始 | [快速上手](./taishanpi-1m/getting-started/quick-start.md) | [快速上手](./taishanpi-3m/getting-started/quick-start.md) | [快速上手](./taishanpi-4m/getting-started/index.md) |
 
 <ArmbianNote />
 
@@ -31,9 +32,27 @@ JLCLab 推出了三款 TaishanPi 开发板。LCKFB（立创开发板）是此前
 
 ## 用什么系统 {#which-operating-system}
 
-本站介绍 [Armbian](https://www.armbian.com/)（面向 Arm 开发板、基于 Debian 和 Ubuntu
-的发行版），TaishanPi 3M 另外介绍 UEFI 固件。原厂的 Android、Buildroot、Debian
-镜像和 SDK 请看[立创开发板 wiki](https://wiki.lckfb.com/)。
+| 你想要 | 选 |
+|---|---|
+| 日常用的 Linux，能持续更新 | [Armbian](https://www.armbian.com/)，基于 Debian 和 Ubuntu |
+| Android，或者想跟着原厂教程学 | 原厂镜像：[1M](./taishanpi-1m/other-systems/index.md)、[3M](./taishanpi-3m/other-systems/vendor-images.md)、[4M](./taishanpi-4m/other-systems/index.md) |
+| Windows 11 | 先装 UEFI 固件，再装 Windows：[1M](./taishanpi-1m/other-systems/uefi.md)、[3M](./taishanpi-3m/other-systems/uefi.md#windows-on-arm)、[4M](./taishanpi-4m/other-systems/uefi.md) |
 
-Armbian 里两块板子仍沿用原来的 ID：<ArmbianBoardId soc="rk3566" /> 和 <ArmbianBoardId soc="rk3576" />。显示名称已改为
-"TaishanPi 1M" 和 "TaishanPi 3M"，厂商改为 JLCLab，ID 没变，所以已有的镜像和升级不受影响。
+Armbian 的文件名里用的是上表中的旧板卡 ID。
+
+## 需要什么电脑 {#which-computer}
+
+大多数系统要用电脑通过 USB 写进板子，但不是每种电脑都能做每件事：
+
+| 要做的事 | Windows 电脑（x64） | Linux 或 macOS 电脑 |
+|---|---|---|
+| 把原厂镜像写进 eMMC | 三块板都可以（RKDevTool） | 1M 可以用 macOS；3M 可以（Maskrom Studio 的**出厂映像**） |
+| 把 Armbian 写进 microSD 卡 | 可以 | 可以 |
+| 通过 USB 把 Armbian 写进 eMMC | 只有 3M，而且是和 UEFI 固件一起 | 1M 和 3M |
+| 只写 UEFI 固件 | 不行 | 1M、3M 和 4M |
+| 把 Windows 装到 eMMC | 只有 3M | 1M、3M 和 4M |
+
+这张表写的是工具支持什么，不代表每块板都测过，见[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。
+和 Maskrom Studio 有关的几行会随它的版本变化：[最新情况](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)。
+
+有不认识的词，看[名词解释](./glossary.md)。遇到问题，看[故障排除](./troubleshooting.md)。

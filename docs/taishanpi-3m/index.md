@@ -13,10 +13,13 @@ The JLCLab TaishanPi 3M is a single-board computer built around the
 Rockchip RK3576. It is sold as "LCSC-TaishanPi-3M" and appears in older
 material as the LCKFB Taishan Pi 3M.
 
-Start here: [Quick start](./getting-started/quick-start.md) (Armbian),
-[Install a vendor image](./getting-started/install-system.md) (LCKFB
-images), [40-pin pinout](./hardware/index.md#40-pin-header),
-[debug serial console](./getting-started/interfaces/debug-serial.md).
+New board? Start with [Getting started](./getting-started/quick-start.md):
+what to buy, the first power-on, and Armbian. Then:
+
+- [Vendor images](./getting-started/install-system.md) (Android, Debian, Ubuntu, Buildroot)
+- [UEFI firmware and Windows](./other-systems/uefi.md)
+- [40-pin pinout](./hardware/index.md#40-pin-header) and [debug serial console](./getting-started/interfaces/debug-serial.md)
+- [Troubleshooting](../troubleshooting.md)
 
 <BoardHero
   photo={require('@site/static/img/boards/taishanpi-3m.webp').default}

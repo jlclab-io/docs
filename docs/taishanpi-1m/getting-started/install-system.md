@@ -6,7 +6,7 @@ description: Write an LCKFB vendor image to the eMMC of the JLCLab TaishanPi 1M 
 
 # Installing a system
 
-**Applies to:** LCKFB vendor images (Buildroot, Ubuntu, Debian, Android); Armbian is written to microSD instead, see the [quick start](./quick-start.md) · **Source:** [LCKFB wiki: image flashing guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
+**Applies to:** LCKFB vendor images (Buildroot, Ubuntu, Debian, Android); for Armbian see [Getting started](./quick-start.md) · **Source:** [LCKFB wiki: image flashing guide](https://wiki.lckfb.com/zh-hans/tspi-rk3566/img-download/img-download.html)
 
 The JLCLab TaishanPi 1M boots from its eMMC or from a microSD card. Variants
 with eMMC (for example 2 GB RAM + 16 GB eMMC) are usually written over USB;
@@ -57,7 +57,10 @@ in it. It needs no installation.
 3. In the tool's firmware upgrade tab, click the firmware button and
    choose the image (`update.img`).
 4. Click upgrade. The log on the right shows the progress; writing takes
-   a while.
+   a while. Do not unplug the board before the log says it is done.
+5. Connect a screen and power the board from its adapter. The LED next to the
+   USB port blinks and the system starts. If not, see
+   [Troubleshooting](../../troubleshooting.md#does-not-start).
 
 ## microSD card {#microsd-card}
 
@@ -83,7 +86,7 @@ crashes with a blue screen otherwise. Save your work first.
 
 ### Update the eMMC from a microSD card
 
-Works on variants with eMMC; LCKFB does not recommend it over USB.
+Works on variants with eMMC. LCKFB recommends writing over USB instead.
 
 1. In `SD_Firmware_Tool.exe`, select the firmware upgrade option and
    choose the image.

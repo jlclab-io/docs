@@ -49,6 +49,8 @@ RKDevTool 有三个页面：
 2. 建议执行：在 **高级功能** 页点击 **擦除所有**，等待完成。这一步不是必须的，但 LCKFB 推荐执行，以保证新镜像正确写入。
 3. 在 **升级固件** 页点击 **固件**，选择 `.img` 文件。
 4. 点击 **升级**，等待写入完成。
+5. 接好屏幕，电源插到 PWR 口，系统就会启动。Debian 和 Ubuntu 第一次会自己先重启一次。
+   用户名和密码见[这里](../other-systems/vendor-images.md#users-and-passwords)。
 
 :::warning
 擦除 eMMC 也会删掉上面的引导程序，例如 [UEFI 固件](../other-systems/uefi.md)。擦除后要紧接着写入镜像；eMMC 为空的板子只能进入 MaskROM 模式。

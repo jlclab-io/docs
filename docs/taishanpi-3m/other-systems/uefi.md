@@ -1,6 +1,6 @@
 ---
-title: UEFI firmware on the TaishanPi 3M
-sidebar_label: UEFI firmware
+title: UEFI firmware and Windows on the TaishanPi 3M
+sidebar_label: UEFI firmware, Windows
 description: "The edk2-rk3576 UEFI firmware for the JLCLab TaishanPi 3M: what it is, how to install it, starting Armbian from it, and Windows on Arm."
 ---
 
@@ -22,6 +22,10 @@ BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
 You do not need it to run Armbian. Armbian's own images boot with Armbian's
 U-Boot ([Getting started](../getting-started/quick-start.md)). The firmware is for people
 who want a UEFI boot, a boot menu with several systems, or Windows.
+
+Go to: [install the firmware](#install-the-firmware) ·
+[install Windows](#windows-on-arm) ·
+[Armbian with the firmware kept](#armbian-with-the-uefi-firmware-kept)
 
 ## Releases
 
@@ -214,7 +218,30 @@ both have the same file system UUID. Details:
 
 ## Windows on Arm
 
-The main operating system on this site is Armbian. In short, for Windows:
+From a Windows (x64), Linux or macOS computer, without a USB stick:
+
+1. Get a Windows 11 **23H2** image for **ARM64**
+   ([where](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/windows-image.md)).
+   You need your own licence.
+2. Take microSD cards and USB sticks out of the board. Connect a screen and a
+   USB keyboard.
+3. Install [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases)
+   0.4.1 or later. On a Windows PC, install Rockchip's driver first
+   ([how](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows)).
+4. Choose the TaishanPi 3M, **Install Windows**, and your image. The
+   recommended choices are fine. The app writes the UEFI firmware too.
+5. Put the board in [MaskROM mode](../getting-started/maskrom.md). The app's
+   status line turns green.
+6. Confirm that everything on the eMMC is erased, and start.
+7. When the app says so, let the board work alone. It restarts by itself and
+   installs Windows, which takes 20 to 40 minutes. Do not switch it off.
+
+You are done when the Windows desktop shows, with "Test Mode" in the corner.
+If not: [Troubleshooting, Windows](../../troubleshooting.md#windows). What
+has run on a board, and from which computer:
+[test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
+
+Good to know:
 
 - **Windows 11 23H2 is the newest version that runs.** 24H2 and later
   need ARMv8.1 atomics, which the RK3576's ARMv8.0 cores do not have.
@@ -227,8 +254,8 @@ The main operating system on this site is Armbian. In short, for Windows:
   latest release <LatestRelease repo="woa-rockchip" />.
 - GPU and display driver: [wddm-mali](https://github.com/gahingwoo/wddm-mali).
 - NPU driver: [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu).
-- Maskrom Studio can install Windows from a PC without a USB stick. You
-  bring the Windows image and the licence.
+- The same with a USB stick instead of the app:
+  [woa-rockchip install guide](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/INSTALL.md).
 
 ### What works under Windows
 
