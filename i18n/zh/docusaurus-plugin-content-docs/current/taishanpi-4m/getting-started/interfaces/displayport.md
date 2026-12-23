@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # DisplayPort {#displayport}
 
-**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/dp.html)、[LCKFB wiki：Buildroot DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/dp.html)、[LCKFB wiki：Debian 12 DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/dp.html)、[LCKFB wiki：Ubuntu 24 DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/dp.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Android 14 DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/dp.html)、[LCKFB wiki：Buildroot DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/dp.html)、[LCKFB wiki：Debian 12 DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/dp.html)、[LCKFB wiki：Ubuntu 24 DP 显示](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/dp.html)
 
 <InterfaceLocator board="4m" side="front" n={20} label="OTG+DP" />
 

@@ -4,7 +4,7 @@ sidebar_label: Getting started
 description: Boot Armbian on the JLCLab TaishanPi 3M, from a microSD card through the UEFI firmware or from the eMMC.
 ---
 
-import {ArmbianBoardId, BranchKernel, MaskromStatus} from '@site/src/components/Generated';
+import {ArmbianBoardId, BranchKernel} from '@site/src/components/Generated';
 
 # Getting started with the TaishanPi 3M
 
@@ -71,9 +71,9 @@ device tree. Test status of this path:
 1. **Write the firmware to the eMMC.** Put the board in
    [MaskROM mode](./maskrom.md), open
    [flash.gahingwoo.com](https://flash.gahingwoo.com/) in Chrome or Edge,
-   and write "UEFI firmware, whole image" for the TaishanPi 3M. On Windows,
-   first install the WinUSB driver for USB ID `2207:350e` with
-   [Zadig](https://zadig.akeo.ie/). Details and other tools:
+   and write "UEFI firmware, whole image" for the TaishanPi 3M. This needs a
+   Linux or macOS computer; from a Windows PC, install
+   [Armbian on the eMMC](#armbian-on-the-emmc) instead. Details and other tools:
    [UEFI firmware](../other-systems/uefi.md#install-the-firmware).
 2. **Write Armbian to the card** with
    [balenaEtcher](https://etcher.balena.io/) or any other image writer.
@@ -105,21 +105,19 @@ desktop app (Windows, macOS, Linux) that writes an Armbian image to the
 eMMC over USB in MaskROM mode. It checks the image against Armbian's
 SHA-256 sum and signature.
 
-:::caution
-Status of Armbian writes in Maskrom Studio: <MaskromStatus row="Armbian onto the eMMC" />.
-:::
+What has run on a board: [Maskrom Studio's test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
 
 1. Install Maskrom Studio from its
    [releases page](https://github.com/gahingwoo/maskrom-studio/releases)
    ([install notes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md)).
-   On Windows, install the WinUSB driver for USB ID `2207:350e` once with
-   Zadig. On Linux, the `.deb` and `.rpm` packages add the udev rule.
+   On Windows (x64), version 0.4.0 or later is needed, with Rockchip's own
+   driver: run Rockchip's DriverAssistant once ([steps](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows)). On Linux, the `.deb` and `.rpm` packages add the udev rule.
 2. Put the board in [MaskROM mode](./maskrom.md)
    with the OTG+DP port connected to the computer.
 3. In the app, choose the TaishanPi 3M and the Armbian task, then pick how
    Armbian starts:
    - **Armbian's own U-Boot replaces the firmware**: a plain Armbian
-     install. Everything on the eMMC is replaced.
+     install. Everything on the eMMC is replaced. Needs Linux or macOS.
    - **Keep the UEFI firmware**: Armbian on the eMMC behind the
      [UEFI firmware](../other-systems/uefi.md#armbian-with-the-uefi-firmware-kept).
 

@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # Infrared receiver
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: Android 14 infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/Infrared.html), [LCKFB wiki: Buildroot infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/Infrared.html), [LCKFB wiki: Debian 12 infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/Infrared.html), [LCKFB wiki: Ubuntu 24 infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/Infrared.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: Android 14 infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/Infrared.html), [LCKFB wiki: Buildroot infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/Infrared.html), [LCKFB wiki: Debian 12 infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/Infrared.html), [LCKFB wiki: Ubuntu 24 infrared](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/Infrared.html)
 
 <InterfaceLocator board="4m" side="front" n={17} label="IR" />
 

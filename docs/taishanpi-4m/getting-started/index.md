@@ -6,7 +6,7 @@ description: Flash a vendor image to the eMMC of the JLCLab TaishanPi 4M and boo
 
 # Getting started with the TaishanPi 4M
 
-**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; Armbian has no configuration for this board · **Source:** [LCKFB wiki: finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)
+**Applies to:** vendor Android 14, Buildroot, Debian 12 and Ubuntu 24 images; not tested on Armbian · **Source:** [LCKFB wiki: finished image flashing](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)
 
 This page takes a JLCLab TaishanPi 4M to a running LCKFB system on its
 eMMC.

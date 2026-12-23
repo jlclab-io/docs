@@ -6,7 +6,7 @@ description: 把原厂镜像烧进 JLCLab TaishanPi 4M 的 eMMC 并启动。
 
 # TaishanPi 4M 快速上手 {#getting-started-with-the-taishanpi-4m}
 
-**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：成品镜像烧录](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/img-download/finished-image.html)
 
 本页带你在 JLCLab TaishanPi 4M 的 eMMC 上跑起原厂系统。
 

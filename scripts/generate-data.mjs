@@ -287,27 +287,6 @@ async function woaStatus() {
   return {sources: [`https://github.com/${repo}/blob/main/README.md#status`, `https://github.com/${repo}/blob/main/README.zh-CN.md`], url: `https://github.com/${repo}#status`, rows};
 }
 
-// Maskrom Studio's feature status table (English and Chinese).
-async function maskromStatus() {
-  const repo = 'gahingwoo/maskrom-studio';
-  const [en, zh] = [await readme(repo, 'README.md'), await readme(repo, 'README.zh-CN.md')];
-  const te = mdTable(en, /^## Status/);
-  if (!te || te.header[0] !== 'Feature' || te.header[1] !== 'Status') throw new Error(`${repo} README: no Feature/Status table under "## Status" (format changed?)`);
-  const tz = mdTable(zh, /^## (状态|现状|Status)/);
-  const ok = tz && tz.rows.length === te.rows.length;
-  if (!ok) warn(`${repo} README.zh-CN: status table does not match the English one; Chinese pages show English`);
-  const rows = te.rows.map((r, i) => ({
-    feature: {en: r[0], zh: ok ? tz.rows[i][0] : r[0]},
-    status: {en: r[1], zh: ok ? tz.rows[i][1] : r[1]},
-  }));
-  // Rows the pages look up; a missing one means the README changed.
-  for (const key of MASKROM_ROWS) {
-    if (!rows.some((r) => r.feature.en.startsWith(key))) warn(`${repo} README: status row "${key}" not found (renamed?)`);
-  }
-  return {sources: [`https://github.com/${repo}/blob/main/README.md#status`, `https://github.com/${repo}/blob/main/README.zh-CN.md`], url: `https://github.com/${repo}#status`, rows};
-}
-const MASKROM_ROWS = ['UEFI firmware: whole image', 'UEFI firmware upgrade keeping Windows', 'Armbian onto the eMMC', 'Windows and Armbian on one eMMC', 'Windows onto the eMMC over MaskROM'];
-
 // charsiu's speed comparison: the setup paragraph and the figures block
 // under "## Against the vendor" in its README, as published.
 async function charsiuSpeed() {
@@ -411,7 +390,6 @@ await generate('armbian-boards', armbianBoards);
 await generate('sbc-mainline', sbcMainline);
 await generate('edk2-board', edk2Board);
 await generate('woa-status', woaStatus);
-await generate('maskrom-status', maskromStatus);
 await generate('charsiu-speed', charsiuSpeed);
 await generate('lcsc', lcsc);
 // Writes docs/system-usage/ (GPL-3.0 pages from Armbian) and records the commit.

@@ -8,7 +8,7 @@ import {InterfaceLocator} from '@site/src/components/BoardCallouts';
 
 # ADB {#adb}
 
-**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；Armbian 没有这块板的配置 · **来源：** [LCKFB wiki：Android 14 ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/adb.html)、[LCKFB wiki：Buildroot ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/adb.html)、[LCKFB wiki：Debian 12 ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/adb.html)、[LCKFB wiki：Ubuntu 24 ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/adb.html)
+**适用于：** 原厂 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像；未在 Armbian 上测试 · **来源：** [LCKFB wiki：Android 14 ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/android14/adb.html)、[LCKFB wiki：Buildroot ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/buildroot/adb.html)、[LCKFB wiki：Debian 12 ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/debian/adb.html)、[LCKFB wiki：Ubuntu 24 ADB 命令](https://wiki.lckfb.com/zh-hans/tspi-4-rk3588/quick/ubuntu/adb.html)
 
 <InterfaceLocator board="4m" side="front" n={20} label="OTG" />
 

@@ -4,7 +4,7 @@ sidebar_label: UEFI 固件
 description: "JLCLab TaishanPi 3M 的 edk2-rk3576 UEFI 固件：它是什么、怎么安装、如何从它启动 Armbian，以及 Windows on Arm。"
 ---
 
-import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, MaskromStatus, ReleaseAssets, WindowsStatus} from '@site/src/components/Generated';
+import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, ReleaseAssets, WindowsStatus} from '@site/src/components/Generated';
 
 # TaishanPi 3M 的 UEFI 固件 {#uefi-firmware-on-the-taishanpi-3m}
 
@@ -61,8 +61,11 @@ BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
 :::
 
 先让板子进入 [MaskROM 模式](../getting-started/maskrom.md)：断电，短接 `RK3576`
-丝印正下方的两个 `MSK` 焊盘，把标有 OTG+DP 的 USB-C 口接到电脑，再上电。Windows 下先用
-[Zadig](https://zadig.akeo.ie/) 为 USB ID `2207:350e` 装好 WinUSB 驱动；Linux 和 macOS 不需要驱动。
+丝印正下方的两个 `MSK` 焊盘，把标有 OTG+DP 的 USB-C 口接到电脑，再上电。
+
+请用 Linux 或 macOS 电脑，不需要驱动。Windows 电脑暂时不能单独写固件。用 Maskrom Studio 0.4.1 或更新的版本，
+Windows（x64）可以写入两种带固件的完整系统：Windows 11，以及[保留固件的 Armbian](#armbian-with-the-uefi-firmware-kept)。
+它们需要瑞芯微自己的驱动，用 DriverAssistant 安装（[步骤](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)）。
 
 然后用下面任一工具写入固件。
 
@@ -82,8 +85,8 @@ BootROM -> U-Boot SPL -> TF-A BL31 -> EDK2 (BL33) -> OS
 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) 支持 Windows、macOS 和 Linux
 （[安装说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md)），
 最新版本：<LatestRelease repo="maskrom-studio" />。它提供同样的两种固件写入方式，另有
-"Upgrade, keeping Windows"：先备份 UEFI 设置，升级后再写回。固件写入的状态：
-<MaskromStatus row="UEFI firmware: whole image" />。参见
+"Upgrade, keeping Windows"：先备份 UEFI 设置，升级后再写回。在板子上跑过哪些见
+[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。参见
 [使用说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/use.md)。
 
 ### 更新固件 {#updates}
@@ -154,10 +157,6 @@ Armbian 的镜像不会自动这样安装。这种方式使用固件的设备树
   启动菜单，按 F4 仍能进 MaskROM。
 - 写入前应用会检查固件能否这样启动 Armbian，不能的话什么都不写。
 
-:::caution
-Armbian 安装的状态：<MaskromStatus row="Armbian onto the eMMC" />。
-:::
-
 详见 [Maskrom Studio 使用说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#armbian-alone-the-uefi-firmware-kept)
 及其[更新日志](https://github.com/gahingwoo/maskrom-studio/blob/main/CHANGELOG.md)。
 
@@ -167,10 +166,6 @@ Armbian 安装的状态：<MaskromStatus row="Armbian onto the eMMC" />。
 **Also install Armbian on the eMMC**，选择 Armbian 镜像和 Armbian 占用的空间（默认 24 GB，
 其余给 Windows，至少 32 GB）。固件和设置都会保留，Armbian 通过 **Armbian (U-Boot)** 启动。
 安装时会询问默认启动哪个系统。
-
-:::caution
-状态：<MaskromStatus row="Windows and Armbian on one eMMC" />。
-:::
 
 不要再在板子上插一张写了同一个 Armbian 镜像的 microSD 卡：两者的文件系统 UUID 相同。详见：
 [Windows and Armbian on one eMMC](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#windows-and-armbian-on-one-emmc)。

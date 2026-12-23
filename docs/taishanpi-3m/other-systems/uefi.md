@@ -4,7 +4,7 @@ sidebar_label: UEFI firmware
 description: "The edk2-rk3576 UEFI firmware for the JLCLab TaishanPi 3M: what it is, how to install it, starting Armbian from it, and Windows on Arm."
 ---
 
-import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, MaskromStatus, ReleaseAssets, WindowsStatus} from '@site/src/components/Generated';
+import {FirmwareBoardNotes, FirmwareBoardStatus, FirmwareFeatures, FirmwareSettings, LatestRelease, ReleaseAssets, WindowsStatus} from '@site/src/components/Generated';
 
 # UEFI firmware on the TaishanPi 3M
 
@@ -71,9 +71,14 @@ the eMMC, including the vendor's preinstalled system and any Armbian install.
 
 First put the board in [MaskROM mode](../getting-started/maskrom.md):
 power off, short the two `MSK` pads directly under the `RK3576` silkscreen,
-connect the USB-C port marked OTG+DP to the computer and power on. On
-Windows, first install the WinUSB driver for USB ID `2207:350e` with
-[Zadig](https://zadig.akeo.ie/). Linux and macOS need no driver.
+connect the USB-C port marked OTG+DP to the computer and power on.
+
+Use a Linux or macOS computer, which need no driver. A Windows PC cannot write
+the firmware on its own yet. With Maskrom Studio 0.4.1 or later, Windows (x64)
+can write two complete systems that include the firmware: Windows 11, and
+[Armbian with the firmware kept](#armbian-with-the-uefi-firmware-kept). They
+need Rockchip's own driver, installed with DriverAssistant
+([steps](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md#windows)).
 
 Then write the firmware with one of these tools.
 
@@ -98,8 +103,8 @@ over WebUSB, in Chrome or Edge, with nothing to install
 Windows, macOS and Linux
 ([install](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md)).
 Latest release: <LatestRelease repo="maskrom-studio" />. It offers the same two firmware writes, plus "Upgrade, keeping Windows",
-which saves the UEFI settings first and puts them back. Status of the
-firmware writes: <MaskromStatus row="UEFI firmware: whole image" />.
+which saves the UEFI settings first and puts them back. What has run on a
+board: [test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
 [Using the app](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#uefi-firmware).
 
 ### Updates
@@ -189,10 +194,6 @@ Armbian starts** choose **Keep the UEFI firmware**.
 - Before writing, the app checks that the firmware can start Armbian this
   way, and writes nothing if it cannot.
 
-:::caution
-Status of Armbian installs: <MaskromStatus row="Armbian onto the eMMC" />.
-:::
-
 Details: [Maskrom Studio, Armbian alone, the UEFI firmware kept](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/use.md#armbian-alone-the-uefi-firmware-kept)
 and its [changelog](https://github.com/gahingwoo/maskrom-studio/blob/main/CHANGELOG.md).
 
@@ -204,10 +205,6 @@ Armbian image and Armbian's share (24 GB by default; Windows gets the rest,
 at least 32 GB). The firmware and its settings stay, and Armbian starts
 through **Armbian (U-Boot)**. The install asks which system starts by
 default.
-
-:::caution
-Status: <MaskromStatus row="Windows and Armbian on one eMMC" />.
-:::
 
 Do not also keep a microSD card with the same Armbian image in the board:
 both have the same file system UUID. Details:

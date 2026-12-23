@@ -53,6 +53,8 @@ Write `TAISHANPI-1M_EFI.img.gz` with one of these:
   [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio).
 - To a microSD card, from sector 0.
 
+The first two need a Linux or macOS computer for now.
+
 With the firmware on the eMMC, the board boots the eMMC first.
 
 ## Windows 11 on Arm
@@ -69,11 +71,11 @@ Before installing:
 - Only high-speed USB devices work on the onboard USB-A port. Connect
   keyboards and mice through a USB 2.0 hub.
 
-The [woa-rockchip 0.7.0](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.7.0)
-driver package has the 1M drivers, the GPU driver included: the 3.1in
-screen and HDMI work as two displays (HDMI needs firmware v2.3-tspi1m.4
-or later). Its release notes list what was
-tested and the known limits.
+The driver package of the
+[latest woa-rockchip release](https://github.com/gahingwoo/woa-rockchip/releases/latest)
+has the 1M drivers, the GPU driver included: the 3.1in screen and HDMI work
+as two displays (HDMI needs firmware v2.3-tspi1m.4 or later). Use 0.8.1 or
+later: it fixes security problems in the GPU driver of 0.7.0 and 0.8.0.
 
 ## Linux
 

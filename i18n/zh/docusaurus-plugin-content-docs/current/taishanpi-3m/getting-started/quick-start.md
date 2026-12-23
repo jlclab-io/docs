@@ -4,7 +4,7 @@ sidebar_label: 快速上手
 description: 在 JLCLab TaishanPi 3M 上运行 Armbian：通过 UEFI 固件从 microSD 卡启动，或装到 eMMC。
 ---
 
-import {ArmbianBoardId, BranchKernel, MaskromStatus} from '@site/src/components/Generated';
+import {ArmbianBoardId, BranchKernel} from '@site/src/components/Generated';
 
 # TaishanPi 3M 快速上手 {#getting-started-with-the-taishanpi-3m}
 
@@ -59,8 +59,8 @@ eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件�
 
 1. **把固件写进 eMMC。** 让板子进入 [MaskROM 模式](./maskrom.md)，
    用 Chrome 或 Edge 打开 [flash.gahingwoo.com](https://flash.gahingwoo.com/)，选 TaishanPi 3M，
-   写入 "UEFI firmware, whole image"。Windows 下要先用 [Zadig](https://zadig.akeo.ie/)
-   为 USB ID `2207:350e` 装好 WinUSB 驱动。详细步骤和其他工具见
+   写入 "UEFI firmware, whole image"。这一步需要 Linux 或 macOS 电脑；用 Windows 电脑时，
+   请改为[把 Armbian 装到 eMMC](#armbian-on-the-emmc)。详细步骤和其他工具见
    [UEFI 固件](../other-systems/uefi.md#install-the-firmware)。
 2. **把 Armbian 写进卡里**，用 [balenaEtcher](https://etcher.balena.io/) 或其他任意镜像写入工具。
 3. **上电前插好卡。** 固件每次开机只检测一次 Armbian 的 U-Boot。
@@ -84,17 +84,16 @@ eMMC 上的 [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576) UEFI 固件�
 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio) 是一款桌面应用（Windows、macOS、Linux），
 在 MaskROM 模式下通过 USB 把 Armbian 镜像写进 eMMC，写入前会校验 Armbian 的 SHA-256 和签名。
 
-:::caution
-Maskrom Studio 里 Armbian 写入的状态：<MaskromStatus row="Armbian onto the eMMC" />。
-:::
+在板子上跑过哪些：见 [Maskrom Studio 的测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。
 
 1. 从[发布页](https://github.com/gahingwoo/maskrom-studio/releases)安装 Maskrom Studio
    （[安装说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md)）。
-   Windows 下用 Zadig 为 USB ID `2207:350e` 装一次 WinUSB 驱动；Linux 的 `.deb` 和 `.rpm`
+   Windows（x64）需要 0.4.0 或更新的版本，并使用瑞芯微自己的驱动：运行一次瑞芯微的 DriverAssistant
+   （[步骤](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md#windows)）；Linux 的 `.deb` 和 `.rpm`
    包会自动装好 udev 规则。
 2. 让板子进入 [MaskROM 模式](./maskrom.md)，OTG+DP 口接电脑。
 3. 在应用里选 TaishanPi 3M 和 Armbian 任务，再选择 Armbian 的启动方式：
-   - **Armbian 自己的 U-Boot 替换固件**：普通的 Armbian 安装，eMMC 上的内容全部被替换。
+   - **Armbian 自己的 U-Boot 替换固件**：普通的 Armbian 安装，eMMC 上的内容全部被替换。需要 Linux 或 macOS。
    - **保留 UEFI 固件**：Armbian 装在 eMMC 上、由
      [UEFI 固件](../other-systems/uefi.md#armbian-with-the-uefi-firmware-kept)启动。
 
