@@ -90,5 +90,5 @@ only, not to the rest of the site, whose licence is still open (see below).
 - TODO: licence of the text and of the images (the System usage pages
   are GPL-3.0, see above).
 - TODO: CODEOWNERS for the JLCLab team.
-- `TODO(source needed)` markers in `docs/` list facts that still need a
-  public source: `grep -rn "TODO(source needed)" docs`.
+- Facts that still need a public source are left out of the pages and listed
+  in [MISSING.md](MISSING.md).

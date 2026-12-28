@@ -24,6 +24,5 @@ import {LcscModel} from '@site/src/components/Generated';
 | 散热风扇套件 | [C55160086](https://www.lcsc.com/product-detail/C55160086.html) |
 | 5 V / 3 A USB-C 电源适配器 | 仅立创商城：[C55155696](https://item.szlcsc.com/mro/58910852.html) |
 | EC20 4G 模块，Quectel EC20CEHDLG-MINIPCIE-C | [C2916192](https://www.lcsc.com/product-detail/C2916192.html) |
-| MIPI 摄像头（IMX415） | TODO(source needed) |
 
 各配件详情见[配件](./accessories.md)。

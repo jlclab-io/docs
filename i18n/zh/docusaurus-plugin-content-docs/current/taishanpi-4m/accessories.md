@@ -41,8 +41,6 @@ Realtek RTL8852BE，MINI PCIe 插槽，TaishanPi 3M 也能用。需要对应的�
 
 </Accessory>
 
-TODO(source needed)：各模组的 Wi-Fi 标准和频段。
-
 ## 4G 模块 {#4g-module}
 
 <Accessory
@@ -81,5 +79,3 @@ eDP 方面，LCKFB 调通的是一块在淘宝买的 11.6 寸、1366 x 768、30p
 ## 摄像头 {#cameras}
 
 板上有四个 4-lane MIPI CSI 接口。原厂产品页展示了四个 IMX415 摄像头同时以 4K 30 fps 采集。LCKFB 用的是淘宝上的 IMX415 模块；TaishanPi 1M 的 OV5695 摄像头也能在 CSI0 上使用（[摄像头](./getting-started/interfaces/camera.md)）。
-
-TODO(source needed)：官方摄像头模组的 LCSC 编号。

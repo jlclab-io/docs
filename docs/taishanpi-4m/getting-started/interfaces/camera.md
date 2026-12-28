@@ -37,9 +37,7 @@ reseat the camera cable.
 ## Android 14
 
 Open the preinstalled **Camera** app. Showing all four cameras on one
-screen needs a separate app.
-TODO(source needed): where to get that app; the wiki page leaves the link
-out.
+screen needs a separate app; the wiki page gives no link to it.
 
 ## Buildroot, Debian and Ubuntu
 

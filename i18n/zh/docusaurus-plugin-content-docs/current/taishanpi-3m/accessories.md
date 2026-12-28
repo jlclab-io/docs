@@ -29,7 +29,7 @@ JLCLab TaishanPi 3M 的官方配件。编号链接到 LCSC 商品页。
 
 ### 10.1 寸 MIPI DSI 屏，1200 x 1920 {#101-inch-mipi-dsi-screen-1200-x-1920}
 
-<Accessory name="10.1 寸 MIPI DSI 屏，1200 x 1920" part="TODO(source needed)：LCSC 编号">
+<Accessory name="10.1 寸 MIPI DSI 屏，1200 x 1920">
 
 Armbian 为它提供了 overlay `dsi-1200x1920-10-1inch`（Goodix 触摸，[测试情况](./armbian/index.md#what-works)）。
 
@@ -50,7 +50,7 @@ Armbian 为它提供了 overlay `dsi-1200x1920-10-1inch`（Goodix 触摸，[测�
 
 ## 摄像头 {#cameras}
 
-<Accessory name="MIPI 摄像头，IMX415" part="TODO(source needed)：LCSC 编号">
+<Accessory name="MIPI 摄像头，IMX415">
 
 Armbian 在 vendor 内核下支持 IMX415 传感器的 MIPI 摄像头，并为一款官方配件启用了 GC05A2 传感器驱动（[测试情况](./armbian/index.md#what-works)）。
 
@@ -89,7 +89,6 @@ Armbian 的 vendor 内核下插槽默认按 EC20 配置，插 PCIe 网卡需要�
   href="https://item.szlcsc.com/mro/58910852.html">
 
 15 W，一体式 USB-C 线。板子反复重启或 Wi-Fi、蓝牙起不来时，LCKFB 建议先换这个适配器排查。
-TODO(source needed)：lcsc.com 上的编号；C55155696 在 lcsc.com 上没有商品页。
 
 </Accessory>
 

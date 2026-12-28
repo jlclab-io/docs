@@ -152,7 +152,7 @@ and flash `update.img` as in [Make and flash update.img](#make-and-flash-updatei
 
 After flashing, HDMI shows the Debian desktop. User name and password are both `linaro`.
 
-The wiki lists making a TF card image for boards without eMMC as TODO.
+The wiki has no instructions for making a TF card image for boards without eMMC.
 
 ### Build Ubuntu
 

@@ -58,8 +58,9 @@ organization on GitHub.
 
 1. **No invented facts.** Every specification, interface, pin and
    purchase link must come from a public source and be listed in
-   `SOURCES.md` under the page that uses it. If there is none, write
-   `TODO(source needed)` in the page instead of guessing.
+   `SOURCES.md` under the page that uses it. If there is none,
+   leave it out of the page and add a line to `MISSING.md`. Do not guess, and
+   do not write a marker or "unknown" on the page.
 2. **Public sources only:** the LCKFB wiki (wiki.lckfb.com), LCSC product
    pages and briefs, Armbian's build repository and pull requests, and the
    public READMEs, docs and release notes of the community projects linked
@@ -87,8 +88,7 @@ organization on GitHub.
    words, no em or en dashes, no first person. Write "JLCLab TaishanPi 3M"
    in full at the first mention on a page, "TaishanPi 3M" after that.
    LCKFB is the former brand name. Chinese pages: natural Simplified
-   Chinese, board and product names in English, `TODO(source needed)` kept
-   as is.
+   Chinese, board and product names in English.
 7. **Images:** real photos, interface diagrams or pinouts without Chinese
    captions. The board's own silkscreen (Chinese included) and a
    watermark on a board photo are fine. No posters, no staged product shots, no screenshots of any

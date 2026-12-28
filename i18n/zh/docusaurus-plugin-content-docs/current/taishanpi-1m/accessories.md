@@ -66,7 +66,6 @@ JLCLab TaishanPi 1M 的官方配件。这些配件在这块板上都没有公开
 <Accessory name="4 寸 MIPI 屏幕转接板">
 
 社区设计的转接板，用于 4 寸 400 x 960 长条屏，见[下文](#4-inch-mipi-screen-adapter-board)。
-TODO(source needed)：LCSC 编号。
 
 </Accessory>
 
@@ -130,5 +129,3 @@ user@host:~/tspi/android/kernel$ make ARCH=arm64 BOOT_IMG=../rockdev/Image-rk356
 ## 摄像头 {#cameras}
 
 原厂常见问题里提到了 OV5695 MIPI 摄像头，推荐的摄像头链接在其 Android 使用指南里。
-
-TODO(source needed)：官方摄像头模组的 LCSC 编号。

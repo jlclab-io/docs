@@ -27,8 +27,7 @@ JLCLab TaishanPi 4M 有四个 MIPI CSI 接口，两侧各两个：右侧是 CSI0
 
 ## Android 14 {#android-14}
 
-打开预装的 **Camera** 应用。四个摄像头同屏显示需要另外的 APP。
-TODO(source needed)：这个 APP 从哪里获取；wiki 页面上没有给出链接。
+打开预装的 **Camera** 应用。四个摄像头同屏显示需要另外的 APP，wiki 页面上没有给出它的链接。
 
 ## Buildroot、Debian 和 Ubuntu {#buildroot-debian-and-ubuntu}
 

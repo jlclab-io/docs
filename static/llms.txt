@@ -6,8 +6,8 @@
 > covered is Armbian; community UEFI firmware starts Windows on Arm (work in
 > progress on the TaishanPi 4M).
 > Every fact has a public source, listed in SOURCES.md in the repository
-> https://github.com/jlclab-io/docs. Facts without one are marked
-> "TODO(source needed)".
+> https://github.com/jlclab-io/docs. Facts without one are
+> left out of the pages and listed in MISSING.md there.
 
 ## Boards
 

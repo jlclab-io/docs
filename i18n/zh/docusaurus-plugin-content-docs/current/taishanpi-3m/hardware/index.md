@@ -57,7 +57,7 @@ JLCLab TaishanPi 3M 某一生产批次的物料清单见[物料清单](./bom.md)
 
 ## 尺寸 {#dimensions}
 
-85.0 x 57.0 mm。TODO(source needed)：安装孔位置和板厚。
+85.0 x 57.0 mm。
 
 ## 40-pin 排针 {#40-pin-header}
 

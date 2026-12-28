@@ -30,7 +30,7 @@ says what the [Armbian support page](./armbian/index.md) reports.
 
 ### 10.1 inch MIPI DSI screen, 1200 x 1920
 
-<Accessory name="10.1 inch MIPI DSI screen, 1200 x 1920" part="TODO(source needed): LCSC part number">
+<Accessory name="10.1 inch MIPI DSI screen, 1200 x 1920">
 
 Armbian has an overlay for it, `dsi-1200x1920-10-1inch`, with Goodix touch
 ([test status](./armbian/index.md#what-works)).
@@ -52,7 +52,7 @@ Armbian has an overlay for it, `dsi-1200x1920-10-1inch`, with Goodix touch
 
 ## Cameras
 
-<Accessory name="MIPI camera, IMX415" part="TODO(source needed): LCSC part number">
+<Accessory name="MIPI camera, IMX415">
 
 Armbian supports a MIPI camera with the IMX415 sensor on the vendor
 kernel, and enables the GC05A2 sensor driver for an official accessory
@@ -97,8 +97,6 @@ kernel, where the slot is set up for the EC20 by default.
 
 15 W, fixed USB-C cable. LCKFB recommends trying this adapter first when
 the board reboots, or Wi-Fi or Bluetooth fail.
-TODO(source needed): an lcsc.com part number; C55155696 has no page on
-lcsc.com.
 
 </Accessory>
 

@@ -70,7 +70,7 @@ Audio board for the TaishanPi; the listing gives no further details.
 <Accessory name="4-inch MIPI screen adapter board">
 
 A community adapter for a 4 inch 400 x 960 bar screen; see
-[below](#4-inch-mipi-screen-adapter-board). TODO(source needed): LCSC part number.
+[below](#4-inch-mipi-screen-adapter-board).
 
 </Accessory>
 
@@ -152,5 +152,3 @@ The new image is `android\kernel\boot.img`.
 
 The vendor's FAQ mentions an OV5695 MIPI camera and links recommended camera
 modules from its Android guide.
-
-TODO(source needed): LCSC part numbers of the official camera modules.

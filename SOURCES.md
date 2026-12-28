@@ -1,7 +1,7 @@
 # Sources
 
 Every fact on the site traces to a public source listed here, by page.
-Facts without a source are marked `TODO(source needed)` in the page itself.
+Facts without a source are left out of the page and listed in `MISSING.md`.
 Hand-written facts were retrieved 2026-12-02 unless noted. The Chinese
 pages under `i18n/zh/` carry the same facts as the English ones.
 
@@ -166,7 +166,7 @@ Retrieved 2026-12-24.
 | charsiu commands, edge 7.3.9, 1M overlay `npu`, `render` group | C-BOARDS |
 | 4M firmware and Windows: keyboard port on 23H2, NVMe, what has run | WOA-4M, E88-REL1, MS-TROUBLE |
 
-Not confirmed by any public source, so left out or marked TODO: what is in the
+Not confirmed by any public source, so left out and listed in `MISSING.md`: what is in the
 box of the 1M; what is on the eMMC of a new 1M or 4M; how the fan and thermal
 pad of the 4M are mounted; whether Armbian has started from a microSD card on
 the 4M; what the 1M firmware shows on HDMI alone (Q-REL1 says not tried).
@@ -1925,7 +1925,7 @@ Each page links the wiki pages it comes from at the top (W4-Q). Notes:
 | DP and ADB share the OTG port; tested cable | W4-Q dp |
 | eDP from DP1, VP2 only, cable under 10 cm, black borders; 11.6 inch 1366 x 768 30-pin panel | W4-Q edp; W4-SDK android14/display-switch (panel from the shop screenshot on that page) |
 | MIPI image names, screens C41409463 and C42388916, short cables | W4-Q mipi, mipi-display |
-| CSI0 to CSI3 positions, IMX415, OV5695 on CSI0 only, tuning file path | W4-Q camera; tuning file location from W4-SHARE. Four-camera app: the wiki page names a Baidu link but gives none (TODO) |
+| CSI0 to CSI3 positions, IMX415, OV5695 on CSI0 only, tuning file path | W4-Q camera; tuning file location from W4-SHARE. Four-camera app: the wiki page names a Baidu link but gives none (`MISSING.md`) |
 | ES8388 card numbers, recording commands, 10 cm | W4-Q audio |
 | Two Ethernet ports cannot share an IP address | W4-Q android14/ethernet |
 | Wi-Fi cards, M.2 E-key works with every image, mini PCIe needs its own image, commands | W4-Q pcie, W4-SHOP |
@@ -1963,7 +1963,7 @@ Each page links the wiki pages it comes from at the top (W4-Q). Notes:
 |---|---|
 | Four systems: Android 14, Buildroot, Debian 12, Ubuntu 24 | W4-SHARE and W4-Q (the overview poster lists only three; the share is current) |
 | Image name parts (双HDMI, DP, eDP, 双10寸MIPI, 双3寸MIPI, EC20, mSATA, CAN) | W4-SHARE |
-| Kernels 6.1.99 (Android) and 6.1.141 (Buildroot, Debian) | W4-SDK image-compilation pages. No Ubuntu kernel or build page: TODO |
+| Kernels 6.1.99 (Android) and 6.1.141 (Buildroot, Debian) | W4-SDK image-compilation pages. No Ubuntu kernel or build page: `MISSING.md` |
 | One Linux SDK for Buildroot, Debian and Ubuntu 24 | W4-SDK buildroot/sdk-setup ("`Buildroot`、`Debian`和`Ubuntu24` 系统的SDK是一体的") |
 | Logins | W4-Q |
 | Download center link, tool file names, extra ADB and scrcpy shares | W4-DL, W4-FLASH, W4-Q adb |

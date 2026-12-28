@@ -26,7 +26,7 @@ eMMC 里有系统时，板子直接从 eMMC 启动，不会理会卡。
 
 ## 准备 {#what-you-need}
 
-- 板子。LCKFB 没有公布包装清单：TODO(source needed)。
+- 板子。
 - 5 V、3 A 的 USB-C 电源（[供电](./interfaces/power.md)）。
 - 带 HDMI 输入的屏幕，以及 **micro** HDMI 的线或转接头。
 - USB 键盘。还要接鼠标的话，再准备一个 USB 集线器，板上只有一个 USB-A 口。

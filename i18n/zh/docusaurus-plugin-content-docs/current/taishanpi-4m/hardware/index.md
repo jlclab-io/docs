@@ -56,7 +56,7 @@ import {tspi4mFront, tspi4mRear} from '@site/src/data/callouts';
 
 ## 尺寸 {#dimensions}
 
-120.0 x 85.0 mm。TODO(source needed)：安装孔位置和板厚。
+120.0 x 85.0 mm。
 
 ## 扩展接口 {#expansion-connectors}
 
@@ -66,8 +66,6 @@ import {tspi4mFront, tspi4mRear} from '@site/src/data/callouts';
 |---|---|---|
 | CAN x2 | GH1.25，5-pin | |
 | ADC x2 | GH1.25，3-pin | 最高输入 1.8 V |
-
-TODO(source needed)：CAN 和 ADC 接口的线序。
 
 CAN1_RX 和音频输出控制脚复用。使用 CAN 需要修改设备树，并把音频接口附近的 AUTO/MAN 跳线帽接到 AUTO（[CAN 与音频](../low-level-dev/device-tree-options.md#can-and-audio)）。
 
@@ -86,7 +84,7 @@ LCKFB 在立创开源硬件平台公开了原理图和 PCB：
 
 RK3588 先从 eMMC 启动，再尝试 microSD 卡（[从 microSD 启动](../getting-started/boot-from-microsd.md)）。
 
-TODO(source needed)：MSK 键的用法。
+MSK 键用来直接进入 MaskROM 模式。Loader 模式用不了的时候用它，例如 eMMC 上是 UEFI 固件或 Armbian（[步骤](../getting-started/maskrom.md#maskrom-mode)）。
 
 ## 0+0 版本的内存和 eMMC {#memory-and-emmc-on-the-00-variant}
 

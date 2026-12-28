@@ -152,7 +152,7 @@ cd ..
 
 烧录完成后 HDMI 显示 Debian 桌面，账号和密码都是 `linaro`。
 
-无 eMMC 版本制作 TF 卡镜像，wiki 中仍为 TODO。
+没有 eMMC 的版本怎么制作 TF 卡镜像，wiki 上没有说明。
 
 ### 编译 Ubuntu {#build-ubuntu}
 

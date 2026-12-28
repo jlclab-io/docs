@@ -28,8 +28,7 @@ A board with a system on its eMMC starts that and ignores the card.
 
 ## What you need
 
-- The board. LCKFB publishes no list of what is in the box:
-  TODO(source needed).
+- The board.
 - A 5 V, 3 A USB-C power supply ([power input](./interfaces/power.md)).
 - A screen with HDMI input, and a cable or adapter from **micro** HDMI.
 - A USB keyboard. For a mouse as well, a USB hub: the board has one USB-A

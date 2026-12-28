@@ -58,8 +58,7 @@ The two MaskROM pads (`MSK`) are directly under the `RK3576` silkscreen.
 
 ## Dimensions
 
-85.0 x 57.0 mm. TODO(source needed): mounting hole positions and board
-thickness.
+85.0 x 57.0 mm.
 
 ## 40-pin header
 

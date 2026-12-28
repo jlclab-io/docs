@@ -76,7 +76,7 @@ vendor 内核上，NPU 由 Rockchip 的 RKNPU 驱动管理。模型需要在 PC 
 [RKLLM-Toolkit](https://github.com/airockchip/rknn-llm)。两者都把 RK3576 列为支持平台，
 转换方法见这两个仓库里的 Rockchip 文档。
 
-TODO(source needed)：Armbian 的 TaishanPi 3M vendor 镜像是否加载 RKNPU 驱动（[测试情况](../armbian/index.md#what-works)）。
+Armbian 在这块板上的测试结果见[测试情况](../armbian/index.md#what-works)。
 
 1. **检查驱动。** Rockchip 快速入门文档用下面的命令查询驱动版本：
 

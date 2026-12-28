@@ -47,8 +47,6 @@ matching vendor image.
 
 </Accessory>
 
-TODO(source needed): Wi-Fi standard and bands of each card.
-
 ## 4G module
 
 <Accessory
@@ -95,5 +93,3 @@ The board has four 4-lane MIPI CSI connectors. The vendor's product page shows
 four IMX415 cameras capturing 4K at 30 fps at the same time. LCKFB uses an
 IMX415 module from Taobao; the OV5695 camera of the TaishanPi 1M also works
 on CSI0 ([Cameras](./getting-started/interfaces/camera.md)).
-
-TODO(source needed): LCSC part numbers of the official camera modules.

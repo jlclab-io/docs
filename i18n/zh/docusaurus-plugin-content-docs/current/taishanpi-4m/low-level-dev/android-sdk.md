@@ -136,5 +136,4 @@ export PATH=../prebuilts/clang/host/linux-x86/clang-r487747c/bin:$PATH
 alias msk='make CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1'
 ```
 
-LCKFB wiki 的页面到这里就结束了。
-TODO(source needed)：编译内核并重新打包 `boot.img` 的后续命令。
+这几条命令只是准备好终端环境。LCKFB wiki 的页面到这里就结束了，没有写编译内核和重新打包 `boot.img` 的命令。要得到带内核改动的镜像，请[编译完整镜像](#build-the-image)。

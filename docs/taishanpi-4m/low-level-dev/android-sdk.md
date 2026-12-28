@@ -152,6 +152,6 @@ export PATH=../prebuilts/clang/host/linux-x86/clang-r487747c/bin:$PATH
 alias msk='make CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1'
 ```
 
-The LCKFB wiki page ends after these steps.
-TODO(source needed): the remaining commands that build the kernel and
-repack `boot.img`.
+These commands only prepare the terminal. The LCKFB wiki page ends here, without
+the commands that build the kernel and repack `boot.img`. To get an image with
+your kernel change, build the [whole image](#build-the-image).

@@ -12,12 +12,15 @@ LCKFB publishes four systems for the JLCLab TaishanPi 4M, as complete
 images in the system images folder of the
 [download center](../downloads.md), one subfolder per system:
 
-| System | Kernel (SDK) | Built from |
-|---|---|---|
-| Android 14 | 6.1.99 | [Android 14 SDK](../low-level-dev/android-sdk.md) |
-| Buildroot | 6.1.141 | [Linux SDK](../low-level-dev/linux-sdk.md) |
-| Debian 12 | 6.1.141 | [Linux SDK](../low-level-dev/linux-sdk.md) |
-| Ubuntu 24 | TODO(source needed) | [Linux SDK](../low-level-dev/linux-sdk.md) |
+| System | Built from |
+|---|---|
+| Android 14 | [Android 14 SDK](../low-level-dev/android-sdk.md) |
+| Buildroot | [Linux SDK](../low-level-dev/linux-sdk.md) |
+| Debian 12 | [Linux SDK](../low-level-dev/linux-sdk.md) |
+| Ubuntu 24 | [Linux SDK](../low-level-dev/linux-sdk.md) |
+
+The SDKs build Android 14 with kernel 6.1.99, and Buildroot and Debian 12 with
+kernel 6.1.141.
 
 The Ubuntu 24 folder has a GNOME desktop image and a server folder. The
 Buildroot folder also holds `boot.img` files on their own, for flashing as

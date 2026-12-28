@@ -85,8 +85,7 @@ for vision and other models, [RKLLM-Toolkit](https://github.com/airockchip/rknn-
 for LLMs. Both list the RK3576 as supported. See Rockchip's documentation
 in those repositories for conversion.
 
-TODO(source needed): whether Armbian's vendor image for the TaishanPi 3M
-loads the RKNPU driver ([test status](../armbian/index.md#what-works)).
+Test results of Armbian on this board: [test status](../armbian/index.md#what-works).
 
 1. **Check the driver.** Rockchip's quick start queries the driver version
    with:

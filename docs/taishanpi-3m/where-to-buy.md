@@ -24,6 +24,5 @@ import {LcscModel} from '@site/src/components/Generated';
 | Cooling fan kit | [C55160086](https://www.lcsc.com/product-detail/C55160086.html) |
 | 5 V / 3 A USB-C adapter | LCSC China only: [C55155696](https://item.szlcsc.com/mro/58910852.html) |
 | EC20 4G module, Quectel EC20CEHDLG-MINIPCIE-C | [C2916192](https://www.lcsc.com/product-detail/C2916192.html) |
-| MIPI camera (IMX415) | TODO(source needed) |
 
 Details of each item: [accessories](./accessories.md).

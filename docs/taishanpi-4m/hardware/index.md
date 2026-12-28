@@ -56,8 +56,7 @@ import {tspi4mFront, tspi4mRear} from '@site/src/data/callouts';
 
 ## Dimensions
 
-120.0 x 85.0 mm. TODO(source needed): mounting hole positions and board
-thickness.
+120.0 x 85.0 mm.
 
 ## Expansion connectors
 
@@ -69,8 +68,6 @@ updated".
 |---|---|---|
 | CAN x2 | GH1.25, 5-pin | |
 | ADC x2 | GH1.25, 3-pin | 1.8 V maximum input |
-
-TODO(source needed): pinout of the CAN and ADC connectors.
 
 CAN1_RX shares a pin with the audio output control. Using CAN needs a
 device tree change and the AUTO/MAN jumper near the audio connectors in the
@@ -98,7 +95,9 @@ enters MaskROM mode ([Loader and MaskROM mode](../getting-started/maskrom.md)).
 The RK3588 boots from the eMMC before the microSD card
 ([Boot from microSD](../getting-started/boot-from-microsd.md)).
 
-TODO(source needed): when to use the MSK button.
+The MSK button enters MaskROM mode directly. Use it when Loader mode does not
+work, for example with the UEFI firmware or Armbian on the eMMC
+([steps](../getting-started/maskrom.md#maskrom-mode)).
 
 ## Memory and eMMC on the 0+0 variant
 

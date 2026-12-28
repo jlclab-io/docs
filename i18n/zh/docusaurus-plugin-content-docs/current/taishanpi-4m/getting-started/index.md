@@ -29,7 +29,6 @@ description: JLCLab TaishanPi 4M 包装里有什么、还要买什么、第一�
 ## 第一次上电 {#first-power-on}
 
 1. 断电时把风扇插到风扇接口上，位置是[板图](../hardware/index.md#front-and-rear-views)上的 9 号。这个接口默认输出 5 V，用包装里的风扇就行。
-   TODO(source needed)：风扇和硅胶垫怎么固定。
 2. 显示器接两个 HDMI **输出**口中的一个（TX1 或 TX0，[照片](./interfaces/hdmi-out.md)）。还有一个 HDMI 口是输入，接上去不会有画面。
 3. 接上 12 V 电源，电源指示灯会亮。
 

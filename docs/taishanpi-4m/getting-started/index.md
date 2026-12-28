@@ -39,7 +39,6 @@ Part numbers: [Where to buy](../where-to-buy.md).
 1. With the power off, plug the fan into the fan connector, number 9 on the
    [board photo](../hardware/index.md#front-and-rear-views). It gives 5 V
    unless you change it, so use the fan from the box.
-   TODO(source needed): how the fan and the thermal pad are mounted.
 2. Connect the screen to one of the two HDMI **outputs** (TX1 or TX0,
    [photo](./interfaces/hdmi-out.md)). The third HDMI port is an input and
    never shows a picture.
