@@ -10,29 +10,59 @@ import {ArmbianAvailability, ArmbianImages} from '@site/src/components/Generated
 
 **适用于：** Armbian；原厂镜像见[安装系统](../getting-started/install-system.md)
 
-<ArmbianAvailability soc="rk3588" name="TaishanPi 4M" downloads="https://github.com/armbian/community/releases" />
+<ArmbianAvailability soc="rk3588" name="TaishanPi 4M" />
 
 ## 下载 {#download}
 
-Armbian 给这块板的官方页面是 [armbian.com/lckfb-taishanpi-4m](https://www.armbian.com/lckfb-taishanpi-4m/)，先看那里。
-如果它显示找不到页面，或者没有列出镜像，就用下面的。这些是 Armbian 为社区自动构建的预发布版：
+用 Linux 或 macOS 电脑的话，不用自己下载，[Maskrom Studio](#maskrom-studio) 会替你下好镜像。
+
+其他情况，到 [Armbian 给这块板的页面](https://www.armbian.com/lckfb-taishanpi-4m/)下载，或者直接点下面的链接：
 
 <ArmbianImages slug="lckfb-taishanpi-4m" />
 
-`vendor` 是 Rockchip 的内核。第一次用 Linux 的话，选 GNOME 桌面。
+第一次用 Linux 的话，选 GNOME 桌面。
 
-以后想回到官方页面，先把它存成书签。等它有了这块板的镜像，下次安装就用官方页面的。
+### 内核 {#kernel}
+
+`vendor` 是瑞芯微的内核，`edge` 是最新的主线 Linux。想换另一个，不用重新刷镜像：
+
+- 第一次启动时，联网后在[设置向导](../../system-usage/first-boot.md#desktop-and-kernel)里选。
+- 以后运行 `sudo armbian-config`，选 **System**、**Kernel**（见[内核和 overlay](../../system-usage/kernels.md)）。
+
+哪个内核下能用什么，见[硬件实测](#tested-on-hardware)。
 
 ## 安装 {#install}
 
-这块板先从 eMMC 启动，eMMC 里没有系统才会看 microSD 卡，所以要先清空 eMMC。
+| 你的电脑 | 方法 |
+|---|---|
+| Linux 或 macOS | [用 Maskrom Studio](#maskrom-studio)，直接写进 eMMC |
+| Windows | [用 microSD 卡](#microsd) |
+
+### 用 Maskrom Studio {#maskrom-studio}
+
+eMMC 会被清空，里面的系统会被删掉，有 UEFI 固件的话也一样。原厂系统以后可以[再写回去](../../troubleshooting.md#factory-system)。
+
+1. 拔掉板子上的 microSD 卡和 U 盘，接好显示器、键盘和网线。
+2. 安装 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases) 0.5.1 或更新的版本
+   （[安装方法](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/install.md)）。
+3. 在应用里选 TaishanPi 4M，再选**安装 Linux（Armbian）**，然后选桌面（GNOME 或 KDE Plasma）或**不带桌面**。
+4. 让板子进入 [MaskROM 模式](../getting-started/maskrom.md#maskrom-mode)，应用里的状态行会变绿。
+5. 勾选方框，点**开始**，再点**清除并写入**。应用会下载镜像、校验，然后写入。提示完成之前不要拔线。
+6. 板子会重启进入 Armbian，设置向导会让你创建用户并设置密码（见[首次启动和登录](../../system-usage/first-boot.md)）。看到桌面或登录提示就装好了。
+
+启动不了的话，再写一次。MaskROM 模式随时都能进。
+哪些在哪块板上跑过，见[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。
+
+### 用 microSD 卡 {#microsd}
+
+这块板先从 eMMC 启动，eMMC 里没有系统才会看 microSD 卡，所以要先清空 eMMC。清空要用 Windows 电脑。
 
 1. [下载](#download)一个镜像，文件名以 `.img.xz` 结尾。
 2. 用 [balenaEtcher](https://etcher.balena.io/) 把文件写进 microSD 卡，不用解压。写完后 Windows 如果问要不要格式化，选否。
 3. 清空 eMMC：进入 [Loader 模式](../getting-started/maskrom.md)，在 RKDevTool 里点**擦除所有**
    （[步骤](../getting-started/boot-from-microsd.md#boot-order)）。里面的系统会被删掉，原厂系统以后可以[再写回去](../../troubleshooting.md#factory-system)。
 4. 断电，把卡插进背面的卡槽，接好显示器、键盘和网线，再上电。
-5. 设置向导会让你创建用户并设置密码（见[首次启动和登录](../../system-usage/first-boot.md)）。看到桌面或登录提示就装好了。
+5. 和上面一样，按设置向导创建用户并设置密码。
 6. 以后不想插着卡用，就把系统复制到 eMMC：
 
    ```bash
@@ -41,8 +71,7 @@ Armbian 给这块板的官方页面是 [armbian.com/lckfb-taishanpi-4m](https://
 
    （见[安装到 eMMC](../../system-usage/install-to-internal-storage.md)）。完成后断电，取出卡。
 
-公开的测试是把 Armbian 装在 eMMC 上做的，从卡启动依据的是 LCKFB 写的启动顺序。屏幕一直没有画面的话，
-用[串口](../getting-started/interfaces/serial-console.md)可以看到停在哪一步。
+从卡启动依据的是 LCKFB 写的启动顺序。屏幕一直没有画面的话，用[串口](../getting-started/interfaces/serial-console.md)可以看到停在哪一步。
 
 ## 硬件实测 {#tested-on-hardware}
 

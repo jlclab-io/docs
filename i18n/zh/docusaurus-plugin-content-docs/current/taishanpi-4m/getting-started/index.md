@@ -39,7 +39,7 @@ eMMC 里已经有系统的话，屏幕上会看到它启动。屏幕一直是黑
 | 你想要 | 看这里 | 需要的电脑 |
 |---|---|---|
 | 原厂的 Android、Debian、Ubuntu 或 Buildroot，原厂教程都是按它们写的 | [安装原厂镜像](./install-system.md) | Windows |
-| Armbian | [Armbian](../armbian/index.md#install) | 清空 eMMC 要用 Windows，写卡都可以 |
+| Armbian | [Armbian](../armbian/index.md#install) | Linux 或 macOS；用 microSD 卡装则要 Windows |
 | Windows 11（还在开发） | [UEFI 固件和 Windows](../other-systems/uefi.md) | Linux 或 macOS |
 
 板子完全起不来也能重新写入，见 [MaskROM 模式](./maskrom.md#maskrom-mode)和[故障排除](../../troubleshooting.md#does-not-start)。

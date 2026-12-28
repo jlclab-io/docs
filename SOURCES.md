@@ -324,7 +324,8 @@ Firmware 0.6.3: https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.3
 
 `armbian-images.json`, generated from
 https://github.com/armbian/community/releases. The board's own page,
-https://www.armbian.com/lckfb-taishanpi-4m/, was not there on 2026-12-24.
+https://www.armbian.com/lckfb-taishanpi-4m/, offers the same images (checked
+2026-12-28).
 
 ## The computer does not see the board (troubleshooting)
 
@@ -1980,7 +1981,10 @@ Each page links the wiki pages it comes from at the top (W4-Q). Notes:
 | Four IMX415 cameras at 4K 30 fps | W4-POSTER |
 | 0+0 variant: no support, no after-sales, no returns | W4-SHOP |
 | Armbian config, what was tested | https://github.com/armbian/build/pull/11762 |
-| Armbian images, file names, pre-release | https://github.com/armbian/community/releases (26.11.0-trunk.171 and .173; no board page on armbian.com on 2026-12-23) |
+| Armbian images, file names | https://www.armbian.com/lckfb-taishanpi-4m/ and https://github.com/armbian/community/releases (26.11.0-trunk.181: Ubuntu 26.04 minimal, GNOME and KDE Plasma, Debian 13 minimal, all with the vendor kernel) |
+| Kernel branches `vendor` and `edge` | https://github.com/armbian/build/blob/main/config/boards/lckfb-taishanpi-4m.csc |
+| Changing the kernel in the setup wizard or `armbian-config` | the System usage pages; https://github.com/gahingwoo/maskrom-studio/blob/main/docs/armbian.md |
+| Armbian onto the eMMC with Maskrom Studio, from Linux or macOS | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/armbian.md , MS-INSTALL, https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.5.1 |
 
 ## TaishanPi 4M images
 

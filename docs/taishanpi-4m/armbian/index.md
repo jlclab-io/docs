@@ -10,26 +10,69 @@ import {ArmbianAvailability, ArmbianImages} from '@site/src/components/Generated
 
 **Applies to:** Armbian; for the LCKFB images see [Install a system](../getting-started/install-system.md)
 
-<ArmbianAvailability soc="rk3588" name="TaishanPi 4M" downloads="https://github.com/armbian/community/releases" />
+<ArmbianAvailability soc="rk3588" name="TaishanPi 4M" />
 
 ## Download {#download}
 
-Armbian's page for this board is
-[armbian.com/lckfb-taishanpi-4m](https://www.armbian.com/lckfb-taishanpi-4m/). Look there
-first. As long as it says "not found" or lists no image, take one from here.
-These are pre-releases that Armbian builds automatically for the community:
+You have a Linux or macOS computer? Then there is nothing to download by hand:
+[Maskrom Studio](#maskrom-studio) gets the image itself.
+
+Otherwise take an image from
+[Armbian's page for this board](https://www.armbian.com/lckfb-taishanpi-4m/),
+or use these direct links:
 
 <ArmbianImages slug="lckfb-taishanpi-4m" />
 
-`vendor` is Rockchip's kernel. New to Linux? Take the GNOME desktop.
+New to Linux? Take the GNOME desktop.
 
-Want to come back to the official page later? Bookmark it. Once it has an image
-for the board, use that one for your next installation.
+### Kernel {#kernel}
+
+`vendor` is Rockchip's kernel. `edge` is the newest mainline Linux. You can
+change to the other one without a new image:
+
+- At the first start, with a network connection, in the
+  [setup wizard](../../system-usage/first-boot.md#desktop-and-kernel).
+- Later with `sudo armbian-config`: **System**, **Kernel**
+  ([Kernels and overlays](../../system-usage/kernels.md)).
+
+What runs with which kernel: [Tested on hardware](#tested-on-hardware).
 
 ## Install {#install}
 
+| Your computer | Way |
+|---|---|
+| Linux or macOS | [Maskrom Studio](#maskrom-studio), straight onto the eMMC |
+| Windows | [With a microSD card](#microsd) |
+
+### With Maskrom Studio {#maskrom-studio}
+
+This erases the eMMC: the system on it, and the UEFI firmware if it is there.
+The vendor's system can be [written again](../../troubleshooting.md#factory-system).
+
+1. Take microSD cards and USB sticks out of the board. Connect the screen, a
+   keyboard and a network cable.
+2. Install [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases)
+   0.5.1 or later
+   ([how](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/install.md)).
+3. In the app choose the TaishanPi 4M, then **Install Linux (Armbian)**, then a
+   desktop (GNOME or KDE Plasma) or **Without a desktop**.
+4. Put the board in [MaskROM mode](../getting-started/maskrom.md#maskrom-mode).
+   The app's status line turns green.
+5. Tick the box, click **Start**, then **Erase and write**. The app downloads
+   the image, checks it and writes it. Leave the cable in until the app says it
+   is done.
+6. The board restarts into Armbian. A wizard asks for a user name and a password
+   ([First boot and login](../../system-usage/first-boot.md)). You are done
+   when the desktop or a login prompt shows.
+
+It does not start? Write it once more; MaskROM mode always works.
+What has run on which board:
+[test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
+
+### With a microSD card {#microsd}
+
 The board starts its eMMC first and only then the microSD card, so the eMMC
-has to be empty.
+has to be empty. Emptying it needs a Windows PC.
 
 1. [Download](#download) an image. The file name ends with `.img.xz`.
 2. Write the file to a microSD card with
@@ -42,9 +85,7 @@ has to be empty.
    [written again](../../troubleshooting.md#factory-system).
 4. Power off, put the card in the slot on the bottom of the board, connect
    screen, keyboard and a network cable, and power on.
-5. A wizard asks for a user name and a password
-   ([First boot and login](../../system-usage/first-boot.md)). You are done
-   when the desktop or a login prompt shows.
+5. The same wizard as above asks for a user name and a password.
 6. To run without the card, copy the system to the eMMC:
 
    ```bash
@@ -54,10 +95,9 @@ has to be empty.
    ([Installing to eMMC](../../system-usage/install-to-internal-storage.md)).
    Then power off and take the card out.
 
-The public test had Armbian on the eMMC; the start from a card follows the
-boot order LCKFB describes. If the screen stays dark, the
-[serial console](../getting-started/interfaces/serial-console.md) shows where
-it stops.
+The start from a card follows the boot order LCKFB describes. If the screen
+stays dark, the [serial console](../getting-started/interfaces/serial-console.md)
+shows where it stops.
 
 ## Tested on hardware {#tested-on-hardware}
 

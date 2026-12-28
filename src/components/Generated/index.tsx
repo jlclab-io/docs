@@ -717,14 +717,13 @@ export function ArmbianKernelsFor({soc}: {soc: string}): ReactNode {
 
 /**
  * Whether armbian/build has a board config for a SoC's TaishanPi, with the
- * generated line. `downloads` is where the images are while the board has no
- * page on armbian.com.
+ * generated line and Armbian's download page.
  */
-export function ArmbianAvailability({soc, name, downloads}: {soc: string; name: string; downloads?: string}): ReactNode {
+export function ArmbianAvailability({soc, name}: {soc: string; name: string}): ReactNode {
   const lang = useLang();
   const b = armbianFor(soc);
   const list = 'https://github.com/armbian/build/tree/main/config/boards';
-  const page = downloads ?? b?.downloadPage;
+  const page = b?.downloadPage;
   let text: ReactNode;
   if (b && lang === 'zh') {
     text = (
@@ -774,6 +773,9 @@ export function ArmbianImages({slug}: {slug: string}): ReactNode {
     const name = s.startsWith('gnome') ? 'GNOME' : s.startsWith('kde-plasma') ? 'KDE Plasma' : s.replace(/_desktop$/, '');
     return zh ? `${name} 桌面` : `${name} desktop`;
   };
+  // Which kernels the images have changes with Armbian's releases.
+  const vendorOnly = b.images.every((i) => i.branch === 'vendor');
+  const kernels = [...new Set(b.images.map((i) => i.kernel))].join(', ');
   return (
     <>
       <p>
@@ -804,6 +806,15 @@ export function ArmbianImages({slug}: {slug: string}): ReactNode {
           ))}
         </tbody>
       </table>
+      <p>
+        {vendorOnly
+          ? zh
+            ? `这些镜像装的都是 vendor 内核（${kernels}）。`
+            : `All these images have the vendor kernel (${kernels}).`
+          : zh
+            ? '推荐选内核不是 vendor 的镜像，它们用的是主线 Linux。'
+            : 'Recommended: an image whose kernel is not vendor. It has mainline Linux.'}
+      </p>
       <GeneratedNote sources={armbianImages.sources} date={armbianImages.generatedAt} />
     </>
   );

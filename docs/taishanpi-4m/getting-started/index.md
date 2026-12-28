@@ -53,7 +53,7 @@ and its plug.
 | You want | Guide | Computer |
 |---|---|---|
 | Android, Debian, Ubuntu or Buildroot from LCKFB, the vendor's guides fit these | [Install a vendor image](./install-system.md) | Windows PC |
-| Armbian | [Armbian](../armbian/index.md#install) | Windows PC to empty the eMMC, any to write the card |
+| Armbian | [Armbian](../armbian/index.md#install) | Linux or macOS; with a microSD card, a Windows PC |
 | Windows 11 (work in progress) | [UEFI firmware and Windows](../other-systems/uefi.md) | Linux or macOS |
 
 Nothing starts any more? The board can always be written again:

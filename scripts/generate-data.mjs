@@ -99,15 +99,15 @@ async function releases() {
   };
 }
 
-// Armbian's community images, straight from their pre-releases: the download
-// page of a board can come later than its images. Per board the newest release
-// that has it, since a release is filled board by board while it is built.
+// Armbian's community images, the ones its download pages offer. Per board the
+// newest release that has it, since a release is filled board by board while it
+// is built; a pre-release only when no release has the board.
 async function armbianImages() {
   const list = 'https://api.github.com/repos/armbian/community/releases?per_page=10';
   const found = await fetchJson(list, {github: true});
   if (!Array.isArray(found)) throw new Error('armbian/community: the release list format changed');
   // GitHub sorts by the date of the commit, not of the release.
-  found.sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''));
+  found.sort((a, b) => Number(a.prerelease) - Number(b.prerelease) || (b.published_at ?? '').localeCompare(a.published_at ?? ''));
   const boards = {};
   for (const slug of ['lckfb-taishanpi', 'lckfb-taishanpi-3m', 'lckfb-taishanpi-4m']) {
     for (const r of found.filter((x) => !x.draft)) {

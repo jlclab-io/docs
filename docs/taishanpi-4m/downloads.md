@@ -24,7 +24,8 @@ extraction code `LJPI`. The folder names are in Chinese and numbered:
 
 ## Other systems {#other-systems}
 
-- Armbian: [direct links to the images](./armbian/index.md#download).
+- Armbian: [the images](./armbian/index.md#download) and
+  [how to install it](./armbian/index.md#install).
 - UEFI firmware: [edk2-rk3588 releases](https://github.com/gahingwoo/edk2-rk3588/releases)
   ([UEFI firmware and Windows](./other-systems/uefi.md)).
 - Rockchip's USB driver and SDDiskTool are only in the
