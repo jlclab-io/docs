@@ -14,6 +14,7 @@ import charsiuSpeed from '@site/src/data/generated/charsiu-speed.json';
 import lcsc from '@site/src/data/generated/lcsc.json';
 import edk2Board from '@site/src/data/generated/edk2-board.json';
 import Admonition from '@theme/Admonition';
+import {desktopRows} from '@site/src/lib/armbian-images.mjs';
 import styles from './styles.module.css';
 
 type Lang = 'en' | 'zh';
@@ -760,60 +761,104 @@ export function ArmbianAvailability({soc, name}: {soc: string; name: string}): R
   );
 }
 
-const CODENAMES: Record<string, string> = {bookworm: 'Debian 12', trixie: 'Debian 13', noble: 'Ubuntu 24.04', resolute: 'Ubuntu 26.04'};
-type AImage = {codename: string; branch: string; kernel: string; type: string; size: number; url: string};
+const CODENAMES: Record<string, string> = {
+  bookworm: 'Debian 12', trixie: 'Debian 13', forky: 'Debian 14',
+  jammy: 'Ubuntu 22.04', noble: 'Ubuntu 24.04', plucky: 'Ubuntu 25.04', questing: 'Ubuntu 25.10', resolute: 'Ubuntu 26.04',
+};
+type AImage = {desktop: string; codename: string; branch: string; kernel: string; size: number; url: string};
+type ARow = {desktop: string | null; best: AImage; others: AImage[]};
 
-/** Direct links to the newest community images of a board, from armbian/community. */
-export function ArmbianImages({slug}: {slug: string}): ReactNode {
-  const zh = useLang() === 'zh';
-  const b = (armbianImages.boards as Record<string, {tag: string; url: string; publishedAt: string; images: AImage[]}>)[slug];
+// The words of Maskrom Studio's Armbian step.
+const DESKTOP_NAMES: Record<string, string> = {gnome: 'GNOME', 'kde-plasma': 'KDE Plasma', xfce: 'Xfce', cinnamon: 'Cinnamon', mate: 'MATE', 'i3-wm': 'i3'};
+const DESKTOP_WORDS: Record<Lang, Record<string, string>> = {
+  en: {
+    gnome: 'Modern and simple: one bar at the top and an overview of your windows.',
+    'kde-plasma': 'Feels like Windows: a taskbar and a start menu, with many settings to change.',
+    xfce: 'Light and fast, with a classic taskbar.',
+    cinnamon: 'Classic and familiar: a taskbar and a start menu.',
+    none: 'Smaller, for servers: a text console and SSH.',
+    other: 'A desktop Armbian builds for this board.',
+  },
+  zh: {
+    gnome: '现代、简洁：顶部一条状态栏，按一下就能总览所有窗口。',
+    'kde-plasma': '用起来像 Windows：有任务栏和开始菜单，可调的设置很多。',
+    xfce: '轻巧、快，经典的任务栏布局。',
+    cinnamon: '经典、熟悉：任务栏加开始菜单。',
+    none: '更小，适合做服务器：只有文字终端和 SSH。',
+    other: 'Armbian 为这块板构建的桌面。',
+  },
+};
+
+/** "Which desktop do you like": per desktop the newest image of a board, from armbian/community. */
+export function ArmbianImages({slug}: {slug: Slug}): ReactNode {
+  const lang = useLang();
+  const zh = lang === 'zh';
+  const b = (armbianImages.boards as Record<string, {tag: string; url: string; publishedAt: string; prerelease: boolean; images: AImage[]}>)[slug];
+  const page = (armbian.boards as Record<string, ABoard>)[slug]?.downloadPage;
   if (!b) return null;
-  const type = (s: string) => {
-    if (s === 'minimal') return zh ? '没有桌面，只有命令行' : 'no desktop, text only';
-    const name = s.startsWith('gnome') ? 'GNOME' : s.startsWith('kde-plasma') ? 'KDE Plasma' : s.replace(/_desktop$/, '');
-    return zh ? `${name} 桌面` : `${name} desktop`;
+  const words = DESKTOP_WORDS[lang];
+  const name = (d: string | null) => {
+    if (d === null) return zh ? '不带桌面' : 'Without a desktop';
+    const n = DESKTOP_NAMES[d] ?? d;
+    return zh ? `${n} 桌面` : `${n} desktop`;
   };
-  // Which kernels the images have changes with Armbian's releases.
-  const vendorOnly = b.images.every((i) => i.branch === 'vendor');
-  const kernels = [...new Set(b.images.map((i) => i.kernel))].join(', ');
+  const kernel = (i: AImage) => {
+    const mainline = i.branch === 'edge' || i.branch === 'current';
+    if (zh) return `Linux ${i.kernel}（${mainline ? `主线，${i.branch}` : i.branch}）`;
+    return `Linux ${i.kernel} (${mainline ? `mainline, ${i.branch}` : i.branch})`;
+  };
+  const system = (i: AImage) => CODENAMES[i.codename] ?? i.codename;
+  const sep = zh ? '，' : ', ';
   return (
     <>
-      <p>
-        {zh ? '版本：' : 'Release: '}
-        <a href={b.url}>{b.tag}</a> ({day(b.publishedAt)})
-      </p>
       <table>
         <thead>
           <tr>
+            <th>{zh ? '你想要' : 'What you want'}</th>
             <th>{zh ? '下载' : 'Download'}</th>
-            <th>{zh ? '系统' : 'System'}</th>
-            <th>{zh ? '内核' : 'Kernel'}</th>
-            <th>{zh ? '大小' : 'Size'}</th>
           </tr>
         </thead>
         <tbody>
-          {b.images.map((i) => (
-            <tr key={i.url}>
+          {(desktopRows(b.images) as ARow[]).map(({desktop, best, others}) => (
+            <tr key={desktop ?? 'none'}>
               <td>
-                <a href={i.url}>{type(i.type)}</a>
+                <strong>{name(desktop)}</strong>
+                <br />
+                {words[desktop ?? 'none'] ?? words.other}
               </td>
-              <td>{CODENAMES[i.codename] ?? i.codename}</td>
               <td>
-                {i.branch}, {i.kernel}
+                <a href={best.url}>{zh ? `下载 ${bytes(best.size)}` : `Download ${bytes(best.size)}`}</a>
+                <br />
+                {system(best)}
+                {sep}
+                {kernel(best)}
+                {others.map((i) => (
+                  <div key={i.url}>
+                    <small>
+                      {zh ? '另一种内核：' : 'Other kernel: '}
+                      <a href={i.url}>{kernel(i)}</a>
+                      {sep}
+                      {system(i)}
+                      {sep}
+                      {bytes(i.size)}
+                    </small>
+                  </div>
+                ))}
               </td>
-              <td>{bytes(i.size)}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <p>
-        {vendorOnly
-          ? zh
-            ? `这些镜像装的都是 vendor 内核（${kernels}）。`
-            : `All these images have the vendor kernel (${kernels}).`
-          : zh
-            ? '推荐选内核不是 vendor 的镜像，它们用的是主线 Linux。'
-            : 'Recommended: an image whose kernel is not vendor. It has mainline Linux.'}
+        {page ? (
+          <>
+            <a href={page}>{zh ? 'Armbian 网站上这块板的全部镜像' : "All images on Armbian's page for this board"}</a>
+            {zh ? '。' : '. '}
+          </>
+        ) : null}
+        {zh ? '版本：' : 'Release: '}
+        <a href={b.url}>{b.tag}</a>
+        {zh ? `（${day(b.publishedAt)}${b.prerelease ? '，预发布版' : ''}）。` : ` (${day(b.publishedAt)}${b.prerelease ? ', pre-release' : ''}).`}
       </p>
       <GeneratedNote sources={armbianImages.sources} date={armbianImages.generatedAt} />
     </>

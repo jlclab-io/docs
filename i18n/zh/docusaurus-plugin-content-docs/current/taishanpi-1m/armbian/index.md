@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: JLCLab TaishanPi 1M 的 Armbian 内核、引导程序和公开测试情况。
 ---
 
-import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
+import {ArmbianBoard, ArmbianImages, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # TaishanPi 1M 上的 Armbian {#armbian-on-the-taishanpi-1m}
 
@@ -14,6 +14,12 @@ Armbian 以社区支持板卡（community）的形式支持 JLCLab TaishanPi 1M�
 使用方法（首次登录、armbian-config、网络、SSH、更新）见[系统使用](/system-usage)。
 
 <ArmbianBoard slug="lckfb-taishanpi" />
+
+## 下载 {#download}
+
+选一个喜欢的桌面：
+
+<ArmbianImages slug="lckfb-taishanpi" />
 
 ## Armbian 内核设备树状态 {#device-tree-status}
 
@@ -27,8 +33,6 @@ Armbian 以社区支持板卡（community）的形式支持 JLCLab TaishanPi 1M�
 vendor 设备树用另一个节点描述 NPU，所以上表可能显示不出来。
 
 ## 硬件实测 {#test-status}
-
-镜像和支持情况见 Armbian 的[这块板的下载页](https://www.armbian.com/lckfb-taishanpi/)。
 
 选哪个内核，看下表。结果来自 2026 年 12 月 Armbian 加入这些功能时在一块板子上的测试：
 

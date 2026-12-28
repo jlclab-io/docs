@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: What works on the JLCLab TaishanPi 3M under Armbian's vendor and edge kernels, screen detection, the EC20 4G module and known limits.
 ---
 
-import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
+import {ArmbianBoard, ArmbianImages, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # Armbian on the TaishanPi 3M
 
@@ -12,6 +12,13 @@ Armbian supports the JLCLab TaishanPi 3M as a community board since
 November 2026.
 
 <ArmbianBoard slug="lckfb-taishanpi-3m" />
+
+## Download {#download}
+
+Which desktop do you like? How to install the image:
+[quick start](../getting-started/quick-start.md).
+
+<ArmbianImages slug="lckfb-taishanpi-3m" />
 
 ## Tested on hardware {#what-works}
 

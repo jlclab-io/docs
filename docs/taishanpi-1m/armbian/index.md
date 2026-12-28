@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: Armbian kernels, boot loader and public test status for the JLCLab TaishanPi 1M.
 ---
 
-import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
+import {ArmbianBoard, ArmbianImages, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # Armbian on the TaishanPi 1M
 
@@ -15,6 +15,12 @@ Using it (first login, armbian-config, networking, SSH, updates):
 [System usage](/system-usage).
 
 <ArmbianBoard slug="lckfb-taishanpi" />
+
+## Download {#download}
+
+Which desktop do you like?
+
+<ArmbianImages slug="lckfb-taishanpi" />
 
 ## Device tree status in Armbian's kernels {#device-tree-status}
 
@@ -30,9 +36,6 @@ The table may not show the NPU on the vendor kernel, whose device tree
 describes it under a different node.
 
 ## Tested on hardware {#test-status}
-
-Images and their status are on Armbian's
-[download page for this board](https://www.armbian.com/lckfb-taishanpi/).
 
 Which kernel to take, from tests on one board when Armbian added these parts
 in December 2026:

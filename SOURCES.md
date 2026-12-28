@@ -320,12 +320,13 @@ Firmware 0.6.3: https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.3
 (release notes). Used on the 3M MaskROM, UEFI and FAQ pages and in
 `docs/troubleshooting.md`.
 
-## Community images of the TaishanPi 4M
+## Community images of the three boards
 
 `armbian-images.json`, generated from
-https://github.com/armbian/community/releases. The board's own page,
-https://www.armbian.com/lckfb-taishanpi-4m/, offers the same images (checked
-2026-12-28).
+https://github.com/armbian/community/releases, on the Armbian page of each
+board. The 4M's own page, https://www.armbian.com/lckfb-taishanpi-4m/, offers
+the same images (checked 2026-12-28). The words for the desktops:
+https://github.com/gahingwoo/maskrom-studio/blob/main/src/renderer/messages.ts.
 
 ## The computer does not see the board (troubleshooting)
 

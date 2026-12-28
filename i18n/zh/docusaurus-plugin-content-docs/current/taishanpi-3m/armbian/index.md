@@ -4,13 +4,19 @@ sidebar_label: Armbian
 description: JLCLab TaishanPi 3M 在 Armbian vendor 和 edge 内核下的功能情况、屏幕自动识别、EC20 4G 模块和已知限制。
 ---
 
-import {ArmbianBoard, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
+import {ArmbianBoard, ArmbianImages, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # TaishanPi 3M 上的 Armbian {#armbian-on-the-taishanpi-3m}
 
 自 2026 年 11 月起，Armbian 以社区支持板卡（community）的形式支持 JLCLab TaishanPi 3M。
 
 <ArmbianBoard slug="lckfb-taishanpi-3m" />
+
+## 下载 {#download}
+
+选一个喜欢的桌面。安装方法见[快速上手](../getting-started/quick-start.md)。
+
+<ArmbianImages slug="lckfb-taishanpi-3m" />
 
 ## 硬件实测 {#what-works}
 

@@ -137,7 +137,7 @@ then rebuilds and publishes the site.
 | Windows status, TaishanPi 3M column | woa-rockchip README status table (and `README.zh-CN.md`) | 3M Windows page |
 | charsiu speed figures | charsiu README, "RK3576 against the vendor" | 3M NPU page |
 | Armbian board facts, board IDs, kernels, maintainers | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews, contact, 4M Armbian page |
-| Community images of the TaishanPi 4M, direct links | GitHub releases of armbian/community | 4M Armbian page |
+| Community images, one row per desktop (rules: `src/lib/armbian-images.mjs`) | GitHub releases of armbian/community | Armbian pages of the three boards |
 | Device tree status, kernel versions, compare links | SBC Mainline `boards.json` | Armbian pages, boards page, NPU and Getting started pages |
 | LCSC model names | the LCSC product page of every part linked from `docs/` (prices and stock are not shown; the part number links the product page) | Where to buy, accessories, overviews |
 | System usage pages | armbian/documentation (GPL-3.0) | System usage section |

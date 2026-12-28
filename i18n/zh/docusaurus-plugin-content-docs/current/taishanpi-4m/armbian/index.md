@@ -16,7 +16,7 @@ import {ArmbianAvailability, ArmbianImages} from '@site/src/components/Generated
 
 用 Linux 或 macOS 电脑的话，不用自己下载，[Maskrom Studio](#maskrom-studio) 会替你下好镜像。
 
-其他情况，到 [Armbian 给这块板的页面](https://www.armbian.com/lckfb-taishanpi-4m/)下载，或者直接点下面的链接：
+其他情况，选一个喜欢的桌面下载：
 
 <ArmbianImages slug="lckfb-taishanpi-4m" />
 

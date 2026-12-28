@@ -17,9 +17,7 @@ import {ArmbianAvailability, ArmbianImages} from '@site/src/components/Generated
 You have a Linux or macOS computer? Then there is nothing to download by hand:
 [Maskrom Studio](#maskrom-studio) gets the image itself.
 
-Otherwise take an image from
-[Armbian's page for this board](https://www.armbian.com/lckfb-taishanpi-4m/),
-or use these direct links:
+Otherwise choose the desktop you like:
 
 <ArmbianImages slug="lckfb-taishanpi-4m" />
 

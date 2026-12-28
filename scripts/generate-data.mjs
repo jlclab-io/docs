@@ -18,6 +18,7 @@
 
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {importArmbianDocs} from './import-armbian-docs.mjs';
+import {IMAGE_BOARDS, newestImages} from '../src/lib/armbian-images.mjs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -99,31 +100,21 @@ async function releases() {
   };
 }
 
-// Armbian's community images, the ones its download pages offer. Per board the
-// newest release that has it, since a release is filled board by board while it
-// is built; a pre-release only when no release has the board.
+// Armbian's community images, the ones its download pages offer. Which
+// release and which images: src/lib/armbian-images.mjs. A board that none of
+// the releases has keeps its images of the committed snapshot.
 async function armbianImages() {
-  const list = 'https://api.github.com/repos/armbian/community/releases?per_page=10';
-  const found = await fetchJson(list, {github: true});
+  const found = await fetchJson('https://api.github.com/repos/armbian/community/releases?per_page=30', {github: true});
   if (!Array.isArray(found)) throw new Error('armbian/community: the release list format changed');
-  // GitHub sorts by the date of the commit, not of the release.
-  found.sort((a, b) => Number(a.prerelease) - Number(b.prerelease) || (b.published_at ?? '').localeCompare(a.published_at ?? ''));
-  const boards = {};
-  for (const slug of ['lckfb-taishanpi', 'lckfb-taishanpi-3m', 'lckfb-taishanpi-4m']) {
-    for (const r of found.filter((x) => !x.draft)) {
-      const images = [];
-      for (const a of r.assets ?? []) {
-        // Armbian_community_<version>_<Board>_<codename>_<branch>_<kernel>_<type>.img.xz
-        const m = /^Armbian_community_[^_]+_([^_]+)_([^_]+)_([^_]+)_([^_]+)_(.+)\.img\.xz$/.exec(a.name);
-        if (m && m[1].toLowerCase() === slug) images.push({codename: m[2], branch: m[3], kernel: m[4], type: m[5], size: a.size, url: a.browser_download_url});
-      }
-      if (!images.length) continue;
-      images.sort((a, b) => a.type.localeCompare(b.type) || a.codename.localeCompare(b.codename) || a.branch.localeCompare(b.branch));
-      boards[slug] = {tag: r.tag_name, url: r.html_url, publishedAt: r.published_at, prerelease: r.prerelease, images};
-      break;
+  const boards = newestImages(found);
+  if (!Object.keys(boards).length) throw new Error('armbian/community has no images for any of the boards, or their names changed');
+  const missing = IMAGE_BOARDS.filter((slug) => !boards[slug]);
+  if (missing.length) {
+    const old = JSON.parse(await readFile(join(outDir, 'armbian-images.json'), 'utf8')).boards;
+    for (const slug of missing) {
+      if (old[slug]) boards[slug] = old[slug];
+      warn(`armbian-images: armbian/community has no images for ${slug}; keeping those of the committed snapshot`);
     }
-    // Shown only for the 4M today; the others are kept when they are there.
-    if (!boards[slug] && slug === 'lckfb-taishanpi-4m') throw new Error(`armbian/community has no board files for ${slug} in its last releases, or their names changed`);
   }
   return {sources: ['https://github.com/armbian/community/releases'], boards};
 }
