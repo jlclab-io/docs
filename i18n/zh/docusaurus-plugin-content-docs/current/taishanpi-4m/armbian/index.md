@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: 在 JLCLab TaishanPi 4M 上安装 Armbian、哪些功能在板子上测过，以及屏幕怎么识别。
 ---
 
-import {ArmbianAvailability, ArmbianImages, ArmbianMaintainer} from '@site/src/components/Generated';
+import {ArmbianAvailability, ArmbianImages, ArmbianMaintainer, BranchKernel, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # TaishanPi 4M 上的 Armbian {#armbian-on-the-taishanpi-4m}
 
@@ -26,7 +26,8 @@ import {ArmbianAvailability, ArmbianImages, ArmbianMaintainer} from '@site/src/c
 
 ### 内核 {#kernel}
 
-`vendor` 是瑞芯微的内核，`edge` 是最新的主线 Linux。想换另一个，不用重新刷镜像：
+`vendor` 是瑞芯微的内核，<BranchKernel slug="lckfb-taishanpi-4m" branch="vendor" />；`edge` 是加了 Armbian 补丁的主线 Linux，<BranchKernel slug="lckfb-taishanpi-4m" branch="edge" />
+（[主线本身有什么](#device-tree-status)）。想换另一个，不用重新刷镜像：
 
 - 第一次启动时，联网后在[设置向导](../../system-usage/first-boot.md#desktop-and-kernel)里选。
 - 以后运行 `sudo armbian-config`，选 **System**、**Kernel**（见[内核和 overlay](../../system-usage/kernels.md)）。
@@ -93,6 +94,17 @@ eMMC 会被清空，里面的系统会被删掉，有 UEFI 固件的话也一样
 | CSI0 上的 IMX415 摄像头 | 可以 | 没有结果 |
 | EC20：上网和通话 | 可以 | 没有结果 |
 | NPU | 没有结果 | 可以（[charsiu](../app-development/npu.md)） |
+
+## Armbian 内核设备树状态 {#device-tree-status}
+
+设备树告诉内核板子上有哪些硬件。下面是对 Armbian 自带的那份设备树做的静态分析：某项功能需要的节点是否已启用、
+是否有内核自带的驱动。这不是实机测试结果。
+
+<DeviceTreeStatus slug="lckfb-taishanpi-4m" />
+
+分析不包括 overlay。[DSI 屏幕](#screens)由 overlay 打开，所以 MIPI DSI 在表里可能显示为未启用。
+
+<CompareWithOthers slug="lckfb-taishanpi-4m" />
 
 ## 屏幕 {#screens}
 

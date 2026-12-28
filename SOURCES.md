@@ -18,9 +18,11 @@ snapshot.
 |---|---|---|
 | `releases.json` | https://api.github.com/repos/gahingwoo/edk2-rk3576/releases/latest , https://api.github.com/repos/gahingwoo/maskrom-studio/releases/latest , https://api.github.com/repos/gahingwoo/woa-rockchip/releases/latest , https://api.github.com/repos/gahingwoo/charsiu/releases/latest , https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest , https://api.github.com/repos/gahingwoo/quartz64_uefi/releases/latest | 3M overview (hero, community projects), 3M UEFI page (release files, latest versions), 3M NPU page (charsiu and Charsiu Desktop versions), 1M UEFI page (release files), 1M downloads (latest firmware version) |
 | `edk2-features.json` | `FEATURES.json` asset of the latest edk2-rk3576 release (board `TaishanPi3M`) | 3M UEFI page: "What the firmware supports", "Setup options" |
-| `sbc-mainline.json` | https://sbc-mainline.gahingwoo.com/data/boards.json (entries `rk3566-lckfb-tspi`, `rk3576-lckfb-tspi-3m`, plus `levels` and feature names); board pages https://sbc-mainline.gahingwoo.com/board/rk3566-lckfb-tspi/ and https://sbc-mainline.gahingwoo.com/board/rk3576-lckfb-tspi-3m/ | "Device tree status in Armbian's kernels" on both Armbian pages: level per feature and branch, problems, kernel version per branch |
+| `sbc-mainline.json` | https://sbc-mainline.gahingwoo.com/data/boards.json (entries `rk3566-lckfb-tspi` and `rk3576-lckfb-tspi-3m` of `boards`, `lckfb-taishanpi-4m` of `armbian_only`, plus `levels` and feature names; found by Armbian board ID); board pages https://sbc-mainline.gahingwoo.com/board/rk3566-lckfb-tspi/ , https://sbc-mainline.gahingwoo.com/board/rk3576-lckfb-tspi-3m/ and https://sbc-mainline.gahingwoo.com/armbian/lckfb-taishanpi-4m/ | "Device tree status in Armbian's kernels" on the three Armbian pages: level per feature and branch, problems, kernel version per branch; boards page: "Device tree in mainline Linux" (`first_tag`, or "no" for an `armbian_only` board) |
 
-The compare links (boards page: every TaishanPi in `compare`, with a note for boards not yet listed; each Armbian page: this board preselected) use SBC Mainline's compare page https://sbc-mainline.gahingwoo.com/compare/?b=<ids> and https://sbc-mainline.gahingwoo.com/zh/compare/?b=<ids> ; the board IDs come from `compare` in `sbc-mainline.json` (boards.json entries with vendor `lckfb`).
+The compare links (boards page: every TaishanPi, with a note for a board without a device tree in mainline; each Armbian page: this board preselected) use SBC Mainline's compare page https://sbc-mainline.gahingwoo.com/compare/?b=<ids> and https://sbc-mainline.gahingwoo.com/zh/compare/?b=<ids> ; the board IDs come from `sbc-mainline.json`; the compare page takes a board of `armbian_only` as `armbian-<Armbian board ID>`.
+
+For a board of `armbian_only` the device tree section says, from its `mainline` entry: that mainline has no device tree for it (newest tag in `releases`), which Armbian kernel and file have one (`branch`, `dtb`), how many features that kernel enables (`on`), whether mainline boards with the same SoC use them all (`state`, `lack`), and per feature the first mainline release in which a board with this SoC can have it (`ready`). The wording follows the board page and `sbcml/build.py` of https://github.com/gahingwoo/sbc-mainline-status .
 
 The device tree section also renders, from the same file: "not comparable" for a vendor cell whose problems are all of kind missing or nomatch (as SBC Mainline's board pages show it), the per-problem reasons (templates for the kinds missing, nomatch, nodriver and disabled, filled with node, path and compatible), and the coverage summary (`coverage` plus the newest mainline tag from `releases`). The explanatory text follows SBC Mainline's "Why Partial or not comparable" section, https://sbc-mainline.gahingwoo.com/board/rk3576-lckfb-tspi-3m/#vs-why .
 
@@ -127,6 +129,7 @@ Abbreviations used below:
 |---|---|
 | CPU, NPU, RAM options, board size, power input of each board | see the overview page of each board below |
 | Armbian board IDs and kernels | A-CSC1, A-CSC3 |
+| Device tree in mainline Linux | `sbc-mainline.json` (generated) |
 | 4M Armbian config | https://github.com/armbian/build/pull/11762 , merged 2026-12-12 |
 | Which job works from which computer | MS-INSTALL, MS-USE, `README.md` of maskrom-studio; vendor images: W1-FLASH, W3-FLASH, W4-FLASH |
 | Windows on each board | https://github.com/gahingwoo/woa-rockchip#readme |
@@ -2006,6 +2009,8 @@ driver "in development" (the driver release notes say it is supported).
 | Armbian config, what was tested | https://github.com/armbian/build/pull/11762 |
 | Armbian images, file names | https://www.armbian.com/lckfb-taishanpi-4m/ and https://github.com/armbian/community/releases (26.11.0-trunk.181: Ubuntu 26.04 minimal, GNOME and KDE Plasma, Debian 13 minimal, all with the vendor kernel) |
 | Kernel branches `vendor` and `edge` | https://github.com/armbian/build/blob/main/config/boards/lckfb-taishanpi-4m.csc |
+| Kernel versions, device tree status, mainline | `sbc-mainline.json` (generated) |
+| DSI screens are turned on by overlays | A-SCREEN4, A-11796 |
 | Changing the kernel in the setup wizard or `armbian-config` | the System usage pages; https://github.com/gahingwoo/maskrom-studio/blob/main/docs/armbian.md |
 | Armbian onto the eMMC with Maskrom Studio, from Linux or macOS | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/armbian.md , MS-INSTALL, https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.5.1 |
 

@@ -397,6 +397,13 @@ const DT = {
     notYet: (tag: string, list: string) => `Mainline ${tag} does not yet cover everything Armbian describes. Missing in mainline: ${list}.`,
     covered: (tag: string) => `Mainline ${tag} describes everything Armbian describes for this board.`,
     onlyIn: (br: string) => `only in ${br}`,
+    ml: 'Mainline, same SoC',
+    mlLegend: 'the first mainline release in which a board with this SoC can have the feature; empty when there is none',
+    noTree: (tag: string) => `Mainline Linux (up to ${tag}) has no device tree for this board.`,
+    carries: (br: string, kernel: string) => `Armbian's ${br} kernel, Linux ${kernel}, carries one: `,
+    ready: (n: number) => `It enables ${n} features, and mainline has boards with the same SoC that use every one of them. Of what Armbian enables, only the device tree is missing in mainline.`,
+    partly: (n: number, list: string) => `It enables ${n} features. No mainline board with the same SoC uses these yet: ${list}.`,
+    noDtb: (br: string, v: string) => `${br} is not in the table: the ${br} kernel package that SBC Mainline read (Armbian ${v}) has no device tree for this board.`,
   },
   zh: {
     feature: '功能',
@@ -415,23 +422,47 @@ const DT = {
     notYet: (tag: string, list: string) => `主线 ${tag} 还没有覆盖 Armbian 描述的全部功能。主线缺少：${list}。`,
     covered: (tag: string) => `主线 ${tag} 描述了 Armbian 为这块板描述的全部功能。`,
     onlyIn: (br: string) => `仅 ${br} 有`,
+    ml: '主线，同芯片的板子',
+    mlLegend: '主线从哪个版本起，用这颗芯片的板子可以有这项功能；空白表示还没有',
+    noTree: (tag: string) => `主线 Linux（到 ${tag} 为止）没有这块板的设备树。`,
+    carries: (br: string, kernel: string) => `Armbian 的 ${br} 内核（Linux ${kernel}）自带一份：`,
+    ready: (n: number) => `它启用了 ${n} 项功能，每一项在主线里都有同芯片的板子在用。也就是说，Armbian 启用的这些功能，主线只缺这块板的设备树。`,
+    partly: (n: number, list: string) => `它启用了 ${n} 项功能，其中这些在主线里还没有同芯片的板子在用：${list}。`,
+    noDtb: (br: string, v: string) => `表里没有 ${br}：SBC Mainline 读取的 ${br} 内核包（Armbian ${v}）里没有这块板的设备树。`,
   },
 };
 
 type SbcSlug = keyof typeof sbc.boards;
+type SbcBoard = {
+  id: string;
+  soc: string;
+  page: string;
+  features: string[];
+  names: Record<string, {en: string; zh: string}>;
+  branches: Record<string, {kernel: string; armbianVersion: string; dtb: string | null; features: Record<string, string>; problems: Record<string, Problem[]>}>;
+  coverage: {state: string; missing?: {feature: string; branches: string[]}[]} | null;
+  firstTag: string | null;
+  /** Set when mainline has no device tree for the board, only Armbian. */
+  armbianOnly: {state: string; branch: string | null; on: string[]; lack: string[]; ready: Record<string, string>} | null;
+};
+const sbcBoards = sbc.boards as unknown as Record<string, SbcBoard>;
+
+/** A page of SBC Mainline in the reader's language: Chinese is below /zh/. */
+function sbcUrl(lang: Lang, url: string): string {
+  return lang === 'zh' ? url.replace(/^(https:\/\/[^/]+)\//, '$1/zh/') : url;
+}
 
 /** Device tree status of a board in Armbian's kernels, from SBC Mainline. */
 export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
   const lang = useLang();
   const t = DT[lang];
-  const b = sbc.boards[slug] as {
-    page: string;
-    features: string[];
-    names: Record<string, {en: string; zh: string}>;
-    branches: Record<string, {kernel: string; features: Record<string, string>; problems: Record<string, Problem[]>}>;
-    coverage: {state: string; missing?: {feature: string; branches: string[]}[]} | null;
-  };
-  const order = ['vendor', 'current', 'edge'].filter((x) => b.branches[x]);
+  const b = sbcBoards[slug];
+  const all = ['vendor', 'current', 'edge'].filter((x) => b.branches[x]);
+  // A kernel package without the board's device tree has nothing to show.
+  const order = all.filter((x) => Object.keys(b.branches[x].features).length > 0);
+  const noDtb = all.filter((x) => !order.includes(x));
+  const only = b.armbianOnly;
+  const sep = lang === 'zh' ? '、' : ', ';
   const name = (f: string) => b.names[f]?.[lang] ?? f;
   const notes: {id: string; title: string; items: string[]}[] = [];
   const cell = (br: string, f: string) => {
@@ -465,8 +496,24 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
       summary = t.covered(tag);
     }
   }
+  const own = only?.branch ? b.branches[only.branch] : undefined;
   return (
     <>
+      {only && (
+        <p>
+          <strong>{t.noTree(tag)}</strong>
+          {own?.dtb && only.branch && (
+            <>
+              {lang === 'zh' ? '' : ' '}
+              {t.carries(only.branch, own.kernel)}
+              <code>{own.dtb}</code>
+              {lang === 'zh' ? '。' : '. '}
+            </>
+          )}
+          {only.state === 'ready' && t.ready(only.on.length)}
+          {only.state === 'partly' && t.partly(only.on.length, only.lack.map(name).join(sep))}
+        </p>
+      )}
       <table>
         <thead>
           <tr>
@@ -474,6 +521,7 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
             {order.map((br) => (
               <th key={br}>{br}</th>
             ))}
+            {only && <th>{t.ml}</th>}
           </tr>
         </thead>
         <tbody>
@@ -485,6 +533,7 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
                   {c.id ? <a href={`#${c.id}`}>{c.label}</a> : c.label}
                 </td>
               ))}
+              {only && <td>{only.ready[r.f] ?? ''}</td>}
             </tr>
           ))}
           <tr>
@@ -494,6 +543,7 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
                 <code>{b.branches[br].kernel}</code>
               </td>
             ))}
+            {only && <td />}
           </tr>
         </tbody>
       </table>
@@ -504,20 +554,37 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
             <dd>{lang === 'zh' ? LEVEL_MEANING_ZH[k] ?? v : v}</dd>
           </div>
         ))}
-        <div>
-          <dt>{LEVEL[lang].nc}</dt>
-          <dd>{NC_MEANING[lang]}</dd>
-        </div>
+        {order.includes('vendor') && (
+          <div>
+            <dt>{LEVEL[lang].nc}</dt>
+            <dd>{NC_MEANING[lang]}</dd>
+          </div>
+        )}
+        {only && (
+          <div>
+            <dt>{t.ml}</dt>
+            <dd>{t.mlLegend}</dd>
+          </div>
+        )}
       </dl>
+      {noDtb.map((br) => (
+        <p key={br}>{t.noDtb(br, b.branches[br].armbianVersion)}</p>
+      ))}
       {summary && (
         <p>
           <strong>{t.coverage}:</strong> {summary}
         </p>
       )}
-      <h3>{t.why}</h3>
-      {t.whyText.map((x) => (
-        <p key={x}>{x}</p>
-      ))}
+      {notes.length > 0 ? (
+        <>
+          <h3>{t.why}</h3>
+          {t.whyText.map((x) => (
+            <p key={x}>{x}</p>
+          ))}
+        </>
+      ) : (
+        <p>{t.whyText.at(-1)}</p>
+      )}
       {notes.length > 0 && (
         <ul className={styles.reasons}>
           {notes.map((n) => (
@@ -528,7 +595,7 @@ export function DeviceTreeStatus({slug}: {slug: SbcSlug}): ReactNode {
         </ul>
       )}
       <p className={styles.note}>
-        {t.from} <a href={b.page}>{t.page}</a>
+        {t.from} <a href={sbcUrl(lang, b.page)}>{t.page}</a>
         {t.on}
         {day(sbc.generatedAt)}.
       </p>
@@ -543,21 +610,18 @@ const SOC_BOARD: Record<string, string> = {rk3566: 'TaishanPi 1M', rk3576: 'Tais
 
 function compareUrl(lang: Lang, ids: string[]): string {
   const base = (sbc as {compareUrl?: string}).compareUrl ?? 'https://sbc-mainline.gahingwoo.com/compare/';
-  const url = lang === 'zh' ? base.replace(/\/compare\/$/, '/zh/compare/') : base;
-  return `${url}?b=${ids.join(',')}`;
+  return `${sbcUrl(lang, base)}?b=${ids.join(',')}`;
 }
 
 /** Link to SBC Mainline comparing every TaishanPi it lists (boards page). */
 export function CompareBoards(): ReactNode {
   const lang = useLang();
-  const list = ((sbc as {compare?: {id: string; soc: string}[]}).compare ?? []).filter((b) => SOC_BOARD[b.soc]);
+  const list = Object.values(sbcBoards).filter((b) => SOC_BOARD[b.soc]);
   list.sort((a, b) => SOC_BOARD[a.soc].localeCompare(SOC_BOARD[b.soc]));
   if (list.length < 2) return null;
   const names = list.map((b) => SOC_BOARD[b.soc]);
   const joined = lang === 'zh' ? names.join('、') : names.length === 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
-  const missing = Object.entries(SOC_BOARD)
-    .filter(([soc]) => !list.some((b) => b.soc === soc))
-    .map(([, n]) => n);
+  const only = list.filter((b) => b.armbianOnly);
   return (
     <Admonition type="tip" title={lang === 'zh' ? '逐项对比' : 'Feature comparison'}>
       <p>
@@ -567,21 +631,30 @@ export function CompareBoards(): ReactNode {
             : `Compare the ${joined} feature by feature (mainline and Armbian support) on SBC Mainline`}
         </a>
       </p>
-      {missing.length > 0 && (
-        <p>
+      {only.map((b) => (
+        <p key={b.id}>
           {lang === 'zh'
-            ? `SBC Mainline 上还没有 ${missing.join('、')}。`
-            : `The ${missing.join(' and ')} ${missing.length > 1 ? 'are' : 'is'} not listed there yet.`}
+            ? `主线里没有 ${SOC_BOARD[b.soc]} 的设备树，对比页上它的数据来自 Armbian 的内核。`
+            : `Mainline has no device tree for the ${SOC_BOARD[b.soc]}; its data there comes from Armbian's kernels.`}
         </p>
-      )}
+      ))}
     </Admonition>
   );
+}
+
+/** Since which release mainline Linux has the device tree of a SoC's TaishanPi (boards page). */
+export function MainlineTree({soc}: {soc: string}): ReactNode {
+  const zh = useLang() === 'zh';
+  const b = Object.values(sbcBoards).find((x) => x.soc === soc);
+  if (!b) return null;
+  const text = b.armbianOnly ? (zh ? '没有，Armbian 自带' : 'no, Armbian has its own') : zh ? `有，从 ${b.firstTag} 起` : `yes, since ${b.firstTag}`;
+  return <a href={sbcUrl(zh ? 'zh' : 'en', b.page)}>{text}</a>;
 }
 
 /** Link to SBC Mainline's compare page with this board preselected. */
 export function CompareWithOthers({slug}: {slug: Slug}): ReactNode {
   const lang = useLang();
-  const b = (sbc.boards as Record<string, {id: string}>)[slug];
+  const b = sbcBoards[slug];
   if (!b) return null;
   return (
     <p>
@@ -898,7 +971,7 @@ export function ArmbianMaintainer({slug, line}: {slug: Slug; line?: boolean}): R
 
 /** Kernel version of an Armbian branch for a board, from SBC Mainline. */
 export function BranchKernel({slug, branch}: {slug: Slug; branch: string}): ReactNode {
-  const b = (sbc.boards as Record<string, {branches: Record<string, {kernel: string}>}>)[slug];
+  const b = sbcBoards[slug];
   return <>{b?.branches[branch]?.kernel ?? branch}</>;
 }
 

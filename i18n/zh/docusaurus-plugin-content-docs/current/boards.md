@@ -4,7 +4,7 @@ title: 开发板一览
 description: JLCLab TaishanPi 系列开发板对比，以及各板文档的入口。
 ---
 
-import {ArmbianBoardId, ArmbianKernelsFor, ArmbianNote, CompareBoards} from '@site/src/components/Generated';
+import {ArmbianBoardId, ArmbianKernelsFor, ArmbianNote, CompareBoards, MainlineTree} from '@site/src/components/Generated';
 
 # 开发板一览 {#boards}
 
@@ -23,6 +23,7 @@ JLCLab 推出了三款 TaishanPi 开发板。LCKFB（立创开发板）是此前
 | 供电 | USB-C 5 V 3 A | USB-C 5 V（官方适配器 5 V 3 A） | DC 12 V，至少 3 A |
 | Armbian 板卡 ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
 | Armbian 内核 | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
+| 主线 Linux 里的设备树 | <MainlineTree soc="rk3566" /> | <MainlineTree soc="rk3576" /> | <MainlineTree soc="rk3588" /> |
 | Windows on Arm（通过社区 UEFI 固件） | [可以](./taishanpi-1m/other-systems/uefi.md) | [可以](./taishanpi-3m/other-systems/windows.md) | [可以](./taishanpi-4m/other-systems/windows.md) |
 | 从这里开始 | [快速上手](./taishanpi-1m/getting-started/quick-start.md) | [快速上手](./taishanpi-3m/getting-started/quick-start.md) | [快速上手](./taishanpi-4m/getting-started/index.md) |
 

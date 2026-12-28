@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: Install Armbian on the JLCLab TaishanPi 4M, what was tested on the board, and how its screens are found.
 ---
 
-import {ArmbianAvailability, ArmbianImages, ArmbianMaintainer} from '@site/src/components/Generated';
+import {ArmbianAvailability, ArmbianImages, ArmbianMaintainer, BranchKernel, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # Armbian on the TaishanPi 4M
 
@@ -27,8 +27,9 @@ New to Linux? Take the GNOME desktop.
 
 ### Kernel {#kernel}
 
-`vendor` is Rockchip's kernel. `edge` is the newest mainline Linux. You can
-change to the other one without a new image:
+`vendor` is Rockchip's kernel, <BranchKernel slug="lckfb-taishanpi-4m" branch="vendor" />. `edge` is
+mainline Linux with Armbian's patches, <BranchKernel slug="lckfb-taishanpi-4m" branch="edge" />;
+[what mainline itself has](#device-tree-status). You can change to the other one without a new image:
 
 - At the first start, with a network connection, in the
   [setup wizard](../../system-usage/first-boot.md#desktop-and-kernel).
@@ -118,6 +119,19 @@ The kernels are explained in [Words used on these pages](../../glossary.md).
 | IMX415 camera on CSI0 | yes | no result |
 | EC20: data and calls | yes | no result |
 | NPU | no result | yes ([charsiu](../app-development/npu.md)) |
+
+## Device tree status in Armbian's kernels {#device-tree-status}
+
+The device tree tells the kernel which hardware is on the board. This is a
+static analysis of the one Armbian ships: whether a feature's nodes are
+enabled and have an in-tree driver. It is not a hardware test.
+
+<DeviceTreeStatus slug="lckfb-taishanpi-4m" />
+
+Overlays are not part of the analysis: a [DSI screen](#screens) is turned on
+by its overlay, so MIPI DSI can show as disabled here.
+
+<CompareWithOthers slug="lckfb-taishanpi-4m" />
 
 ## Screens {#screens}
 

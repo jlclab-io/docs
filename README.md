@@ -50,7 +50,7 @@ then rebuilds and publishes the site.
 | charsiu speed figures | charsiu README, "Against the vendor" | 3M NPU page |
 | Armbian board facts, board IDs, kernels | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews |
 | Maintainers and support level of the boards in Armbian | SBC Mainline `boards.json`; for a board not listed there, the board config in armbian/build | Armbian pages, contact |
-| Device tree status, kernel versions, compare links | SBC Mainline `boards.json` | Armbian pages, boards page, NPU and Getting started pages |
+| Device tree status, kernel versions, compare links | SBC Mainline `boards.json`: `boards`, or `armbian_only` for a board without a device tree in mainline (the 4M); looked up by Armbian board ID, so a board that enters mainline needs no change here | Armbian pages, boards page, NPU and Getting started pages |
 | LCSC model names | the LCSC product page of every part linked from `docs/` (prices and stock are not shown; the part number links the product page) | Where to buy, accessories, overviews |
 | System usage pages | armbian/documentation (GPL-3.0) | System usage section |
 

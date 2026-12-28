@@ -33,7 +33,6 @@ const ARMBIAN_BOARDS = [
 ];
 const EDK2_BOARD = 'TaishanPi3M';
 const SBC_MAINLINE_URL = 'https://sbc-mainline.gahingwoo.com/data/boards.json';
-const SBC_BOARDS = {'rk3566-lckfb-tspi': 'lckfb-taishanpi', 'rk3576-lckfb-tspi-3m': 'lckfb-taishanpi-3m'};
 
 const isCI = !!process.env.GITHUB_ACTIONS;
 let warnings = 0;
@@ -209,15 +208,20 @@ async function armbianBoards() {
 
 // Device tree status of the boards in Armbian's kernels, from SBC Mainline
 // (static analysis of the shipped device trees, not hardware tests). Only
-// the two board entries, the level meanings and the feature names are kept.
+// the TaishanPi entries, the level meanings and the feature names are kept.
+// A board is looked up by its Armbian ID: in "boards" when mainline has its
+// device tree, else in "armbian_only". A board that enters mainline moves
+// from one to the other, and the pages follow without a change here.
 async function sbcMainline() {
   const d = await fetchJson(SBC_MAINLINE_URL);
   const boards = {};
-  for (const b of d.boards ?? []) {
-    const slug = SBC_BOARDS[b.id];
-    if (!slug) continue;
-    const a = (b.armbian ?? []).find((x) => x.id === slug) ?? b.armbian?.[0];
-    if (!a) continue;
+  for (const slug of IMAGE_BOARDS) {
+    const listed = (d.boards ?? []).find((x) => (x.armbian ?? []).some((y) => y.id === slug));
+    const only = listed ? null : (d.armbian_only ?? []).find((x) => x.id === slug);
+    const b = listed ?? only;
+    if (!b) throw new Error(`boards.json has no board ${slug} (format changed?)`);
+    const a = only ?? listed.armbian.find((x) => x.id === slug);
+    if (only && !only.mainline?.state) throw new Error(`boards.json: ${slug} has no "mainline" state (format changed?)`);
     const group = d.features?.[b.soc_family] ?? d.features?.other ?? [];
     const all = Object.values(d.features ?? {}).flat();
     const names = {};
@@ -227,7 +231,7 @@ async function sbcMainline() {
       branches[name] = {
         kernel: br.kernel,
         armbianVersion: br.armbian_version,
-        dtb: br.dtb,
+        dtb: br.dtb ?? null,
         features: br.features ?? {},
         problems: br.problems ?? {},
       };
@@ -238,33 +242,32 @@ async function sbcMainline() {
       }
     }
     boards[slug] = {
-      id: b.id,
-      page: `https://sbc-mainline.gahingwoo.com/board/${b.id}/`,
+      // The ID the compare page takes.
+      id: only ? `armbian-${b.id}` : b.id,
+      soc: b.soc,
+      page: `https://sbc-mainline.gahingwoo.com/${only ? 'armbian' : 'board'}/${b.id}/`,
       armbianPage: a.page,
       features: order,
       names,
       branches,
       coverage: b.coverage ?? null,
+      // First mainline release with the board's device tree.
+      firstTag: listed?.first_tag ?? null,
+      // Only for a board without a device tree in mainline: the features
+      // Armbian's kernel `branch` enables (on), those no mainline board with
+      // the same SoC has (lack), and since which release one can (ready).
+      armbianOnly: only ? {branch: null, on: [], lack: [], ready: {}, ...only.mainline} : null,
     };
   }
-  if (Object.keys(boards).length !== Object.keys(SBC_BOARDS).length) {
-    throw new Error('boards.json is missing a TaishanPi board');
-  }
-  // Who maintains each board in Armbian, by Armbian's board ID, so that a new
-  // board (the 4M) is taken from here as soon as it is listed.
+  // Who maintains each board in Armbian, by Armbian's board ID.
   const people = {};
-  for (const a of (d.boards ?? []).flatMap((b) => b.armbian ?? [])) {
+  for (const a of [...(d.boards ?? []).flatMap((b) => b.armbian ?? []), ...(d.armbian_only ?? [])]) {
     if (IMAGE_BOARDS.includes(a.id) && Array.isArray(a.maintainers)) people[a.id] = {maintainers: a.maintainers, support: a.support ?? null};
   }
   if (!Object.keys(people).length) warn('SBC Mainline boards.json has no "maintainers" (format changed?)');
-  // Every JLCLab/LCKFB board SBC Mainline lists, for its compare page; a
-  // new board (the 4M) shows up here without a code change.
-  const compare = (d.boards ?? [])
-    .filter((b) => b.vendor === 'lckfb' || /lckfb|tspi|taishanpi/i.test(b.id))
-    .map((b) => ({id: b.id, soc: b.soc, model: b.model}));
   if (!d.levels) warn('SBC Mainline boards.json has no "levels" (format changed?)');
   const mainlineTag = Array.isArray(d.releases) ? d.releases[0]?.tag ?? null : null;
-  return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, mainlineTag, levels: d.levels, compareUrl: 'https://sbc-mainline.gahingwoo.com/compare/', compare, people, boards};
+  return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, mainlineTag, levels: d.levels, compareUrl: 'https://sbc-mainline.gahingwoo.com/compare/', people, boards};
 }
 
 

@@ -2,7 +2,7 @@
   "sources": [
     "https://sbc-mainline.gahingwoo.com/data/boards.json"
   ],
-  "upstreamGenerated": "2026-12-27T17:14:40+00:00",
+  "upstreamGenerated": "2026-12-28T10:41:08+00:00",
   "mainlineTag": "v7.4",
   "levels": {
     "described": "every node the feature needs is enabled and claimed by an in-tree driver",
@@ -11,18 +11,6 @@
     "absent": "no such node in this release"
   },
   "compareUrl": "https://sbc-mainline.gahingwoo.com/compare/",
-  "compare": [
-    {
-      "id": "rk3566-lckfb-tspi",
-      "soc": "rk3566",
-      "model": "LCKFB Taishan Pi RK3566"
-    },
-    {
-      "id": "rk3576-lckfb-tspi-3m",
-      "soc": "rk3576",
-      "model": "LCKFB TaishanPi 3M"
-    }
-  ],
   "people": {
     "lckfb-taishanpi": {
       "maintainers": [
@@ -35,11 +23,18 @@
         "gahingwoo"
       ],
       "support": "community"
+    },
+    "lckfb-taishanpi-4m": {
+      "maintainers": [
+        "gahingwoo"
+      ],
+      "support": "community"
     }
   },
   "boards": {
     "lckfb-taishanpi": {
       "id": "rk3566-lckfb-tspi",
+      "soc": "rk3566",
       "page": "https://sbc-mainline.gahingwoo.com/board/rk3566-lckfb-tspi/",
       "armbianPage": "https://armbian.com/boards/lckfb-taishanpi",
       "features": [
@@ -313,10 +308,13 @@
             ]
           }
         ]
-      }
+      },
+      "firstTag": "v6.12",
+      "armbianOnly": null
     },
     "lckfb-taishanpi-3m": {
       "id": "rk3576-lckfb-tspi-3m",
+      "soc": "rk3576",
       "page": "https://sbc-mainline.gahingwoo.com/board/rk3576-lckfb-tspi-3m/",
       "armbianPage": "https://armbian.com/boards/lckfb-taishanpi-3m",
       "features": [
@@ -584,8 +582,258 @@
             ]
           }
         ]
+      },
+      "firstTag": "v7.3",
+      "armbianOnly": null
+    },
+    "lckfb-taishanpi-4m": {
+      "id": "armbian-lckfb-taishanpi-4m",
+      "soc": "rk3588",
+      "page": "https://sbc-mainline.gahingwoo.com/armbian/lckfb-taishanpi-4m/",
+      "armbianPage": "https://armbian.com/boards/lckfb-taishanpi-4m",
+      "features": [
+        "hdmi",
+        "hdmi1",
+        "hdmi_audio",
+        "hdmi_rx",
+        "dp",
+        "edp",
+        "dsi",
+        "gpu",
+        "vdec",
+        "venc",
+        "npu",
+        "camera",
+        "ethernet",
+        "pcie3",
+        "pcie2",
+        "sata",
+        "usb3",
+        "usb2",
+        "emmc",
+        "sd",
+        "sdio_wifi",
+        "spi_flash",
+        "usbc_pd",
+        "rtc",
+        "thermal",
+        "adc",
+        "rng"
+      ],
+      "names": {
+        "hdmi": {
+          "en": "HDMI output (HDMI0)",
+          "zh": "HDMI 显示 (HDMI0)"
+        },
+        "hdmi1": {
+          "en": "HDMI output (HDMI1)",
+          "zh": "HDMI 显示 (HDMI1)"
+        },
+        "hdmi_audio": {
+          "en": "HDMI audio",
+          "zh": "HDMI 音频"
+        },
+        "hdmi_rx": {
+          "en": "HDMI input",
+          "zh": "HDMI 输入"
+        },
+        "dp": {
+          "en": "DisplayPort (USB-C)",
+          "zh": "DisplayPort (USB-C)"
+        },
+        "edp": {
+          "en": "eDP",
+          "zh": "eDP"
+        },
+        "dsi": {
+          "en": "MIPI DSI",
+          "zh": "MIPI DSI"
+        },
+        "gpu": {
+          "en": "GPU (Mali-G610)",
+          "zh": "GPU (Mali-G610)"
+        },
+        "vdec": {
+          "en": "Video decode",
+          "zh": "视频解码"
+        },
+        "venc": {
+          "en": "JPEG encode",
+          "zh": "JPEG 编码"
+        },
+        "npu": {
+          "en": "NPU",
+          "zh": "NPU"
+        },
+        "camera": {
+          "en": "MIPI CSI camera",
+          "zh": "MIPI CSI 摄像头"
+        },
+        "ethernet": {
+          "en": "Ethernet (SoC GMAC)",
+          "zh": "以太网 (SoC GMAC)"
+        },
+        "pcie3": {
+          "en": "PCIe 3.0",
+          "zh": "PCIe 3.0"
+        },
+        "pcie2": {
+          "en": "PCIe 2.0",
+          "zh": "PCIe 2.0"
+        },
+        "sata": {
+          "en": "SATA",
+          "zh": "SATA"
+        },
+        "usb3": {
+          "en": "USB 3",
+          "zh": "USB 3"
+        },
+        "usb2": {
+          "en": "USB 2",
+          "zh": "USB 2"
+        },
+        "emmc": {
+          "en": "eMMC",
+          "zh": "eMMC"
+        },
+        "sd": {
+          "en": "SD card",
+          "zh": "SD 卡"
+        },
+        "sdio_wifi": {
+          "en": "SDIO",
+          "zh": "SDIO"
+        },
+        "spi_flash": {
+          "en": "SPI flash",
+          "zh": "SPI Flash"
+        },
+        "usbc_pd": {
+          "en": "USB-C power delivery",
+          "zh": "USB-C 供电协商"
+        },
+        "rtc": {
+          "en": "RTC",
+          "zh": "RTC"
+        },
+        "thermal": {
+          "en": "Thermal sensor",
+          "zh": "温度传感"
+        },
+        "adc": {
+          "en": "ADC",
+          "zh": "ADC"
+        },
+        "rng": {
+          "en": "Hardware RNG",
+          "zh": "硬件随机数"
+        }
+      },
+      "branches": {
+        "vendor": {
+          "kernel": "6.1.172",
+          "armbianVersion": "26.11.6",
+          "dtb": null,
+          "features": {},
+          "problems": {}
+        },
+        "edge": {
+          "kernel": "7.3.10",
+          "armbianVersion": "26.11.10",
+          "dtb": "rk3588-lckfb-tspi-4m.dtb",
+          "features": {
+            "hdmi": "described",
+            "hdmi1": "described",
+            "hdmi_audio": "described",
+            "hdmi_rx": "described",
+            "dp": "described",
+            "edp": "disabled",
+            "dsi": "disabled",
+            "gpu": "described",
+            "vdec": "described",
+            "venc": "described",
+            "npu": "described",
+            "camera": "disabled",
+            "ethernet": "described",
+            "pcie3": "described",
+            "pcie2": "described",
+            "sata": "disabled",
+            "usb3": "described",
+            "usb2": "described",
+            "emmc": "described",
+            "sd": "described",
+            "sdio_wifi": "disabled",
+            "spi_flash": "disabled",
+            "usbc_pd": "described",
+            "rtc": "described",
+            "thermal": "described",
+            "adc": "described",
+            "rng": "described"
+          },
+          "problems": {}
+        }
+      },
+      "coverage": null,
+      "firstTag": null,
+      "armbianOnly": {
+        "branch": "edge",
+        "on": [
+          "hdmi",
+          "hdmi1",
+          "hdmi_audio",
+          "hdmi_rx",
+          "dp",
+          "gpu",
+          "vdec",
+          "venc",
+          "npu",
+          "ethernet",
+          "pcie3",
+          "pcie2",
+          "usb3",
+          "usb2",
+          "emmc",
+          "sd",
+          "usbc_pd",
+          "rtc",
+          "thermal",
+          "adc",
+          "rng"
+        ],
+        "lack": [],
+        "ready": {
+          "hdmi": "v6.13",
+          "hdmi1": "v6.15",
+          "hdmi_audio": "v6.15",
+          "hdmi_rx": "v6.15",
+          "dp": "v6.18",
+          "edp": "v6.16",
+          "dsi": "v6.16",
+          "gpu": "v6.10",
+          "vdec": "v6.7",
+          "venc": "v6.12",
+          "npu": "v6.18",
+          "camera": "v7.2",
+          "ethernet": "v6.3",
+          "pcie3": "v6.6",
+          "pcie2": "v6.6",
+          "sata": "v6.6",
+          "usb3": "v6.7",
+          "usb2": "v6.6",
+          "emmc": "v6.3",
+          "sd": "v6.4",
+          "sdio_wifi": "v6.5",
+          "spi_flash": "v6.7",
+          "usbc_pd": "v6.10",
+          "rtc": "v6.3",
+          "thermal": "v6.4",
+          "adc": "v6.5",
+          "rng": "v6.15"
+        },
+        "state": "ready"
       }
     }
   },
-  "generatedAt": "2026-12-28T00:18:31.279Z"
+  "generatedAt": "2026-12-28T11:22:23.140Z"
 }

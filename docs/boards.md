@@ -4,7 +4,7 @@ title: Boards
 description: The JLCLab TaishanPi boards side by side, and where each one's documentation starts.
 ---
 
-import {ArmbianBoardId, ArmbianKernelsFor, ArmbianNote, CompareBoards} from '@site/src/components/Generated';
+import {ArmbianBoardId, ArmbianKernelsFor, ArmbianNote, CompareBoards, MainlineTree} from '@site/src/components/Generated';
 
 # Boards
 
@@ -24,6 +24,7 @@ names such as `LCKFB-TSPI-...` and in the Armbian board IDs.
 | Power input | USB-C 5 V 3 A | USB-C 5 V (official adapter 5 V 3 A) | DC jack 12 V, at least 3 A |
 | Armbian board ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
 | Armbian kernels | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
+| Device tree in mainline Linux | <MainlineTree soc="rk3566" /> | <MainlineTree soc="rk3576" /> | <MainlineTree soc="rk3588" /> |
 | Windows on Arm, through a community UEFI firmware | [yes](./taishanpi-1m/other-systems/uefi.md) | [yes](./taishanpi-3m/other-systems/windows.md) | [yes](./taishanpi-4m/other-systems/windows.md) |
 | Start here | [Quick start](./taishanpi-1m/getting-started/quick-start.md) | [Quick start](./taishanpi-3m/getting-started/quick-start.md) | [Quick start](./taishanpi-4m/getting-started/index.md) |
 
