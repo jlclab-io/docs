@@ -18,6 +18,7 @@
 
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {importArmbianDocs} from './import-armbian-docs.mjs';
+import {boardStatus, mergeStatus, statusPages} from './status-table.mjs';
 import {IMAGE_BOARDS, newestImages} from '../src/lib/armbian-images.mjs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -289,29 +290,30 @@ async function readme(repo, file) {
   return fetchText(`https://raw.githubusercontent.com/${repo}/HEAD/${file}`);
 }
 
-// Windows on Arm hardware status, TaishanPi 3M column of the woa-rockchip
-// README (English and Chinese, rows in the same order).
+// Windows on Arm hardware status of the TaishanPi 3M, from the status page
+// woa-rockchip's README links, or from the README itself.
 async function woaStatus() {
   const repo = 'gahingwoo/woa-rockchip';
-  const [en, zh] = [await readme(repo, 'README.md'), await readme(repo, 'README.zh-CN.md')];
-  const te = mdTable(en, /^### RK3576 boards/);
-  const tz = mdTable(zh, /^### RK3576 板子/);
-  if (!te) throw new Error(`${repo} README: no table under "### RK3576 boards" (format changed?)`);
-  const col = te.header.indexOf('TaishanPi 3M');
-  if (col < 0 || te.header[0] !== 'Feature') throw new Error(`${repo} README: status table has no "TaishanPi 3M" column (format changed?)`);
-  const note = te.header.indexOf('Note');
-  const zcol = tz ? tz.header.indexOf('TaishanPi 3M') : -1;
-  if (!tz || zcol < 0 || tz.rows.length !== te.rows.length) warn(`${repo} README.zh-CN: status table does not match the English one; Chinese pages show English`);
-  const ok = tz && zcol >= 0 && tz.rows.length === te.rows.length;
-  const rows = te.rows
-    .map((r, i) => ({
-      feature: {en: mdCell(r[0], repo), zh: ok ? mdCell(tz.rows[i][0], repo) : mdCell(r[0], repo)},
-      driver: mdCell(r[1], repo),
-      status: {en: r[col], zh: ok ? tz.rows[i][zcol] : r[col]},
-      note: {en: note >= 0 ? mdCell(r[note], repo) : '', zh: ok && note >= 0 ? mdCell(tz.rows[i][note] ?? '', repo) : note >= 0 ? mdCell(r[note], repo) : ''},
-    }))
-    .filter((r) => r.status.en !== 'n/a');
-  return {sources: [`https://github.com/${repo}/blob/main/README.md#rk3576-boards`, `https://github.com/${repo}/blob/main/README.zh-CN.md`], url: `https://github.com/${repo}#rk3576-boards`, rows};
+  const board = 'TaishanPi 3M';
+  const blob = (file) => `https://github.com/${repo}/blob/main/${file}`;
+  // A page that is not there is passed over; no answer keeps the snapshot.
+  const page = (file) => readme(repo, file).catch((err) => {
+    if (/HTTP 404/.test(err.message)) return '';
+    throw err;
+  });
+  const start = await readme(repo, 'README.md');
+  for (const file of [...statusPages(start), 'README.md']) {
+    const text = file === 'README.md' ? start : await page(file);
+    const en = boardStatus(text, board, blob(file));
+    if (!en) continue;
+    const zhFile = file.replace(/\.md$/, '.zh-CN.md');
+    const zh = boardStatus(await page(zhFile), board, blob(zhFile));
+    const {paired, rows} = mergeStatus(en, zh);
+    if (!paired) warn(`${repo} ${zhFile}: status table does not match the English one; Chinese pages show English`);
+    if (!rows.length) continue;
+    return {sources: [blob(file), blob(zhFile)], url: {en: blob(file), zh: blob(paired ? zhFile : file)}, rows};
+  }
+  throw new Error(`${repo}: no status table with a "${board}" column in the README or the status page it links (format changed?)`);
 }
 
 // charsiu's speed comparison: the setup paragraph and the figures block

@@ -27,7 +27,7 @@ The device tree section also renders, from the same file: "not comparable" for a
 Armbian pull requests behind the hand-written Armbian facts (cited here, not on the pages): armbian/build#11324 (3M support and hardware results), #11486 (UEFI boots), #6767, #8428 and #11066 (1M boots; NPU supply in U-Boot), #11627 (names and vendor).
 | `armbian-docs.json` and `docs/system-usage/*.md` | https://github.com/armbian/documentation at the newest commit of its default branch (recorded in `armbian-docs.json`; 9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f on 2026-12-02), files listed under "docs/system-usage" below | The System usage section, English and Chinese |
 | `edk2-board.json` | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md and `tspi3m.zh-CN.md`: table under "What works", list under "Board notes" | 3M UEFI page |
-| `woa-status.json` | https://github.com/gahingwoo/woa-rockchip `README.md` and `README.zh-CN.md`, status table, "TaishanPi 3M" column (rows marked n/a dropped) | 3M UEFI page, "What works under Windows" |
+| `woa-status.json` | https://github.com/gahingwoo/woa-rockchip `docs/status.md` and `docs/status.zh-CN.md` (the status page the README links), "TaishanPi 3M" column with its footnotes; parts the board does not have are dropped, "not tried" is shown as "no result" | 3M Windows page, "What works under Windows" |
 | `charsiu-speed.json` | https://github.com/gahingwoo/charsiu `README.md`, setup paragraph and figures block under "Against the vendor" | 3M NPU page, "Speed" |
 | `lcsc.json` | https://www.lcsc.com/product-detail/<part>.html for every part linked from `docs/`: `productModel` of the embedded product data (prices and stock are not shown) | Where to buy (model), accessories (name), board overview tips (model) |
 | `armbian-boards.json` | every file in https://github.com/armbian/build/tree/main/config/boards whose name matches lckfb, taishanpi, tspi or jlclab (today lckfb-taishanpi.csc, lckfb-taishanpi-3m.csc and lckfb-taishanpi-4m.csc) | Armbian board tables (name, vendor, kernel branches, U-Boot tag, device tree, year added) on both Armbian pages and both board heroes; board IDs and kernels on the boards page; support level (from the file extension) and maintainer of a board that SBC Mainline does not list; the 4M Armbian page (config present or not, matched by the SoC in BOOT_FDT_FILE) |
@@ -36,9 +36,7 @@ One source per Armbian fact: board name, vendor, kernel branches, U-Boot tag and
 
 Not generated: Armbian's image list (https://github.armbian.com/all-images.json)
 changed its field names and contents between two fetches minutes apart, so
-the pages link to each board's Armbian download page instead. The
-woa-rockchip hardware status has no machine-readable source; the UEFI page
-links its README table.
+the pages link to each board's Armbian download page instead.
 
 Abbreviations used below:
 
@@ -312,7 +310,7 @@ under that page.
 | White page with driver package 0.8.1 | https://github.com/gahingwoo/wddm-mali/commit/22a71b5 (event queries never read TRUE) |
 | REC is the power button | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md |
 | eMMC from 28 GB | https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2 (release notes) |
-| Windows hardware status, TaishanPi 3M column | `woa-status.json` (generated from the WOA README) |
+| Windows hardware status, TaishanPi 3M column | `woa-status.json` (generated from the status page of WOA) |
 
 ## RECOVERY key, installer in the list, HDMI at power on (3M)
 

@@ -1,23 +1,67 @@
 {
   "sources": [
-    "https://github.com/gahingwoo/woa-rockchip/blob/main/README.md#rk3576-boards",
-    "https://github.com/gahingwoo/woa-rockchip/blob/main/README.zh-CN.md"
+    "https://github.com/gahingwoo/woa-rockchip/blob/main/docs/status.md",
+    "https://github.com/gahingwoo/woa-rockchip/blob/main/docs/status.zh-CN.md"
   ],
-  "url": "https://github.com/gahingwoo/woa-rockchip#rk3576-boards",
+  "url": {
+    "en": "https://github.com/gahingwoo/woa-rockchip/blob/main/docs/status.md",
+    "zh": "https://github.com/gahingwoo/woa-rockchip/blob/main/docs/status.zh-CN.md"
+  },
   "rows": [
     {
       "feature": {
-        "en": "eMMC (boot disk)",
-        "zh": "eMMC（系统盘）"
+        "en": "Windows 10 22H2",
+        "zh": "Windows 10 22H2"
       },
-      "driver": "dwcsdhc",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "yes",
+        "zh": "能用"
       },
       "note": {
-        "en": "32 GB CM5, 64 GB TaishanPi 3M; 64 and 128 GB CM5, 32 and 128 GB TaishanPi 3M: CI only",
-        "zh": "32 GB 的 CM5、64 GB 的 TaishanPi 3M；64、128 GB 的 CM5 和 32、128 GB 的 TaishanPi 3M：仅 CI"
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "Windows 11 23H2",
+        "zh": "Windows 11 23H2"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "Windows 11 24H2 and later",
+        "zh": "Windows 11 24H2 及以后"
+      },
+      "status": {
+        "en": "no",
+        "zh": "不能"
+      },
+      "note": {
+        "en": "RK3576 cannot run Windows 11 24H2 or later: its CPU lacks instructions they need.",
+        "zh": "RK3576 跑不了 Windows 11 24H2 及以后的版本：CPU 缺少它们需要的指令。"
+      }
+    },
+    {
+      "feature": {
+        "en": "eMMC (system disk)",
+        "zh": "eMMC（系统盘）"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "",
+        "zh": ""
       }
     },
     {
@@ -25,10 +69,9 @@
         "en": "SD card",
         "zh": "SD 卡"
       },
-      "driver": "dwcmshc",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "yes",
+        "zh": "能用"
       },
       "note": {
         "en": "",
@@ -37,13 +80,12 @@
     },
     {
       "feature": {
-        "en": "USB-A",
-        "zh": "USB-A"
+        "en": "USB-A ports",
+        "zh": "USB-A 口"
       },
-      "driver": "inbox usbxhci",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "yes",
+        "zh": "能用"
       },
       "note": {
         "en": "",
@@ -52,17 +94,16 @@
     },
     {
       "feature": {
-        "en": "USB-C",
-        "zh": "USB-C"
+        "en": "USB-C port, data",
+        "zh": "USB-C 口，数据"
       },
-      "driver": "inbox usbxhci",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "partly",
+        "zh": "部分"
       },
       "note": {
-        "en": "CM5-IO: USB 2.0. TaishanPi 3M: device attached at power-on only",
-        "zh": "CM5-IO：USB 2.0。TaishanPi 3M：只认上电时已插的设备"
+        "en": "Only a device that was plugged in before power-on.",
+        "zh": "只认上电前就插好的设备。"
       }
     },
     {
@@ -70,134 +111,13 @@
         "en": "Ethernet",
         "zh": "以太网"
       },
-      "driver": "dwc_eqos",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "yes",
+        "zh": "能用"
       },
       "note": {
         "en": "",
         "zh": ""
-      }
-    },
-    {
-      "feature": {
-        "en": "GPIO, I2C, SPI, DMA",
-        "zh": "GPIO、I2C、SPI、DMA"
-      },
-      "driver": "rk3xgpio, rk3xi2c, rk3xspi, pl330dma",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "drivers start",
-        "zh": "驱动能启动"
-      }
-    },
-    {
-      "feature": {
-        "en": "40-pin header for apps",
-        "zh": "40 针排针供应用使用"
-      },
-      "driver": "rk3xuart, inbox rhproxy",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "off by default in firmware; [40-pin header](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/pin40.md)",
-        "zh": "固件里默认关闭；[40 针排针](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/pin40.zh-CN.md)"
-      }
-    },
-    {
-      "feature": {
-        "en": "Display, framebuffer",
-        "zh": "显示，帧缓冲"
-      },
-      "driver": "inbox BasicDisplay",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "one mode",
-        "zh": "一个分辨率"
-      }
-    },
-    {
-      "feature": {
-        "en": "Display, GPU",
-        "zh": "显示，GPU"
-      },
-      "driver": "[wddm-mali](https://github.com/gahingwoo/wddm-mali)",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "",
-        "zh": ""
-      }
-    },
-    {
-      "feature": {
-        "en": "Touch (DSI screen)",
-        "zh": "触摸（DSI 屏）"
-      },
-      "driver": "gt9271",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "",
-        "zh": ""
-      }
-    },
-    {
-      "feature": {
-        "en": "Headphone jack, microphone",
-        "zh": "耳机孔、麦克风"
-      },
-      "driver": "rk3xi2sbus, csaudiork3x, es8323",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "ROCK 4D: jack detect (rk3xsaradc) not tried",
-        "zh": "ROCK 4D：插拔检测（rk3xsaradc）没试过"
-      }
-    },
-    {
-      "feature": {
-        "en": "HDMI audio",
-        "zh": "HDMI 音频"
-      },
-      "driver": "the same",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "with wddm-mali",
-        "zh": "配合 wddm-mali"
-      }
-    },
-    {
-      "feature": {
-        "en": "Bluetooth",
-        "zh": "蓝牙"
-      },
-      "driver": "bcm4345bt",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "no voice. CM5-IO: radio up, pairing not tried",
-        "zh": "不能通话。CM5-IO：射频启动，没试过配对"
       }
     },
     {
@@ -205,70 +125,37 @@
         "en": "Wi-Fi",
         "zh": "Wi-Fi"
       },
-      "driver": "bcmwlwifi (Windows 11), bcmwlwdi (Windows 10)",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "yes",
+        "zh": "能用"
       },
       "note": {
-        "en": "2.4 GHz; 5 GHz fails on one router on channel 36. ROCK 4D: no driver for its AIC8800. [wireless](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/dev/wireless.md)",
-        "zh": "2.4 GHz；5 GHz 连不上某台用 36 信道的路由器。ROCK 4D：它的 AIC8800 没有驱动。[无线](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/dev/wireless.zh-CN.md)"
+        "en": "First turn on *SDIO Wi-Fi (experimental)* in the firmware setup.",
+        "zh": "先在固件设置里打开 *SDIO Wi-Fi (experimental)*。"
       }
     },
     {
       "feature": {
-        "en": "NPU",
-        "zh": "NPU"
+        "en": "Bluetooth",
+        "zh": "蓝牙"
       },
-      "driver": "[woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu)",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "yes",
+        "zh": "能用"
       },
       "note": {
-        "en": "CM5-IO: tested on Windows 10",
-        "zh": "CM5-IO：在 Windows 10 上测试"
+        "en": "No calls and no headset microphone.",
+        "zh": "不能通话，耳机麦克风也不能用。"
       }
     },
     {
       "feature": {
-        "en": "Video decoder (VDPU383)",
-        "zh": "视频解码器（VDPU383）"
+        "en": "HDMI monitor",
+        "zh": "HDMI 显示器"
       },
-      "driver": "vdpu383",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "H.264, HEVC, VP9 and AV1 in Edge, Chrome and mpv, with wddm-mali",
-        "zh": "配合 wddm-mali，Edge、Chrome、mpv 可硬解 H.264、HEVC、VP9、AV1"
-      }
-    },
-    {
-      "feature": {
-        "en": "ADC keys",
-        "zh": "ADC 按键"
-      },
-      "driver": "[rk3xsaradc](https://github.com/gahingwoo/woa-rockchip/blob/main/drivers/adc/rk3xsaradc)",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
-      },
-      "note": {
-        "en": "TaishanPi 3M: Recovery key = power button",
-        "zh": "TaishanPi 3M：Recovery 键作电源按钮"
-      }
-    },
-    {
-      "feature": {
-        "en": "Board LEDs",
-        "zh": "板载指示灯"
-      },
-      "driver": "[rkled](https://github.com/gahingwoo/woa-rockchip/blob/main/drivers/leds/rkled)",
-      "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "yes",
+        "zh": "能用"
       },
       "note": {
         "en": "",
@@ -277,34 +164,186 @@
     },
     {
       "feature": {
-        "en": "Hardware watchdog",
-        "zh": "硬件看门狗"
+        "en": "DSI screen and touch",
+        "zh": "DSI 屏和触摸"
       },
-      "driver": "inbox (firmware WDAT)",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "yes",
+        "zh": "能用"
       },
       "note": {
-        "en": "test with [wdthang](https://github.com/gahingwoo/woa-rockchip/blob/main/tools/wdthang)",
-        "zh": "用 [wdthang](https://github.com/gahingwoo/woa-rockchip/blob/main/tools/wdthang) 测试"
+        "en": "",
+        "zh": ""
       }
     },
     {
       "feature": {
-        "en": "RTC, PMIC, pin controller",
-        "zh": "RTC、PMIC、引脚控制器"
+        "en": "DSI screen and HDMI together",
+        "zh": "DSI 屏和 HDMI 同时用"
       },
-      "driver": "[null](https://github.com/gahingwoo/woa-rockchip/blob/main/drivers/null)",
       "status": {
-        "en": "board-tested",
-        "zh": "板测"
+        "en": "no result",
+        "zh": "没有结果"
       },
       "note": {
-        "en": "no driver needed, only names the devices",
-        "zh": "不需要驱动，只给设备起名"
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "Monitor on USB-C",
+        "zh": "USB-C 接显示器"
+      },
+      "status": {
+        "en": "no result",
+        "zh": "没有结果"
+      },
+      "note": {
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "3D: Direct3D, OpenGL",
+        "zh": "3D：Direct3D、OpenGL"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "Hardware video decoding",
+        "zh": "硬件视频解码"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "Hardware video encoding",
+        "zh": "硬件视频编码"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "H.264, on by default with firmware newer than 0.7.0: [video encoder](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/video-encoder.md). Needs driver package 0.9.0 or later.",
+        "zh": "H.264，固件比 0.7.0 新就默认打开：[视频编码器](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/video-encoder.zh-CN.md)。 需要 0.9.0 或更新的驱动包。"
+      }
+    },
+    {
+      "feature": {
+        "en": "HDMI sound",
+        "zh": "HDMI 声音"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "Headphone jack or speaker",
+        "zh": "耳机孔或扬声器"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "Jack microphone",
+        "zh": "耳机孔麦克风"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "NPU",
+        "zh": "NPU"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "",
+        "zh": ""
+      }
+    },
+    {
+      "feature": {
+        "en": "Power button",
+        "zh": "电源键"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "The RECOVERY key is the power button.",
+        "zh": "RECOVERY 键就是电源键。"
+      }
+    },
+    {
+      "feature": {
+        "en": "40-pin header for programs",
+        "zh": "程序使用 40 针排针"
+      },
+      "status": {
+        "en": "yes",
+        "zh": "能用"
+      },
+      "note": {
+        "en": "Off by default: [40-pin header](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/dev/pin40.md).",
+        "zh": "默认关闭：[40 针排针](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/dev/pin40.zh-CN.md)。"
+      }
+    },
+    {
+      "feature": {
+        "en": "Hibernation, Fast Startup",
+        "zh": "休眠、快速启动"
+      },
+      "status": {
+        "en": "no",
+        "zh": "不能"
+      },
+      "note": {
+        "en": "Keep hibernation and Fast Startup off (`powercfg /h off`).",
+        "zh": "请保持休眠和快速启动关闭（`powercfg /h off`）。"
       }
     }
   ],
-  "generatedAt": "2026-12-23T23:12:18.751Z"
+  "generatedAt": "2026-12-28T00:26:34.047Z"
 }

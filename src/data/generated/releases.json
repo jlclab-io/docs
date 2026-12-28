@@ -10,198 +10,198 @@
   "repos": {
     "edk2-rk3576": {
       "repo": "gahingwoo/edk2-rk3576",
-      "tag": "0.6.3",
-      "name": "0.6.3",
-      "publishedAt": "2026-12-23T20:35:40Z",
-      "url": "https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.3",
+      "tag": "0.7.2",
+      "name": "0.7.2",
+      "publishedAt": "2026-12-27T23:59:11Z",
+      "url": "https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.7.2",
       "assets": [
         {
-          "name": "CM5IO-emmc-edk2-0.6.3.img",
+          "name": "CM5IO-emmc-edk2-0.7.2.img",
           "size": 33554432,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/CM5IO-emmc-edk2-0.6.3.img"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/CM5IO-emmc-edk2-0.7.2.img"
         },
         {
           "name": "CM5IO-emmc.sfdisk",
           "size": 614,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/CM5IO-emmc.sfdisk"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/CM5IO-emmc.sfdisk"
         },
         {
-          "name": "CM5IO-sdcard-edk2-0.6.3.img",
+          "name": "CM5IO-sdcard-edk2-0.7.2.img",
           "size": 33554432,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/CM5IO-sdcard-edk2-0.6.3.img"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/CM5IO-sdcard-edk2-0.7.2.img"
         },
         {
           "name": "FEATURES.json",
-          "size": 270187,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/FEATURES.json"
+          "size": 289777,
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/FEATURES.json"
         },
         {
           "name": "LICENSES.txt",
           "size": 43829,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/LICENSES.txt"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/LICENSES.txt"
         },
         {
           "name": "OFL-1.1.txt",
           "size": 4923,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/OFL-1.1.txt"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/OFL-1.1.txt"
         },
         {
-          "name": "ROCK4D-spi-edk2-0.6.3.img",
+          "name": "ROCK4D-spi-edk2-0.7.2.img",
           "size": 16777216,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/ROCK4D-spi-edk2-0.6.3.img"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/ROCK4D-spi-edk2-0.7.2.img"
         },
         {
           "name": "SHA256SUMS.txt",
           "size": 1151,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/SHA256SUMS.txt"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/SHA256SUMS.txt"
         },
         {
-          "name": "TaishanPi3M-emmc-edk2-0.6.3.img",
+          "name": "TaishanPi3M-emmc-edk2-0.7.2.img",
           "size": 33554432,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/TaishanPi3M-emmc-edk2-0.6.3.img"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/TaishanPi3M-emmc-edk2-0.7.2.img"
         },
         {
           "name": "TaishanPi3M-emmc.sfdisk",
           "size": 632,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/TaishanPi3M-emmc.sfdisk"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/TaishanPi3M-emmc.sfdisk"
         },
         {
           "name": "TaishanPi3M-msk-pads.png",
           "size": 3218229,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/TaishanPi3M-msk-pads.png"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/TaishanPi3M-msk-pads.png"
         },
         {
-          "name": "TaishanPi3M-sdcard-edk2-0.6.3.img",
+          "name": "TaishanPi3M-sdcard-edk2-0.7.2.img",
           "size": 33554432,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/TaishanPi3M-sdcard-edk2-0.6.3.img"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/TaishanPi3M-sdcard-edk2-0.7.2.img"
         },
         {
-          "name": "TaishanPi3M-spl-0.6.3.bin",
+          "name": "TaishanPi3M-spl-0.7.2.bin",
           "size": 206848,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/TaishanPi3M-spl-0.6.3.bin"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/TaishanPi3M-spl-0.7.2.bin"
         },
         {
           "name": "THIRD_PARTY.md",
           "size": 1514,
-          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/THIRD_PARTY.md"
+          "url": "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/THIRD_PARTY.md"
         }
       ]
     },
     "maskrom-studio": {
       "repo": "gahingwoo/maskrom-studio",
-      "tag": "v0.4.1",
-      "name": "v0.4.1",
-      "publishedAt": "2026-12-23T04:20:04Z",
-      "url": "https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.4.1",
+      "tag": "v0.5.1",
+      "name": "Maskrom Studio 0.5.1",
+      "publishedAt": "2026-12-27T23:11:45Z",
+      "url": "https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.5.1",
       "assets": [
         {
-          "name": "maskrom-studio-0.4.1-1.aarch64.rpm",
-          "size": 176156644,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-1.aarch64.rpm"
+          "name": "maskrom-studio-0.5.1-1.aarch64.rpm",
+          "size": 177153564,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-1.aarch64.rpm"
         },
         {
-          "name": "maskrom-studio-0.4.1-1.x86_64.rpm",
-          "size": 172253887,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-1.x86_64.rpm"
+          "name": "maskrom-studio-0.5.1-1.x86_64.rpm",
+          "size": 173211918,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-1.x86_64.rpm"
         },
         {
-          "name": "maskrom-studio-0.4.1-linux-arm64.AppImage",
-          "size": 169286667,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-linux-arm64.AppImage"
+          "name": "maskrom-studio-0.5.1-linux-arm64.AppImage",
+          "size": 170258329,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-linux-arm64.AppImage"
         },
         {
-          "name": "maskrom-studio-0.4.1-linux-x86_64.AppImage",
-          "size": 166145638,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-linux-x86_64.AppImage"
+          "name": "maskrom-studio-0.5.1-linux-x86_64.AppImage",
+          "size": 167129565,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-linux-x86_64.AppImage"
         },
         {
-          "name": "maskrom-studio-0.4.1-macos-arm64.dmg",
-          "size": 127116911,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-macos-arm64.dmg"
+          "name": "maskrom-studio-0.5.1-macos-arm64.dmg",
+          "size": 128754964,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-macos-arm64.dmg"
         },
         {
-          "name": "maskrom-studio-0.4.1-macos-x86_64.dmg",
-          "size": 132947260,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-macos-x86_64.dmg"
+          "name": "maskrom-studio-0.5.1-macos-x86_64.dmg",
+          "size": 134592948,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-macos-x86_64.dmg"
         },
         {
-          "name": "maskrom-studio-0.4.1-windows-arm64-setup.exe",
-          "size": 163832078,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-windows-arm64-setup.exe"
+          "name": "maskrom-studio-0.5.1-windows-arm64-setup.exe",
+          "size": 149182818,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-windows-arm64-setup.exe"
         },
         {
-          "name": "maskrom-studio-0.4.1-windows-arm64.zip",
-          "size": 215894688,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-windows-arm64.zip"
+          "name": "maskrom-studio-0.5.1-windows-arm64.zip",
+          "size": 198871919,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-windows-arm64.zip"
         },
         {
-          "name": "maskrom-studio-0.4.1-windows-x64-setup.exe",
-          "size": 161443984,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-windows-x64-setup.exe"
+          "name": "maskrom-studio-0.5.1-windows-x64-setup.exe",
+          "size": 146668377,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-windows-x64-setup.exe"
         },
         {
-          "name": "maskrom-studio-0.4.1-windows-x64.zip",
-          "size": 214528651,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio-0.4.1-windows-x64.zip"
+          "name": "maskrom-studio-0.5.1-windows-x64.zip",
+          "size": 197394562,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio-0.5.1-windows-x64.zip"
         },
         {
-          "name": "maskrom-studio_0.4.1_amd64.deb",
-          "size": 167636532,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio_0.4.1_amd64.deb"
+          "name": "maskrom-studio_0.5.1_amd64.deb",
+          "size": 168597030,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio_0.5.1_amd64.deb"
         },
         {
-          "name": "maskrom-studio_0.4.1_arm64.deb",
-          "size": 172861896,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/maskrom-studio_0.4.1_arm64.deb"
+          "name": "maskrom-studio_0.5.1_arm64.deb",
+          "size": 173831544,
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/maskrom-studio_0.5.1_arm64.deb"
         },
         {
           "name": "SHA256SUMS",
           "size": 1247,
-          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.4.1/SHA256SUMS"
+          "url": "https://github.com/gahingwoo/maskrom-studio/releases/download/v0.5.1/SHA256SUMS"
         }
       ]
     },
     "woa-rockchip": {
       "repo": "gahingwoo/woa-rockchip",
-      "tag": "0.8.1",
-      "name": "woa-rockchip 0.8.1",
-      "publishedAt": "2026-12-22T23:13:46Z",
-      "url": "https://github.com/gahingwoo/woa-rockchip/releases/tag/0.8.1",
+      "tag": "0.9.1",
+      "name": "woa-rockchip 0.9.1",
+      "publishedAt": "2026-12-27T23:43:21Z",
+      "url": "https://github.com/gahingwoo/woa-rockchip/releases/tag/0.9.1",
       "assets": [
         {
-          "name": "rk3576-drivers-arm64-0.8.1.zip",
-          "size": 80288545,
-          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.8.1/rk3576-drivers-arm64-0.8.1.zip"
+          "name": "rk3576-drivers-arm64-0.9.1.zip",
+          "size": 72708916,
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.9.1/rk3576-drivers-arm64-0.9.1.zip"
         },
         {
-          "name": "rk3576-tools-arm64-0.8.1.zip",
-          "size": 1957232,
-          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.8.1/rk3576-tools-arm64-0.8.1.zip"
+          "name": "rk3576-tools-arm64-0.9.1.zip",
+          "size": 2133225,
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.9.1/rk3576-tools-arm64-0.9.1.zip"
         },
         {
-          "name": "rockchip-drivers-arm64-0.8.1.zip",
-          "size": 80288545,
-          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.8.1/rockchip-drivers-arm64-0.8.1.zip"
+          "name": "rockchip-drivers-arm64-0.9.1.zip",
+          "size": 72708916,
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.9.1/rockchip-drivers-arm64-0.9.1.zip"
         },
         {
-          "name": "rockchip-tools-arm64-0.8.1.zip",
-          "size": 1957232,
-          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.8.1/rockchip-tools-arm64-0.8.1.zip"
+          "name": "rockchip-tools-arm64-0.9.1.zip",
+          "size": 2133225,
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.9.1/rockchip-tools-arm64-0.9.1.zip"
         },
         {
           "name": "SHA256SUMS.txt",
           "size": 582,
-          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.8.1/SHA256SUMS.txt"
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.9.1/SHA256SUMS.txt"
         },
         {
-          "name": "woa-rk3576-winpe-0.8.1.img.xz",
-          "size": 352979896,
-          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.8.1/woa-rk3576-winpe-0.8.1.img.xz"
+          "name": "woa-rk3576-winpe-0.9.1.img.xz",
+          "size": 353135124,
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.9.1/woa-rk3576-winpe-0.9.1.img.xz"
         },
         {
-          "name": "woa-rockchip-winpe-0.8.1.img.xz",
-          "size": 352979896,
-          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.8.1/woa-rockchip-winpe-0.8.1.img.xz"
+          "name": "woa-rockchip-winpe-0.9.1.img.xz",
+          "size": 353135124,
+          "url": "https://github.com/gahingwoo/woa-rockchip/releases/download/0.9.1/woa-rockchip-winpe-0.9.1.img.xz"
         }
       ]
     },
@@ -293,5 +293,5 @@
       ]
     }
   },
-  "generatedAt": "2026-12-23T23:12:07.290Z"
+  "generatedAt": "2026-12-28T00:26:27.564Z"
 }

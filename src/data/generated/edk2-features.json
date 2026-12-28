@@ -1,19 +1,23 @@
 {
   "sources": [
-    "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.6.3/FEATURES.json"
+    "https://github.com/gahingwoo/edk2-rk3576/releases/download/0.7.2/FEATURES.json"
   ],
   "release": {
-    "tag": "0.6.3",
-    "url": "https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.3",
-    "commit": "6ac8c36a09d5693f2ce9ec32725841b3316094bf"
+    "tag": "0.7.2",
+    "url": "https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.7.2",
+    "commit": "179285fccecf5b0d2557f60af553aa0cc882d720"
   },
   "board": "TaishanPi3M",
-  "firmwareVersion": "rk3576-TaishanPi3M-0.6.3",
+  "firmwareVersion": "rk3576-TaishanPi3M-0.7.2",
   "features": {
     "windows": {
       "built": true,
       "acpiTables": true,
       "configTableDefault": "acpi+fdt"
+    },
+    "windowsGpuSwitch": {
+      "built": true,
+      "default": "on"
     },
     "armbianOnce": {
       "built": true,
@@ -31,7 +35,7 @@
     },
     "usbcDp": {
       "built": true,
-      "default": "off"
+      "default": "on"
     },
     "cpuIdle": {
       "built": true,
@@ -52,20 +56,25 @@
     },
     "secureBoot": {
       "built": true
+    },
+    "usbDiskWrite": {
+      "built": true,
+      "request": 2,
+      "usbId": "1d6b:0104"
     }
   },
   "images": [
     {
-      "file": "TaishanPi3M-emmc-edk2-0.6.3.img",
+      "file": "TaishanPi3M-emmc-edk2-0.7.2.img",
       "medium": "emmc",
       "size": 33554432,
-      "sha256": "e0461413c46ecc616b52fe84c20882279fe2cff485fcc0e21af8d3261caf2aa7"
+      "sha256": "5bd39e005311185d3336a45de1f8a014697add9337ee30aabffa96016ee97f10"
     },
     {
-      "file": "TaishanPi3M-sdcard-edk2-0.6.3.img",
+      "file": "TaishanPi3M-sdcard-edk2-0.7.2.img",
       "medium": "sdcard",
       "size": 33554432,
-      "sha256": "3a66ec93f43ee2230621ab0282f14156aa34151549ccef8c142558b04ff1743c"
+      "sha256": "1e36119612d98021c387c2f15baa0138c09a740071892f6e66624e1a083b078d"
     }
   ],
   "settings": [
@@ -322,7 +331,7 @@
       },
       "type": "numeric",
       "default": {
-        "en": "3",
+        "en": "5",
         "zh": null
       },
       "values": [],
@@ -541,6 +550,38 @@
       "max": null
     },
     {
+      "id": "AcpiGpu",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Windows graphics driver",
+        "zh": "Windows 使用显卡驱动"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "On",
+        "zh": "开启"
+      },
+      "values": [
+        {
+          "en": "On",
+          "zh": "开启"
+        },
+        {
+          "en": "Off",
+          "zh": "关闭"
+        },
+        {
+          "en": "Off, next start only",
+          "zh": "仅下次启动关闭"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
       "id": "AcpiFanControl",
       "menu": [
         "RK3576 Platform Configuration",
@@ -676,8 +717,8 @@
       },
       "type": "oneof",
       "default": {
-        "en": "Disabled",
-        "zh": "禁用"
+        "en": "Enabled",
+        "zh": "启用"
       },
       "values": [
         {
@@ -757,6 +798,34 @@
       "prompt": {
         "en": "40-pin GPIO/I2C/SPI for apps",
         "zh": "40针 GPIO/I2C/SPI 供应用使用"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiHibernate",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Hibernation (experimental)",
+        "zh": "休眠（实验性）"
       },
       "type": "oneof",
       "default": {
@@ -874,6 +943,62 @@
       "default": {
         "en": "Enabled",
         "zh": "启用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiVenc",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "Video encoder (experimental)",
+        "zh": "视频编码器（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Enabled",
+        "zh": "启用"
+      },
+      "values": [
+        {
+          "en": "Disabled",
+          "zh": "禁用"
+        },
+        {
+          "en": "Enabled",
+          "zh": "启用"
+        }
+      ],
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "AcpiUsbcPort",
+      "menu": [
+        "RK3576 Platform Configuration",
+        "ACPI / Device Tree"
+      ],
+      "prompt": {
+        "en": "USB-C port driver (experimental)",
+        "zh": "USB-C 接口驱动（实验性）"
+      },
+      "type": "oneof",
+      "default": {
+        "en": "Disabled",
+        "zh": "禁用"
       },
       "values": [
         {
@@ -1601,5 +1726,5 @@
       "max": null
     }
   ],
-  "generatedAt": "2026-12-23T23:12:08.651Z"
+  "generatedAt": "2026-12-28T00:26:28.316Z"
 }

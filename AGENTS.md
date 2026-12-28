@@ -134,7 +134,7 @@ then rebuilds and publishes the site.
 | Latest releases and their files | GitHub releases of edk2-rk3576, maskrom-studio, woa-rockchip, charsiu, charsiu-desktop, quartz64_uefi (1M firmware) | 3M overview, UEFI and NPU pages; 1M UEFI and downloads pages |
 | Firmware features and setup options | `FEATURES.json` of the latest edk2-rk3576 release | 3M UEFI page |
 | Firmware "What works" table and board notes | edk2-rk3576 `docs/boards/tspi3m.md` (and `.zh-CN.md`) | 3M UEFI page |
-| Windows status, TaishanPi 3M column | woa-rockchip README status table (and `README.zh-CN.md`) | 3M Windows page |
+| Windows status, TaishanPi 3M column | the status page woa-rockchip's README links (`docs/status.md` and `.zh-CN.md`; found by `scripts/status-table.mjs`) | 3M Windows page |
 | charsiu speed figures | charsiu README, "RK3576 against the vendor" | 3M NPU page |
 | Armbian board facts, board IDs, kernels | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews |
 | Maintainers and support level of the boards in Armbian | SBC Mainline `boards.json`; for a board not listed there, the board config in armbian/build | Armbian pages, contact |

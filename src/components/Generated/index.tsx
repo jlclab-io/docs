@@ -589,13 +589,14 @@ export function CompareWithOthers({slug}: {slug: Slug}): ReactNode {
 // Inline Markdown from upstream tables: links and code only.
 function Md({text}: {text: string}): ReactNode {
   const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*\s][^*]*)\*/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[3] !== undefined) out.push(<code key={m.index}>{m[3]}</code>);
     else if (m[4] !== undefined) out.push(<strong key={m.index}>{m[4]}</strong>);
+    else if (m[5] !== undefined) out.push(<em key={m.index}>{m[5]}</em>);
     else out.push(<a key={m.index} href={m[2]}>{m[1]}</a>);
     last = re.lastIndex;
   }
@@ -605,10 +606,10 @@ function Md({text}: {text: string}): ReactNode {
 
 type L2 = {en: string; zh: string};
 
-/** Windows on Arm hardware status on the TaishanPi 3M (woa-rockchip README). */
+/** Windows on Arm hardware status on the TaishanPi 3M (woa-rockchip's status page). */
 export function WindowsStatus(): ReactNode {
   const lang = useLang();
-  const h = lang === 'zh' ? ['功能', '驱动', 'TaishanPi 3M', '备注'] : ['Feature', 'Driver', 'TaishanPi 3M', 'Note'];
+  const h = lang === 'zh' ? ['功能', 'TaishanPi 3M', '备注'] : ['Feature', 'TaishanPi 3M', 'Note'];
   return (
     <>
       <table>
@@ -620,13 +621,10 @@ export function WindowsStatus(): ReactNode {
           </tr>
         </thead>
         <tbody>
-          {(woa.rows as {feature: L2; driver: string; status: L2; note: L2}[]).map((r) => (
+          {(woa.rows as {feature: L2; status: L2; note: L2}[]).map((r) => (
             <tr key={r.feature.en}>
               <td>
                 <Md text={r.feature[lang]} />
-              </td>
-              <td>
-                <Md text={r.driver} />
               </td>
               <td>{r.status[lang]}</td>
               <td>
@@ -636,7 +634,7 @@ export function WindowsStatus(): ReactNode {
           ))}
         </tbody>
       </table>
-      <GeneratedNote sources={[woa.url]} date={woa.generatedAt} />
+      <GeneratedNote sources={[woa.url[lang]]} date={woa.generatedAt} />
     </>
   );
 }

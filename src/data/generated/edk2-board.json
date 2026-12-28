@@ -24,13 +24,13 @@
         "HDMI",
         "works, mode from EDID",
         "works; hot-plug and HDMI audio with [wddm-mali](https://github.com/gahingwoo/wddm-mali)",
-        "not tried with \"Force UEFI GOP Display\" off"
+        "not recorded"
       ],
       "zh": [
         "HDMI",
         "可用，分辨率取自 EDID",
         "可用；配合 [wddm-mali](https://github.com/gahingwoo/wddm-mali) 支持热插拔和 HDMI 音频",
-        "关掉\"Force UEFI GOP Display\"时未试过"
+        "无记录"
       ]
     },
     {
@@ -66,13 +66,13 @@
         "SD card",
         "works",
         "works",
-        "not tried"
+        "not recorded"
       ],
       "zh": [
         "SD 卡",
         "可用",
         "可用",
-        "未试过"
+        "无记录"
       ]
     },
     {
@@ -136,13 +136,13 @@
         "Bluetooth",
         "not used",
         "pairing, file transfer; no voice",
-        "not tried"
+        "not recorded"
       ],
       "zh": [
         "蓝牙",
         "不用",
         "配对、传文件；不能通话",
-        "未试过"
+        "无记录"
       ]
     },
     {
@@ -150,13 +150,13 @@
         "WiFi",
         "not used",
         "works, 2.4 and 5 GHz; one router on channel 36 fails (woa-rockchip)",
-        "not tried"
+        "not recorded"
       ],
       "zh": [
         "WiFi",
         "不用",
         "可用，2.4 和 5 GHz；有一台用 36 信道的路由器连不上（woa-rockchip）",
-        "未试过"
+        "无记录"
       ]
     },
     {
@@ -224,5 +224,5 @@
       "zh": "风扇（CN2）：上电即全速。Windows 下 \"Fan Mode\"（默认常开）可改为按温度开关；Linux 下保持全速。"
     }
   ],
-  "generatedAt": "2026-12-23T23:12:18.644Z"
+  "generatedAt": "2026-12-28T00:26:33.217Z"
 }
