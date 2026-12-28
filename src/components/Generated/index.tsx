@@ -271,20 +271,9 @@ export function ArmbianBoard({slug}: {slug: Slug}): ReactNode {
     [t.board, b.boardName],
     [t.id, <code key="id">{b.slug}</code>],
     [t.vendor, b.vendor],
-    [t.support, t.support_levels[b.support] ?? b.support],
     [t.kernels, b.kernelTargets.join(', ')],
     [t.uboot, b.uboot ? `mainline ${b.uboot}` : ''],
     [t.dtb, <code key="dtb">{b.dtb}</code>],
-    [
-      t.maintainer,
-      b.maintainer ? (
-        <a key="m" href={`https://github.com/${b.maintainer}`}>
-          {b.maintainer}
-        </a>
-      ) : (
-        t.none
-      ),
-    ],
     [t.introduced, b.introduced],
     [
       t.config,
@@ -696,7 +685,7 @@ export function CharsiuSpeed({against}: {against: 'llamaCpp' | 'vendor'}): React
 
 type Part = {code: string; url: string; model: string};
 
-type ABoard = {slug: string; soc: string | null; kernelTargets: string[]; maintainer: string | null; downloadPage: string};
+type ABoard = {slug: string; soc: string | null; kernelTargets: string[]; support: string; maintainer: string | null; downloadPage: string};
 
 function armbianFor(soc: string): ABoard | undefined {
   return Object.values(armbian.boards as Record<string, ABoard>).find((b) => b.soc === soc);
@@ -865,11 +854,40 @@ export function ArmbianImages({slug}: {slug: Slug}): ReactNode {
   );
 }
 
-/** The Armbian maintainer of a board, linked to GitHub, or "none listed". */
-export function ArmbianMaintainer({slug}: {slug: Slug}): ReactNode {
-  const t = T[useLang()];
-  const m = (armbian.boards as Record<string, ABoard>)[slug]?.maintainer;
-  return m ? <a href={`https://github.com/${m}`}>{m}</a> : <>{t.none}</>;
+/**
+ * The Armbian maintainers of a board, linked to GitHub, or "none listed"; with
+ * `line` a paragraph that also gives the support level. From SBC Mainline, or
+ * from Armbian's board file for a board that is not listed there.
+ */
+export function ArmbianMaintainer({slug, line}: {slug: Slug; line?: boolean}): ReactNode {
+  const lang = useLang();
+  const t = T[lang];
+  const zh = lang === 'zh';
+  const listed = (sbc as {people?: Record<string, {maintainers: string[]; support: string | null}>}).people?.[slug];
+  const board = (armbian.boards as Record<string, ABoard>)[slug];
+  // GitHub logins only, whatever else a source may hold one day.
+  const logins = (listed?.maintainers ?? board?.maintainer?.split(/[\s,]+/) ?? []).filter((m) => /^[A-Za-z0-9-]+$/.test(m));
+  const support = listed?.support ?? board?.support;
+  const names = logins.length ? (
+    logins.map((m, i) => (
+      <span key={m}>
+        {i > 0 ? (zh ? '、' : ', ') : ''}
+        <a href={`https://github.com/${m}`}>{m}</a>
+      </span>
+    ))
+  ) : (
+    <>{t.none}</>
+  );
+  if (!line) return <>{names}</>;
+  return (
+    <p>
+      {t.maintainer}
+      {zh ? '：' : ': '}
+      {names}
+      {support ? `${zh ? '。' : '. '}${t.support}${zh ? '：' : ': '}${t.support_levels[support] ?? support}` : ''}
+      {zh ? '。' : '.'}
+    </p>
+  );
 }
 
 /** Kernel version of an Armbian branch for a board, from SBC Mainline. */

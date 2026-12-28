@@ -48,7 +48,8 @@ then rebuilds and publishes the site.
 | Firmware "What works" table and board notes | edk2-rk3576 `docs/boards/tspi3m.md` (and `.zh-CN.md`) | 3M UEFI page |
 | Windows status, TaishanPi 3M column | woa-rockchip README status table (and `README.zh-CN.md`) | 3M UEFI page |
 | charsiu speed figures | charsiu README, "Against the vendor" | 3M NPU page |
-| Armbian board facts, board IDs, kernels, maintainers | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews, contact, 4M Armbian page |
+| Armbian board facts, board IDs, kernels | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews |
+| Maintainers and support level of the boards in Armbian | SBC Mainline `boards.json`; for a board not listed there, the board config in armbian/build | Armbian pages, contact |
 | Device tree status, kernel versions, compare links | SBC Mainline `boards.json` | Armbian pages, boards page, NPU and Getting started pages |
 | LCSC model names | the LCSC product page of every part linked from `docs/` (prices and stock are not shown; the part number links the product page) | Where to buy, accessories, overviews |
 | System usage pages | armbian/documentation (GPL-3.0) | System usage section |

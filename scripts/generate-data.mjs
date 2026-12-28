@@ -249,6 +249,13 @@ async function sbcMainline() {
   if (Object.keys(boards).length !== Object.keys(SBC_BOARDS).length) {
     throw new Error('boards.json is missing a TaishanPi board');
   }
+  // Who maintains each board in Armbian, by Armbian's board ID, so that a new
+  // board (the 4M) is taken from here as soon as it is listed.
+  const people = {};
+  for (const a of (d.boards ?? []).flatMap((b) => b.armbian ?? [])) {
+    if (IMAGE_BOARDS.includes(a.id) && Array.isArray(a.maintainers)) people[a.id] = {maintainers: a.maintainers, support: a.support ?? null};
+  }
+  if (!Object.keys(people).length) warn('SBC Mainline boards.json has no "maintainers" (format changed?)');
   // Every JLCLab/LCKFB board SBC Mainline lists, for its compare page; a
   // new board (the 4M) shows up here without a code change.
   const compare = (d.boards ?? [])
@@ -256,7 +263,7 @@ async function sbcMainline() {
     .map((b) => ({id: b.id, soc: b.soc, model: b.model}));
   if (!d.levels) warn('SBC Mainline boards.json has no "levels" (format changed?)');
   const mainlineTag = Array.isArray(d.releases) ? d.releases[0]?.tag ?? null : null;
-  return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, mainlineTag, levels: d.levels, compareUrl: 'https://sbc-mainline.gahingwoo.com/compare/', compare, boards};
+  return {sources: [SBC_MAINLINE_URL], upstreamGenerated: d.generated, mainlineTag, levels: d.levels, compareUrl: 'https://sbc-mainline.gahingwoo.com/compare/', compare, people, boards};
 }
 
 

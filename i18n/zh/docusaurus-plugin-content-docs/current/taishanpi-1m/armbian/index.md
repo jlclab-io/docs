@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: JLCLab TaishanPi 1M 的 Armbian 内核、引导程序和公开测试情况。
 ---
 
-import {ArmbianBoard, ArmbianImages, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
+import {ArmbianBoard, ArmbianImages, ArmbianMaintainer, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # TaishanPi 1M 上的 Armbian {#armbian-on-the-taishanpi-1m}
 
@@ -12,6 +12,8 @@ import {ArmbianBoard, ArmbianImages, CompareWithOthers, DeviceTreeStatus} from '
 
 Armbian 以社区支持板卡（community）的形式支持 JLCLab TaishanPi 1M。安装方法见[快速上手](../getting-started/quick-start.md)；
 使用方法（首次登录、armbian-config、网络、SSH、更新）见[系统使用](/system-usage)。
+
+<ArmbianMaintainer slug="lckfb-taishanpi" line />
 
 <ArmbianBoard slug="lckfb-taishanpi" />
 

@@ -31,6 +31,7 @@ Android、Debian、Buildroot 镜像。
 | 板级支持的 bug | [armbian/build issues](https://github.com/armbian/build/issues) |
 | TaishanPi 3M 的 Armbian 维护者 | <ArmbianMaintainer slug="lckfb-taishanpi-3m" /> |
 | TaishanPi 1M 的 Armbian 维护者 | <ArmbianMaintainer slug="lckfb-taishanpi" /> |
+| TaishanPi 4M 的 Armbian 维护者 | <ArmbianMaintainer slug="lckfb-taishanpi-4m" /> |
 
 没有登记维护者的板子，有问题请到论坛发帖。
 

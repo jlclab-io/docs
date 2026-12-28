@@ -31,6 +31,7 @@ shipping, and the vendor's Android, Debian and Buildroot images.
 | Bugs in the board support | [armbian/build issues](https://github.com/armbian/build/issues) |
 | Armbian maintainer of the TaishanPi 3M | <ArmbianMaintainer slug="lckfb-taishanpi-3m" /> |
 | Armbian maintainer of the TaishanPi 1M | <ArmbianMaintainer slug="lckfb-taishanpi" /> |
+| Armbian maintainer of the TaishanPi 4M | <ArmbianMaintainer slug="lckfb-taishanpi-4m" /> |
 
 Where no maintainer is listed, the forum is the place to ask.
 

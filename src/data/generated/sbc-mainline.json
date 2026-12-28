@@ -2,7 +2,7 @@
   "sources": [
     "https://sbc-mainline.gahingwoo.com/data/boards.json"
   ],
-  "upstreamGenerated": "2026-12-23T17:10:11+00:00",
+  "upstreamGenerated": "2026-12-27T17:14:40+00:00",
   "mainlineTag": "v7.4",
   "levels": {
     "described": "every node the feature needs is enabled and claimed by an in-tree driver",
@@ -23,6 +23,20 @@
       "model": "LCKFB TaishanPi 3M"
     }
   ],
+  "people": {
+    "lckfb-taishanpi": {
+      "maintainers": [
+        "gahingwoo"
+      ],
+      "support": "community"
+    },
+    "lckfb-taishanpi-3m": {
+      "maintainers": [
+        "gahingwoo"
+      ],
+      "support": "community"
+    }
+  },
   "boards": {
     "lckfb-taishanpi": {
       "id": "rk3566-lckfb-tspi",
@@ -573,5 +587,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-23T23:12:18.527Z"
+  "generatedAt": "2026-12-28T00:18:31.279Z"
 }

@@ -4,11 +4,13 @@ sidebar_label: Armbian
 description: 在 JLCLab TaishanPi 4M 上安装 Armbian、哪些功能在板子上测过，以及屏幕怎么识别。
 ---
 
-import {ArmbianAvailability, ArmbianImages} from '@site/src/components/Generated';
+import {ArmbianAvailability, ArmbianImages, ArmbianMaintainer} from '@site/src/components/Generated';
 
 # TaishanPi 4M 上的 Armbian {#armbian-on-the-taishanpi-4m}
 
 **适用于：** Armbian；原厂镜像见[安装系统](../getting-started/install-system.md)
+
+<ArmbianMaintainer slug="lckfb-taishanpi-4m" line />
 
 <ArmbianAvailability soc="rk3588" name="TaishanPi 4M" />
 

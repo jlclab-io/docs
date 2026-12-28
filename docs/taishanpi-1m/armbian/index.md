@@ -4,7 +4,7 @@ sidebar_label: Armbian
 description: Armbian kernels, boot loader and public test status for the JLCLab TaishanPi 1M.
 ---
 
-import {ArmbianBoard, ArmbianImages, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
+import {ArmbianBoard, ArmbianImages, ArmbianMaintainer, CompareWithOthers, DeviceTreeStatus} from '@site/src/components/Generated';
 
 # Armbian on the TaishanPi 1M
 
@@ -13,6 +13,8 @@ import {ArmbianBoard, ArmbianImages, CompareWithOthers, DeviceTreeStatus} from '
 Armbian supports the JLCLab TaishanPi 1M as a community board. Installing it: [quick start](../getting-started/quick-start.md).
 Using it (first login, armbian-config, networking, SSH, updates):
 [System usage](/system-usage).
+
+<ArmbianMaintainer slug="lckfb-taishanpi" line />
 
 <ArmbianBoard slug="lckfb-taishanpi" />
 
