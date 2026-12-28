@@ -14,7 +14,7 @@ both.
 | | On the computer |
 |---|---|
 | Windows PC, vendor image | Rockchip's USB driver and RKDevTool ([install a system](./install-system.md)) |
-| Linux or macOS, Armbian, UEFI firmware or Windows | Maskrom Studio, no driver ([Getting started](./quick-start.md#armbian-on-the-emmc)) |
+| Linux or macOS, Armbian, UEFI firmware, Windows or a [vendor image](../../troubleshooting.md#factory-system) | Maskrom Studio, no driver ([Getting started](./quick-start.md#armbian-on-the-emmc)) |
 
 Not sure which mode? MaskROM mode always works.
 

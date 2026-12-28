@@ -49,7 +49,7 @@ job works from every computer:
 
 | Job | Windows PC (x64) | Linux or macOS computer |
 |---|---|---|
-| Vendor image onto the eMMC | yes, all boards (RKDevTool) | 1M from macOS, 3M (Maskrom Studio, **Factory image**) |
+| Vendor image onto the eMMC | yes, all boards (RKDevTool) | yes, all boards (Maskrom Studio, [**Write an update.img**](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/factory.md); 1M and 4M in Advanced mode) |
 | Armbian onto a microSD card | yes | yes |
 | Armbian onto the eMMC over USB | 3M only, together with the UEFI firmware | 1M, 3M and 4M |
 | UEFI firmware alone | no | 1M, 3M and 4M |

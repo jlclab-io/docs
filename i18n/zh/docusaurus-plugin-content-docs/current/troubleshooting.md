@@ -109,8 +109,8 @@ MaskROM 模式下的 USB ID：1M 是 `2207:350a`，3M 是 `2207:350e`，4M 是 `
 
 1. 下载原厂镜像：[1M](./taishanpi-1m/downloads.md)、[3M](./taishanpi-3m/downloads.md)、[4M](./taishanpi-4m/downloads.md)。
 2. 让开发板进入 MaskROM 模式。不管 eMMC 上是什么都能进入；Loader 模式需要原厂引导程序还能工作。
-3. 在 Windows 电脑上用 RKDevTool 写入：[1M](./taishanpi-1m/getting-started/install-system.md#write-the-image)、[3M](./taishanpi-3m/getting-started/install-system.md#full-image)、[4M](./taishanpi-4m/getting-started/install-system.md#flash-a-complete-image)。
-   没有 Windows 电脑的话，3M 可以在 Linux 或 macOS 上用 Maskrom Studio 0.4.0 或更新的版本来做（**恢复出厂系统**，[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)）。
+3. 写入镜像。Windows 电脑用 RKDevTool：[1M](./taishanpi-1m/getting-started/install-system.md#write-the-image)、[3M](./taishanpi-3m/getting-started/install-system.md#full-image)、[4M](./taishanpi-4m/getting-started/install-system.md#flash-a-complete-image)。
+   Linux 或 macOS 电脑用 Maskrom Studio 0.5.1 或更新的版本：选好板子，再选[**刷入 update.img**](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/factory.md)，1M 和 4M 要先切换到**高级**模式。原厂的成品镜像和自己编译的都可以。哪些在哪块板上跑过，见[测试记录](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)（英文）。
 4. 断电，接好屏幕和平时用的电源，再上电，就会启动原厂系统。
 
 ## 保存日志 {#save-a-log}

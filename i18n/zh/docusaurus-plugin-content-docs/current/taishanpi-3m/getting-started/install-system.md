@@ -12,6 +12,8 @@ JLCLab TaishanPi 3M 的原厂镜像在 Windows 电脑上用瑞芯微的 RKDevToo
 走板上标有 OTG+DP 的 USB-C 口。镜像和工具都在原厂网盘里（见[下载](../downloads.md)）。
 各个系统的介绍见 [LCKFB 厂商镜像](../other-systems/vendor-images.md)。
 
+Linux 或 macOS 电脑可以改用 Maskrom Studio 写入成品镜像，见[**刷入 update.img**](../../troubleshooting.md#factory-system)。
+
 如果要写入 Armbian 或 UEFI 固件，请看[快速上手](./quick-start.md)。
 
 ## 准备电脑 {#prepare-the-computer}

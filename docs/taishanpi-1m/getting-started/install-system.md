@@ -17,7 +17,9 @@ The community UEFI firmware is written differently, see
 ## What you need
 
 - A Windows 10 PC. LCKFB wrote the Windows steps on Windows 10 and did not
-  test other versions; tools for macOS and Linux are listed at the end.
+  test other versions. From Linux or macOS, Maskrom Studio writes an image to
+  the eMMC: [**Write an update.img**](../../troubleshooting.md#factory-system).
+  The vendor's tools for macOS and Linux are listed at the end.
 - A USB-C cable that carries data, not a charge-only cable.
 - From the [download center](../downloads.md), folder
   `第07章.【立创·泰山派】开发工具`: the Rockchip USB driver (DriverAssitant),

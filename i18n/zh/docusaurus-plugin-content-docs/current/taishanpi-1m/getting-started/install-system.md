@@ -15,7 +15,8 @@ JLCLab TaishanPi 1M 可以从 eMMC 或 microSD 卡启动。带 eMMC 的版本（
 ## 准备工作 {#what-you-need}
 
 - 一台 Windows 10 电脑。原厂 Windows 步骤是在 Windows 10 上写的；
-  macOS 和 Linux 的工具见文末。
+  Linux 或 macOS 电脑可以用 Maskrom Studio 把镜像写进 eMMC，见[**刷入 update.img**](../../troubleshooting.md#factory-system)；
+  原厂的 macOS 和 Linux 工具见文末。
 - 一根支持数据传输的 USB-C 线，不能是只能充电的线。
 - [资料下载中心](../downloads.md)的 `第07章.【立创·泰山派】开发工具` 文件夹里的：Rockchip USB 驱动（DriverAssitant）、
   烧录工具 RKDevTool，以及做 microSD 卡用的 SDDiskTool，都是 zip 压缩包。

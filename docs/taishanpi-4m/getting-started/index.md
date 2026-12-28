@@ -52,7 +52,7 @@ and its plug.
 
 | You want | Guide | Computer |
 |---|---|---|
-| Android, Debian, Ubuntu or Buildroot from LCKFB, the vendor's guides fit these | [Install a vendor image](./install-system.md) | Windows PC |
+| Android, Debian, Ubuntu or Buildroot from LCKFB, the vendor's guides fit these | [Install a vendor image](./install-system.md) | Windows PC, or [Linux or macOS](../../troubleshooting.md#factory-system) |
 | Armbian | [Armbian](../armbian/index.md#install) | Linux or macOS; with a microSD card, a Windows PC |
 | Windows 11 (work in progress) | [UEFI firmware and Windows](../other-systems/uefi.md) | Linux or macOS |
 

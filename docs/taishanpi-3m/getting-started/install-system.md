@@ -14,6 +14,9 @@ OTG+DP. The images and tools are in the vendor's cloud drive
 ([Downloads](../downloads.md)). The systems are described on
 [LCKFB vendor images](../other-systems/vendor-images.md).
 
+On Linux or macOS use Maskrom Studio instead, for a complete image:
+[**Write an update.img**](../../troubleshooting.md#factory-system).
+
 To write Armbian or the UEFI firmware instead, use
 [Quick start](./quick-start.md).
 

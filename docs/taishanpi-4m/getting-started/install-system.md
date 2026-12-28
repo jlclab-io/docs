@@ -17,6 +17,8 @@ The vendor's images for the JLCLab TaishanPi 4M come in two forms:
   to update only one part, for example the kernel, while developing.
 
 Both are flashed from Windows with RKDevTool over the USB-C port marked OTG.
+On Linux or macOS use Maskrom Studio instead, for a complete image:
+[**Write an update.img**](../../troubleshooting.md#factory-system).
 
 ## Install the Rockchip driver
 

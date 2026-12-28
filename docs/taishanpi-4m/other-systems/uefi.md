@@ -85,4 +85,4 @@ firmware.
 ## Back to a vendor image
 
 [Back to the factory system](../../troubleshooting.md#factory-system), in
-MaskROM mode, from a Windows PC.
+MaskROM mode.

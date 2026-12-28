@@ -119,13 +119,15 @@ This erases everything on the eMMC, the UEFI firmware included.
    [3M](./taishanpi-3m/downloads.md), [4M](./taishanpi-4m/downloads.md).
 2. Put the board in MaskROM mode. It works whatever is on the eMMC; Loader
    mode needs a working vendor boot loader.
-3. Write the image with RKDevTool on a Windows PC:
+3. Write the image. On a Windows PC, with RKDevTool:
    [1M](./taishanpi-1m/getting-started/install-system.md#write-the-image),
    [3M](./taishanpi-3m/getting-started/install-system.md#full-image),
    [4M](./taishanpi-4m/getting-started/install-system.md#flash-a-complete-image).
-   No Windows PC? For the 3M, Maskrom Studio 0.4.0 or later can do it from
-   Linux or macOS (**Restore the factory system**,
-   [test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested)).
+   On Linux or macOS, with Maskrom Studio 0.5.1 or later: choose the board, then
+   [**Write an update.img**](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/factory.md).
+   For the 1M and 4M switch to **Advanced** mode first. It takes the vendor's
+   complete image or one you built yourself. What has run on which board:
+   [test record](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/dev/testing.md#tested).
 4. Power off, connect the screen and the normal power supply, and switch on.
    The vendor's system starts.
 

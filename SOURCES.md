@@ -183,6 +183,7 @@ under that page.
 | No list of systems: installer medium, setup running, Boot Style, 0.6.0 | E-CHOOSE |
 | Windows builds per board, space, first start without Wi-Fi, NVMe on the 4M | MS-TROUBLE |
 | 1M under Windows: heat and CPU Clock, high-speed USB only | https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.md |
+| Vendor or own update.img onto the eMMC from Linux or macOS, Advanced mode for the 1M and 4M | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/factory.md , https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.5.1 |
 | Loader mode needs the vendor boot loader | MS-USE; `src/woa/boards.ts` of maskrom-studio |
 | Logs: Collect diagnostics, Debug Report on the 3M and 4M | MS-USE, E-MENUS, https://github.com/gahingwoo/edk2-rk3588/releases/tag/v1.1-tspi4m.1 |
 

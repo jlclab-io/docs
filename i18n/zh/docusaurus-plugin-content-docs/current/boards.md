@@ -46,7 +46,7 @@ Armbian 的文件名里用的是上表中的旧板卡 ID。
 
 | 要做的事 | Windows 电脑（x64） | Linux 或 macOS 电脑 |
 |---|---|---|
-| 把原厂镜像写进 eMMC | 三块板都可以（RKDevTool） | 1M 可以用 macOS；3M 可以（Maskrom Studio 的**出厂映像**） |
+| 把原厂镜像写进 eMMC | 三块板都可以（RKDevTool） | 三块板都可以（Maskrom Studio 的[**刷入 update.img**](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/factory.md)，1M 和 4M 在高级模式里） |
 | 把 Armbian 写进 microSD 卡 | 可以 | 可以 |
 | 通过 USB 把 Armbian 写进 eMMC | 只有 3M，而且是和 UEFI 固件一起 | 1M、3M 和 4M |
 | 只写 UEFI 固件 | 不行 | 1M、3M 和 4M |

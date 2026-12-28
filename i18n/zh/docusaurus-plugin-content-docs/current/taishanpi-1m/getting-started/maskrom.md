@@ -13,7 +13,7 @@ JLCLab TaishanPi 1M 可以在两种模式下通过 USB-C 口接收固件，两�
 | | 电脑上要有 |
 |---|---|
 | Windows 电脑，写原厂镜像 | 瑞芯微 USB 驱动和 RKDevTool（[安装系统](./install-system.md)） |
-| Linux 或 macOS，写 Armbian、UEFI 固件或 Windows | Maskrom Studio，不用装驱动（[快速上手](./quick-start.md#armbian-on-the-emmc)） |
+| Linux 或 macOS，写 Armbian、UEFI 固件、Windows 或[原厂镜像](../../troubleshooting.md#factory-system) | Maskrom Studio，不用装驱动（[快速上手](./quick-start.md#armbian-on-the-emmc)） |
 
 拿不准用哪种，就用 MaskROM 模式，它总能进。
 

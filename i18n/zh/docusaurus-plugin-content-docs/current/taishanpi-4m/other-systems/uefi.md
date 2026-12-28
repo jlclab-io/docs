@@ -65,4 +65,4 @@ eMMC 会被清空，原厂系统也会被删掉。
 
 ## 换回原厂镜像 {#back-to-a-vendor-image}
 
-进入 MaskROM 模式，用 Windows 电脑写入，见[恢复出厂系统](../../troubleshooting.md#factory-system)。
+进入 MaskROM 模式后写入，见[恢复出厂系统](../../troubleshooting.md#factory-system)。

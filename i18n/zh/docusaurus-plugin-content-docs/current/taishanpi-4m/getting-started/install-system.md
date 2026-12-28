@@ -14,6 +14,7 @@ LCKFB 给 JLCLab TaishanPi 4M 的镜像有两种形式：
 - **分散镜像**（`u-boot.img`、`boot.img`、`recovery.img`、`dtbo.img`、`vbmeta.img` 等）：每个分区一个文件。开发时只想更新某一部分（比如内核）就很方便。
 
 两种都在 Windows 上用 RKDevTool，通过标有 OTG 的 USB-C 口烧录。
+Linux 或 macOS 电脑可以改用 Maskrom Studio 写入成品镜像，见[**刷入 update.img**](../../troubleshooting.md#factory-system)。
 
 ## 安装 Rockchip 驱动 {#install-the-rockchip-driver}
 
