@@ -76,9 +76,10 @@ organization on GitHub.
    the content of the LCKFB wiki for each board, including the vendor SDK,
    Buildroot, Debian, Ubuntu and Android guides, placed by topic in the
    groups above. Windows has its own page on the TaishanPi 3M
-   (`other-systems/windows.md`), is part of the UEFI page on the 1M and 4M
-   (there it is "work in progress"), and has a part in
-   `docs/troubleshooting.md`.
+   and 4M (`other-systems/windows.md`), is part of the UEFI page on the 1M,
+   and has a part in `docs/troubleshooting.md`. Say what works and what does
+   not; do not call the support of a chip "work in progress" or
+   "experimental" as a whole.
 5. **Status words:** "yes" only with a public test result. Where a public test
    does not mention something, its table says "no result". Do not write that
    something is untested: describe what is offered, never claim that it was
@@ -131,10 +132,10 @@ then rebuilds and publishes the site.
 
 | What | Source | Shown on |
 |---|---|---|
-| Latest releases and their files | GitHub releases of edk2-rk3576, maskrom-studio, woa-rockchip, charsiu, charsiu-desktop, quartz64_uefi (1M firmware) | 3M overview, UEFI and NPU pages; 1M UEFI and downloads pages |
+| Latest releases and their files | GitHub releases of edk2-rk3576, maskrom-studio, woa-rockchip, charsiu, charsiu-desktop, quartz64_uefi (1M firmware), edk2-rk3588 (4M firmware), rockchip-tools | 3M overview, UEFI and NPU pages; 1M UEFI and downloads pages; 4M UEFI and Windows pages |
 | Firmware features and setup options | `FEATURES.json` of the latest edk2-rk3576 release | 3M UEFI page |
 | Firmware "What works" table and board notes | edk2-rk3576 `docs/boards/tspi3m.md` (and `.zh-CN.md`) | 3M UEFI page |
-| Windows status, TaishanPi 3M column | the status page woa-rockchip's README links (`docs/status.md` and `.zh-CN.md`; found by `scripts/status-table.mjs`) | 3M Windows page |
+| Windows status, TaishanPi 3M and 4M columns | the status page woa-rockchip's README links (`docs/status.md` and `.zh-CN.md`; found by `scripts/status-table.mjs`) | 3M and 4M Windows pages |
 | charsiu speed figures | charsiu README, "RK3576 against the vendor" | 3M NPU page |
 | Armbian board facts, board IDs, kernels | every JLCLab/LCKFB board config in armbian/build `config/boards` | Armbian pages, boards page, overviews |
 | Maintainers and support level of the boards in Armbian | SBC Mainline `boards.json`; for a board not listed there, the board config in armbian/build | Armbian pages, contact |

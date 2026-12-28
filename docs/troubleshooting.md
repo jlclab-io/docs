@@ -106,10 +106,10 @@ For the TaishanPi 3M with the [UEFI firmware](./taishanpi-3m/other-systems/uefi.
 | 3M: Windows shuts down when you press `REC` | The key is the power button under Windows | Normal. What it does is set in Windows' power options |
 | "Test Mode" on the desktop | The drivers are test-signed | Normal. Leave test signing on, or the drivers no longer load |
 | No Wi-Fi or Bluetooth at the first start | Their firmware files are not there yet | Connect a network cable, sign in, wait a few minutes and restart. More: [network, Wi-Fi, Bluetooth](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md#windows-network-wi-fi-bluetooth) |
-| 4M: Windows freezes at the start with an NVMe drive fitted | Microsoft's NVMe driver does not work on it | Take the drive out ([details](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/troubleshooting.md#nvme)) |
+| 4M: Windows freezes at the start with an NVMe drive fitted | Microsoft's NVMe driver does not work on it | Take the drive out. [How to add it later](./taishanpi-4m/other-systems/windows.md#nvme) |
 | 1M: the board restarts again and again | It gets too hot | Fit a heatsink and set **CPU Clock** to 1416 MHz in the firmware setup |
 | 1M: a keyboard or mouse in the USB-A port does nothing | The port takes only high-speed devices under Windows | Connect it through a USB 2.0 hub |
-| 4M: a keyboard or mouse does nothing | On 23H2 only one port takes them | Use the lower blue USB port ([status table](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi4m-windows.md#status)) |
+| 4M: a keyboard or mouse does nothing | On 23H2 only one port takes them | Use the lower blue USB port ([Windows versions](./taishanpi-4m/other-systems/windows.md#versions)) |
 
 ## Back to the factory system {#factory-system}
 

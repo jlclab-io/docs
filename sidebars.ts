@@ -449,7 +449,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           key: '4m-other-systems',
           label: 'Other systems',
-          items: ['taishanpi-4m/other-systems/index', 'taishanpi-4m/other-systems/uefi'],
+          items: ['taishanpi-4m/other-systems/index', 'taishanpi-4m/other-systems/uefi', 'taishanpi-4m/other-systems/windows'],
         },
         'taishanpi-4m/accessories',
         'taishanpi-4m/downloads',

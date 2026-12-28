@@ -5,7 +5,9 @@
     "https://api.github.com/repos/gahingwoo/woa-rockchip/releases/latest",
     "https://api.github.com/repos/gahingwoo/charsiu/releases/latest",
     "https://api.github.com/repos/gahingwoo/charsiu-desktop/releases/latest",
-    "https://api.github.com/repos/gahingwoo/quartz64_uefi/releases/latest"
+    "https://api.github.com/repos/gahingwoo/quartz64_uefi/releases/latest",
+    "https://api.github.com/repos/gahingwoo/edk2-rk3588/releases/latest",
+    "https://api.github.com/repos/gahingwoo/rockchip-tools/releases/latest"
   ],
   "repos": {
     "edk2-rk3576": {
@@ -291,7 +293,75 @@
           "url": "https://github.com/gahingwoo/quartz64_uefi/releases/download/v2.3-tspi1m.4/TAISHANPI-1M_EFI.img.gz"
         }
       ]
+    },
+    "edk2-rk3588": {
+      "repo": "gahingwoo/edk2-rk3588",
+      "tag": "v1.1-tspi4m.3",
+      "name": "v1.1-tspi4m.3 (TaishanPi 4M)",
+      "publishedAt": "2026-12-27T11:14:36Z",
+      "url": "https://github.com/gahingwoo/edk2-rk3588/releases/tag/v1.1-tspi4m.3",
+      "assets": [
+        {
+          "name": "FEATURES.json",
+          "size": 112969,
+          "url": "https://github.com/gahingwoo/edk2-rk3588/releases/download/v1.1-tspi4m.3/FEATURES.json"
+        },
+        {
+          "name": "OFL-1.1.txt",
+          "size": 4923,
+          "url": "https://github.com/gahingwoo/edk2-rk3588/releases/download/v1.1-tspi4m.3/OFL-1.1.txt"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 596,
+          "url": "https://github.com/gahingwoo/edk2-rk3588/releases/download/v1.1-tspi4m.3/SHA256SUMS.txt"
+        },
+        {
+          "name": "tspi-4m_UEFI_Debug_v1.1-tspi4m.3-from-lba34.img",
+          "size": 6989824,
+          "url": "https://github.com/gahingwoo/edk2-rk3588/releases/download/v1.1-tspi4m.3/tspi-4m_UEFI_Debug_v1.1-tspi4m.3-from-lba34.img"
+        },
+        {
+          "name": "tspi-4m_UEFI_Debug_v1.1-tspi4m.3.img",
+          "size": 7007232,
+          "url": "https://github.com/gahingwoo/edk2-rk3588/releases/download/v1.1-tspi4m.3/tspi-4m_UEFI_Debug_v1.1-tspi4m.3.img"
+        },
+        {
+          "name": "tspi-4m_UEFI_Release_v1.1-tspi4m.3-from-lba34.img",
+          "size": 6968832,
+          "url": "https://github.com/gahingwoo/edk2-rk3588/releases/download/v1.1-tspi4m.3/tspi-4m_UEFI_Release_v1.1-tspi4m.3-from-lba34.img"
+        },
+        {
+          "name": "tspi-4m_UEFI_Release_v1.1-tspi4m.3.img",
+          "size": 6986240,
+          "url": "https://github.com/gahingwoo/edk2-rk3588/releases/download/v1.1-tspi4m.3/tspi-4m_UEFI_Release_v1.1-tspi4m.3.img"
+        }
+      ]
+    },
+    "rockchip-tools": {
+      "repo": "gahingwoo/rockchip-tools",
+      "tag": "0.1.0",
+      "name": "Rockchip Tools 0.1.0",
+      "publishedAt": "2026-12-26T04:43:09Z",
+      "url": "https://github.com/gahingwoo/rockchip-tools/releases/tag/0.1.0",
+      "assets": [
+        {
+          "name": "rockchip-tools-0.1.0-windows-arm64-setup.exe",
+          "size": 47373777,
+          "url": "https://github.com/gahingwoo/rockchip-tools/releases/download/0.1.0/rockchip-tools-0.1.0-windows-arm64-setup.exe"
+        },
+        {
+          "name": "rockchip-tools-0.1.0-windows-arm64.zip",
+          "size": 78077443,
+          "url": "https://github.com/gahingwoo/rockchip-tools/releases/download/0.1.0/rockchip-tools-0.1.0-windows-arm64.zip"
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 216,
+          "url": "https://github.com/gahingwoo/rockchip-tools/releases/download/0.1.0/SHA256SUMS"
+        }
+      ]
     }
   },
-  "generatedAt": "2026-12-28T00:26:27.564Z"
+  "generatedAt": "2026-12-28T02:25:38.781Z"
 }

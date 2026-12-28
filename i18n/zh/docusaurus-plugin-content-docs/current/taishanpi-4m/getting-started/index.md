@@ -40,7 +40,7 @@ eMMC 里已经有系统的话，屏幕上会看到它启动。屏幕一直是黑
 |---|---|---|
 | 原厂的 Android、Debian、Ubuntu 或 Buildroot，原厂教程都是按它们写的 | [安装原厂镜像](./install-system.md) | Windows，或 [Linux、macOS](../../troubleshooting.md#factory-system) |
 | Armbian | [Armbian](../armbian/index.md#install) | Linux 或 macOS；用 microSD 卡装则要 Windows |
-| Windows 11（还在开发） | [UEFI 固件和 Windows](../other-systems/uefi.md) | Linux 或 macOS |
+| Windows 11 | [在 RK3588 上运行 Windows 11](../other-systems/windows.md) | Linux 或 macOS |
 
 板子完全起不来也能重新写入，见 [MaskROM 模式](./maskrom.md#maskrom-mode)和[故障排除](../../troubleshooting.md#does-not-start)。
 

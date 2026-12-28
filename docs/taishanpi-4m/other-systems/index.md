@@ -28,6 +28,8 @@ partition images.
 
 Flash them as described in [Install a system](../getting-started/install-system.md).
 
+Windows instead: [Windows 11 on RK3588 (TaishanPi 4M)](./windows.md).
+
 ## Image variants
 
 Every image drives both HDMI outputs (`双HDMI`, dual HDMI). The rest of

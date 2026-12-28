@@ -27,7 +27,7 @@ The device tree section also renders, from the same file: "not comparable" for a
 Armbian pull requests behind the hand-written Armbian facts (cited here, not on the pages): armbian/build#11324 (3M support and hardware results), #11486 (UEFI boots), #6767, #8428 and #11066 (1M boots; NPU supply in U-Boot), #11627 (names and vendor).
 | `armbian-docs.json` and `docs/system-usage/*.md` | https://github.com/armbian/documentation at the newest commit of its default branch (recorded in `armbian-docs.json`; 9c2e27c0b2d85b62aa1f6824c54234fa3df2a85f on 2026-12-02), files listed under "docs/system-usage" below | The System usage section, English and Chinese |
 | `edk2-board.json` | https://github.com/gahingwoo/edk2-rk3576/blob/main/docs/boards/tspi3m.md and `tspi3m.zh-CN.md`: table under "What works", list under "Board notes" | 3M UEFI page |
-| `woa-status.json` | https://github.com/gahingwoo/woa-rockchip `docs/status.md` and `docs/status.zh-CN.md` (the status page the README links), "TaishanPi 3M" column with its footnotes; parts the board does not have are dropped, "not tried" is shown as "no result" | 3M Windows page, "What works under Windows" |
+| `woa-status.json` | https://github.com/gahingwoo/woa-rockchip `docs/status.md` and `docs/status.zh-CN.md` (the status page the README links), "TaishanPi 3M" and "TaishanPi 4M" columns with their footnotes; parts the board does not have are dropped, "not tried" is shown as "no result", "work in progress" (4M NPU) as "partly" with a link to what it can do | 3M and 4M Windows pages, "What works under Windows" |
 | `charsiu-speed.json` | https://github.com/gahingwoo/charsiu `README.md`, setup paragraph and figures block under "Against the vendor" | 3M NPU page, "Speed" |
 | `lcsc.json` | https://www.lcsc.com/product-detail/<part>.html for every part linked from `docs/`: `productModel` of the embedded product data (prices and stock are not shown) | Where to buy (model), accessories (name), board overview tips (model) |
 | `armbian-boards.json` | every file in https://github.com/armbian/build/tree/main/config/boards whose name matches lckfb, taishanpi, tspi or jlclab (today lckfb-taishanpi.csc, lckfb-taishanpi-3m.csc and lckfb-taishanpi-4m.csc) | Armbian board tables (name, vendor, kernel branches, U-Boot tag, device tree, year added) on both Armbian pages and both board heroes; board IDs and kernels on the boards page; support level (from the file extension) and maintainer of a board that SBC Mainline does not list; the 4M Armbian page (config present or not, matched by the SoC in BOOT_FDT_FILE) |
@@ -1969,6 +1969,29 @@ Each page links the wiki pages it comes from at the top (W4-Q). Notes:
 | Logins | W4-Q |
 | Download center link, tool file names, extra ADB and scrcpy shares | W4-DL, W4-FLASH, W4-Q adb |
 | FAQ answers | the pages linked from each answer |
+
+## docs/taishanpi-4m/other-systems/windows.md, uefi.md
+
+Retrieved 2026-12-28.
+
+| Fact | Source |
+|---|---|
+| What works, limits of each Windows version | `woa-status.json`; https://github.com/gahingwoo/woa-rockchip/blob/main/docs/status.md |
+| Mali-G610 supported by the GPU driver | https://github.com/gahingwoo/woa-rockchip/releases/tag/0.9.0 |
+| Direct3D, OpenGL, Vulkan, x64 programs | https://github.com/gahingwoo/woa-rockchip/blob/main/docs/3d.md |
+| Video formats and browsers | https://github.com/gahingwoo/woa-rockchip/blob/main/docs/video.md |
+| NPU: charsiu only, speed, Task Manager; one program at a time | https://github.com/gahingwoo/woa-rockchip/blob/main/docs/npu.md ; https://github.com/gahingwoo/woa-rockchip-npu/blob/main/docs/use.md |
+| Versions Maskrom Studio takes, NVMe freeze | MS-TROUBLE; 23H2 recommended: `src/renderer/messages.ts` of maskrom-studio |
+| Install steps, Rockchip Tools installed with Windows | https://github.com/gahingwoo/maskrom-studio/blob/main/docs/windows.md , https://github.com/gahingwoo/maskrom-studio/releases/tag/v0.5.1 |
+| USB writes for the 4M need Linux or macOS | MS-INSTALL |
+| Upgrade from 23H2, firmware options | WOA-4M |
+| Rockchip Tools, updates | https://github.com/gahingwoo/rockchip-tools/blob/main/docs/use.md |
+| Driver package by hand, test signing, Secure Boot | https://github.com/gahingwoo/woa-rockchip/blob/main/docs/update.md |
+| NVMe drive | https://github.com/gahingwoo/woa-rockchip/blob/main/docs/nvme.md |
+| Esc or F2, graphics driver option | https://github.com/gahingwoo/edk2-rk3588/blob/v1.1-tspi4m.3/docs/settings-guide.md |
+
+Left out: the table in the Rockchip Tools guide that calls the 4M graphics
+driver "in development" (the driver release notes say it is supported).
 
 ## docs/taishanpi-4m/accessories.md, armbian/index.md, where-to-buy.md
 

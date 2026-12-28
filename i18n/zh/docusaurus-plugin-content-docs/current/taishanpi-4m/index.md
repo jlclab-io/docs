@@ -16,7 +16,7 @@ LCKFB 提供 Android 14、Buildroot、Debian 12 和 Ubuntu 24 镜像。
 
 - [原厂镜像](./getting-started/install-system.md)（Android、Debian、Ubuntu、Buildroot）
 - [Armbian](./armbian/index.md)
-- [UEFI 固件和 Windows](./other-systems/uefi.md)（还在开发）
+- [Windows 11](./other-systems/windows.md)，以及它需要的 [UEFI 固件](./other-systems/uefi.md)
 - [扩展接口](./hardware/index.md#expansion-connectors)（没有 40-pin 排针）和[调试串口](./getting-started/interfaces/serial-console.md)
 - [故障排除](../troubleshooting.md)
 

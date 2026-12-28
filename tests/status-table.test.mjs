@@ -48,6 +48,11 @@ test('missing parts are dropped, what nobody tried is "no result"', () => {
   assert.equal(rows[2].note.en, '');
 });
 
+test('"work in progress" is "partly" in both languages', () => {
+  const row = (status) => [{feature: 'NPU', status, note: ''}];
+  assert.deepEqual(mergeStatus(row('work in progress'), row('开发中')).rows[0].status, {en: 'partly', zh: '部分'});
+});
+
 test('a Chinese table with other rows is not used', () => {
   const en = boardStatus(NOW, 'TaishanPi 3M', URL_EN);
   const {paired, rows} = mergeStatus(en, boardStatus(ZH, 'TaishanPi 3M', URL_EN).slice(1));

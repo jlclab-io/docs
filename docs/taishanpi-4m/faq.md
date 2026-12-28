@@ -75,4 +75,4 @@ Yes: [how to install it and what works](./armbian/index.md).
 
 ## Does Windows run on it?
 
-It is work in progress: [UEFI firmware and Windows](./other-systems/uefi.md).
+Yes, Windows 11 for ARM64: [what works and how to install it](./other-systems/windows.md).

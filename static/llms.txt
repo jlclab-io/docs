@@ -3,8 +3,7 @@
 > Documentation for the JLCLab TaishanPi development boards: TaishanPi 1M
 > (Rockchip RK3566), TaishanPi 3M (Rockchip RK3576) and TaishanPi 4M
 > (Rockchip RK3588). LCKFB is the former brand name. The operating system
-> covered is Armbian; community UEFI firmware starts Windows on Arm (work in
-> progress on the TaishanPi 4M).
+> covered is Armbian; community UEFI firmware starts Windows on Arm.
 > Every fact has a public source, listed in SOURCES.md in the repository
 > https://github.com/jlclab-io/docs. Facts without one are
 > left out of the pages and listed in MISSING.md there.
@@ -65,7 +64,8 @@
 - Interfaces on the LCKFB images: [HDMI output](taishanpi-4m/getting-started/interfaces/hdmi-out), [HDMI input](taishanpi-4m/getting-started/interfaces/hdmi-in), [DisplayPort](taishanpi-4m/getting-started/interfaces/displayport), [eDP](taishanpi-4m/getting-started/interfaces/edp), [MIPI DSI](taishanpi-4m/getting-started/interfaces/mipi-dsi), [cameras](taishanpi-4m/getting-started/interfaces/camera), [audio](taishanpi-4m/getting-started/interfaces/audio), [Ethernet](taishanpi-4m/getting-started/interfaces/ethernet), [Wi-Fi and Bluetooth](taishanpi-4m/getting-started/interfaces/wifi-bluetooth), [4G](taishanpi-4m/getting-started/interfaces/4g), [NVMe](taishanpi-4m/getting-started/interfaces/nvme), [mSATA](taishanpi-4m/getting-started/interfaces/msata), [USB](taishanpi-4m/getting-started/interfaces/usb), [microSD](taishanpi-4m/getting-started/interfaces/microsd), [RTC](taishanpi-4m/getting-started/interfaces/rtc), [IR](taishanpi-4m/getting-started/interfaces/infrared), [ADB](taishanpi-4m/getting-started/interfaces/adb), [serial console](taishanpi-4m/getting-started/interfaces/serial-console) (1500000 baud).
 - [Armbian](taishanpi-4m/armbian/): install on the eMMC with Maskrom Studio or from a microSD card, image links, kernels, hardware test results, screens.
 - [Using the NPU](taishanpi-4m/app-development/npu): charsiu on Armbian edge.
-- [UEFI firmware and Windows](taishanpi-4m/other-systems/uefi): work in progress; install and way back.
+- [Windows 11 on RK3588 (TaishanPi 4M)](taishanpi-4m/other-systems/windows): what works and what does not, Windows versions, install step by step, driver updates, settings.
+- [UEFI firmware](taishanpi-4m/other-systems/uefi): install and way back.
 - [RKLLM quick start](taishanpi-4m/app-development/rkllm): Qwen3.5 vision model on the NPU.
 - [Hardware](taishanpi-4m/hardware/): views, CAN and ADC connectors, schematic, 0+0 variant memory and eMMC choice.
 - Low-level development: [build host](taishanpi-4m/low-level-dev/build-host), [Android 14 SDK](taishanpi-4m/low-level-dev/android-sdk), [Linux SDK](taishanpi-4m/low-level-dev/linux-sdk), [display configuration](taishanpi-4m/low-level-dev/display-config), [device tree options](taishanpi-4m/low-level-dev/device-tree-options) (mini PCIe 4G or mSATA, CAN or audio).

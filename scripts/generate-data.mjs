@@ -26,7 +26,7 @@ import {fileURLToPath} from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'src', 'data', 'generated');
 
-const RELEASE_REPOS = ['gahingwoo/edk2-rk3576', 'gahingwoo/maskrom-studio', 'gahingwoo/woa-rockchip', 'gahingwoo/charsiu', 'gahingwoo/charsiu-desktop', 'gahingwoo/quartz64_uefi'];
+const RELEASE_REPOS = ['gahingwoo/edk2-rk3576', 'gahingwoo/maskrom-studio', 'gahingwoo/woa-rockchip', 'gahingwoo/charsiu', 'gahingwoo/charsiu-desktop', 'gahingwoo/quartz64_uefi', 'gahingwoo/edk2-rk3588', 'gahingwoo/rockchip-tools'];
 const ARMBIAN_BOARDS = [
   {slug: 'lckfb-taishanpi', file: 'lckfb-taishanpi.csc'},
   {slug: 'lckfb-taishanpi-3m', file: 'lckfb-taishanpi-3m.csc'},
@@ -290,11 +290,11 @@ async function readme(repo, file) {
   return fetchText(`https://raw.githubusercontent.com/${repo}/HEAD/${file}`);
 }
 
-// Windows on Arm hardware status of the TaishanPi 3M, from the status page
+// Windows on Arm hardware status of each board, from the status page
 // woa-rockchip's README links, or from the README itself.
 async function woaStatus() {
   const repo = 'gahingwoo/woa-rockchip';
-  const board = 'TaishanPi 3M';
+  const names = {'3m': 'TaishanPi 3M', '4m': 'TaishanPi 4M'};
   const blob = (file) => `https://github.com/${repo}/blob/main/${file}`;
   // A page that is not there is passed over; no answer keeps the snapshot.
   const page = (file) => readme(repo, file).catch((err) => {
@@ -304,16 +304,20 @@ async function woaStatus() {
   const start = await readme(repo, 'README.md');
   for (const file of [...statusPages(start), 'README.md']) {
     const text = file === 'README.md' ? start : await page(file);
-    const en = boardStatus(text, board, blob(file));
-    if (!en) continue;
     const zhFile = file.replace(/\.md$/, '.zh-CN.md');
-    const zh = boardStatus(await page(zhFile), board, blob(zhFile));
-    const {paired, rows} = mergeStatus(en, zh);
-    if (!paired) warn(`${repo} ${zhFile}: status table does not match the English one; Chinese pages show English`);
-    if (!rows.length) continue;
-    return {sources: [blob(file), blob(zhFile)], url: {en: blob(file), zh: blob(paired ? zhFile : file)}, rows};
+    if (!Object.values(names).every((name) => boardStatus(text, name, blob(file))?.length)) continue;
+    const zhText = await page(zhFile);
+    const boards = {};
+    let all = true;
+    for (const [id, name] of Object.entries(names)) {
+      const {paired, rows} = mergeStatus(boardStatus(text, name, blob(file)), boardStatus(zhText, name, blob(zhFile)));
+      boards[id] = rows;
+      all &&= paired;
+    }
+    if (!all) warn(`${repo} ${zhFile}: status table does not match the English one; Chinese pages show English`);
+    return {sources: [blob(file), blob(zhFile)], url: {en: blob(file), zh: blob(all ? zhFile : file)}, boards};
   }
-  throw new Error(`${repo}: no status table with a "${board}" column in the README or the status page it links (format changed?)`);
+  throw new Error(`${repo}: no status table with the columns ${Object.values(names).join(', ')} in the README or the status page it links (format changed?)`);
 }
 
 // charsiu's speed comparison: the setup paragraph and the figures block

@@ -60,4 +60,4 @@ CAN1_RX 和音频输出控制脚复用。要在设备树里打开 CAN，并把 A
 
 ## 能跑 Windows 吗？ {#does-windows-run-on-it}
 
-还在开发，见 [UEFI 固件和 Windows](./other-systems/uefi.md)。
+能，ARM64 版 Windows 11，见[哪些能用、怎么安装](./other-systems/windows.md)。

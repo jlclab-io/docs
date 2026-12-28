@@ -18,7 +18,7 @@ in the box, what to buy, the first power-on, and which system to take. Then:
 
 - [Vendor images](./getting-started/install-system.md) (Android, Debian, Ubuntu, Buildroot)
 - [Armbian](./armbian/index.md)
-- [UEFI firmware and Windows](./other-systems/uefi.md) (work in progress)
+- [Windows 11](./other-systems/windows.md), and the [UEFI firmware](./other-systems/uefi.md) it needs
 - [Expansion connectors](./hardware/index.md#expansion-connectors) (there is no 40-pin header) and [debug serial port](./getting-started/interfaces/serial-console.md)
 - [Troubleshooting](../troubleshooting.md)
 

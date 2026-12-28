@@ -24,7 +24,7 @@ names such as `LCKFB-TSPI-...` and in the Armbian board IDs.
 | Power input | USB-C 5 V 3 A | USB-C 5 V (official adapter 5 V 3 A) | DC jack 12 V, at least 3 A |
 | Armbian board ID | <ArmbianBoardId soc="rk3566" /> | <ArmbianBoardId soc="rk3576" /> | <ArmbianBoardId soc="rk3588" /> |
 | Armbian kernels | <ArmbianKernelsFor soc="rk3566" /> | <ArmbianKernelsFor soc="rk3576" /> | <ArmbianKernelsFor soc="rk3588" /> |
-| Windows on Arm, through a community UEFI firmware | [yes](./taishanpi-1m/other-systems/uefi.md) | [yes](./taishanpi-3m/other-systems/windows.md) | [work in progress](./taishanpi-4m/other-systems/uefi.md) |
+| Windows on Arm, through a community UEFI firmware | [yes](./taishanpi-1m/other-systems/uefi.md) | [yes](./taishanpi-3m/other-systems/windows.md) | [yes](./taishanpi-4m/other-systems/windows.md) |
 | Start here | [Quick start](./taishanpi-1m/getting-started/quick-start.md) | [Quick start](./taishanpi-3m/getting-started/quick-start.md) | [Quick start](./taishanpi-4m/getting-started/index.md) |
 
 <ArmbianNote />
@@ -38,7 +38,7 @@ sources. RAM and storage depend on the variant you buy.
 |---|---|
 | Linux for daily use, with updates | [Armbian](https://www.armbian.com/), based on Debian and Ubuntu |
 | Android, or to follow the vendor's guides | A vendor image: [1M](./taishanpi-1m/other-systems/index.md), [3M](./taishanpi-3m/other-systems/vendor-images.md), [4M](./taishanpi-4m/other-systems/index.md) |
-| Windows 11 | The UEFI firmware first, then Windows: [1M](./taishanpi-1m/other-systems/uefi.md), [3M](./taishanpi-3m/other-systems/windows.md), [4M](./taishanpi-4m/other-systems/uefi.md) |
+| Windows 11 | The UEFI firmware first, then Windows: [1M](./taishanpi-1m/other-systems/uefi.md), [3M](./taishanpi-3m/other-systems/windows.md), [4M](./taishanpi-4m/other-systems/windows.md) |
 
 Armbian's file names use the older board IDs from the table above.
 

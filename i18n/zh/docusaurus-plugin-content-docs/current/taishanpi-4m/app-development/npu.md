@@ -13,7 +13,7 @@ description: 在 JLCLab TaishanPi 4M 的 RK3588 NPU 上运行语言模型：Armb
 | 原厂 Debian 12 镜像 | [RKLLM 快速上手](./rkllm.md) |
 | Armbian，edge 内核 | charsiu，见下文 |
 | Armbian，vendor 内核 | 瑞芯微的 [RKLLM](https://github.com/airockchip/rknn-llm)；这块板还没有教程和测试结果 |
-| Windows | [还在开发](../other-systems/uefi.md) |
+| Windows | charsiu，见 [Windows 下的 NPU](../other-systems/windows.md#npu) |
 
 运行 `uname -r` 可以看到现在是哪个内核。换内核的方法见[内核和 overlay](../../system-usage/kernels.md)。
 

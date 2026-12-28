@@ -54,7 +54,7 @@ and its plug.
 |---|---|---|
 | Android, Debian, Ubuntu or Buildroot from LCKFB, the vendor's guides fit these | [Install a vendor image](./install-system.md) | Windows PC, or [Linux or macOS](../../troubleshooting.md#factory-system) |
 | Armbian | [Armbian](../armbian/index.md#install) | Linux or macOS; with a microSD card, a Windows PC |
-| Windows 11 (work in progress) | [UEFI firmware and Windows](../other-systems/uefi.md) | Linux or macOS |
+| Windows 11 | [Windows 11 on RK3588](../other-systems/windows.md) | Linux or macOS |
 
 Nothing starts any more? The board can always be written again:
 [MaskROM mode](./maskrom.md#maskrom-mode),

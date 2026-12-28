@@ -49,6 +49,8 @@ export function boardStatus(md, board, url) {
   });
 }
 
+// Vague about a part that does something: the page says what it can do.
+const IN_PARTS = /^(work in progress|in development|开发中|仍在开发)$/i;
 const NO_RESULT = /^(not tried|not tested|untested|没试过|未测试|没测过)$/i;
 
 /**
@@ -66,7 +68,7 @@ export function mergeStatus(en, zh) {
       const unknown = NO_RESULT.test(r.status);
       return {
         feature: {en: r.feature, zh: z.feature},
-        status: unknown ? {en: 'no result', zh: '没有结果'} : {en: r.status, zh: z.status},
+        status: unknown ? {en: 'no result', zh: '没有结果'} : IN_PARTS.test(r.status) ? {en: 'partly', zh: '部分'} : {en: r.status, zh: z.status},
         note: unknown ? {en: '', zh: ''} : {en: r.note, zh: z.note},
       };
     })

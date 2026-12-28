@@ -27,7 +27,8 @@ extraction code `LJPI`. The folder names are in Chinese and numbered:
 - Armbian: [the images](./armbian/index.md#download) and
   [how to install it](./armbian/index.md#install).
 - UEFI firmware: [edk2-rk3588 releases](https://github.com/gahingwoo/edk2-rk3588/releases)
-  ([UEFI firmware and Windows](./other-systems/uefi.md)).
+  ([UEFI firmware](./other-systems/uefi.md)).
+- Windows 11: [drivers, firmware and tools](./other-systems/windows.md#downloads).
 - Rockchip's USB driver and SDDiskTool are only in the
   [TaishanPi 3M download center](../taishanpi-3m/downloads.md); they work for
   every Rockchip board.

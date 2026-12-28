@@ -23,6 +23,8 @@ Ubuntu 24 目录里有 GNOME 桌面镜像和一个 server 目录。Buildroot 目
 
 烧录方法见[安装系统](../getting-started/install-system.md)。
 
+想装 Windows，看[在 RK3588 上运行 Windows 11（泰山派 4M）](./windows.md)。
+
 ## 镜像版本 {#image-variants}
 
 所有镜像都会驱动两个 HDMI 输出（`双HDMI`）。镜像名的其余部分写着它对应的硬件：

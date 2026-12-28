@@ -98,10 +98,10 @@ MaskROM 模式下的 USB ID：1M 是 `2207:350a`，3M 是 `2207:350e`，4M 是 `
 | 3M 在 Windows 里按 `REC` 键就关机 | 这个键在 Windows 里是电源键 | 正常。按下后做什么，可以在 Windows 的电源选项里改 |
 | 桌面显示“测试模式” | 驱动是测试签名的 | 正常。不要关闭测试签名，否则驱动不再加载 |
 | 第一次启动没有 Wi-Fi 或蓝牙 | 固件文件还没有装上 | 插上网线，登录，等几分钟，再重启。更多见[网络、Wi-Fi 和蓝牙](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/troubleshooting.md#windows-的网络wi-fi-和蓝牙) |
-| 4M 插着 NVMe 硬盘时，Windows 启动卡死 | 微软的 NVMe 驱动在这块板上不能用 | 拔掉硬盘（[说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/troubleshooting.md#nvme)） |
+| 4M 插着 NVMe 硬盘时，Windows 启动卡死 | 微软的 NVMe 驱动在这块板上不能用 | 拔掉硬盘，[以后怎么加装](./taishanpi-4m/other-systems/windows.md#nvme) |
 | 1M 反复重启 | 温度太高 | 装散热片，并在固件设置里把 **CPU Clock** 设为 1416 MHz |
 | 1M 的 USB-A 口上键盘或鼠标没有反应 | Windows 下这个口只支持高速设备 | 通过 USB 2.0 集线器连接 |
-| 4M 上键盘或鼠标没有反应 | 23H2 下只有一个口能用 | 插到下面那个蓝色 USB 口（[状态表](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi4m-windows.zh-CN.md)） |
+| 4M 上键盘或鼠标没有反应 | 23H2 下只有一个口能用 | 插到下面那个蓝色 USB 口（[各版本的区别](./taishanpi-4m/other-systems/windows.md#versions)） |
 
 ## 恢复出厂系统 {#factory-system}
 

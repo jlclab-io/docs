@@ -13,7 +13,7 @@ description: Run a language model on the RK3588 NPU of the JLCLab TaishanPi 4M, 
 | Vendor Debian 12 image | [RKLLM quick start](./rkllm.md) |
 | Armbian, edge kernel | charsiu, below |
 | Armbian, vendor kernel | Rockchip's [RKLLM](https://github.com/airockchip/rknn-llm); no guide and no test result for this board |
-| Windows | [work in progress](../other-systems/uefi.md) |
+| Windows | charsiu: [what it can do there](../other-systems/windows.md#npu) |
 
 `uname -r` shows which kernel runs. To change it:
 [Kernels and overlays](../../system-usage/kernels.md).

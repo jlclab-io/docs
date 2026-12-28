@@ -150,6 +150,12 @@ export function LatestRelease({repo}: {repo: Repo}): ReactNode {
   );
 }
 
+/** Link to a file of a project as it is in its latest release. */
+export function ReleaseDoc({repo, file, children}: {repo: Repo; file: string; children: ReactNode}): ReactNode {
+  const r = releases.repos[repo];
+  return <a href={`https://github.com/${r.repo}/blob/${r.tag}/${file}`}>{children}</a>;
+}
+
 /** Table of a project's latest release files, optionally filtered by prefix. */
 export function ReleaseAssets({repo, prefix}: {repo: Repo; prefix?: string}): ReactNode {
   const t = T[useLang()];
@@ -606,10 +612,11 @@ function Md({text}: {text: string}): ReactNode {
 
 type L2 = {en: string; zh: string};
 
-/** Windows on Arm hardware status on the TaishanPi 3M (woa-rockchip's status page). */
-export function WindowsStatus(): ReactNode {
+/** Windows on Arm hardware status of a board (woa-rockchip's status page). The NPU row of the 4M links the page's own part about it. */
+export function WindowsStatus({board = '3m'}: {board?: '3m' | '4m'}): ReactNode {
   const lang = useLang();
-  const h = lang === 'zh' ? ['功能', 'TaishanPi 3M', '备注'] : ['Feature', 'TaishanPi 3M', 'Note'];
+  const name = board === '4m' ? 'TaishanPi 4M' : 'TaishanPi 3M';
+  const h = lang === 'zh' ? ['功能', name, '备注'] : ['Feature', name, 'Note'];
   return (
     <>
       <table>
@@ -621,7 +628,7 @@ export function WindowsStatus(): ReactNode {
           </tr>
         </thead>
         <tbody>
-          {(woa.rows as {feature: L2; status: L2; note: L2}[]).map((r) => (
+          {(woa.boards[board] as {feature: L2; status: L2; note: L2}[]).map((r) => (
             <tr key={r.feature.en}>
               <td>
                 <Md text={r.feature[lang]} />
@@ -629,6 +636,7 @@ export function WindowsStatus(): ReactNode {
               <td>{r.status[lang]}</td>
               <td>
                 <Md text={r.note[lang]} />
+                {board === '4m' && r.feature.en === 'NPU' && !r.note.en ? <a href="#npu">{lang === 'zh' ? '能做什么' : 'What it can do'}</a> : null}
               </td>
             </tr>
           ))}

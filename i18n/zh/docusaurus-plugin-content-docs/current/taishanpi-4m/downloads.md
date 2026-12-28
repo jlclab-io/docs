@@ -23,7 +23,8 @@ description: LCKFB 发布 JLCLab TaishanPi 4M 镜像、工具和 SDK 的位置�
 ## 其他系统 {#other-systems}
 
 - Armbian：[镜像下载](./armbian/index.md#download)和[安装方法](./armbian/index.md#install)。
-- UEFI 固件：[edk2-rk3588 发布页](https://github.com/gahingwoo/edk2-rk3588/releases)（[UEFI 固件和 Windows](./other-systems/uefi.md)）。
+- UEFI 固件：[edk2-rk3588 发布页](https://github.com/gahingwoo/edk2-rk3588/releases)（[UEFI 固件](./other-systems/uefi.md)）。
+- Windows 11：[驱动、固件和工具](./other-systems/windows.md#downloads)。
 - 瑞芯微的 USB 驱动和 SDDiskTool 只放在 [TaishanPi 3M 的下载中心](../taishanpi-3m/downloads.md)里，它们不分板子，都能用。
 
 ## 原理图和 PCB {#schematic}
